@@ -39,15 +39,15 @@ const sections = headings.filter(({ depth }) => depth === 2);
             )}
           </header>
           {guide && (
-            <nav class="guide-toc" aria-label={isPaper ? "연구논문 목차" : "연구자 안내서 목차"} data-pagefind-ignore>
+            <nav class="guide-toc" aria-label={guide.toc} data-pagefind-ignore>
               <div>
-                <strong>{isPaper ? "연구논문 목차" : "안내서 목차"}</strong>
+                <strong>{guide.toc}</strong>
                 <a href={url(`/translation/${guide.file}.md`)} download={`biwoom-translation-${guide.file}.md`}>마크다운 내려받기 ↓</a>
               </div>
               <ul>{sections.map(({slug, text}) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
             </nav>
           )}
-          <div class:list={["ol-prose", {"guide-prose": !!guide, "paper-prose": isPaper}]}>
+          <div class:list={["ol-prose", {"guide-prose": !!guide, "paper-prose": isPaper, "plan-prose": guide?.file === "plan"}]}>
             <Content />
           </div>
           <ContentRights data={entry.data} />
@@ -116,7 +116,12 @@ const sections = headings.filter(({ depth }) => depth === 2);
   .guide-prose :global(h2) { scroll-margin-top: 5rem; }
   .guide-prose :global(code) { white-space: normal; }
   .guide-prose :global(pre code) { white-space: pre-wrap; }
-  .guide-prose:not(.paper-prose) :global(td:first-child) { width: 30%; }
+  .guide-prose:not(.paper-prose):not(.plan-prose) :global(td:first-child) { width: 30%; }
+  .plan-prose :global(h3), .plan-prose :global(h4) { scroll-margin-top: 5rem; }
+  .plan-prose :global(h4) { font-size: 1.04em; font-weight: 700; margin-block: 1.8em 0.6em; }
+  .plan-prose :global(table) { font-size: 0.91em; }
+  .plan-prose :global(th), .plan-prose :global(td) { padding: 0.6em; vertical-align: top; }
+  .plan-prose :global(td:first-child) { min-width: 6.5em; }
   .paper-prose :global(table) { font-size: 0.9em; font-variant-numeric: tabular-nums; }
   .paper-prose :global(th), .paper-prose :global(td) { padding: 0.5em; }
   .paper-prose :global(p:has(+ table)) { margin-bottom: 0.5rem; break-after: avoid; }

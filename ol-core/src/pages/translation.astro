@@ -9,10 +9,15 @@ import { url } from '../lib/url';
 import '../styles/pages/edition-archive.css';
 
 const pages = await getCollection('pages', ({ data }) => data.published);
-const guides = researchGuides.flatMap(({ source, link }) => {
+const guides = researchGuides.flatMap(({ source, file, link }) => {
   const page = pages.find(({ data }) => data.source === source);
-  return page ? [{ ...page.data, link }] : [];
+  return page ? [{ ...page.data, file, link }] : [];
 });
+// The study and its plan share a row of actions, even when the cards stack.
+const guideGroups = [
+  guides.filter(item => item.file !== 'guide'),
+  guides.filter(item => item.file === 'guide'),
+].filter(group => group.length);
 const description = '역경은 전해 오는 불교문헌을 깊이 읽고 오늘의 말로 옮기는 일입니다. 비움은 누구나 원문을 짚어 가며 번역의 뜻을 살피고, 스스로 사유하고 실천할 수 있도록 번역의 근거와 남은 물음을 함께 나눕니다.';
 const principles = [
   {
@@ -70,7 +75,7 @@ const resources = [
       <nav class="view-nav" aria-label="역경안내 목차">
         <a href="#principles">역경 철학</a><a href="#stage-guide">역경 단계와 약어</a>
         <a href="#terms">주요 용어</a>
-        {guides.length > 0 && <a href="#research-guide">안내서와 논문</a>}
+        {guides.length > 0 && <a href="#research-guide">연구자료</a>}
         <a href="#sources">원본 저장소</a>
       </nav>
       <section class="section" id="principles">
@@ -95,15 +100,22 @@ const resources = [
           <div class="heading">
             <div>
               <div class="kicker">04 / RESEARCH GUIDE</div>
-              <h2 id="research-title">역경 안내서와 연구논문</h2>
+              <h2 id="research-title">연구논문과 역경기획, 실용 안내서</h2>
             </div>
           </div>
           <div class="research-books">
-            {guides.map(guide => (
+            {guideGroups.map(group => (
               <article>
-                <h3>{guide.title}</h3>
-                <p>{guide.description}</p>
-                <a class="button-link primary" href={url(guide.url)}>{guide.link} →</a>
+                <h3>{group[0].title}</h3>
+                <p>{group[0].description}</p>
+                {group.slice(1).map(item => <h3 class="related-title">{item.title}</h3>)}
+                <div class="research-links">
+                  {group.map((item, index) => (
+                    <a class:list={["button-link", { primary: index === 0 }]} href={url(item.url)} title={item.title}>
+                      {item.link} →
+                    </a>
+                  ))}
+                </div>
               </article>
             ))}
           </div>

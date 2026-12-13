@@ -472,8 +472,10 @@ for (const section of ["text"]) {
   assert.doesNotMatch(guide, /정토십요|성시 중각서|FRONT-02|jungto-studies/);
   const guideSection = guide.match(/<section[^>]+id="research-guide"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.ok(guide.includes('href="#research-guide"') && guideSection.includes("04 / RESEARCH GUIDE"));
+  assert.match(guideSection, /연구논문 읽기\s*→\s*<\/a>\s*<a[^>]*href="\/pages\/translation-plan\/"[^>]*>\s*연구기획 읽기\s*→/);
   for (const [file, title, examples] of [
     ["philosophy", "비움의 불교역경과 AI 번역의 설계", ["국문초록", "FRONT-02-P30", "FRONT-01-010", "편집거리", "16/45", "26/45", "참고문헌", "Abstract", "audit.py", "notes.csv"]],
+    ["plan", "비움 불교문헌 역경기획 v0.2", ["전문가 1차감수", "AI 협업감수", "전문가 2차감수", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "수정 변경사항"]],
     ["guide", "비움 불교문헌 역경 안내", ["FRONT-01-010", "偏", "徧", "FRONT-02-038", "FRONT-02-P30", "전문가 전편 감수 전"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
@@ -488,14 +490,18 @@ for (const section of ["text"]) {
         assert.ok(research.includes(`href="${href}"`) && fs.statSync(path.join(dist, href)).size > 0);
       }
     }
-    const toc = research.match(/<nav[^>]+aria-label="(?:연구자 안내서|연구논문) 목차"[\s\S]*?<\/nav>/)?.[0] ?? "";
-    assert.ok(toc.includes(file === "philosophy" ? "연구논문 목차" : "연구자 안내서 목차"));
+    const toc = research.match(/<nav[^>]+aria-label="(?:연구자 안내서|연구논문|연구기획) 목차"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    assert.ok(toc.includes(({ philosophy: "연구논문 목차", plan: "연구기획 목차", guide: "연구자 안내서 목차" })[file]));
     const download = `/translation/${file}.md`;
     assert.ok(toc.includes(`href="${download}"`) && toc.includes(`download="biwoom-translation-${file}.md"`));
     const anchors = [...toc.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
     assert.ok(anchors.length > 1 && anchors.every(id => research.includes(`id="${id}"`)));
     const markdown = fs.readFileSync(path.join(dist, download), "utf8");
     assert.ok(markdown.split("\n").includes("# " + title));
+    if (file === "plan") {
+      assert.equal((markdown.match(/^## 제[1-9]부\./gm) ?? []).length, 9);
+      assert.doesNotMatch(markdown, /D3 전문가 표본감수|D4 전문가 전수감수|R\/D3|AGENTS\.md|\bmermaid\b/);
+    }
     assert.doesNotMatch(markdown, /\]\(\//);
     assert.ok(markdown.includes(SITE_URL + "/text/read/"));
     for (const guideText of [research, markdown]) {

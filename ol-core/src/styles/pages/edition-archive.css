@@ -779,8 +779,21 @@
   line-height: 1.8;
   color: var(--body);
 }
-.edition-archive .research-books a {
+.edition-archive .research-books .related-title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+.edition-archive .research-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin-top: auto;
+}
+.edition-archive .research-links .button-link {
+  margin: 0;
+  padding-inline: clamp(8px, 2.5vw, 14px);
 }
 .edition-archive .guide-definitions {
   margin-top: 24px;

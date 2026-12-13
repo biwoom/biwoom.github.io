@@ -7177,6 +7177,13 @@
       "date": "2026-12-13",
       "seriesKey": "pages/standalone",
       "hash": "8e2d29d71e0082bbb5976c193ea5fc68fe2d4c0cd37dcb0e24db50b0b6bb7afc"
+    },
+    "pages/translation-plan.md": {
+      "id": "pages-9e09d0f51c35ae",
+      "url": "/pages/translation-plan/",
+      "date": "2026-12-14",
+      "seriesKey": "pages/standalone",
+      "hash": "dfc9630eb6ed9896fc0c29c502c44c0c31888c4d43e3ff067f9f57069e656e3c"
     }
   },
   "folders": {
