@@ -1,7 +1,7 @@
 ---
 import { url } from '../../lib/url';
-import { sharedMenuVisibility } from '../../data/nav';
-import { ARTICLE_LABEL, BRAND, LIBRARY_LABELS } from "../../lib/site-config";
+import { sharedMenuVisibility, textIndex, translationGuide } from '../../data/nav';
+import { ARTICLE_LABEL, BRAND } from "../../lib/site-config";
 import { site } from '../../lib/site';
 const currentYear = new Date().getFullYear();
 ---
@@ -36,8 +36,7 @@ const currentYear = new Date().getFullYear();
       <!-- Projects -->
       <div>
         <h4>PROJECTS</h4>
-        <a href={url('/text')}>{LIBRARY_LABELS.text}</a>
-        <a href={url('/story')}>{LIBRARY_LABELS.story}</a>
+        {[textIndex, translationGuide].map(item => <a href={item.href}>{item.label}</a>)}
         {sharedMenuVisibility.media && <a href={url('/media/')}>MEDIA</a>}
         {sharedMenuVisibility.ebook && <a href={url('/ebook/')}>EBOOK</a>}
       </div>

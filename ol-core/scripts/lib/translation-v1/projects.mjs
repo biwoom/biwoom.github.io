@@ -1,0 +1,89 @@
+// Only this allow-list can provide data to the public site. No directory discovery.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {frontIdentity, jungtoWorkId} from '../library-works.mjs';
+import {checkPin,loadPublished,cache,sync,latestEdition,editionKeys} from './front-release.mjs';
+
+const read=name=>JSON.parse(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
+export const projectFile=new URL('./projects.json',import.meta.url);
+export function registry(entries=read('projects.json')) {
+  assert.ok(Array.isArray(entries) && entries.length,'프로젝트 등록 목록');
+  const names=new Set(), places=new Set(), repos=new Set();
+  return entries.map(item=>{
+    const {id,workId,part,order}=item;
+    assert.match(id,/^[a-z][a-z0-9-]{1,63}$/);
+    assert.match(workId,/^(text|story)-[a-f0-9]{14}$/);
+    assert.ok(typeof part==='string' && part.trim() && !/[\r\n/]/.test(part));
+    assert.ok(Number.isSafeInteger(order) && order>=1 && order<=9999);
+    assert.ok(!names.has(id) && !places.has(workId+':'+order),'중복 프로젝트 또는 자료 구분 순서 '+id);
+    names.add(id); places.add(workId+':'+order);
+    if (typeof item.lock==='string') assert.match(item.lock,/^[a-z0-9-]+\.lock\.json$/);
+    const pin=typeof item.lock==='string' ? read(item.lock) : item.lock;
+    checkPin(pin);
+    const key=pin.project.toLowerCase();
+    assert.ok(!repos.has(key),'중복 발행 묶음 '+key);
+    repos.add(key);
+    if(id==='jungto-front') assert.ok(workId===jungtoWorkId && pin.project==='biwoom/jungto-studies','권두 문헌 ID 보존');
+    if(item.lock==='front.lock.json') assert.equal(id,'jungto-front');
+    return {id,workId,part,order,pin};
+  });
+}
+export function identity(id,unit) {
+  if(id==='jungto-front' && ['01','02','03','04','05'].includes(unit)) return frontIdentity(unit);
+  const token=createHash('sha256').update('translation-v1/'+id+'/'+unit).digest('hex').slice(0,14);
+  return {id:'text-'+token,url:'/text/read/'+token+'/'};
+}
+export function loadProjects(action='check') {
+  return registry().map(project=>{
+    const {pin}=project;
+    const library=action==='sync' || (action==='ensure' && !fs.existsSync(cache(pin)))
+      ? sync(pin) : loadPublished(pin);
+    return {...project,library};
+  });
+}
+/** @param {Array<{id:string,workId:string,part:string,order:number,pin:any,library:any}>} projects */
+export function projectDocuments(projects,claimed=new Set()) {
+  return [...projects].sort((a,b)=>a.workId.localeCompare(b.workId) || a.order-b.order).flatMap(({id:projectId,workId,part,order,pin,library})=>
+    Array.from(/** @type {string[]} */ (library.units)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(unit=>{
+      const {id,url}=identity(projectId,unit);
+      assert.ok(!claimed.has(id) && !claimed.has(url),'공개 문서 ID·주소 중복 '+url);
+      claimed.add(id); claimed.add(url);
+      const editions=editionKeys(library,unit);
+      const defaultEdition=latestEdition(library,unit);
+      const {manifest,metadata}=library.get(unit,defaultEdition);
+      const labels=[...new Set(editions.map(k=>k.split('/')[1]))].join('·');
+      return {
+        projectId,workId,unit,id,url,editions,defaultEdition,part,
+        partKey:String(order).padStart(4,'0')+'.'+part,
+        title:metadata.title, date:manifest.date, rights:manifest.rights,
+        source:pin.project+'/FRONT/'+unit,
+        description:[metadata.author,labels+' 공개',manifest.warning].filter(Boolean).join(' · '),
+      };
+    }));
+}
+
+// An upgrade must continue to serve every fixed citation from the previous release.
+export function changes(previous,next) {
+  const added=[];
+  for (const unit of previous?.units ?? []) {
+    assert.ok(next.units.includes(unit),'기존 편 누락 '+unit);
+    for (const key of editionKeys(previous,unit)) {
+      const old=previous.get(unit,key).manifest;
+      assert.ok(Object.hasOwn(next.catalog.units[unit].versions,key),'기존 판 누락 '+unit+' '+key);
+      const current=next.get(unit,key).manifest;
+      assert.equal(current.citation,old.citation,'판 인용 주소 변경 '+key);
+      for (const file of [old.citation+'/manifest.json',...Object.values(old.assets),...Object.keys(old.files).map(name=>old.citation+'/'+name)]) {
+        assert.equal(next.catalog.files[file]?.sha256,previous.catalog.files[file]?.sha256,'고정판 변경 '+file);
+      }
+      assert.equal(current.stamp,old.stamp,'판 내용 변경 '+key);
+    }
+  }
+  for(const unit of next.units) {
+    const before=previous?.catalog.units[unit]?.versions ?? {};
+    for(const key of editionKeys(next,unit)) if(!Object.hasOwn(before,key)) added.push({unit,key});
+  }
+  return added;
+}
+
+export {editionInfo, comparisonKeys, readerDocument, latestEdition, editionKeys} from './front-release.mjs';

@@ -1,0 +1,16 @@
+---
+interface Props { id: string; label: string; choices: {value:string; label:string}[] }
+const { id, label, choices } = Astro.props;
+---
+<div class="picker" data-picker={id}>
+  <span id={id+'-label'}>{label}</span>
+  <button type="button" id={id} aria-labelledby={id+'-label '+id+'-value'} aria-haspopup="listbox" aria-controls={id+'-options'} aria-expanded="false">
+    <span id={id+'-value'} data-selection>전체</span>
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <ul id={id+'-options'} role="listbox" aria-labelledby={id+'-label'} hidden>
+    {[{value:'',label:'전체'},...choices].map(({value,label},index) =>
+      <li role="option" data-value={value} aria-selected={index===0?'true':'false'} tabindex="-1">{label}</li>
+    )}
+  </ul>
+</div>

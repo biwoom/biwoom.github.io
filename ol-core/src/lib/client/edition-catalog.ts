@@ -1,0 +1,176 @@
+function picker(root: HTMLElement, change: () => void) {
+  const trigger = root.querySelector("button")!;
+  const label = root.querySelector<HTMLElement>("[data-selection]")!;
+  const panel = root.querySelector<HTMLElement>("[role=listbox]")!;
+  const options = [...panel.querySelectorAll<HTMLElement>("[role=option]")];
+  let selected = 0;
+  const close = (focus = false) => {
+    panel.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+    if (focus) trigger.focus({ preventScroll: true });
+  };
+  const focusOption = (index: number) => {
+    const option = options[(index + options.length) % options.length];
+    option.focus({ preventScroll: true });
+    option.scrollIntoView({ block: "nearest" });
+  };
+  const show = (index = selected) => {
+    panel.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+    focusOption(index);
+  };
+  function select(index: number) {
+    options[selected].setAttribute("aria-selected", "false");
+    selected = index;
+    options[index].setAttribute("aria-selected", "true");
+    label.textContent = options[index].textContent;
+    close();
+  }
+  trigger.addEventListener("click", () => (panel.hidden ? show() : close()));
+  trigger.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      show(
+        event.key === "ArrowUp" && selected === 0
+          ? options.length - 1
+          : selected,
+      );
+    }
+  });
+  options.forEach((option, i) => {
+    const commit = () => {
+      select(i);
+      trigger.focus({ preventScroll: true });
+      change();
+    };
+    option.addEventListener("click", commit);
+    option.addEventListener("keydown", (e) => {
+      switch (e.key) {
+        case "ArrowDown":
+          focusOption(i + 1);
+          break;
+        case "ArrowUp":
+          focusOption(i - 1);
+          break;
+        case "Home":
+          focusOption(0);
+          break;
+        case "End":
+          focusOption(options.length - 1);
+          break;
+        case "Escape":
+          close(true);
+          break;
+        case "Enter":
+        case " ":
+          commit();
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+    });
+  });
+  root.addEventListener("focusout", (e) => {
+    if (!root.contains(e.relatedTarget as Node | null)) close();
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (!root.contains(e.target as Node)) close();
+  });
+  return {
+    value: () => options[selected].dataset.value ?? "",
+    reset: () => select(0),
+  };
+}
+
+export function initCatalog() {
+  const form = document.querySelector<HTMLFormElement>("[data-catalog-tools]");
+  if (!form) return;
+  const query = form.querySelector<HTMLInputElement>("#query")!;
+  const body =
+    document.querySelector<HTMLTableSectionElement>(".catalog tbody")!;
+  const rows = [...body.querySelectorAll<HTMLElement>("[data-work-row]")];
+  const status = document.querySelector<HTMLElement>("#result-count")!;
+  const empty = document.querySelector<HTMLElement>("#empty")!;
+  const category = picker(
+    form.querySelector("[data-picker=category]")!,
+    update,
+  );
+  const stage = picker(form.querySelector("[data-picker=stage]")!, update);
+  const key = (s: string) =>
+    s.normalize("NFC").toLowerCase().replace(/\s+/g, "");
+  const sorts = [
+    ...document.querySelectorAll<HTMLButtonElement>("[data-sort]"),
+  ];
+  let sort = "";
+  let direction = 1;
+  function update() {
+    const word = key(query.value);
+    let count = 0;
+    for (const row of rows) {
+      const data = row.dataset;
+      const match =
+        (!category.value() || category.value() === data.category) &&
+        (!stage.value() || data.stage?.split(" ").includes(stage.value())) &&
+        key(data.search ?? "").includes(word);
+      row.hidden = !match;
+      if (match) count++;
+      for (const badge of row.querySelectorAll<HTMLElement>("[data-edition]")) {
+        badge.hidden =
+          badge.dataset.edition !== (stage.value() || data.defaultStage);
+      }
+    }
+    status.textContent = "문헌 " + count + "종";
+    empty.hidden = count > 0;
+  }
+  for (const button of sorts)
+    button.addEventListener("click", () => {
+      const field = button.dataset.sort!;
+      if (field !== sort) {
+        sort = field;
+        direction = field === "date" ? -1 : 1;
+      } else if (direction === (field === "date" ? -1 : 1)) direction *= -1;
+      else sort = "";
+      for (const header of sorts) {
+        const th = header.closest("th")!;
+        if (header.dataset.sort === sort)
+          th.setAttribute(
+            "aria-sort",
+            direction === 1 ? "ascending" : "descending",
+          );
+        else th.removeAttribute("aria-sort");
+      }
+      body.append(
+        ...(sort
+          ? [...rows].sort(
+              (a, b) =>
+                direction *
+                a.dataset[sort]!.localeCompare(b.dataset[sort]!, "ko"),
+            )
+          : rows),
+      );
+    });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    update();
+  });
+  query.addEventListener("input", (e) => {
+    if (!(e as InputEvent).isComposing) update();
+  });
+  query.addEventListener("compositionend", update);
+  form.addEventListener("reset", (e) => {
+    e.preventDefault();
+    category.reset();
+    stage.reset();
+    query.value = "";
+    sort = "";
+    sorts.forEach((button) =>
+      button.closest("th")!.removeAttribute("aria-sort"),
+    );
+    body.append(...rows);
+    update();
+    query.focus();
+  });
+  form.hidden = false;
+  update();
+}

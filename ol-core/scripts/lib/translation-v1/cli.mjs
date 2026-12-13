@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {isMainModule,contentFile,projectPaths} from '../paths.mjs';
+import {readRegistry,normalize,isPublicSource} from '../content.mjs';
+import {checkCoordinates,extract,editionKeys,latestEdition,loadPublished,keepRelease,withRelease} from './front-release.mjs';
+import {registry,projectFile,projectDocuments,loadProjects,changes} from './projects.mjs';
+
+const hash=buffer=>createHash('sha256').update(buffer).digest('hex');
+const git=(dir,...args)=>execFileSync('git',['--git-dir',dir,...args],{maxBuffer:16*1024*1024});
+const describe=lib=>lib.units.map(unit=>({unit,latest:latestEdition(lib,unit),editions:editionKeys(lib,unit)}));
+
+// Inspection never puts unregistered data in the site cache.
+export function inspectCommit(dir,project,commit,folder,release,previous) {
+  checkCoordinates(project,release??'auto');
+  assert.match(commit,/^[0-9a-f]{40}$/);
+  const from=file=>git(dir,'show',commit+':'+file);
+  const catalogHash=hash(from('data/catalog.json'));
+  const files=git(dir,'ls-tree','-r','--name-only',commit,'--','releases').toString().trim().split('\n')
+    .filter(f=>/^releases\/[a-zA-Z0-9][\w.-]*\.json$/.test(f) && (!release || f==='releases/'+release+'.json'));
+  const candidates=files.map(file=>{const raw=from(file);return {file,raw,r:JSON.parse(raw)};})
+    .filter(({r})=>r.project===project && r.status==='approved' && !Object.hasOwn(r,'rehearsal') && r.catalog_sha256===catalogHash);
+  assert.equal(candidates.length,1,'현재 목록과 일치하는 승인 확인서 하나를 지정하세요.');
+  const {file,raw,r}=candidates[0];
+  assert.equal(file,'releases/'+r.release+'.json');
+  const lock={project,commit,release:r.release,receipt_sha256:hash(raw),catalog_sha256:catalogHash,package_sha256:r.package_sha256};
+  const lib=extract(dir,lock,folder);
+  return {lock, added:changes(previous,lib), units:describe(lib)};
+}
+function inspect(repo,release,commit='HEAD',previous) {
+  checkCoordinates(repo,release??'auto');
+  return withRelease(repo,commit,(dir,sha,folder)=>inspectCommit(dir,repo,sha,folder,release,previous));
+}
+export function requireWork(workId,content=readRegistry()) {
+  const name=Object.keys(content.files).find(key=>content.files[key].id===workId);
+  assert.ok(name?.startsWith('text/') && name.endsWith('/index.md') && isPublicSource(name,content),
+    'content/text의 공개 문헌 index.md ID가 필요합니다. '+workId);
+  const meta=normalize(name,fs.readFileSync(contentFile(name),'utf8'),content);
+  assert.ok(meta.published && meta.kind==='series','문헌정보 ID를 지정하세요. '+workId);
+  return meta.seriesUrl;
+}
+function checkWorks(projects) {
+  const content=readRegistry();
+  for (const {workId} of projects) requireWork(workId,content);
+  projectDocuments(projects,new Set(Object.values(content.files).flatMap(f=>[f.id,f.url])));
+}
+function run([cmd,...args]) {
+  if (['check','sync','ensure'].includes(cmd)) {
+    const projects=loadProjects(cmd);
+    checkWorks(projects);
+    return projects.map(({id,pin,library})=>({id,project:pin.project,release:pin.release,commit:pin.commit,units:describe(library)}));
+  }
+  if(cmd==='inspect') return inspect(...args.slice(0,3));
+  if(cmd==='updates') {
+    const projects=loadProjects();
+    for (const id of args) assert.ok(projects.some(p=>p.id===id),'미등록 프로젝트 '+id);
+    return projects.filter(p=>!args.length || args.includes(p.id)).map(p=>({
+      id:p.id,current:p.pin.commit,...inspect(p.pin.project,undefined,'HEAD',p.library),
+    }));
+  }
+  if(cmd==='register' || cmd==='upgrade') {
+    const [id,repo,release,commit,workId,order,part]=args;
+    assert.match(commit,/^[0-9a-f]{40}$/,'승인한 전체 커밋 필요');
+    const saved=fs.readFileSync(projectFile,'utf8'), rows=JSON.parse(saved);
+    const prior=registry(rows).find(p=>p.id===id);
+    assert.equal(Boolean(prior),cmd==='upgrade','등록과 갱신을 구분하세요.');
+    if(prior) assert.equal(prior.pin.project,repo);
+    assert.equal(args.length,prior ? 4 : 7,'프로젝트 입력 항목을 확인하세요.');
+    requireWork(prior?.workId ?? workId);
+    const previous=prior && loadPublished(prior.pin);
+    checkCoordinates(repo,release);
+    const report=withRelease(repo,commit,(dir,sha,folder)=>{
+      const result=inspectCommit(dir,repo,sha,folder,release,previous);
+      if(prior) rows.find(p=>p.id===id).lock=result.lock;
+      else rows.push({id,workId,part,order:Number(order),lock:result.lock});
+      const projects=registry(rows);
+      const verified=keepRelease(folder,result.lock);
+      checkWorks(projects.map(p=>({...p,library:p.id===id ? verified : loadPublished(p.pin)})));
+      return result;
+    },projectPaths().astro);
+    const temp=new URL('./projects.'+process.pid+'.tmp',projectFile);
+    fs.writeFileSync(temp,JSON.stringify(rows,null,2)+'\n',{flag:'wx'});
+    try {
+      assert.equal(fs.readFileSync(projectFile,'utf8'),saved,'등록 목록 변경 감지');
+      fs.renameSync(temp,projectFile);
+    } finally { if(fs.existsSync(temp)) fs.unlinkSync(temp); }
+    return report;
+  }
+  throw new Error('check | ensure | sync | inspect OWNER/REPO [RELEASE [COMMIT]] | updates [ID] | register ID OWNER/REPO RELEASE COMMIT WORK_ID ORDER PART | upgrade ID OWNER/REPO RELEASE COMMIT');
+}
+if (isMainModule(import.meta.url)) console.log(JSON.stringify(run(process.argv.slice(2)),null,2));

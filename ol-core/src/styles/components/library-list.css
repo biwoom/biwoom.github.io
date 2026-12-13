@@ -74,7 +74,8 @@
 }
 .ol-library-view-nav {
   display: flex;
-  gap: 30px;
+  flex-wrap: wrap;
+  gap: 0 clamp(12px, 4vw, 30px);
   border-bottom: 1px solid var(--ol-border);
 }
 .ol-library-view-nav a {

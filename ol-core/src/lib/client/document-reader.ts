@@ -17,7 +17,10 @@ export function initDocumentReader() {
     if (label) label.textContent = focused ? "기본" : "집중";
     story!.dispatchEvent(new Event("reader:focus"));
   });
-  const readerBoundary = () => (document.querySelector<HTMLElement>(".ol-reader-toolbar")?.getBoundingClientRect().bottom ?? 144) + 16;
+  const readerBoundary = () => Math.max(
+    (document.querySelector<HTMLElement>(".ol-reader-toolbar")?.getBoundingClientRect().bottom ?? 144) + 16,
+    (document.querySelector<HTMLElement>(".reading-options")?.getBoundingClientRect().bottom ?? 0) + 42,
+  );
 
   const initToc = () => {
     const drawer = document.querySelector<HTMLDialogElement>("#ol-reader-toc");

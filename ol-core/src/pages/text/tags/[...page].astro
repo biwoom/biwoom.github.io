@@ -1,14 +1,16 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { literatureIndex } from "../../../data/nav";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { url } from "../../../lib/url";
 import { LIBRARY_LABELS } from "../../../lib/site-config";
 import { searchPaths } from "../../../lib/search.mjs";
-import { getStoryTags, storyTagTypeLabels } from "../../../lib/story-tags";
+import TagScope from "../../../components/common/TagScope.astro";
+import { getStoryTagIndex, storyTagTypeLabels } from "../../../lib/story-tags";
 import { storyTagInitial, storyTagInitials, storyTagPath, storyTagsPath, storyTagsPageSize, storyTagTypes } from "../../../../scripts/lib/story-tags.mjs";
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const tags = await getStoryTags();
+  const {tags, works} = await getStoryTagIndex();
   const initialFilters = [
     { value: "", label: "전체" },
     ...storyTagInitials.map(label => ({ value: label, label })),
@@ -20,11 +22,11 @@ export const getStaticPaths = (async ({ paginate }) => {
       type, label: storyTagTypeLabels[type], count: tags.filter(tag => tag.type === type).length,
     })),
   ];
-  return paginate(tags, { pageSize: storyTagsPageSize, props: { initialFilters, filters } });
+  return paginate(tags, { pageSize: storyTagsPageSize, props: { initialFilters, filters, works } });
 }) satisfies GetStaticPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { page, initialFilters, filters } = Astro.props;
-const title = `${LIBRARY_LABELS.story} 태그${page.currentPage > 1 ? ` · ${page.currentPage}페이지` : ""}`;
+const { page, initialFilters, filters, works } = Astro.props;
+const title = `${LIBRARY_LABELS.text} 태그${page.currentPage > 1 ? ` · ${page.currentPage}페이지` : ""}`;
 const prev = page.url.prev?.replace(/\/?$/, "/");
 const next = page.url.next?.replace(/\/?$/, "/");
 ---
@@ -41,13 +43,14 @@ const next = page.url.next?.replace(/\/?$/, "/");
       </style>
     </noscript>
     <div class="ol-container">
-      <nav class="ol-library-view-nav" aria-label={`${LIBRARY_LABELS.story} 보기`}>
-        <a href={url("/story/")}>{LIBRARY_LABELS.story}</a>
-        <a href={url("/story/categories/")}>카테고리</a>
+      <nav class="ol-library-view-nav" aria-label={`${LIBRARY_LABELS.text} 보기`}>
+        <a href={url("/text/")}>{LIBRARY_LABELS.text}</a>
+        <a href={url("/text/categories/")}>카테고리</a>
+        <a href={literatureIndex.href}>{literatureIndex.label}</a>
         <a href={url(storyTagsPath)} aria-current="page">태그</a>
       </nav>
       <header class="ol-tag-heading">
-        <h1>{LIBRARY_LABELS.story} 태그</h1>
+        <h1>{LIBRARY_LABELS.text} 태그</h1>
         {page.total > 0 && (
           <form class="ol-library-search ol-tag-search" role="search" data-story-tag-search inert>
             <label class="sr-only" for="story-tag-query">태그 이름 또는 이칭 검색</label>
@@ -55,6 +58,7 @@ const next = page.url.next?.replace(/\/?$/, "/");
           </form>
         )}
       </header>
+      <TagScope {works} />
       {page.total === 0 ? <p>등록된 태그가 없습니다.</p> : (
         <div class="ol-tag-columns" data-story-tag-directory data-catalog-url={url(searchPaths.catalog)}>
           <aside class="ol-tag-panel ol-tag-filters" data-story-tag-filters inert>

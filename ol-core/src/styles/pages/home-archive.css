@@ -38,7 +38,7 @@
 }
 :where(.archive-home) .channels {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 :where(.archive-home) .channel {
@@ -56,14 +56,14 @@
 :where(.archive-home) .channel.text {
   background: var(--text-tint);
 }
-:where(.archive-home) .channel.story {
-  background: var(--story-tint);
+:where(.archive-home) .channel.translation {
+  background: var(--paper);
 }
 :where(.archive-home) .channel:hover {
   border-color: var(--ol-border-strong);
   text-decoration: none;
 }
-:where(.archive-home) .channel:hover h2,
+:where(.archive-home) .channel:hover h3,
 :where(.archive-home) .work-title:hover h3 {
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -75,7 +75,7 @@
   align-items: center;
   gap: 8px;
 }
-:where(.archive-home) .channel h2 {
+:where(.archive-home) .channel h3 {
   font-size: 25px;
 }
 :where(.archive-home) .channel p {
@@ -316,7 +316,7 @@
   :where(.archive-home) .channel {
     padding: 18px;
   }
-  :where(.archive-home) .channel h2 {
+  :where(.archive-home) .channel h3 {
     font-size: 22px;
   }
   :where(.archive-home) .channel-bottom {
@@ -340,7 +340,7 @@
     gap: 12px;
     padding: 17px;
   }
-  :where(.archive-home) .channel h2 {
+  :where(.archive-home) .channel h3 {
     font-size: 22px;
   }
   :where(.archive-home) .channel-bottom {
@@ -449,8 +449,8 @@
 .archive-home .channel.text {
   border-top-color: var(--ol-accent-text);
 }
-.archive-home .channel.story {
-  border-top-color: var(--ol-accent-story);
+.archive-home .channel.translation {
+  border-top-color: var(--accent);
 }
 .archive-home .work-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -603,66 +603,29 @@
   font-weight: 650;
   margin: 12px 0 0;
 }
-.archive-home .collections .method {
-  min-width: 0;
-  padding: 20px 22px;
-  background: var(--ol-bg);
-  border: 1px solid var(--ol-border);
-  border-top: 3px solid var(--ol-border-strong);
-  border-radius: var(--ol-r);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.archive-home .translation-summary {
+  padding-block: clamp(32px,4vw,58px);
+  margin-bottom: clamp(36px,5vw,76px);
+  background: var(--paper);
+  border-block: 1px solid var(--ol-border);
+  scroll-margin-top: 18px;
 }
-.archive-home .collections .method h2 {
-  font-size: clamp(18px, 1.65vw, 25px);
-  margin: 8px 0 12px;
-  word-break: keep-all;
+.archive-home .translation-summary .meta {margin-top:18px}
+.archive-home .work-meta {flex-wrap:wrap;row-gap:5px}
+.archive-home .work-meta .published-scope {
+  display:inline-block;
+  font-size:11px;
+  font-weight:650;
+  color:var(--accent);
+  background:var(--paper);
+  border:1px solid var(--ol-border);
+  border-radius:4px;
+  padding:2px 7px;
 }
-.archive-home .collections .method-row {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
-  gap: 8px;
-  align-items: baseline;
-  border-top: 1px solid var(--ol-border);
-  padding: 9px 0;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.archive-home .collections .method-row span {
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 11px;
-}
-.archive-home .collections .method-row p {
-  color: var(--ol-muted);
-  font-size: 11px;
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-.archive-home .collections .method-row:last-child {
-  padding-bottom: 0;
-}
-@media (min-width: 701px) and (max-width: 1000px) {
-  .archive-home .collections .channels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .archive-home .collections .method {
-    grid-column: 1/-1;
-  }
-  .archive-home .collections .method-row {
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-  }
-}
+.archive-home .channel p {max-width:56ch; font-size:14px;line-height:1.8}
 @media (max-width: 700px) {
   .archive-home .hero-wordmark .bio-word {
     font-size: clamp(80px, 24vw, 120px);
-  }
-  .archive-home .collections .method {
-    padding: 18px;
-  }
-  .archive-home .collections .method h2 {
-    font-size: 22px;
   }
 }
 .archive-home h1.bio-word {

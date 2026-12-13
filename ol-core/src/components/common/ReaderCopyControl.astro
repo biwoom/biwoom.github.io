@@ -1,11 +1,12 @@
 ---
+import ReaderIcon from './ReaderIcon.astro';
 import { url } from "../../lib/url";
 interface Props { currentUrl: string; title: string; label: string; academic?: boolean }
 const { currentUrl, title, label, academic = false } = Astro.props;
 ---
 <div class="ol-copy-dropdown" data-copy-dropdown data-copy-url={url(currentUrl)} data-copy-title={title}>
-  <button class="ol-text-tool-btn" type="button" aria-expanded="false" aria-controls="ol-reader-copy-panel">
-    <span class="ol-text-tool-symbol" aria-hidden="true">⧉</span>
+  <button class="ol-text-tool-btn" type="button" aria-label={label} title={label} aria-expanded="false" aria-controls="ol-reader-copy-panel">
+    <ReaderIcon name="copy" />
     <span class="ol-text-tool-label">{label}</span>
   </button>
   <div id="ol-reader-copy-panel" class="ol-copy-panel">

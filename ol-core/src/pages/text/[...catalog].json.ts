@@ -1,10 +1,10 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getLibrary, type Library } from "../../lib/library";
-import { textMaterialCatalogUrl, textRouteParam, usesSeparateMaterialLists } from "../../lib/text-materials";
+import { textMaterialCatalogUrl, textRouteParam, hasLegacyMaterialPages } from "../../lib/text-materials";
 import { url } from "../../lib/url";
 
 export const getStaticPaths = (async () => (await getLibrary("text"))
-  .filter(usesSeparateMaterialLists)
+  .filter(hasLegacyMaterialPages)
   .map(series => ({
     params: { catalog: textRouteParam(textMaterialCatalogUrl(series)).slice(0, -".json".length) },
     props: { series },

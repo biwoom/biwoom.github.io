@@ -1,9 +1,7 @@
 ---
-import { navItems } from "../../data/nav";
+import { navItems, isCurrentMenu } from "../../data/nav";
 import { REPOSITORY_URL } from "../../lib/site-config";
-import { url } from "../../lib/url";
 
-const visibleNavItems = navItems.filter(item => item.visible !== false);
 const currentPath = Astro.url.pathname;
 ---
 <!-- 모바일 하단 시트 메뉴 -->
@@ -27,10 +25,11 @@ const currentPath = Astro.url.pathname;
     <div class="ol-mobile-sheet-handle"></div>
 
     <div class="ol-mobile-sheet-links">
-      {visibleNavItems.map((item) => (
+      {navItems.map((item) => (
         <a
           href={item.href}
-          class:list={["ol-mobile-sheet-link", { active: currentPath === item.href || currentPath.startsWith(item.href + "/") }]}
+          aria-current={isCurrentMenu(currentPath, item.href) ? "location" : undefined}
+          class:list={["ol-mobile-sheet-link", { active: isCurrentMenu(currentPath, item.href) }]}
         >
           {item.label}
         </a>
@@ -38,12 +37,6 @@ const currentPath = Astro.url.pathname;
 
       <div class="ol-mobile-sheet-divider"></div>
 
-      <a
-        href={url("/blog/")}
-        class:list={["ol-mobile-sheet-link ol-mobile-sheet-link--sub", { active: currentPath.startsWith("/blog/") }]}
-      >
-        블로그
-      </a>
       <a
         href={REPOSITORY_URL}
         class="ol-mobile-sheet-link ol-mobile-sheet-link--sub"

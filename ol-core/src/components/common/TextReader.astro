@@ -10,66 +10,110 @@ import MaterialBody from './MaterialBody.astro';
 import ContentRights from './ContentRights.astro';
 import DocumentTags from './DocumentTags.astro';
 import { categoryUrl, type Entry, type Library } from '../../lib/library';
-import { textMaterialPageSize, textMaterialPageUrl, usesSeparateMaterialLists, type TextPart } from '../../lib/text-materials';
+import { textMaterialPageSize, type TextPart } from '../../lib/text-materials';
 import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { readerTocHeadings } from '../../lib/reader-toc';
-interface Props { entry: Entry; series: Library; part: TextPart; index: number; }
-const { entry, series, part: currentPart, index } = Astro.props;
-const rendered = entry.data.format ? undefined : await render(entry as CollectionEntry<'text'>);
+import { openReading, editionUrl } from '../../lib/translation';
+import TranslationBody from './TranslationBody.astro';
+import ReaderEdition from './ReaderEdition.astro';
+import ReaderIcon from './ReaderIcon.astro';
+import ReaderGuides from './ReaderGuides.astro';
+import ReaderModes from './ReaderModes.astro';
+import '../../styles/reader-modes.css';
+interface Props { edition?: string; entry: Entry; series: Library; part: TextPart; index: number; }
+const { entry, series, part: currentPart, index, edition } = Astro.props;
+const reading = entry.collection === 'published' ? await openReading(entry, edition) : undefined;
+const latest = reading?.editions.find(item => item.default);
+const citeUrl = reading ? editionUrl(entry.data.url, reading.primary.key) : entry.data.url;
+const rendered = reading || entry.data.format ? undefined : await render(entry as CollectionEntry<'text'>);
 const Content = rendered?.Content;
-const headings = readerTocHeadings(rendered?.headings);
-const prev = currentPart.entries[index - 1], next = currentPart.entries[index + 1];
-const separate = usesSeparateMaterialLists(series);
+const headings = reading ? reading.primary.toc.map(p => ({slug:p.id, text:p.title, depth:2})) : readerTocHeadings(rendered?.headings);
+const order = series.literature ? series.entries : currentPart.entries;
+const position = series.literature ? order.findIndex(e => e.id === entry.id) : index;
+const prev = order[position - 1], next = order[position + 1];
 const compact = currentPart.entries.length > textMaterialPageSize;
 const listStart = compact ? Math.max(0, index - 1) : 0;
 const nearby = compact ? currentPart.entries.slice(listStart, index + 2) : currentPart.entries;
-const materialUrl = separate ? url(textMaterialPageUrl(series, currentPart, Math.floor(index / textMaterialPageSize) + 1)) : url(series.url);
+// Only carry an explicitly selected release into units that also publish that key.
+const siblingUrl = (item: Entry) => url(edition && item.collection === 'published' && item.editions.includes(edition)
+  ? editionUrl(item.data.url, edition) : item.data.url);
+const materialUrl = url(series.url) + '#text-material-' + entry.id;
 ---
-<BaseLayout title={`${entry.data.title} — ${series.label} · TEXT`} description={entry.data.description} lang={entry.data.lang} academic
+<BaseLayout pagefindBody={!edition} title={`${entry.data.title}${reading ? ' · ' + reading.stage + ' ' + reading.primary.label : ''} — ${series.label} · TEXT`} description={entry.data.description} lang={entry.data.lang} academic
   pagefindMeta={{ id: entry.id, title: entry.data.title, section: 'TEXT', sectionLabel: 'TEXT', category: entry.data.category, series: series.label, part: entry.data.part, breadcrumb: ['TEXT', entry.data.category, series.label, entry.data.part].filter(Boolean).join(' · ') }}>
-  <main class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-text-workspace>
+  <main class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode={series.literature ? 'read' : 'study'} data-text-left-hidden={series.literature || undefined} data-text-right-hidden={series.literature || undefined} data-work={series.meta?.id ?? series.key} data-lang="both" data-pair="source" data-text-workspace>
     <header class="ol-story-doc-hero ol-text-document-head">
-      <nav class="ol-text-crumb" aria-label="현재 위치"><a href={url("/text/")}>TEXT</a>{series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}<span>/</span><a href={url(series.url)}>{series.label}</a><span>/</span><span>{entry.data.part}</span></nav>
+      <div>
+      <nav class="ol-text-crumb" aria-label="현재 위치"><a href={url("/text/")}>불교문헌</a>{series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}<span>/</span><a href={url(series.url)}>{series.label}</a><span>/</span><span>{entry.data.part}</span></nav>
       <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
+      </div>
+      <aside class="reader-version-grid hero-edition" aria-label="현재 역경 단계와 판본" data-pagefind-ignore>
+        {reading ? <div class="is-active" data-current-edition={reading.primary.key}>
+          <div class="hero-edition-line">
+            <span class="reader-kicker">CURRENT EDITION / 현재 판</span>
+            {latest && (latest.current
+              ? <span class="latest-mark">최신 공개판</span>
+              : <a href={url(editionUrl(entry.data.url,latest.key))} data-edition-link data-latest-edition={latest.key}>최신판 {latest.display}로 전환 →</a>)}
+          </div>
+          <strong>{reading.stage} · {reading.primary.label}</strong>
+          <div class="hero-edition-line">
+            <span><time datetime={reading.date}>{reading.date}</time> 공개</span>
+            {edition ? <span>{reading.primary.key}</span>
+              : <a href={url(citeUrl)} data-edition-link title="이 판의 고정 주소">{reading.primary.key} ↗</a>}
+          </div>
+        </div> : <div>
+          <span class="reader-kicker">EDITION / 역경 단계</span>
+          <strong>단계 미연계</strong>
+          <a href="#stage-guide">역경 단계 안내 ↓</a>
+        </div>}
+      </aside>
     </header>
     <nav class="ol-story-part-nav ol-text-parts" aria-label={`${series.label} 자료 구분 바로가기`}>
       <a href={url(series.url)} class="ol-story-part-home" aria-label={`${series.label} 문헌 목차로`}><span aria-hidden="true">⌂</span><strong>문헌정보</strong></a>
-      {separate ? <a href={materialUrl} class="active"><strong>{currentPart.label} 목차</strong><small>{currentPart.entries.length}</small></a>
-        : series.parts.map((part, i) => <a href={url(part.entries[0].data.url)} class:list={{ active: part.key === currentPart.key }} aria-current={part.key === currentPart.key ? 'location' : undefined}><span>{String(i + 1).padStart(2, '0')}</span><strong>{part.label}</strong><small>{part.entries.length}</small></a>)}
+      {series.literature ? <a href={materialUrl} class="active"><strong>{currentPart.label} 목차</strong><small>{currentPart.entries.length}</small></a>
+        : series.parts.map((part, i) => <a href={siblingUrl(part.entries[0])} class:list={{ active: part.key === currentPart.key }} aria-current={part.key === currentPart.key ? 'location' : undefined}><span>{String(i + 1).padStart(2, '0')}</span><strong>{part.label}</strong><small>{part.entries.length}</small></a>)}
     </nav>
     <div class="ol-text-workspace-grid" data-reader-resizable-grid>
       <aside class="ol-story-part-sidebar ol-text-document-list" id="text-document-list" aria-label="문헌 자료 목록" data-pagefind-ignore>
         <div data-text-list-content>
           <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
           <p class="ol-text-list-part">{currentPart.label} · {currentPart.entries.length}개 자료</p>
-          <nav aria-label={`${currentPart.label} 자료 목록`} data-text-reader-links>{nearby.map((item, i) => <a href={url(item.data.url)} class:list={{ active: item.id === entry.id }} aria-current={item.id === entry.id ? 'page' : undefined}><span>{String(listStart + i + 1).padStart(2, '0')}</span><strong>{item.data.title}</strong></a>)}</nav>
-          <a class="ol-text-all-materials" href={separate ? `${materialUrl}#text-material-${entry.id}` : materialUrl}>{separate ? "← 이 자료가 있는 목차" : "← 전체 자료 목록"}</a>
+          <nav aria-label={`${currentPart.label} 자료 목록`} data-text-reader-links>{nearby.map((item, i) => <a href={siblingUrl(item)} class:list={{ active: item.id === entry.id }} aria-current={item.id === entry.id ? 'page' : undefined}><span>{String(listStart + i + 1).padStart(2, '0')}</span><strong>{item.data.title}</strong></a>)}</nav>
+          <a class="ol-text-all-materials" href={materialUrl}>← 이 자료가 있는 목차</a>
         </div>
       </aside>
-      <article class="ol-story-part-content ol-text-document" data-pagefind-body>
-        <ReaderToolbar hasToc={headings.length > 0} hasOriginal={hasOriginalBlocks('body' in entry ? entry.body ?? '' : '')} currentUrl={entry.data.url} title={entry.data.title} currentPart={currentPart} academic />
+      <article class="ol-story-part-content ol-text-document" data-pagefind-body={!edition || undefined}>
+        <ReaderToolbar hasToc={headings.length > 0} hasOriginal={hasOriginalBlocks('body' in entry ? entry.body ?? '' : '')} currentUrl={citeUrl} title={reading ? entry.data.title + ' · ' + reading.primary.key : entry.data.title} currentPart={currentPart} academic>
+          <ReaderModes {reading} href={entry.data.url} />
+        </ReaderToolbar>
         <div class="ol-text-reading-column">
-          <header class="ol-story-part-content-head"><div><span class="ol-text-eyebrow">{entry.data.part} · 자료 {String(index + 1).padStart(2, '0')}</span><h1>{entry.data.title}</h1><DocumentTags tags={entry.data.tags} /></div></header>
-          <!-- <div class="ol-text-document-metadata">
-            {fields.length > 0 && <dl>{fields.map(field => <><dt>{field.label}</dt><dd>{field.value}</dd></>)}</dl>}
-            <p>공개일 <time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('ko-KR', {year:'numeric',month:'long',day:'numeric'})}</time></p>
-          </div> -->
-          <div class="ol-story-chapter active"><ReaderBody searchOriginals><MaterialBody entry={entry}>{Content && <Content />}</MaterialBody></ReaderBody></div>
+          <header class="ol-story-part-content-head"><div><span class="ol-text-eyebrow">{entry.data.part} · 자료 {String(index + 1).padStart(2, '0')}</span><h1>{entry.data.title}</h1><DocumentTags tags={entry.data.tags} storyTags={entry.data.storyTags} /></div></header>
+          {reading && <div class="reading-notice" data-pagefind-ignore>
+            <strong>{reading.stage} · {reading.primary.label}</strong>
+            <div>{reading.primary.metadata.author}</div>
+            <p>{reading.primary.warning}</p>
+          </div>}
+          <div class="ol-story-chapter active">{reading ? <TranslationBody {reading} href={entry.data.url} /> : entry.collection !== 'published' && <ReaderBody searchOriginals><MaterialBody entry={entry}>{Content && <Content />}</MaterialBody></ReaderBody>}</div>
           <div data-text-print-notes></div>
           <ContentRights data={entry.data} />
-          <nav class="ol-text-document-next" aria-label="자료 탐색"><a href={url(series.url)}>← 문헌 목차</a>{prev && <a href={url(prev.data.url)}>이전 {entry.data.part} 자료</a>}{next && <a href={url(next.data.url)}>다음 {entry.data.part} 자료 →</a>}</nav>
+          <nav class="ol-text-document-next" aria-label="자료 탐색"><a href={url(series.url)}>← 문헌 목차</a>{prev && <a href={siblingUrl(prev)}>이전 {series.literature ? prev.data.title : entry.data.part + " 자료"}</a>}{next && <a href={siblingUrl(next)}>다음 {series.literature ? next.data.title : entry.data.part + " 자료"} →</a>}</nav>
         </div>
       </article>
       <aside id="reader-aid" class="ol-text-reader-rail" aria-label="문서 보조 패널" data-pagefind-ignore>
         <ReaderPanelResize />
         <div class="ol-text-panel-tabs" role="group" aria-label="보조 패널 선택">
-          <button type="button" data-text-panel="toc" aria-pressed="false">본문 목차</button>
+          <button type="button" data-text-panel="toc" aria-pressed="false" aria-label="본문 목차">목차</button>
           <button type="button" data-text-panel="footnotes" aria-pressed="false" disabled>각주</button>
+          {reading && <button type="button" data-text-panel="history" aria-pressed="false">감수이력</button>}
+          <button type="button" data-text-panel="help" aria-pressed="false">도움말</button>
+          <button type="button" data-close-aid aria-label="보조 패널 닫기" title="닫기"><ReaderIcon name="close" /></button>
         </div>
         <div data-text-panel-slot></div>
       </aside>
     </div>
-    <ReaderListDialog id="text-list-dialog" />
+    <ReaderEdition {reading} href={entry.data.url} />
+    <ReaderGuides {reading} href={entry.data.url} />
+    <ReaderListDialog id="text-list-dialog" titleId={series.literature ? 'story-list-dialog-title' : undefined} />
     <dialog data-reader-toc-empty={headings.length === 0 ? true : undefined} id="ol-reader-toc" class="ol-reader-toc" aria-labelledby="ol-reader-toc-title" data-pagefind-ignore><section class="ol-reader-toc-panel"><header class="ol-reader-toc-head"><h2 id="ol-reader-toc-title" tabindex="-1">본문 목차</h2><button class="ol-text-tool-btn" type="button" aria-label="본문 목차 닫기" data-reader-toc-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button></header><nav aria-label="문서 내 제목"><ul data-story-toc-list>{headings.map(heading => <li><a href={`#${heading.slug}`} data-level={heading.depth}>{heading.text}</a></li>)}</ul></nav>{!headings.length && <p class="ol-text-panel-empty">목차없음</p>}</section></dialog>
   </main>
 </BaseLayout>
@@ -77,5 +121,7 @@ const materialUrl = separate ? url(textMaterialPageUrl(series, currentPart, Math
   import { initDocumentReader } from '../../lib/client/document-reader';
   import { initTextWorkspace } from '../../lib/client/text-workspace';
   initDocumentReader();
+  import { initReaderModes } from '../../lib/client/reader-modes';
   initTextWorkspace();
+  initReaderModes();
 </script>

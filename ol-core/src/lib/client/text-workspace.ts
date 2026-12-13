@@ -1,4 +1,4 @@
-import { bindReaderModalDismiss } from './reader-drawer';
+import { bindReaderModalDismiss, createReaderDrawer } from './reader-drawer';
 
 /** One set of actual dialog/footnote nodes serves the desktop dock and mobile
  * modals. Moving nodes, rather than copying markup, preserves reference IDs. */
@@ -7,6 +7,16 @@ export function initTextWorkspace() {
   if (!root) return;
   const rail = root.querySelector<HTMLElement>('[data-text-panel-slot]')!;
   const dialogs = [...root.querySelectorAll<HTMLDialogElement>('.ol-reader-toc')];
+  for (const trigger of root.querySelectorAll<HTMLButtonElement>('[data-aid-trigger]')) {
+    const drawer = dialogs.find(d => d.id === 'ol-reader-'+trigger.dataset.aidTrigger);
+    if (!drawer) continue;
+    const controller = createReaderDrawer(drawer, trigger, drawer.querySelector('[data-guide-close]'));
+    trigger.addEventListener('click', () => drawer.open ? controller.close() : controller.open());
+  }
+  // Use the same close path as the modal, including its focus return target.
+  root.querySelector('[data-close-aid]')?.addEventListener('click', () => {
+    dialogs.find(d => d.open)?.querySelector<HTMLButtonElement>('.ol-reader-toc-head button')?.click();
+  });
   const origins = new Map(dialogs.map(dialog => {
     const marker = document.createComment('reader panel origin');
     dialog.before(marker); return [dialog, marker] as const;
@@ -147,9 +157,28 @@ export function initTextWorkspace() {
     }
     window.addEventListener("resize", measureOffsets); measureOffsets();
   }
+  root.addEventListener('reader:view', () => {
+    focused = false;
+    root.removeAttribute('data-text-focus');
+    focusButton.setAttribute('aria-pressed', 'false');
+    focusLabel.textContent = '집중';
+    setLeft(!wide.matches || ['read','compare'].includes(root.dataset.mode ?? 'study'));
+    if (root.dataset.mode === 'read') resetPanels();
+    else if (wide.matches) openPanel(activePanel);
+    syncTabs();
+  });
+  root.addEventListener('reader:restore', event => {
+    const state = (event as CustomEvent<string>).detail;
+    if (!wide.matches || !/^(open|closed)-(toc|footnotes|history|help|none)$/.test(state)) return;
+    const [list,panel] = state.split('-');
+    setLeft(list==='closed');
+    if (panel==='none') resetPanels();
+    else openPanel('ol-reader-'+panel);
+    syncTabs();
+  });
   // Initial defaults follow the same breakpoint as the three-column dock.
-  setLeft(!wide.matches);
-  root.toggleAttribute('data-text-right-hidden', !wide.matches);
+  setLeft(!wide.matches || ['read','compare'].includes(root.dataset.mode ?? 'study'));
+  root.toggleAttribute('data-text-right-hidden', !wide.matches || root.dataset.mode === 'read');
   layout();
   root.setAttribute('data-text-ready', '');
 }

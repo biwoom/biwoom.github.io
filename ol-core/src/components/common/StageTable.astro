@@ -1,0 +1,26 @@
+---
+import { stages } from '../../lib/translation-stages';
+interface Props { current?: string; cycle?:string }
+const { current,cycle } = Astro.props;
+const release = cycle ? Number(cycle.slice(1)) : 1;
+const displayStages = stages.map(s=>s.code==='R1' && release>1 ? {...s,code:'R'+release,name:'역경완료-'+release+'차본',short:'완료본 출판·공개 승인'} : s);
+---
+<ol class="stage-list" aria-label="역경 단계">
+  {displayStages.map(stage => <li data-stage-code={stage.code} aria-current={current === stage.code ? "step" : undefined}>
+    <b>{stage.code}{current === stage.code && <em>현재 판</em>}</b><strong>{stage.name}</strong><small>{stage.short}</small>
+  </li>)}
+</ol>
+<style>
+  .stage-list {
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;
+    margin:20px 0 10px;padding:0;list-style:none;
+  }
+  li {border-top:2px solid var(--ol-border-strong);padding:9px 8px;background:var(--ol-surface);min-width:0}
+  b {display:block;font-size:20px;font-variant-numeric:tabular-nums;color:var(--accent)}
+  strong {display:block;font-size:12px;line-height:1.5}
+  small {display:block;color:var(--ol-muted);font-size:11px;line-height:1.6;margin-top:7px}
+  li[aria-current] {border-color:var(--accent);background:var(--ol-text-selected)}
+  em {font:600 11px var(--ol-font-ui);margin-left:6px;white-space:nowrap}
+  @media(max-width:1050px){.stage-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:700px){.stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

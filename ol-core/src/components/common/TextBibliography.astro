@@ -1,19 +1,13 @@
 ---
+import { jungtoWorkId } from '../../../scripts/lib/library-works.mjs';
+import SeongsiExample from './SeongsiExample.astro';
 import type { Library } from '../../lib/library';
-interface Props { series: Library; }
-const { series } = Astro.props;
-const intro = await Astro.slots.render("default");
-const hasIntro = !!intro.replace(/<[^>]*>/g, "").trim();
+interface Props { series: Library; hasLeadingHeading: boolean }
+const { series, hasLeadingHeading } = Astro.props;
 ---
-<aside class="ol-text-bibliography" aria-label="문헌 정보">
-  <h2>문헌 정보</h2>
-  <dl><dt>문헌</dt><dd>{series.label}</dd>
-    {series.category && <><dt>분류</dt><dd>{series.category}</dd></>}
-    <dt>공개 자료</dt><dd>{series.count}개</dd>
-  </dl>
-  {hasIntro && (
-    <section class="ol-text-work-notes" id="text-intro">
-      <Fragment set:html={intro} />
-    </section>
-  )}
+<aside class="ol-text-bibliography" id="text-intro" aria-labelledby="work-bibliography">
+  <div class="kicker">04 / BIBLIOGRAPHY</div>
+  <h2 id="work-bibliography"><span id={hasLeadingHeading ? '서지정보' : undefined}>서지정보</span></h2>
+  <div class="ol-text-work-notes"><slot /></div>
+  {series.meta?.id === jungtoWorkId && <SeongsiExample {series} />}
 </aside>

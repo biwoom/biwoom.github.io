@@ -74,7 +74,10 @@ export function createReaderDrawer(
     if (locked) document.body.style.overflow = previousOverflow;
     locked = false;
     closing = false;
-    if (restoreFocus) returnFocus.focus({ preventScroll: true });
+    if (restoreFocus) {
+      if (returnFocus.hasAttribute('data-footnote-ref')) returnFocus.scrollIntoView({block:'nearest'});
+      returnFocus.focus({ preventScroll: true });
+    }
     notify();
     afterClose?.();
   };
@@ -106,7 +109,10 @@ export function createReaderDrawer(
   };
   const open = (source: HTMLElement = trigger) => {
     if (closing) return false;
-    if (drawer.open) return true;
+    if (drawer.open) {
+      if (source.hasAttribute('data-footnote-ref')) returnFocus = source;
+      return true;
+    }
     returnFocus = source;
     if (docked()) {
       drawer.parentElement?.querySelectorAll<HTMLDialogElement>("dialog[open]").forEach(other => {

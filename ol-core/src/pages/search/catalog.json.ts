@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { translationGuide, literatureIndex } from "../../data/nav";
 import { getCollection } from 'astro:content';
 import { readNewsEditions, newsIssuePath } from '../../../scripts/lib/news.mjs';
 import { storyTagPath } from '../../../scripts/lib/story-tags.mjs';
@@ -9,37 +10,44 @@ import { getStoryTags, storyTagTypeLabels } from '../../lib/story-tags';
 import { url } from '../../lib/url';
 
 export const GET: APIRoute = async () => {
-  const [text, story, tags, articles, blog, pages] = await Promise.all([
+  const [text, tags, articles, blog, pages] = await Promise.all([
     getLibrary('text'),
-    getLibrary('story'),
     getStoryTags(),
     getHomeArticles(),
     getCollection('blog', entry => entry.data.published && entry.data.kind === 'document'),
     getCollection('pages', entry => entry.data.published),
   ]);
-  const records: CatalogRecord[] = [];
-  for (const [section, works] of [['TEXT', text], ['STORY', story]] as const) {
-    for (const work of works) {
+  const records: CatalogRecord[] = [{
+    id: translationGuide.id, title: translationGuide.label, url: translationGuide.href,
+    kind: 'document', section: 'PAGES', context: '비움 번역과정 안내',
+    aliases: ['역경 안내', '번역 과정', '역경 단계'], searchText: '원전 저본 대조본 초역 감수 판본 약어 저장소 역경완료 Development Release D0 D1 D2 D3 D4 D5 R1',
+  }, {
+    id: 'literature-directory', title: literatureIndex.label, url: literatureIndex.href,
+    kind: 'document', section: 'PAGES', context: '불교문헌 · 불전문학 전체 보기',
+    aliases: ['불전문헌 전체 보기'], searchText: '전기 일화 문헌 목록 목차',
+  }];
+  const section = 'TEXT';
+  for (const work of text) {
       const workId = work.meta?.id ?? work.url;
       records.push({
         id: workId, kind: 'work', section,
         title: work.label, url: work.url, context: work.category,
         aliases: work.originalTitle ? [work.originalTitle] : undefined,
-        searchText: [section === 'TEXT' ? '경론' : '문학', work.category, work.bibliography, work.description].filter(Boolean).join(' '),
+        searchText: [work.literature ? '불전문학' : '경론', work.category, work.bibliography, work.description].filter(Boolean).join(' '),
       });
       for (const entry of work.entries) {
         records.push({
           id: entry.id, kind: 'document', section,
           title: entry.data.title, url: entry.data.url,
           workId, work: work.label, context: entry.data.part,
+          searchText: entry.collection === 'published' ? [entry.data.description,work.label,entry.unit==='02'?'성시 중각서':''].join(' ') : undefined,
         });
       }
-    }
   }
   for (const tag of tags) {
     const href = storyTagPath(tag);
     records.push({
-      id: href, kind: 'tag', section: 'STORY',
+      id: href, kind: 'tag', section,
       title: tag.label, url: href, aliases: tag.aliases,
       context: storyTagTypeLabels[tag.type], tagType: tag.type, documentCount: tag.documents.length,
     });

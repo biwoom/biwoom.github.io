@@ -1,5 +1,7 @@
 /** Local contract checks only. Never imported by the Astro content loader. */
 import path from 'node:path';
+import assert from 'node:assert/strict';
+import {readerDocument,comparisonKeys} from './lib/translation-v1/projects.mjs';
 import { PROJECT_ROOT } from './lib/paths.mjs';
 import { verifyPair, rejectExamples } from './lib/translation-v1/verify.mjs';
 import { openBundle } from './lib/translation-v1/reader.mjs';
@@ -10,6 +12,42 @@ const input = path.resolve(PROJECT_ROOT, root);
 const preview = path.join(input,'staging/v05');
 const simulation = path.join(input,'development/v05');
 const canonical = path.join(input,'contract/v1');
+// Keep rehearsal material local to this explicit development command.
+function checkDistantPairs() {
+  const library=openBundle(simulation,{mode:'simulation'});
+  const draft='C01/D1/p001', proof='C01/D5/p001', approved='C01/R1/p001';
+  let pairs=0,rows=0;
+  for (const unit of library.units) {
+    const versions=library.catalog.units[unit].versions;
+    const fallback={...library,catalog:{units:{[unit]:{default:'C01/D2/p001',versions}}}};
+    assert.equal(readerDocument(fallback,unit).key,approved);
+    const beforeRelease={...fallback,catalog:{units:{[unit]:{
+      default:draft,versions:Object.fromEntries(Object.entries(versions).filter(([k])=>k!==approved).reverse())
+    }}}};
+    assert.equal(readerDocument(beforeRelease,unit).key,proof);
+    for(const [a,b] of [[draft,proof],[proof,draft]]) {
+      const doc=readerDocument(library,unit,a,b);
+      assert.equal(doc.comparison.other,b);
+      assert.ok(comparisonKeys(library,unit,a).includes(b));
+      assert.equal(doc.comparison.from,a===draft ? draft : 'C01/D4/p001');
+      assert.equal(doc.comparison.to,a===draft ? 'C01/D2/p001' : proof);
+      assert.equal(doc.comparison.sideBySide.length,doc.source.length);
+      for(const row of doc.comparison.sideBySide) {
+        assert.equal(row.left[0].source.id,row.right[0].source.id);
+        rows++;
+      }
+      if (unit==='02') {
+        const p=doc.paragraphs.find(x=>x.id==='FRONT-02-038');
+        assert.equal(p.notes.length,6);
+        assert.deepEqual(p.parts.filter(x=>x.noteId).map(x=>x.noteId),p.notes.map(n=>n.id));
+        assert.ok(p.notes.some(n=>n.id==='FRONT-02-P30'));
+      }
+      pairs++;
+    }
+  }
+  return {pairs,rows};
+}
+
 if (unit) {
   const bundle = openBundle(simulation,{mode:'simulation'});
   const doc = bundle.get(unit,version);
@@ -25,5 +63,6 @@ if (unit) {
   console.log(JSON.stringify({
     ...verifyPair(preview,simulation,{canonical}),
     rejected:rejectExamples(simulation),
+    distantComparison:checkDistantPairs(),
   }, null, 2));
 }

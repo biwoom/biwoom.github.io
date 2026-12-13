@@ -1,4 +1,8 @@
 import { projectPaths, contentFile } from './lib/paths.mjs';
+import { frontIdentity, jungtoWorkId, isLiterature } from './lib/library-works.mjs';
+import { loadProjects, projectDocuments } from './lib/translation-v1/projects.mjs';
+const projects=loadProjects(), publications=projectDocuments(projects);
+const jungto=projects.find(p=>p.id==='jungto-front');
 const { dist } = projectPaths();
 import fs from "node:fs";
 import path from "node:path";
@@ -27,6 +31,7 @@ const css = walk(path.join(dist, "_astro"), { assets: true })
   .map((p) => fs.readFileSync(p, "utf8"))
   .join("\n");
 const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+const decode = (value) => value.replace(/&(?:quot|#34|#x22);/g, '"').replace(/&(?:apos|#39|#x27);/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 function rule(selector, property) {
   assert.ok(
     rules.some(
@@ -175,7 +180,7 @@ let count = 0;
 const publishedBlogTags = [];
 const publishedBlogCategories = [];
 const taggedStoryDocuments = [];
-const drawerCounts = { text: 0, story: 0 };
+const drawerCounts = { text: 0 };
 for (const [source, record] of Object.entries(registry.files)) {
   const collection = source.split("/")[0],
     file = contentFile(source);
@@ -187,7 +192,7 @@ for (const [source, record] of Object.entries(registry.files)) {
     continue;
   const data = normalize(source, fs.readFileSync(file, "utf8"), registry);
   if (!data.published || data.kind !== "document") continue;
-  if (collection === "story" && data.storyTags.length) taggedStoryDocuments.push(data);
+  if (collection === "text" && data.storyTags.length) taggedStoryDocuments.push(data);
   const html = fs.readFileSync(
     path.join(dist, record.url, "index.html"),
     "utf8",
@@ -222,7 +227,7 @@ for (const [source, record] of Object.entries(registry.files)) {
   }
   overlay(html, "ol-search-overlay", record.url);
   assert.ok(html.includes('<header class="site-header" data-archive-frame'), record.url);
-  assert.ok(html.includes(`href="/${collection}/" aria-current="location"`), record.url);
+  assert.equal(html.includes(`href="/${collection}/" aria-current="location"`), collection !== "blog", record.url);
   assert.ok(html.includes('<footer class="site-footer" data-archive-frame'), record.url);
   overlay(html, "ol-mobile-overlay", record.url);
   const isLibrary = collection === "text" || collection === "story";
@@ -269,16 +274,14 @@ for (const [source, record] of Object.entries(registry.files)) {
     assert.match(html, /<nav class="ol-text-crumb" aria-label="현재 위치">/, `${record.url}: shared reader breadcrumb`);
     assert.match(html, /<nav class="ol-story-part-nav ol-text-parts"/, `${record.url}: shared reader part navigation`);
   }
-  if (collection === "story") {
-    assert.match(html, /<div class="ol-reader-toolbar" data-reader-font-toolbar>\s*<div class="ol-reader-navigation-tools">\s*<button[^>]*data-story-left-toggle/);
-    assert.equal((html.match(/data-story-list-content/g) ?? []).length, 1);
-    assert.match(html, /id="story-list-dialog"/);
-    assert.ok(!html.includes('data-story-mobile-chapters'), `${record.url}: one responsive chapter list`);
-    classes(html, ["ol-story-reader-rail", "ol-text-panel-tabs"], record.url);
-    assert.match(html, /data-story-workspace/);
-    assert.equal((html.match(/data-reader-panel-slot/g) ?? []).length, 1);
-    assert.match(html, /data-reader-panel="toc"/);
-    assert.match(html, /data-reader-panel="footnotes"/);
+  if (collection === "text") {
+    assert.ok(html.includes('data-mode="' + (record.id.startsWith("story-") ? 'read' : 'study') + '"'), record.url);
+    assert.ok(html.includes('data-view="read"') && html.includes('data-view="study"'), record.url);
+    assert.ok(!html.includes('data-view="compare"'), record.url);
+    assert.equal((html.match(/data-text-list-content/g) ?? []).length, 1);
+    assert.equal((html.match(/data-text-panel-slot/g) ?? []).length, 1);
+    assert.match(html, /data-text-panel="toc"/);
+    assert.match(html, /data-text-panel="footnotes"/);
   }
   if (isLibrary) {
     const original = hasOriginalBlocks(fs.readFileSync(file, 'utf8'));
@@ -292,7 +295,7 @@ for (const [source, record] of Object.entries(registry.files)) {
   if (collection === "text") {
     classes(html, ["ol-text-academic", "ol-text-workspace-grid", "ol-text-reader-rail"], record.url);
     assert.match(html, /<main[^>]*data-text-workspace/);
-    assert.ok(!/<main[^>]*data-text-left-hidden/.test(html), `${record.url}: wide initial layout is rendered without a closed-panel flash`);
+    assert.equal(/<main[^>]*data-text-left-hidden/.test(html), record.id.startsWith("story-"), `${record.url}: match the default reading mode`);
     assert.match(html, /data-text-focus/);
     assert.match(html, /data-text-left-toggle/);
     assert.match(html, /class="ol-text-list-label-compact">문헌<\/span>/);
@@ -368,6 +371,12 @@ for (const [source, record] of Object.entries(registry.files)) {
 const tagDirectoryPage = number => number > 1 ? `${storyTagsPath}${number}/` : storyTagsPath;
 const storyTagDirectory = fs.readFileSync(path.join(dist, storyTagsPath, "index.html"), "utf8");
 const storyTags = indexStoryTags(taggedStoryDocuments);
+const taggedWorks = [...new Set(taggedStoryDocuments.map(data => sitePath(data.seriesUrl)))].sort();
+function verifyTagScope(html, route) {
+  const scope = html.match(/<p\b[^>]*data-tag-scope[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
+  assert.ok(scope.includes("에서만"), route);
+  assert.deepEqual([...scope.matchAll(/href="([^"]+)"/g)].map(match=>match[1]).sort(), taggedWorks, route);
+}
 if (storyTags.length) {
   const initialGroups = storyTags.map(tag => storyTagInitial(tag.label));
   const initialButtons = [...storyTagDirectory.matchAll(/<button[^>]*\sdata-story-tag-initial(?:="([^"]*)")?(?=[\s>])/g)]
@@ -381,6 +390,7 @@ if (storyTags.length) {
   for (let page = 1; page <= pageCount; page++) {
     const route = tagDirectoryPage(page);
     const html = fs.readFileSync(path.join(dist, route, "index.html"), "utf8");
+    verifyTagScope(html, route);
     const actual = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*data-story-tag-card/g)].map(match => match[1]);
     const start = (page - 1) * storyTagsPageSize;
     assert.deepEqual(actual, storyTags.slice(start, start + storyTagsPageSize).map(tag => storyTagPath(tag)), `${route}: its own static cards`);
@@ -413,6 +423,7 @@ if (storyTags.length) {
 for (const tag of storyTags) {
   const route = storyTagPath(tag);
   const html = fs.readFileSync(path.join(dist, decodeURIComponent(route), "index.html"), "utf8");
+  verifyTagScope(html, route);
   const fragment = html.match(/<template[^>]*data-story-tag-preview-fragment[^>]*>([\s\S]*?)<\/template>/)?.[1];
   assert.ok(fragment, `${route}: preview fragment`);
   const previewLinks = [...fragment.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
@@ -430,17 +441,50 @@ const workIntroductions = new Map();
 const documentCounts = new Map();
 const seoulDay = new Intl.DateTimeFormat("en-CA", { dateStyle: "short", timeZone: "Asia/Seoul" });
 // Menu roots list works and recent documents; category tabs list public categories.
-for (const section of ["text", "story"]) {
+const literaryWorks = new Set();
+for (const section of ["text"]) {
   const index = fs.readFileSync(`${dist}/${section}/index.html`, "utf8");
   const categoryIndex = fs.readFileSync(`${dist}/${section}/categories/index.html`, "utf8");
-  classes(index, [section === "text" ? "ol-library-series-list" : "ol-library-story-grid"], `${section} works`);
-  classes(categoryIndex, ["ol-grid-3"], `${section} categories`);
-  assert.match(index, /data-library-view="series"/);
+  assert.match(index, /<table[^>]+aria-label="공개 문헌과 서지"/);
+  assert.match(index, /id="literature"/);
+  const literature = fs.readFileSync(path.join(dist, 'text/literature/index.html'), 'utf8');
+  for (const page of [index, categoryIndex, literature]) classes(page, ["layout-c", "hero", "hero-inner", "c-note"], "shared library masthead");
+  assert.match(categoryIndex, /aria-label="분류별 문헌과 공개 편수"/);
+  assert.match(index, /data-catalog-tools/);
+  const guide = fs.readFileSync(path.join(dist, "translation/index.html"), "utf8");
+  classes(guide, ["layout-a", "hero-art", "work-grid", "guide-definitions"], "translation guide");
+  for (const page of [index, categoryIndex, guide]) {
+    assert.match(page, /<section class="stage-guide" id="stage-guide"/);
+    assert.match(page, /역경 단계 안내 · D0–D5 \/ R1/);
+    assert.deepEqual([...page.matchAll(/data-stage-code="(\w+)"/g)].map(m => m[1]), ["D0","D1","D2","D3","D4","D5","R1"]);
+    assert.doesNotMatch(page, /<details[^>]*stage-guide|demo-work|시안 1종/);
+  }
+  const filters = index.match(/<form class="filterbar"[\s\S]*?<\/form>/)?.[0] ?? "";
+  assert.doesNotMatch(filters, /<select\b/);
+  assert.equal(filters.match(/role="listbox"/g)?.length, 2);
+  assert.equal(filters.match(/aria-haspopup="listbox"/g)?.length, 2);
+  assert.deepEqual([...filters.matchAll(/data-value="(legacy|[DR]\d+)"/g)].map(m=>m[1]), ["legacy", ...new Set(publications.flatMap(x=>x.editions.map(k=>k.split("/")[1])).sort((a,b)=>a.localeCompare(b,"en",{numeric:true})))]);
+  assert.match(index, /비움 번역과정 안내[\s\S]+?href="\/translation\/">역경안내/);
+  classes(guide, ["stage-history", "stage-timeline", "edition-key"], "edition history");
+  assert.doesNotMatch(guide, /정토십요|성시 중각서|FRONT-02|jungto-studies/);
+  assert.match(guide, /D · Development<\/dt>\s*<dd><strong>번역·감수 진행 단계/);
+  assert.match(guide, /R · Release<\/dt>\s*<dd><strong>출판·공개 승인 상태/);
+  assert.match(guide, /D1과 D2도 공개될 수 있나요/);
+  assert.match(guide, /D1의 1은 작업 순서를, R1의 1은 승인된 완료본의 차수/);
+  assert.match(guide, /href="https:\/\/github.com\/biwoom\/"/);
+  for (const html of [index, categoryIndex, literature]) assert.match(html, /href="\/text\/literature\/"[^>]*>불전문학<\/a>/);
+  assert.match(literature, /href="\/text\/literature\/" aria-current="page">불전문학/);
+  assert.match(index, /03 \/ LITERATURE[\s\S]+?href="\/text\/literature\/">불전문헌 전체 보기 ↗<\/a>\s*<a [^>]*href="\/text\/tags\/">인물 · 장소 · 주제로 찾기 ↗/);
+  classes(literature, ["categories", "literature-cards", "cat"], "literary work cards");
+  // Only inspect rendered elements. The shared script also contains the filter selector.
+  const literatureMain = literature.match(/<main\b[^>]*data-library-view="literature"[^>]*>[\s\S]*?<\/main>/)?.[0];
+  assert.ok(literatureMain);
+  assert.doesNotMatch(literatureMain, /href="\/text\/read\/|data-literature-card|literature-pager|data-literature-tools|data-catalog-tools/);
   assert.match(categoryIndex, /data-library-view="categories"/);
   assert.ok(index.includes(`href="${sitePath(`/${section}/categories/`)}"`));
-  assert.ok(index.includes(`href="${sitePath(`/${section}/`)}" aria-current="page"`));
+  assert.ok(index.includes(`href="${sitePath(`/${section}/`)}" aria-current="location"`));
   assert.ok(categoryIndex.includes(`href="${sitePath(`/${section}/categories/`)}" aria-current="page"`));
-  assert.ok(!categoryIndex.includes('id="ol-library-recent-title"'));
+  assert.ok(!hasClass(categoryIndex, "recent-list"));
   const series = new Map();
   const documents = new Map();
   for (const [source] of Object.entries(registry.files)) {
@@ -453,18 +497,66 @@ for (const section of ["text", "story"]) {
       const day = seoulDay.format(data.updated);
       if (day > (workRevisionDays.get(href) ?? "")) workRevisionDays.set(href, day);
     }
-    if (data.kind === "series") workIntroductions.set(sitePath(data.seriesUrl), data);
+    if (data.kind === "series") {
+      workIntroductions.set(sitePath(data.seriesUrl), data);
+      const id = registry.files[source].id;
+      if (isLiterature(id)) literaryWorks.add(sitePath(data.seriesUrl));
+      if (id === jungtoWorkId && jungto) {
+        const detail = fs.readFileSync(path.join(dist, data.seriesUrl, 'index.html'), 'utf8');
+        assert.ok(detail.includes('github.com/biwoom/jungto-studies/blob/'+jungto.pin.commit+'/releases/'+jungto.pin.release+'.json'));
+        assert.match(detail, /compare=source#FRONT-02-038/);
+        assert.match(detail, /compare=versions#FRONT-02-038/);
+      }
+      for (const {url,date} of publications.filter(item=>item.workId===id)) {
+        documents.set(sitePath(url), {...data,url,date:new Date(date)});
+      }
+    }
     if (data.kind === "document" && markdownPattern.test(source)) documents.set(sitePath(data.url), data);
   }
-  const workLinks = [...index.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*data-library-work-category=/g)].map(([, href]) => href);
+  const linkedWorks = [...literature.matchAll(/<a class="cat" data-literature-work="([^"]+)" href="([^"]+)"/g)];
+  assert.ok(linkedWorks.every(([,id]) => isLiterature(id)));
+  const expectedWorks = [...literaryWorks].filter(url => [...documents.values()].some(doc => sitePath(doc.seriesUrl) === url));
+  assert.deepEqual(linkedWorks.map(([, , href]) => href).sort(), expectedWorks.sort(), 'One bibliography link per public literary work');
+  const workLinks = [...index.matchAll(/<a data-work-link[^>]*href="([^"]+)"/g)].map(([, href]) => href);
   assert.deepEqual(workLinks.sort(), [...series.values()].map(sitePath).sort(), `${section}: menu must list all public works`);
-  const workContainer = section === "text" ? "ol-text-library-grid" : "ol-story-series-page";
   for (const url of series.values()) {
     const detail = fs.readFileSync(path.join(dist, url, "index.html"), "utf8");
-    assert.ok(detail.includes(`class="ol-container ${workContainer}"`), `${url}: uses the shared page container`);
+    const overview = detail.match(/<section class="reader-top wrap"[^>]*>[\s\S]*?(?=<div class="wrap ol-text-library-grid")/)?.[0];
+    assert.ok(overview, url);
+    classes(detail, ["edition-archive", "layout-c", "ol-text-library-grid", "ol-text-filter", "ol-text-material-group", "ol-text-bibliography"], url);
+    classes(overview, ["crumb", "overview", "material-list", "reading-links"], url);
+    assert.equal(overview.match(/class="overview-card"/g)?.length, 2, url);
+    assert.ok(overview.includes('href="#text-materials"') && overview.includes('href="#text-intro"'), url);
+    assert.ok(detail.includes('id="text-material-search"') && detail.includes('id="text-intro"'), url);
+    const intro = workIntroductions.get(sitePath(url));
+    if (intro?.originalTitle) assert.ok(decode(overview).includes(intro.originalTitle),url);
+    if (intro?.bibliography) assert.ok(decode(overview).includes(intro.bibliography),url);
+    const entries = [...documents.values()].filter(doc => sitePath(doc.seriesUrl) === sitePath(url));
+    assert.ok(overview.includes(entries.length + "개 문서"), url);
+    assert.doesNotMatch(overview, /시뮬레이션|발행 미확인|시범 단위/);
+    const matched=publications.filter(item=>entries.some(doc=>doc.url===item.url));
+    if (matched.length) {
+      if (matched.some(d=>d.url===frontIdentity('01').url)) {
+        if (matched.every(d=>d.editions.every(k=>/\/D[12]\//.test(k)))) assert.match(overview, /전문가 전편 감수 전/);
+        assert.equal(detail.match(/<h2\b[^>]*>(?:<span[^>]*>)?서지정보(?:<\/span>)?<\/h2>/g)?.length, 1, url);
+        assert.ok(detail.includes('id="서지정보"'), url);
+      }
+      const first=matched[0];
+      const lib=projects.find(p=>p.id===first.projectId).library;
+      if (lib.get(first.unit,first.defaultEdition).notes.length) assert.match(overview, /#ol-reader-footnotes/);
+      assert.match(overview, /view=compare&amp;compare=source/);
+      const links = matched.flatMap(item=>item.editions.map(key=>item.url+'editions/'+key+'/'));
+      assert.deepEqual([...overview.matchAll(/href="([^"]+\/editions\/[^"]+)"/g)].map(m=>m[1]).sort(),links.sort());
+    } else {
+      assert.match(overview,/단계 미연계/);
+      assert.doesNotMatch(overview, /\/editions\/|view=compare|chip stage/);
+      const targets = [...overview.matchAll(/href="#(text-group-\d+)"/g)].map(m => m[1]);
+      const groups = [...detail.matchAll(/<details [^>]*id="(text-group-\d+)"[^>]*data-text-material-group[^>]*>/g)].map(m => m[1]);
+      assert.ok(groups.length > 0, url);
+      assert.deepEqual(targets, groups, url);
+    }
   }
-  const recent = index.match(/<section\b[^>]*aria-labelledby="ol-library-recent-title"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
-  const recentLinks = [...recent.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(([, href]) => href);
+  const recentLinks = [...index.matchAll(/<a class="recent-row" href="([^"]+)"/g)].map(([, href]) => href);
   assert.equal(new Set(recentLinks).size, recentLinks.length);
   assert.equal(recentLinks.length, Math.min(3, documents.size));
   assert.ok(recentLinks.every((href) => documents.has(href)), `${section}: recent links must open public reading pages`);
@@ -480,10 +572,13 @@ for (const section of ["text", "story"]) {
   for (const category of categories) {
     const listed = listedCategories.includes(category);
     assert.equal(categoryIndex.includes(`href="${sitePath(category.url)}"`), listed, `${section}: incorrect category visibility ${category.label}`);
-    assert.equal(index.includes(`data-library-filter="${category.key}"`), listed, `${section}: incorrect category filter ${category.label}`);
+    assert.equal(index.includes(`data-value="${category.label}"`), listed, `${section}: incorrect category filter ${category.label}`);
     const html = fs.readFileSync(path.join(dist, category.url, "index.html"), "utf8");
     assert.match(html, /data-library-view="series"/);
-    classes(html, ["ol-library-series-list"], category.url);
+    assert.ok(html.includes('href="/text/literature/">불전문학</a>'));
+    classes(html, ["layout-c", "hero", "hero-inner", "c-note", "stage-guide"], category.url);
+    assert.ok(html.includes(category.label) && html.includes('href="/text/categories/"'),category.url);
+    if (listed) assert.ok(html.includes('aria-label="공개 문헌과 서지"'), category.url);
     assert.ok(!hasClass(html, "ol-story-library-card"), `${category.url}: series must use rows instead of category-style cards`);
     const expected = [...series].filter(([key]) => key.startsWith(category.key + "/"));
     assert.equal((html.match(/data-library-item(?:\s|>|=)/g) ?? []).length, expected.length, `${category.label}: incorrect series count`);
@@ -497,7 +592,6 @@ for (const section of ["text", "story"]) {
   }
 }
 const blog = fs.readFileSync(path.join(dist, "blog/index.html"), "utf8");
-const decode = (value) => value.replace(/&(?:quot|#34|#x22);/g, '"').replace(/&(?:apos|#39|#x27);/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const buttons = [...blog.matchAll(/<button[^>]*data-blog-tag="([^"]*)"[^>]*>/g)].map(([, value]) => decode(value));
 assert.deepEqual(buttons.slice().sort(), ["", ...new Set(publishedBlogTags.flat())].sort(), "BLOG filter buttons must reflect only published post tags");
 const blogSidebar = blog.match(/<aside class="ol-blog-sidebar"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? "";
@@ -551,12 +645,11 @@ assert.match(landingHeader, /<strong>비움<span>\.<\/span><\/strong>/);
 assert.ok(landingHeader.includes(`class="brand-sub">${BRAND.tagline}</span>`));
 const landingNav = landingHeader.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
 assert.deepEqual([...landingNav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([, href, label]) => [href, label]),
-  [["/text/", "경론"], ["/story/", "문학"], ["/blog/", "블로그"]]);
+  [["/text/", "불교문헌"], ["/translation/", "역경안내"]]);
 const expectedPrimaryLinks = [
-  [sitePath("/text"), "경론"],
-  [sitePath("/story"), "문학"],
+  [sitePath("/text/"), "불교문헌"], [sitePath("/translation/"), "역경안내"],
 ];
-const primaryLinks = html => Array.from(html.matchAll(/<a href="([^"]+)" class="ol-(?:nav-link|mobile-sheet-link)(?: active)?">([^<]+)<\/a>/g),
+const primaryLinks = html => Array.from(html.matchAll(/<a href="([^"]+)"(?: aria-current="location")? class="ol-(?:nav-link|mobile-sheet-link)(?: active)?">([^<]+)<\/a>/g),
   ([, href, label]) => [href, label.trim()]);
 assert.equal(registry.files["pages/contact.md"].url, "/pages/contact/");
 assert.equal(registry.files["pages/support.md"].url, "/pages/support/");
@@ -572,10 +665,10 @@ assert.match(footer, /<span>열린불교 콘텐츠 프로젝트<\/span>/);
 assert.ok(footer.includes(`href="${REPOSITORY_URL}" class="icon-button" aria-label="GitHub"`));
 assert.match(footer, /href="mailto:biwoom\.ol@gmail\.com" class="icon-button" aria-label="이메일"/);
 assert.doesNotMatch(footer, /디자인 시안|5ff32a84|실제 사이트/);
-for (const section of ["text", "story", "blog"]) {
+for (const section of ["text", "translation", "blog"]) {
   const html = fs.readFileSync(path.join(dist, section, "index.html"), "utf8");
   const header = html.match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] ?? "";
-  assert.ok(header.includes(`href="/${section}/" aria-current="location"`));
+  assert.equal(header.includes(`href="/${section}/" aria-current="location"`), section !== "blog");
   assert.equal(header.replace(' aria-current="location"', ''), landingHeader, section);
   assert.equal(html.match(siteFooter)?.[0], footer, section);
 }
@@ -605,12 +698,12 @@ assert.ok(fs.existsSync(path.join(dist, "pagefind/pagefind.js")), "Pagefind scri
 const hiddenMenuLinks = /href="\/(?:articles|news|media|ebook|blog\/series)(?:[\/#"])/;
 for (const menu of [landingHeader, footer]) {
   assert.doesNotMatch(menu, hiddenMenuLinks);
-  assert.ok(menu.includes('href="/blog/"'), "BLOG opens the post list");
+  assert.equal(menu.includes('href="/blog/"'), menu === footer, "BLOG remains in the footer");
 }
 assert.doesNotMatch(homeHtml, hiddenMenuLinks);
 assert.doesNotMatch(homeHtml, /data-home-featured-news|data-home-today-story|data-home-preview-panel/);
-classes(homeHtml, ["archive-home", "hero-wordmark", "orbit", "channels", "method", "bottom", "principles"], "Editorial landing");
-for (const heading of ["읽기와 연구의 길", "한 편의 번역이 나오기까지", "프로젝트 운영일지", "함께 만들어 가는 비움"]) {
+classes(homeHtml, ["archive-home", "hero-wordmark", "orbit", "channels", "translation-summary", "stage-list", "bottom", "principles"], "Editorial landing");
+for (const heading of ["프로젝트 운영일지", "함께 만들어 가는 비움"]) {
   assert.ok(homeHtml.includes(`<h2>${heading}</h2>`), heading);
 }
 rule(".archive-home .hero", /background:var\(--paper\)/);
@@ -622,12 +715,18 @@ for (const [width, columns] of [[1000, "repeat(2,minmax(0,1fr))"], [700, "1fr"]]
 assert.match(homeHtml, /id="ol-search-trigger"/);
 assert.match(homeHtml, /id="ol-theme-toggle"/);
 assert.match(homeHtml, /data-search-suggestions/);
-const channels = [...homeHtml.matchAll(/<a class="channel (text|story)" href="([^"]+)">([\s\S]*?)<\/a>/g)];
-assert.deepEqual(channels.map(([, , href]) => href), ["/text/", "/story/"]);
-for (const [, section, , card] of channels) {
-  const total = [...documentCounts].filter(([url]) => url.startsWith(`/${section}/`)).reduce((sum, [, count]) => sum + count, 0);
-  assert.ok(card.includes(`<b>${total}</b>`));
-}
+assert.match(homeHtml, /개인 연구 공간/);
+assert.match(homeHtml, /id="collections-title">문헌과 번역 과정/);
+const channels = [...homeHtml.matchAll(/<a class="channel (text|translation)" href="([^"]+)">([\s\S]*?)<\/a>/g)];
+assert.deepEqual(channels.map(([, , href]) => href), ["/text/", "/translation/"]);
+assert.match(channels[0][3], /<h3>불교문헌<\/h3>/);
+assert.match(channels[1][3], /<h3>역경안내<\/h3>/);
+assert.ok(channels[0][3].includes(`<b>${documentCounts.size}</b>종 문헌`));
+assert.ok(channels[0][3].includes(`<b>${[...documentCounts.values()].reduce((a,b)=>a+b,0)}</b>개 문서`));
+assert.deepEqual([...homeHtml.matchAll(/data-stage-code="(\w+)"/g)].map(m=>m[1]),["D0","D1","D2","D3","D4","D5","R1"]);
+assert.match(homeHtml, /02 \/ RECENT LIBRARY[\s\S]+03 \/ TRANSLATION PROCESS[\s\S]+04 \/ JOURNAL[\s\S]+05 \/ OUR PRINCIPLES/);
+assert.match(homeHtml, /href="\/translation\/#stage-guide"/);
+if (homeHtml.includes("정토십요") && jungto?.pin.release==='FRONT-C01-p001' && projects.filter(p=>p.workId===jungtoWorkId).length===1) assert.match(homeHtml, /권두 5편 D1·D2 공개/);
 const recent = homeHtml.match(/<section[^>]*aria-labelledby="ol-home-recent-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.equal(Boolean(recent), latestPublicWorks.size > 0);
 if (recent) {
@@ -637,7 +736,7 @@ if (recent) {
   assert.equal(cards.length, expected.length);
   for (const [index, [, kind, card]] of cards.entries()) {
     const [href, data] = expected[index];
-    assert.equal(kind, href.startsWith("/text/") ? "경론" : "문학");
+    assert.equal(kind, literaryWorks.has(href) ? "문학" : "경론");
     assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map(([, url]) => url), [href, href]);
     const intro = workIntroductions.get(href);
     const original = card.match(/<span class="original"(?: lang="([^"]+)")?>([^<]*)<\/span>/);
@@ -839,6 +938,8 @@ assert.deepEqual(fs.readdirSync(path.join(dist, "media")), ["index.html"], "MEDI
 for (const html of [homeHtml, mediaHtml]) {
   const footer = html.match(siteFooter)?.[0] ?? "";
   assert.doesNotMatch(footer, hiddenMenuLinks);
+  assert.match(footer, /<a href="\/text\/">불교문헌<\/a>\s*<a href="\/translation\/">역경안내<\/a>/);
+  assert.equal(footer.match(/href="\/translation\/"/g)?.length, 1);
   const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
   assert.ok(!header.includes(`href="${sitePath("/media/")}"`), "MEDIA must stay out of main menu");
   const sheet = html.match(/<nav[^>]*id="ol-mobile-sheet"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";

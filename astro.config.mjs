@@ -1,4 +1,6 @@
 // @ts-check
+import { pathToFileURL } from "node:url";
+import path from "node:path";
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import { markdownRemarkPlugins } from "./ol-core/scripts/lib/markdown.mjs";
@@ -31,6 +33,7 @@ export default defineConfig({
   },
 
   vite: {
+    define: { __PUBLISHED_READER__: JSON.stringify(pathToFileURL(path.join(paths.scripts, "lib/translation-v1/front-release.mjs")).href) },
     plugins: [tailwindcss()],
   },
 
@@ -41,7 +44,7 @@ export default defineConfig({
       filter(page) {
         redirectRoutes ??= new Set(Object.keys(readRegistry().redirects));
         const pathname = new URL(page).pathname;
-        return !redirectRoutes.has(pathname) && pathname !== "/categories/";
+        return !pathname.startsWith("/story/") && !pathname.includes("/editions/") && !pathname.includes("/materials/") && !redirectRoutes.has(pathname) && pathname !== "/categories/";
       },
     }),
   ],

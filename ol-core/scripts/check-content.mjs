@@ -47,7 +47,7 @@ export function validate(root = PROJECT_ROOT) {
       }
       // Nonpublic writing may have unfinished references; it is never rendered.
       if (!published) continue;
-      if (info[0] === "story" && markdownPattern.test(relative) && normal.kind === "document")
+      if (["story","text"].includes(info[0]) && markdownPattern.test(relative) && normal.kind === "document")
         taggedStories.push(normal);
       const checkReference = url => {
         if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(url) && !url.startsWith("content-asset:") && !url.startsWith("design-asset:")) return;

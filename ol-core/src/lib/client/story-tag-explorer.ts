@@ -66,7 +66,7 @@ export function initStoryTagExplorer(document: Document = window.document, brows
         if (!response.ok) throw new Error("Tag catalog unavailable");
         return response.json() as Promise<CatalogRecord[]>;
       })
-      .then(records => records.filter(record => record.kind === "tag" && record.section === "STORY")
+      .then(records => records.filter(record => record.kind === "tag" && record.section === "TEXT")
         .sort((a, b) => compareStoryTagNames(a.title, b.title) || (a.tagType ?? "").localeCompare(b.tagType ?? "")))
       .catch(error => {
         catalog = undefined;

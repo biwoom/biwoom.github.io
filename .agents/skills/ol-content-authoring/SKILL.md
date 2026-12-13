@@ -5,7 +5,7 @@ description: Create or revise BIWOOM Markdown and assets in the Obsidian vault u
 
 # BIWOOM Content Authoring
 
-Latest update: 2026-12-11.
+Latest update: 2026-12-13.
 
 BIWOOM is published from `biwoom/biwoom.github.io` at `https://biwoom.github.io/`. Use vault-relative Markdown links in authoring. The registry keeps root routes.
 
@@ -17,9 +17,11 @@ BIWOOM is published from `biwoom/biwoom.github.io` at `https://biwoom.github.io/
 
 ## Workflow
 
+For translation projects, read the [역경프로젝트 공통 연동 매뉴얼](../../references/biwoom-translation-integration-manual.md) before onboarding a work, adding editions or restoring a registration. Use the existing project registry. Keep the work introduction in `content/text` and load verified publications through the shared reader.
+
 1. Read `.agents/references/biwoom-content-management-manual.md` and `ol-core/src/content.config.ts` before changing authoring rules.
 2. Use `content/` as the existing Obsidian vault. Do not install a CMS or edit personal `.obsidian` state.
-3. Place TEXT at `text/category/work/section/document.md`, STORY at `story/category/series/part/document.md`, BLOG at `blog/series/category/post.md` (or a per-post folder/index.md), and public permanent pages under `pages/`.
+3. Place all library works in `text/category/work/section/document.md`, including 불전문학. Preserve earlier story IDs and redirects. Keep BLOG in `blog/series/category/post.md` (or a per-post folder/index.md) and public permanent pages under `pages/`.
 4. Korean author-facing names are supported. Use optional numeric prefixes for order, such as `001.중관부`. Keep code and internal guide filenames ASCII.
 5. Prefer title/H1 and body only. `index.md` introductions and YAML are optional. Number-only filenames require an H1 title.
 6. Use the optional fields supported by the current schema/validator for exceptions only. Never add old hierarchy/order/entity/ontology fields or `prefixTags`. Tags are optional plain string arrays such as `tags: [수메다, 수밋따]`; classification prefixes and singular `tag` are not supported.
@@ -33,7 +35,7 @@ BIWOOM is published from `biwoom/biwoom.github.io` at `https://biwoom.github.io/
 
 블로그 포스트는 자세하고 친절하게 설명하며, 친숙한 용어와 일상어를 사용한다. 독자가 처음 읽는다는 전제에서 필요한 배경을 짚고, 불교·기술 용어는 처음 나올 때 쉽게 설명한다. 제작일지에는 무엇을 바꿨는지와 독자가 어디에서 어떻게 이용할 수 있는지를 함께 적는다. [블로그 포스트 집필 기준](../../references/biwoom-content-management-manual.md#블로그-포스트-문체)
 
-For STORY bodies, use optional `personTags`, `placeTags`, and `topicTags` for canonical names alongside ordinary `tags`. Declare variants under `aliasTags.person`, `aliasTags.place`, or `aliasTags.topic` for a canonical name listed in the same document. See the authoring manual for the example and public index rules.
+For 불전문학 documents, use optional `personTags`, `placeTags`, and `topicTags` for canonical names alongside ordinary `tags`. Declare variants under `aliasTags.person`, `aliasTags.place`, or `aliasTags.topic` for a canonical name listed in the same document. See the authoring manual for the example and public index rules.
 
 ## 이야기카드
 
@@ -44,6 +46,10 @@ For STORY bodies, use optional `personTags`, `placeTags`, and `topicTags` for ca
 - When changing card links or metadata, use `npm run check:content`. When changing card selection, rendered placement, or which assets are published, verify the affected home and card-menu output and article links in a fresh build. Use `npm run check:built` for changes that affect shared generated output.
 
 ## 수정 변경사항
+
+### 2026-12-13 — 역경문헌 연결
+
+새 역경문헌 등록과 공개판 갱신 전에 확인할 매뉴얼을 지정했다.
 
 ### 2026-12-11 — 운영 배경 표기
 

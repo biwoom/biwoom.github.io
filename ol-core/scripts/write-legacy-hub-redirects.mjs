@@ -18,7 +18,7 @@ for (const file of walk(dist, { assets: true })) {
   if (!canonical) continue;
   const target = new URL(canonical);
   if (target.origin !== SITE_URL || target.pathname.startsWith(LEGACY_HUB_BASE + "/")) continue;
-  const targetPath = target.pathname.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const targetPath = (target.pathname + target.hash).replaceAll("&", "&amp;").replaceAll('"', "&quot;");
   const output = path.join(dist, legacyDir, relative);
   fs.mkdirSync(path.dirname(output), { recursive: true });
   fs.writeFileSync(output, [
@@ -29,7 +29,7 @@ for (const file of walk(dist, { assets: true })) {
     '<title>비움 · 이동 안내</title></head><body>',
     '<a id="legacy-target" href="' + targetPath + '">새 주소에서 열기</a>',
     '<script>const target = document.getElementById("legacy-target");',
-    'target.href += location.search + location.hash; location.replace(target.href);</script>',
+    'target.search = location.search; if (location.hash && (!target.hash || target.hash.startsWith("#text-material-"))) target.hash = location.hash; location.replace(target.href);</script>',
     '</body></html>',
   ].join(""));
   redirects++;

@@ -59,7 +59,7 @@ export const collections = {
     }),
   }),
   text: collection("text"),
-  story: collection("story"),
+  story: defineCollection({ schema, loader: async () => [] }), // Compatibility types for legacy routes only.
   blog: collection("blog"),
   pages: collection("pages"),
   materials: defineCollection({ schema, loader: materialsLoader }),

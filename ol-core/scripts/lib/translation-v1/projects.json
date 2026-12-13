@@ -1,0 +1,9 @@
+[
+  {
+    "id": "jungto-front",
+    "workId": "text-6f14593ddc5b97",
+    "part": "권두",
+    "order": 1,
+    "lock": "front.lock.json"
+  }
+]

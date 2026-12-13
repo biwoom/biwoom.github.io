@@ -47,8 +47,8 @@ export function prepare(root = PROJECT_ROOT) {
     try { if (markdownPattern.test(p)) data = parse(source).data; }
     catch (error) { throw new Error(`${relative}: ${error.message}`); }
     if (storyTagInputFields.some(field => Object.hasOwn(data, field))
-      && (info.collection !== "story" || relative.split("/").length !== 5 || isIntroduction(relative)))
-      throw new Error(`${relative}: structured tags are only supported on STORY documents`);
+      && (!["story", "text"].includes(info.collection) || relative.split("/").length !== 5 || isIntroduction(relative)))
+      throw new Error(`${relative}: structured tags are only supported on library documents`);
     let record = registry.files[relative];
     if (!record) {
       const moved = Object.entries(registry.files).filter(

@@ -7,6 +7,7 @@ import { readHomeHtmlCards, selectTodayArticles } from '../../scripts/lib/home-h
 import { readNewsEditions } from '../../scripts/lib/news.mjs';
 import { getHomeArticles } from '../lib/home-articles';
 import OLHero from '../components/home/OLHero.astro';
+import OLTranslationSummary from '../components/home/OLTranslationSummary.astro';
 import OLProductCards from '../components/home/OLProductCards.astro';
 import OLRecentLibraryDocuments from '../components/home/OLRecentLibraryDocuments.astro';
 import OLManifest from '../components/home/OLManifest.astro';
@@ -33,8 +34,9 @@ const latestIssue = sharedMenuVisibility.news ? readNewsEditions()[0] : undefine
   <div class="archive-home">
     <main>
       <OLHero />
-      <OLProductCards textCount={counts.text} storyCount={counts.story} />
+      <OLProductCards textCount={counts.text} workCount={counts.works} />
       <OLRecentLibraryDocuments {works} />
+      <OLTranslationSummary />
       <div class="wrap bottom">
         <OLLatestUpdates {posts} />
         <OLManifest />

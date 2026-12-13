@@ -1,30 +1,18 @@
-# 비움 리더기 역경 데이터 연동
+# 비움 역경 데이터 규격과 개발 검사
 
-규격 1.0.0 · 2026-12-13 · BIWOOM Astro / ol-core · [기존 사이트](https://biwoom.github.io/). 권두 5편 D1·D2를 [공개 커밋 680f3a8](https://github.com/biwoom/jungto-studies/commit/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197)에서 재수집하고 검증했다. 리더기 화면은 아직 연결하지 않았다.
+기술 안내 v1.2 · 데이터 규격 1.0.0 · 2026-12-13 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
-**[『정토십요』 리더기 기능·디자인 개편 인계문서](jungto-reader-handoff.md)**에서 첫 실행과 화면 구현 순서, 편별 검증 구절을 확인한다.
+새 프로젝트 연결과 공개판 갱신은 [비움 역경프로젝트 공통 연동 매뉴얼](biwoom-translation-integration-manual.md)을 먼저 읽고 진행한다. 이 문서에는 최초 권두 발행판을 재현하는 명령과 개발용 검사 방법을 정리했다.
 
-## 권두 5편 실제 발행 자료
+## 최초 권두 5편 수집기의 개별 검사
 
-서버 전용 [수집기](../../ol-core/scripts/lib/translation-v1/front-release.mjs)는 FRONT-C01-p001에 한정한다. 기존 캐시는 사이트 루트에서 `node ol-core/scripts/lib/translation-v1/front-release.mjs check`로 확인한다. 캐시가 없으면 아래의 `sync`를 먼저 실행한다.
-
-아래 후보 검사는 번역프로젝트의 로컬 발행 전 검토용이다. `CANDIDATE`는 심사할 묶음의 `package` 디렉터리다. 이 검사는 캐시와 공개 경로에 쓰지 않는다.
+최초 발행의 세부 검증을 재현할 때만 다음 명령을 쓴다. `CANDIDATE`는 심사할 묶음의 `package` 디렉터리이며 `check-candidate`는 사이트 캐시와 공개 경로에 쓰지 않는다.
 
 ~~~sh
 node ol-core/scripts/lib/translation-v1/front-release.mjs check-candidate "$CANDIDATE/data"
-~~~
-
-승인된 biwoom/jungto-studies 커밋을 고정할 때만 같은 디렉터리에 front.lock.json을 둔다. project, release, commit(전체 40자리), receipt_sha256, package_sha256, catalog_sha256이 필요하다. 전송 전에 check-git 명령으로 분리된 Git 저장소를 점검한다. sync는 GitHub에서 해당 커밋을 다시 받고 확인서 해시와 자료 목록을 검증한 후 커밋별 캐시에 둔다. check는 네트워크 없이 같은 조건을 재검사한다. 누락 시 작업 폴더나 최신 main으로 대체하지 않는다.
-
-~~~sh
 node ol-core/scripts/lib/translation-v1/front-release.mjs check-git "$BARE_REPO" "$PIN"
-node ol-core/scripts/lib/translation-v1/front-release.mjs sync
 node ol-core/scripts/lib/translation-v1/front-release.mjs check
 ~~~
-
-서버에서 loadPublished()로 검증한 뒤 readerDocument(library, '02', 'C01/D2/p001')를 호출한다. paragraphs는 중복 원서주가 없는 독서용, source는 원서주를 포함한 전체 전사다. toc와 comparison, glossary, variants는 해당 편을 기준으로 사용한다. 현재 판의 참조 주석은 paragraphs 각 항목의 notes에 있고 전체 주석은 library.get(unit, key).notes에 있다. comparison.notes는 상대 판의 주석이다. usesVersion은 D2로 고정한다. 측정한 변경 건수는 역문 문자열 비교이며 번역의 오류율은 아니다.
-
-캐시는 .astro/translation-v1/ 아래에 둔다. 콘텐츠·검색·사이트맵·dist에 복사하지 않는다. 복원할 때에는 마지막 정상 커밋의 잠금 파일을 복구하고 sync와 check를 다시 실행한다. 최초 발행 이전 상태로 돌아갈 때는 사이트 연동을 해제한다. 최초 발행 이후의 판 구성은 별도 검증기를 추가한 다음 수용한다.
 
 ## 개발용 모의 자료 시작하기
 
@@ -39,7 +27,7 @@ node ol-core/scripts/check-translation-v1.mjs "$PUB" 04 C01/D4/p001 FRONT-04-003
 
 [서버 판독기](../../ol-core/scripts/lib/translation-v1/reader.mjs)와 [JSON Schema](../../ol-core/scripts/lib/translation-v1/bundle.schema.json)는 번역프로젝트 `publication/contract/v1/`의 동일 사본이다. [검사 명령](../../ol-core/scripts/check-translation-v1.mjs)은 양쪽 규격과 검증 코드의 바이트를 대조한다. 사본이 다르면 배포를 진행하지 말고 정본에서 버전과 함께 갱신한다. 사이트에 이미 설치된 Ajv 8을 사용한다.
 
-## 리더기에 연결할 때
+## 모의 자료에서 판독기 동작 확인
 
 ~~~js
 import { openBundle, compareVersions } from './lib/translation-v1/reader.mjs';
@@ -57,6 +45,12 @@ const parallel = compareVersions(previous, revised);
 - `changes`는 이전 판과의 비교 자료다. D2에는 유지한 구절도 있다. `reviews`, `decisions`, `runs`는 D4에서 확인한다. R1에서 과거 처분을 볼 때 같은 주기의 D4를 별도로 연다. `uses`는 C01/D2 좌표다. D3 이후 원문자열의 위치에 재적용하지 않는다.
 
 ## 수정 변경사항
+
+### 2026-12-13 — 운영 절차 분리
+
+저장소 연결과 갱신 절차를 공통 연동 매뉴얼로 옮겼다.
+
+- 2026-12-13 · 프로젝트 등록·갱신, 승인 확인서와 고정판 보호, 기본판 결정 및 두 판 대조를 문서화했다.
 
 - 2026-12-13　실제 발행·재수집 결과와 [사이트 개편 인계문서](jungto-reader-handoff.md)를 연결하고 판별 주석 경로를 명시했다.
 

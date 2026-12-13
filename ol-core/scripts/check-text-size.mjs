@@ -8,7 +8,12 @@ import { projectPaths } from "./lib/paths.mjs";
 import { searchPaths } from "../src/lib/search.mjs";
 
 const { dist } = projectPaths();
-const measurements = { works: [], lists: [], rails: [], contents: [] };
+const measurements = { works: [], groups: [], rails: [], contents: [] };
+const documents = JSON.parse(fs.readFileSync(path.join(dist,searchPaths.catalog),'utf8'))
+  .filter(entry => entry.section==='TEXT' && entry.kind==='document');
+const expected = new Map(documents.map(entry=>['text-material-'+entry.id,entry.url]));
+const seen = new Set();
+const attr = (node,key) => node.attrs?.find(a=>a.name===key)?.value;
 const tree = node => [node, ...(node.childNodes ?? []).flatMap(tree)];
 const has = (node, name, value) => node.attrs?.some(attr =>
   attr.name === name && (value === undefined || attr.value === value));
@@ -27,23 +32,25 @@ for (const file of walk(path.join(dist, "text"), { assets: true }).filter(file =
   const nodes = tree(parse(html, { sourceCodeLocationInfo: true }));
   const materialSection = nodes.find(node => has(node, "id", "text-materials"));
   if (materialSection) {
-    const page = nodes.find(node => has(node, "data-text-material-page"));
-    const catalog = nodes.flatMap(node => node.attrs ?? []).find(attr => attr.name === "data-text-material-catalog")?.value;
-    if (page) {
-      const summary = measure(html, page, rows);
-      assert.ok(summary.entries > 0 && summary.entries <= 30, file);
-      measurements.lists.push(summary);
-    } else {
-      const summary = measure(html, materialSection, rows);
-      assert.ok(summary.entries <= 60, file);
-      if (catalog) {
-        assert.equal(summary.entries, 0, file);
-        const records = JSON.parse(fs.readFileSync(path.join(dist, decodeURIComponent(catalog)), "utf8"));
-        assert.ok(records.length > 30, file);
-        assert.equal(new Set(records.map(record => record.url)).size, records.length, file);
-      }
-      measurements.works.push(summary);
+    const groups = tree(materialSection).filter(node=>has(node,'data-text-material-group'));
+    const entries = tree(materialSection).filter(rows);
+    assert.equal(groups.flatMap(tree).filter(rows).length,entries.length,file);
+    assert.ok(!html.includes('data-text-material-directory') && !html.includes('/materials/'),file);
+    for (const group of groups) {
+      assert.equal(group.tagName,'details',file);
+      assert.equal(has(group,'open'),false,file);
+      assert.equal(tree(group).filter(n=>n.tagName==='summary').length,1,file);
+      const stats = measure(html,group,rows);
+      assert.ok(stats.entries>0,file);
+      measurements.groups.push(stats);
     }
+    for(const entry of entries) {
+      const id = attr(entry,'id');
+      assert.ok(expected.has(id) && !seen.has(id),id);
+      assert.equal(attr(tree(entry).find(links),'href'),expected.get(id),id);
+      seen.add(id);
+    }
+    measurements.works.push(measure(html,materialSection,rows));
   }
   const rail = nodes.find(node => has(node, "data-text-reader-links"));
   const toc = nodes.find(node => has(node, "id", "ol-reader-toc"));
@@ -56,6 +63,7 @@ for (const file of walk(path.join(dist, "text"), { assets: true }).filter(file =
   if (toc) measurements.contents.push(measure(html, toc, node => links(node) && has(node, "data-level")));
 }
 
+assert.equal(seen.size,expected.size,"Every public document appears once in the inline work lists");
 for (const [name, samples] of Object.entries(measurements)) {
   const max = key => Math.max(0, ...samples.map(sample => sample[key]));
   const total = samples.reduce((sum, sample) => sum + sample.entries, 0);

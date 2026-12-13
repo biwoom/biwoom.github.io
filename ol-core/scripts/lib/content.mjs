@@ -6,6 +6,7 @@ import * as yaml from "js-yaml";
 import { markdownTree } from "./markdown.mjs";
 export { markdownTree } from "./markdown.mjs";
 import { CONTENT_DEFAULTS } from "../../../site-config.mjs";
+import { isLiterature } from "./library-works.mjs";
 import { readStoryTags, storyTagInputFields } from "./story-tags.mjs";
 
 export const collections = ["text", "story", "blog", "pages"];
@@ -314,7 +315,8 @@ export function normalize(relative, source, registry = readRegistry(), root = PR
   const fallbackTitle = parts.collection === "blog" && intro ? nameInfo(path.basename(path.dirname(relative))).label : fileInfo.label;
   const metadata = titleAndDescription(data, body, fallbackTitle);
   // Treat a compound number repeated from the filename as a chapter label.
-  const chapterPrefix = parts.collection === "story" && !intro && !data.title?.trim()
+  const literature = parts.collection === "story" || isLiterature(registry.files[parts.seriesPath + "/index.md"]?.id);
+  const chapterPrefix = literature && !intro && !data.title?.trim()
     ? metadata.title.match(/^(\d+(?:-\d+)+)(?:\s+|-)\s*(?=\S)/)
     : null;
   if (chapterPrefix && filename.startsWith(`${chapterPrefix[1]}-`)) {
@@ -330,7 +332,7 @@ export function normalize(relative, source, registry = readRegistry(), root = PR
     originalTitleLang: data.originalTitleLang?.trim() || undefined,
     bibliography: data.bibliography?.trim() || undefined,
     tags: data.tags ?? [],
-    storyTags: parts.collection === "story" && !intro ? readStoryTags(data) : [],
+    storyTags: ["story", "text"].includes(parts.collection) && !intro ? readStoryTags(data) : [],
     published:
       data.published !== false && !ignored(relative) && !series?.hidden && isPublicSource(relative, registry, root),
     date: new Date(data.date ?? record.date ?? "1970-01-01"),

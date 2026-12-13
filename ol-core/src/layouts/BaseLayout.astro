@@ -39,7 +39,7 @@ const {
 
 const pageTitle = title ? `${title} — ${BRAND.name}` : `${BRAND.name} — ${BRAND.tagline}`;
 const sectionPath = Astro.url.pathname;
-const siteSection = sectionPath === '/' ? 'home' : sectionPath.match(/^\/(text|story|blog|pages|partners)(?:\/|$)/)?.[1];
+const siteSection = sectionPath === '/' ? 'home' : sectionPath.match(/^\/(text|story|blog|pages|partners|translation)(?:\/|$)/)?.[1];
 const hasAccentTheme = ['home', 'text', 'story'].includes(siteSection ?? '');
 
 const canonicalUrl = new URL(url(sectionPath), SITE_URL).href;

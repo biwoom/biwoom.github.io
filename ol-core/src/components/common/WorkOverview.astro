@@ -1,0 +1,90 @@
+---
+import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
+import { literatureIndex, textIndex, translationGuide } from '../../data/nav';
+import { publicationDay } from '../../lib/home-archive';
+import { categoryUrl, getWorkEditions, type Library } from '../../lib/library';
+import { editionUrl, editionName, openReading } from '../../lib/translation';
+import { stageName } from '../../lib/translation-stages';
+import { url } from '../../lib/url';
+
+interface Props { series: Library; hasIntro: boolean }
+const { series, hasIntro } = Astro.props;
+const { units, codes, scope } = getWorkEditions(series);
+const first = units.length ? units[0] : series.entries[0];
+const reading = first?.collection === 'published' && await openReading(first);
+const withOriginal = first && 'body' in first && hasOriginalBlocks(first.body ?? '');
+const noteLink = reading && reading.primary.paragraphs.some(p => p.notes.length);
+const date = series.meta?.data.date ?? first?.data.date;
+const heading = series.literature ? literatureIndex : textIndex;
+---
+<section class="reader-top wrap" id="work-overview" aria-labelledby="work-title">
+  <nav class="crumb" aria-label="문헌 경로">
+    <a href={heading.href}>{heading.label}</a>
+    {series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}
+    <span>/</span><span aria-current="page">{series.label}</span>
+  </nav>
+  <div class="kicker">WORK / EDITION OVERVIEW</div>
+  <h1 id="work-title">{series.label}
+    {series.originalTitle && <span class="original" lang={series.originalTitleLang}>{series.originalTitle}</span>}
+  </h1>
+  {series.description && <p class="lead">{series.description}</p>}
+  <div class="overview">
+    <section class="overview-card">
+      <span class="kicker">01 / 서지정보와 공개 범위</span>
+      <h2>문헌 개요</h2>
+      <dl>
+        {series.bibliography && <><dt>서지</dt><dd>{series.bibliography}</dd></>}
+        <dt>분류</dt><dd>{series.literature ? '불전문학' : '불교경론'} · {series.category}</dd>
+        <dt>공개 자료</dt><dd>{series.parts.length}개 구분 · {series.count}개 문서</dd>
+        {date && <><dt>등록일</dt><dd><time datetime={publicationDay.format(date)}>{publicationDay.format(date).replaceAll('-', '.')}</time></dd></>}
+        <dt>번역 단계</dt>
+        <dd class="edition-status">
+          {codes.length ? codes.map(code =>
+            <span class="chip stage">{code} · {stageName(code)}</span>
+          ) : <span class="chip">단계 미연계</span>}
+        </dd>
+        {reading && <><dt>첫 편 최신판</dt><dd>{reading.primary.key} · {reading.date} 발행</dd></>}
+      </dl>
+      {first && <div class="row reading-links" role="group" aria-label="첫 자료 열람">
+        <a class="button-link primary" href={url(first.data.url)+'?view=read&language=ko'}>한국어 읽기 →</a>
+        {reading ? <>
+          <a class="button-link" href={url(first.data.url)+'?view=study&language=zh'}>원문 읽기 →</a>
+          <a class="button-link" href={url(first.data.url)+'?view=compare&compare=source'}>대조 읽기 →</a>
+          {noteLink && <a class="button-link" href={url(first.data.url)+'?view=study&language=both#ol-reader-footnotes'}>각주 모음 →</a>}
+        </> : <a class="button-link" href={url(first.data.url)+'?view=study'}>{withOriginal ? '원문과 번역 읽기' : '학술 보기'} →</a>}
+      </div>}
+      {first && <p class="meta">첫 자료 · {first.data.title}</p>}
+      <nav class="row shortcuts" aria-label="문헌정보 바로가기">
+        <a href="#text-materials">자료 목록 ↓</a>
+        {hasIntro && <a href="#text-intro">상세 서지정보 ↓</a>}
+        <a href={translationGuide.href+'#stage-guide'}>역경 단계 안내 ↗</a>
+      </nav>
+    </section>
+    <section class="overview-card">
+      <span class="kicker">02 / 자료 목록 · 단계 표시</span>
+      <h2>{units.length ? '판과 단위별 탐색' : '자료 구분별 탐색'}</h2>
+      <nav class="material-list ol-text-library-nav" aria-label="자료 구분">
+        {units.map(entry => (
+          <div class="material-row">
+            <a href={url(entry.data.url)}>
+              <span class="meta">{entry.data.part} · {entry.unit}</span>
+              <strong>{entry.data.title}</strong>
+            </a>
+            <div class="edition-links">
+              {entry.editions.map(key => <a class="chip stage" href={url(editionUrl(entry.data.url,key))}
+                aria-label={entry.data.title+' '+key+' 읽기'}>{editionName(key,entry.editions)}</a>)}
+            </div>
+          </div>
+        ))}
+        {series.parts.map((part,i) => part.entries.some(entry=>entry.collection!=='published') && (
+          <div class="material-row">
+            <a href={'#text-group-'+i}><span class="meta">{String(i+1).padStart(2,'0')} · {part.entries.length}개 자료</span><strong>{part.label}</strong></a>
+            <a class="small" href={url(part.entries[0].data.url)} aria-label={part.label+' 첫 자료 읽기'}>첫 글 →</a>
+          </div>
+        ))}
+      </nav>
+      {units.length ? <p class="note">{scope} {units.length}편의 {codes.join('·')} 공개판입니다. 제목을 누르면 각 편의 최신 공개판이 열립니다. {codes.every(code=>['D1','D2'].includes(code)) && '전문가 전편 감수 전입니다.'}</p>
+        : <p class="note">기존 감수 기록을 D·R 단계에 연결하지 않은 문헌입니다. 자료 구분을 누르면 아래 목차에서 해당 구분이 펼쳐집니다.</p>}
+    </section>
+  </div>
+</section>

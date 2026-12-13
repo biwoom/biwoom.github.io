@@ -1,0 +1,52 @@
+---
+import StageTable from './StageTable.astro';
+import { stages } from '../../lib/translation-stages';
+import { translationGuide } from '../../data/nav';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+---
+<section class="stage-guide" id="stage-guide" aria-labelledby="stage-heading">
+  {full && <div class="kicker">02 / TRANSLATION STAGES</div>}
+  <h2 id="stage-heading">역경 단계 안내 · D0–D5 / R1</h2>
+  <p>단계 표시는 누가 어디까지 검토했는지 알려 줍니다. 한 권 안에서도 글마다 단계가 다를 수 있으니, 읽고 있는 글의 판과 감수 범위를 함께 확인하세요.</p>
+  {full ? (
+    <div class="stage-history">
+      <aside class="edition-key" aria-labelledby="edition-key-title">
+        <div class="kicker">HOW TO READ AN EDITION</div>
+        <h3 id="edition-key-title">판 번호 읽는 법</h3>
+        <div class="edition-sample" aria-label="판 번호 예시">
+          <span>C01</span><i>/</i><span>D2</span><i>/</i><span>p001</span>
+        </div>
+        <p>첫 역경 주기에 AI 학술감수를 마친 번역을 처음 발행했다는 뜻입니다.</p>
+        <dl>
+          <dt>C · Cycle</dt>
+          <dd><strong>역경 주기</strong>를 표시합니다. C01은 첫 작업, C02는 그다음 개정 작업입니다.</dd>
+          <dt>D · Development</dt>
+          <dd><strong>번역·감수 진행 단계</strong>를 표시합니다. D0에서 원자료를 준비하고 D1에서 AI가 첫 번역을 만듭니다. D2부터 D5까지는 누가 어떻게 다시 읽고 고쳤는지를 나타냅니다.</dd>
+          <dt>R · Release</dt>
+          <dd><strong>출판·공개 승인 상태</strong>를 표시합니다. R1은 첫 역경 주기를 마치고 출판·공개 승인을 받은 1차본입니다. D1의 1은 작업 순서를, R1의 1은 승인된 완료본의 차수를 뜻합니다.</dd>
+          <dt>p · 발행 번호</dt>
+          <dd>p001은 해당 판의 첫 발행입니다. 번역 내용은 그대로 두고 표시나 링크를 바로잡아 다시 발행하면 p002가 됩니다.</dd>
+        </dl>
+      </aside>
+      <ol class="stage-timeline" aria-label="원자료 준비부터 첫 역경완료본까지">
+        {stages.map(stage => (
+          <li id={'stage-'+stage.code} data-stage-code={stage.code}>
+            <div class="milestone">
+              <span class="stage-code">{stage.code}</span>
+              <div>
+                <div class="row"><strong>{stage.name}</strong><span class="chip">{stage.actor}</span></div>
+                <h3>{stage.heading}</h3>
+                <p>{stage.detail}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ) : (
+    <StageTable />
+  )}
+  {full ? <p class="note"><strong>D1과 D2도 공개될 수 있나요?</strong> 네. 전문가가 한 편 전체를 읽기 전에도 초역과 AI 학술감수본을 별도 승인으로 함께 공개할 수 있습니다. 이때 판에는 D1과 D2를 그대로 표시합니다. R1은 두 차례의 전문가 전편 감수를 거쳐 승인된 첫 완료본에 붙습니다. 실제 발행일과 공개 범위는 해당 판의 발행 기록에서 확인하세요.</p>
+    : <p class="note">D(Development)는 번역·감수 진행 단계, R(Release)은 출판·공개 승인 상태를 뜻합니다. ‘단계 미연계’는 기존 감수 기록을 이 단계에 대응시키지 않은 문헌입니다. <a href={translationGuide.href+'#stage-guide'}>단계와 판 번호 읽는 법 →</a></p>}
+</section>

@@ -62,7 +62,7 @@ test('STORY tag catalog merges aliases across series and rejects competing names
   }) };
   const catalog = indexStoryTags([first, second]);
   const person = catalog.find(tag => tag.type === 'person');
-  assert.equal(storyTagPath(person), '/story/tags/person/' + encodeURIComponent('사리불') + '/');
+  assert.equal(storyTagPath(person), '/text/tags/person/' + encodeURIComponent('사리불') + '/');
   assert.deepEqual(person.aliases, ['Sāriputta', '사리뿟따']);
   assert.deepEqual(person.documents, [first, second]);
   assert.deepEqual(catalog.find(tag => tag.type === 'topic').documents, [second]);
@@ -116,10 +116,10 @@ test('STORY tag explorer navigates static pages and loads filtered cards and pre
     item.cloneNode = card;
     return item;
   };
-  const route = '/story/tags/';
+  const route = '/text/tags/';
   const catalogUrl = '/search/catalog.json';
   const record = (tagType, title, ...aliases) => ({
-    kind: 'tag', section: 'STORY', tagType, title, aliases, documentCount: 1,
+    kind: 'tag', section: 'TEXT', tagType, title, aliases, documentCount: 1,
     url: storyTagPath({ type: tagType, label: title }),
   });
   const person = record('person', '사리불', 'Sāriputta');

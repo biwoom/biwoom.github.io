@@ -2,6 +2,11 @@
 
 Last updated: 2026-12-13
 
+## 역경학술모드 v1.1
+
+- 기본 작업 브랜치는 `main`이다. [통합 전 검증 기록](academic-v11-local.md)은 학술모드 개발 사본의 이력이다. 문헌 5종 690편, 독서·학술·대조와 권두 5편 D1·D2를 연결했다. 모바일에서 설정 도구는 기본으로 닫힌다.
+- 프로젝트 연결·등록판 갱신 전에 [정식 연동 매뉴얼](../references/biwoom-translation-integration-manual.md)을 읽는다. `npm run translation -- ensure`는 등록된 커밋에 한해 없는 캐시를 준비한다. 신규 공개판 등록과 갱신은 명시적으로 진행한다.
+
 ## Brand and Deployment
 
 - 비움은 승가공동체의 가르침과 돌봄, 불자들의 보시에 힘입어 이어 온 불교문헌 연구와 번역을 공개하는 독립 프로젝트다. 운영자가 자료와 사이트 관리를 맡는다. 개방성·자발성·책임성을 운영 원칙으로 삼는다. [운영 및 기여](../../content/pages/support.md)
@@ -10,8 +15,8 @@ Last updated: 2026-12-13
 - The publication target is `https://biwoom.github.io/`, built by GitHub Actions in `biwoom/biwoom.github.io`. Astro uses `SITE_URL` with root routes. Static compatibility redirects handle previous `/hub/` addresses. Registry URLs and identities are stable. The consolidation was prepared on the `biwoom-unification` branch.
 - Existing brand symbols remain under `ol-core/public/brand/`. Use `npm run brand:assets` to regenerate icons and the social sharing image.
 - 공개 자료의 이용 조건은 `content/pages/cc0.md`의 ‘CC0 안내’에서 관리한다. 푸터와 홈의 이용 조건 링크는 `/pages/cc0/`으로 바로 연결하며, 비움 소개의 기존 절 주소에서도 안내를 찾을 수 있다.
-- 공개 콘텐츠 메뉴는 불교경론, 불전문학, 블로그 포스트다. 이 세 메뉴와 하위 페이지는 홈과 같은 헤더·푸터를 사용한다. 이전 메뉴의 주소와 원고는 유지한다.
-- 홈은 경론·문학 입구와 번역 과정, 최근 공개 문헌, 프로젝트 운영일지와 운영 원칙으로 구성한다. 홈 카드와 원제 검색은 각 문헌의 `index.md`에 기록한 서지를 읽는다. 문헌 목록은 화면 너비에 따라 4열·2열·1열이며 전체·경론·문학으로 좁혀 볼 수 있다. 카드·뉴스 영역과 블로그 시리즈 탐색은 숨긴다. 이전 포스트는 `content/blog/_drafts/`, 개편 전 안내 문서는 `content/pages/_drafts/2026-12-11/`에 보관한다.
+- 학술모드의 공통 메뉴는 불교문헌과 역경안내다. 블로그는 하단에서 연다. 문학 원고도 content/text에서 관리하며 이전 주소는 호환 경로로 유지한다.
+- 홈에서 불교문헌과 역경안내를 소개한다. 최근 공개 문헌 아래에 불교문헌과 공유하는 D0–D5·R1 단계표를 두고 운영일지와 운영 원칙을 이어서 표시한다. 문헌정보 상단과 홈 카드, 원제 검색은 각 문헌의 `index.md`에서 서지를 읽는다. 두 푸터는 공통 메뉴의 불교문헌과 역경안내를 차례로 표시한다. 불교문헌의 C형 표에서는 분류와 공개판 단계를 함께 선택할 수 있다. 단계 안내는 항상 표시한다. A형 역경안내에서 공통 원칙, D·R의 의미와 일곱 단계, 원본 저장소를 확인한다. 성시 중각서 사례는 정토십요 문헌정보에 있다. `/text/literature/`에서 문헌별 연두색 카드 두 개를 표시하며 개별 문서 목록은 각 문헌정보에 둔다. 카드·뉴스 영역과 블로그 시리즈 탐색은 숨긴다. 이전 포스트는 `content/blog/_drafts/`, 개편 전 안내 문서는 `content/pages/_drafts/2026-12-11/`에 보관한다.
 - Article sources live in `content/article/`. Publish referenced illustrations from `content/illustration/`. The article and document library readers share font and copy controls. Article titles, descriptions, prose and sources use Noto Serif KR.
 - `content/pages/`의 상설 문서와 ‘기여 및 협력’ 페이지는 홈과 같은 헤더와 푸터를 사용한다. 상설 문서 본문은 Pretendard Variable을 사용한다. 푸터의 ‘문의 및 제안’과 ‘운영 및 기여’는 각각 `/pages/contact/`와 `/pages/support/`에 연결한다.
 - 세계불교뉴스는 기존 주소에서 열 수 있다. `content/news/json/`의 승인 JSON을 읽어 이번 호 카드, 지난 호 목록, 호별 펼침 열람과 뉴스 검색을 정적으로 생성한다. 첫 입력은 2026-W48 개정 2의 공개용 110건이다. 홈의 뉴스 소개와 주요 뉴스 영역은 숨긴다.
@@ -26,7 +31,9 @@ Last updated: 2026-12-13
 
 ## Current Architecture
 
-- [『정토십요』 리더기 개편 인계](../references/jungto-reader-handoff.md) · [역경 데이터 v1 연동](../references/translation-v1.md). 권두 5편 D1·D2 공동 발행본 FRONT-C01-p001을 biwoom/jungto-studies 공개 커밋 `680f3a8`에서 재수집하고 검증했다. `front.lock.json`과 기존 수집기의 `check`로 시작한다. 화면·목록·검색·자동 수집 CI 연결은 남아 있다. 개발용 D3–R1은 모의 자료로 분리한다.
+- 공통 문서 리더의 도구모음에서 읽기 모드와 판을 선택한다. 정토십요 권두는 D1·D2만 제공하며 고정판으로 편을 이동할 때 같은 판이 있으면 유지한다. 감수이력과 도움말은 목차·각주의 PC 탭과 모바일 패널을 공유한다. 단계 미연계 자료는 판 선택과 감수이력을 생략한다.
+
+- [『정토십요』 리더기 개편 인계](../references/jungto-reader-handoff.md) · [역경 데이터 v1 연동](../references/translation-v1.md). 권두 5편 D1·D2 공동 발행본 FRONT-C01-p001을 biwoom/jungto-studies 공개 커밋 `680f3a8`에서 재수집하고 검증했다. `npm run translation -- check`로 잠금을 확인한다. 개발과 빌드는 공통 등록 목록을 사용한다. 개발용 D3–R1은 모의 자료로 분리한다.
 
 - 통합 검색은 공개 작품·제목·이칭의 Astro JSON과 공개 TEXT 리더의 정적 한문 원문을 조회한다. 검색창에서 ‘본문 검색’을 켜면 Pagefind 1.5.2를 불러오고 본문 유형 필터와 초기 발췌 8건을 적용한다. 새 검색창을 열면 본문 선택을 초기화한다. 원문은 일치 문단의 발췌와 기존 절 링크를 제공한다. 제목 JSON은 개발 서버에서도 조회할 수 있으며, 본문·원문 색인은 빌드 후 확인한다.
 - 공통 UI와 이야기카드는 버전을 고정한 Pretendard Variable 가변 동적 서브셋을 사용한다.
@@ -35,7 +42,7 @@ Last updated: 2026-12-13
 - STORY's display title omits the compound chapter prefix when it matches the filename and the title comes from the H1 or filename. The Dhammapada Stories release keeps its numbered source filenames and headings.
 - 불전문학 태그 목록은 한 페이지에 최대 30개를 정적으로 생성한다. 유형·초성 필터나 이름·이칭 검색을 사용하면 공개 검색 카탈로그를 요청한다. 카드 링크는 태그 상세로 이어지며, 미리보기는 상세에서 필요할 때 불러온다.
 
-- TEXT/STORY category cards, menu filters and displayed category counts include only categories with a public work/series. Category-only introductions remain authored metadata and direct category pages remain available; a public work introduction qualifies even before its first body document.
+- TEXT category rows, menu filters and displayed category counts include only categories with a public work/series. Category-only introductions remain authored metadata and direct category pages remain available; a public work introduction qualifies even before its first body document.
 
 - Development ordinary Markdown edits target their own collection and retain Astro digests so only changed documents are normalized/rendered. Registry hash-only echoes are ignored; introductions, add/delete/move, attachments, unknown events and registry policy changes retain full collection invalidation. Watch batches preserve structural events and serialize/dispose as before. Asset sync still runs on every source change for reference/privacy correctness; media-gallery preparation runs only for MEDIA or vault-root changes.
 
@@ -43,13 +50,13 @@ Last updated: 2026-12-13
 
 - 2026-11-13 internal audit: normalized schema remains in `src/content.config.ts`; `src/lib/content-loaders.ts` owns loading and refresh-scoped registry snapshots. Markdown parser configuration is reused with fresh ASTs, title/description share one parse, and development assets use the shared serialized watcher. Retired TOC CSS and redundant dark rules were removed without changing active declarations. Built-link validation now matches literal percent-encoded footnote IDs before decoding. Evidence: `.agents/references/ol-core-maintenance-audit-2026-11-13.md`.
 
-- Desktop and mobile BLOG links open /blog/. The post list and post readers omit series navigation while the existing series routes remain available. The `/series/` index and tab use 이야기카드 시리즈.
+- The footer BLOG link opens /blog/. The post list and post readers omit series navigation while the existing series routes remain available. The `/series/` index and tab use 이야기카드 시리즈.
 - BLOG 포스트·카테고리 목록은 배포용 콘텐츠에서 생성한 160px·320px WebP를 사용한다. 이미지는 화면과 픽셀 밀도에 맞춰 선택하며, 첫 행 이후는 지연 로딩한다.
 
 - TEXT/STORY modal TOC/footnote shells use overflow: clip so native autofocus cannot horizontally scroll the wrapper around the animated right-hand panel. Clear shell scroll offsets immediately after showModal; retain the resting transform, 360ms entrance/280ms exit, reduced motion, internal content scrolling and the shared desktop dock.
 
-- 불교경론의 작은 문헌은 첫 자료 구분을 펼치고, 제목·설명 검색을 지우면 이전 펼침 상태를 복원한다. 문헌 전체가 60편을 넘거나 한 자료 구분이 30편을 넘으면 문헌 첫 화면에서 정적 목차로 연결하며, 각 목차는 최대 30편을 표시한다. 대형 문헌 제목·설명 검색은 첫 입력에서 공개 자료 JSON을 불러온다.
-- 30편을 넘는 자료 구분의 리더는 좌측에 현재 글과 인접 자료를 표시하고, 해당 자료의 목차 위치로 연결한다. 빌드 검사는 문헌 목록·자료 페이지·좌측 목차·본문 목차의 항목 수와 HTML gzip 크기, 한문 원문 검색 파일 크기를 기록한다.
+- 카테고리 목록과 상세도 불교문헌 홈의 제호와 표를 쓴다. 문헌정보 상단은 서지·판별 읽기와 자료 탐색을 두 칸에 배치한다. 하단에 상세 서지와 검색을 유지한다. 자료 목록은 한 페이지의 접힌 구분으로 시작한다. 검색과 주소 이동은 해당 구분을 열며 검색어를 지우면 이전 상태를 복원한다. 이전 페이지별 목차 주소는 구분 안의 첫 해당 자료로 연결한다. 인물·장소·주제 태그가 있는 작품은 태그 목록과 상세에 자동 표시한다.
+- 30편을 넘는 자료 구분의 리더는 좌측에 현재 글과 인접 자료를 표시하고, 해당 자료의 목차 위치로 연결한다. 빌드 검사는 문헌 목록·자료 구분·좌측 목차·본문 목차의 항목 수와 HTML gzip 크기, 한문 원문 검색 파일 크기를 기록한다.
 
 - TEXT/STORY body TOCs share reader-toc.ts to collect H2–H5 in source order, including documents containing only H4/H5. Both docked and modal TOCs indent H3/H4/H5 by depth; active heading tracking and current-section link copying cover the same range. H1 remains the title and H6 stays outside the TOC.
 

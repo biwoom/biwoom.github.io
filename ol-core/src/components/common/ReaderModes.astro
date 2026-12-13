@@ -1,0 +1,68 @@
+---
+import type { Reading } from '../../lib/translation';
+import { editionUrl } from '../../lib/translation';
+import { stageName } from '../../lib/translation-stages';
+import { url } from '../../lib/url';
+import ReaderIcon from './ReaderIcon.astro';
+interface Props { reading?: Reading; href: string }
+const { reading, href } = Astro.props;
+---
+<div id="ol-reading-options" class="reading-options" role="group" aria-label="읽기 설정" data-pagefind-ignore>
+  {reading && <details class="edition-choice" data-edition-choice>
+    <summary title="단계별 판본 선택">
+      <span>판 선택</span><strong>{reading.stage} · {stageName(reading.stage)}</strong><ReaderIcon name="down" />
+    </summary>
+    <div class="edition-menu">
+      <strong>이 문서의 공개판</strong>
+      {reading.editions.map(item => <a href={url(editionUrl(href, item.key))} data-edition-link aria-current={item.current ? 'true' : undefined}>
+        <span>{item.display} · {item.label}</span>
+        <small>{item.date} 공개{item.default && ' · 최신판'}{item.current && ' · 읽는 중'}</small>
+      </a>)}
+      <p>판을 바꾸면 같은 구절로 이동합니다.</p>
+    </div>
+  </details>}
+  <div class="reader-switches">
+    <div class="reading-switch" role="group" aria-label="읽기 모드">
+      <button type="button" data-view="read" title="독서 · 본문에 집중"><ReaderIcon name="read" />독서</button>
+      <button type="button" data-view="study" title="학술 · 목차와 주석을 함께 읽기"><ReaderIcon name="study" />학술</button>
+      {reading && <button type="button" data-view="compare" title="대조 · 원문이나 다른 판과 비교"><ReaderIcon name="compare" />대조</button>}
+    </div>
+    {reading && <>
+      <div class="reading-switch" role="group" aria-label="본문 언어" data-languages>
+        <button type="button" data-language="ko">한국어</button>
+        <button type="button" data-language="zh">원문</button>
+        <button type="button" data-language="both" title="원문과 한국어를 이어서 읽기">병기</button>
+      </div>
+      <div class="reading-switch" role="group" aria-label="대조 대상" data-comparisons>
+        <button type="button" data-compare="source" title="원문과 현재 번역판 대조">원문과 번역</button>
+        {reading.peers.length > 0 && <button type="button" data-compare="versions" title="두 번역판 대조">두 번역판</button>}
+      </div>
+      {reading.peers.length > 0 && <details class="edition-choice peer-choice" data-peer-choice>
+        <summary title="대조할 다른 판 선택">대조판 <strong data-peer-label>{reading.editions.find(e=>e.key===reading.peers[0].key)?.display}</strong><ReaderIcon name="down" /></summary>
+        <div class="edition-menu">
+          <strong>현재 판과 대조할 번역판</strong>
+          {reading.peers.map(peer => {
+            const edition=reading.editions.find(e=>e.key===peer.key)!;
+            return <button type="button" data-against={peer.key} data-code={edition.display}>
+              {edition.display} · {edition.label}<small>{edition.date} 공개</small>
+            </button>;
+          })}
+          {reading.peers.length < reading.editions.length-1 && <p>전사와 구절 구성이 같은 판만 대조할 수 있습니다.</p>}
+        </div>
+      </details>}
+    </>}
+  </div>
+  <div class="reader-aids">
+    {reading && <button type="button" data-aid-trigger="history" aria-expanded="false" aria-controls="ol-reader-history" title="공개판별 감수이력과 근거 자료"><ReaderIcon name="history" />감수이력</button>}
+    <button type="button" data-aid-trigger="help" aria-expanded="false" aria-controls="ol-reader-help" title="약어와 읽기 도구 안내"><ReaderIcon name="help" />{reading ? '약어·도움말' : '도움말'}</button>
+  </div>
+</div>
+<noscript>
+  <style is:inline>
+    .ol-text-reader .ol-reader-toolbar [data-reading-toggle] {display:none !important}
+    .ol-text-reader .reading-options:has([data-edition-choice]) {display:flex !important}
+    .ol-text-reader #ol-reader-footnotes:not([open]) {position: static; display: block; width: 100%; height: auto; max-height: none; overflow: visible; grid-column:1/-1}
+    .ol-text-reader #ol-reader-footnotes :is(.ol-reader-toc-panel,.ol-reader-footnotes-content) {position: static; width:100%; max-width:none; max-height:none; height:auto; transform:none; overflow:visible}
+    .ol-text-reader #ol-reader-footnotes button,.reading-options :is(.reader-switches,.reader-aids) { display:none }
+  </style>
+</noscript>

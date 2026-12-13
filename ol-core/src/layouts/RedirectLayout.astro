@@ -16,11 +16,17 @@ const canonical = new URL(target, Astro.site ?? SITE_URL).href;
 <head>
   <meta charset="UTF-8" />
   <meta name="robots" content="noindex" />
-  <meta http-equiv="refresh" content={`0;url=${target}`} />
+  <noscript><meta http-equiv="refresh" content={`0;url=${target}`} /></noscript>
   <link rel="canonical" href={canonical} />
   <title>Redirecting...</title>
 </head>
 <body>
-  <a href={target}>Redirecting...</a>
+  <a id="destination" href={target}>새 주소에서 열기</a>
+  <script is:inline>
+    const next = new URL(document.getElementById('destination').href);
+    next.search = location.search;
+    if (location.hash && (!next.hash || next.hash.startsWith('#text-material-'))) next.hash = location.hash;
+    location.replace(next.href);
+  </script>
 </body>
 </html>

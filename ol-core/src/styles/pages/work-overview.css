@@ -1,0 +1,267 @@
+/* v1.1 reader overview, using the C index typography and colour tokens. */
+.ol-text-library {
+  --ol-text-soft: var(--paper);
+  --ol-text-selected: var(--blue);
+  --ol-accent: var(--accent);
+}
+.ol-text-library .reader-top {
+  padding-block: 28px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ol-text-library .crumb {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ol-text-library .reader-top h1 {
+  font-size: clamp(30px, 4.1vw, 52px);
+  margin: 14px 0 8px;
+}
+.ol-text-library .reader-top .lead {
+  color: var(--body);
+  max-width: 75ch;
+}
+.ol-text-library .overview {
+  padding: 23px 0;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+.ol-text-library .overview-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+  min-width: 0;
+}
+.ol-text-library .overview-card h2 {
+  font-size: 21px;
+  margin: 6px 0 12px;
+}
+.ol-text-library .overview-card dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 14px;
+  font-size: 13px;
+  margin: 0;
+}
+.ol-text-library .overview-card dt {
+  color: var(--muted);
+}
+.ol-text-library .overview-card dd {
+  margin: 0;
+}
+.ol-text-library .overview-card p {
+  font-size: 13px;
+  color: var(--body);
+  margin-top: 10px;
+}
+.ol-text-library .overview-card .row {
+  margin-top: 15px;
+}
+.ol-text-library .material-list {
+  border-top: 1px solid var(--line);
+  margin: 14px 0 0;
+}
+.ol-text-library .reader-top > .kicker {
+  margin-top: 14px;
+}
+.ol-text-library .reader-top h1 .original {
+  font: 500 0.48em/1.4 var(--serif);
+  color: var(--muted);
+  letter-spacing: 0;
+  display: inline-block;
+}
+.ol-text-library .overview-card {
+  display: flex;
+  flex-direction: column;
+}
+.ol-text-library .overview-card dl {
+  align-items: baseline;
+}
+.ol-text-library .edition-status,
+.ol-text-library .edition-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ol-text-library .overview-card .shortcuts {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 650;
+}
+.ol-text-library .overview-card .reading-links {
+  gap: 7px;
+  margin-top: 20px;
+}
+.ol-text-library .overview-card p.meta {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ol-text-library .material-list {
+  max-height: 286px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--strong) transparent;
+}
+.ol-text-library .material-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.ol-text-library .material-row > a:first-child {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: baseline;
+  padding-block: 11px;
+}
+.ol-text-library .material-row strong {
+  font-weight: 600;
+}
+.ol-text-library .material-row .meta {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.ol-text-library .material-row .small {
+  color: var(--accent);
+  padding: 10px 4px;
+  white-space: nowrap;
+}
+.ol-text-library .edition-links {
+  max-width:55%;
+  justify-content:flex-end;
+  padding:4px;
+  flex-wrap:wrap;
+}
+.ol-text-library .edition-links a {
+  padding: 6px 10px;
+}
+.ol-text-library .material-list a:focus-visible {
+  outline-offset: -2px;
+}
+.ol-text-library .overview-card .note {
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-top: 16px;
+}
+.ol-text-library .ol-text-library-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 4vw, 64px);
+  padding-block: 36px;
+}
+.ol-text-library .ol-text-library-main:only-child {
+  grid-column: 1/-1;
+}
+.ol-text-library
+  .ol-text-library-grid
+  :is(#materials-title, #work-bibliography) {
+  font-size: clamp(23px, 2.1vw, 32px);
+  margin: 6px 0 22px;
+}
+.ol-text-library .ol-text-filter :is(input, button) {
+  font-size: 14px;
+  min-height: 44px;
+}
+.ol-text-library .ol-text-search-status {
+  margin: 10px 0 20px;
+}
+.ol-text-library .ol-text-material-group summary {
+  font-size: 14px;
+}
+.ol-text-library .ol-text-material-group summary::-webkit-details-marker {
+  display: none;
+}
+.ol-text-library .ol-text-material-group li > a:hover {
+  text-decoration: none;
+}
+.ol-text-library .ol-text-material-group li > a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ol-text-library .ol-text-bibliography {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ol-text-library .ol-text-work-notes {
+  padding-top: 18px;
+  border-top: 1px solid var(--strong);
+}
+.ol-text-library .ol-text-work-notes + .ol-text-work-notes {
+  margin-top: 28px;
+}
+.ol-text-library .ol-text-work-notes .ol-prose {
+  font: 14px/1.9 var(--sans);
+  color: var(--body);
+  max-width: none;
+}
+.ol-text-library .ol-text-work-notes .ol-prose :is(h1, h2, h3, h4) {
+  margin: 24px 0 10px;
+  color: var(--ink);
+  font: 700 17px/1.5 var(--sans);
+  letter-spacing: -0.03em;
+}
+.ol-text-library .ol-text-work-notes .ol-prose > :first-child {
+  margin-top: 0;
+}
+.ol-text-library .ol-text-work-notes .ol-prose :is(p, ul, ol) {
+  margin: 10px 0;
+}
+.ol-text-library .ol-text-work-notes .ol-prose li {
+  margin-bottom: 8px;
+}
+.ol-text-library .ol-text-work-notes a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 980px) {
+  .ol-text-library .ol-text-library-grid {
+    grid-template-columns: 1fr;
+  }
+  .ol-text-library .material-row > a:first-child {
+    flex-direction: column;
+    gap: 1px;
+  }
+}
+@media (max-width: 700px) {
+  .ol-text-library .overview {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ol-text-library .overview-card {
+    padding: 16px;
+  }
+  .ol-text-library .overview-card .button-link {
+    padding-inline: 10px;
+    min-height: 42px;
+  }
+  .ol-text-library .material-row .chip {
+    padding: 8px;
+  }
+  .ol-text-library .ol-text-material-group summary {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+  .ol-text-library .ol-text-material-group li > a {
+    gap: 8px;
+    padding: 16px 12px;
+  }
+}
+@media print {
+  .ol-text-library .material-list {
+    max-height: none;
+    overflow: visible;
+  }
+}

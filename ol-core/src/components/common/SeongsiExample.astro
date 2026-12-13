@@ -1,0 +1,30 @@
+---
+import { editionUrl, exampleUrl, openReading, seongsi } from '../../lib/translation';
+import type { Library } from '../../lib/library';
+import { url } from '../../lib/url';
+
+interface Props { series: Library }
+const { series } = Astro.props;
+const entry = series.entries.find(e => e.collection === 'published' && e.projectId === seongsi.projectId && e.unit === seongsi.unit);
+const reading = entry?.collection === 'published' && await openReading(entry,'C01/D2/p001');
+const paragraph = reading && reading.primary.paragraphs.find(p => p.id === seongsi.segment);
+const edition = entry && reading && editionUrl(entry.data.url, reading.primary.key);
+---
+{entry && reading && paragraph && edition && (
+  <section class="ol-text-work-notes" id="edition-example">
+    <div class="ol-prose">
+      <h3>성시 중각서의 한 구절</h3>
+      <p lang="zh-Hant">{paragraph.original}</p>
+      <p>‘專稱’을 D1에서는 ‘전칭하여’로 옮기고, D2에서는 ‘오로지’와 ‘부르되’로 풀어 썼습니다. ‘전칭하여’와 ‘오로지’ 뒤에 붙은 원서주를 열어 두 판에서 주석의 위치가 어떻게 달라졌는지 살펴보세요.</p>
+      <p>
+        <a href={url(exampleUrl(edition, 'source'))}>원문과 역문 대조 →</a> ·
+        <a href={url(exampleUrl(edition, 'versions'))}>D1과 D2 대조 →</a>
+      </p>
+      <p>비움, {reading.primary.metadata.author.split(' · ')[0]} 〈{entry.data.title}〉, {paragraph.id}, 합본 {paragraph.address}, {reading.transcription}, {reading.primary.key}, {reading.date}. <a href={reading.repository+'/commit/'+reading.commit}>Git {reading.commit}</a></p>
+      <p>
+        <a href={reading.repository}>원본 저장소</a> · <a href={reading.sourceRoot+'/data/catalog.json'}>공개판 목록</a> ·
+        <a href={reading.receiptUrl}>발행 기록</a> · <a href={reading.sourceRoot+'/docs/guide.md'}>읽기와 인용</a>
+      </p>
+    </div>
+  </section>
+)}

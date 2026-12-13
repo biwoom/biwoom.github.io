@@ -1,7 +1,7 @@
 ---
-interface Props { id: string }
+interface Props { id: string; titleId?: string }
 const { id } = Astro.props;
-const titleId = `${id}-title`;
+const titleId = Astro.props.titleId ?? `${id}-title`;
 ---
 <dialog id={id} class="ol-text-list-dialog" aria-labelledby={titleId} data-pagefind-ignore>
   <div class="ol-reader-list-panel">

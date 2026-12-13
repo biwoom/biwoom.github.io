@@ -1,0 +1,187 @@
+// The same controls stay inline on large screens. Mobile opens a fresh drawer per visit.
+function initReadingDrawer(root: HTMLElement, options: HTMLElement) {
+  const trigger = root.querySelector<HTMLButtonElement>('[data-reading-toggle]');
+  if (!trigger) return;
+  const mobile = window.matchMedia('(max-width: 980px)');
+  const show = (open: boolean) => {
+    options.toggleAttribute('data-reading-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+    const label = open ? '읽기 설정 닫기' : '읽기 설정 열기';
+    trigger.setAttribute('aria-label', label);
+    trigger.title = label;
+    if (!open) {
+      for (const picker of options.querySelectorAll<HTMLDetailsElement>('details[open]')) picker.open = false;
+    }
+  };
+  const isOpen = () => options.hasAttribute('data-reading-open');
+  const reset = () => {
+    const moveFocus = mobile.matches && options.contains(document.activeElement);
+    show(false);
+    if (moveFocus) trigger.focus({preventScroll:true});
+  };
+  reset();
+  mobile.addEventListener('change', reset);
+  trigger.addEventListener('click', event => {
+    if (!mobile.matches) return;
+    show(!isOpen());
+    if (isOpen() && event.detail === 0) {
+      options.querySelector<HTMLElement>('summary, button:not([disabled])')?.focus({preventScroll:true});
+    }
+  });
+  root.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || !isOpen()) return;
+    if (event.target !== trigger && !options.contains(event.target as Node)) return;
+    event.preventDefault();
+    show(false);
+    trigger.focus({preventScroll:true});
+  });
+  document.addEventListener('click', event => {
+    if (!isOpen() || trigger.contains(event.target as Node) || options.contains(event.target as Node)) return;
+    show(false);
+  });
+}
+
+export function initReaderModes() {
+  const root = document.querySelector<HTMLElement>('[data-text-workspace]');
+  if (!root) return;
+  const options = root.querySelector<HTMLElement>('.reading-options')!;
+  initReadingDrawer(root, options);
+  for (const picker of [root.querySelector<HTMLDetailsElement>('[data-peer-choice]'), root.querySelector<HTMLDetailsElement>('[data-edition-choice]')]) {
+    if (!picker) continue;
+    const summary = picker.querySelector('summary')!;
+    const choices = [...picker.querySelectorAll<HTMLElement>(picker.hasAttribute('data-peer-choice') ? '[data-against]' : '[data-edition-link]')];
+    const dismiss = () => { picker.open = false; };
+    document.addEventListener('click', event => {
+      if (!picker.contains(event.target as Node)) dismiss();
+    });
+    picker.addEventListener('focusout', event => {
+      if (event.relatedTarget && !picker.contains(event.relatedTarget as Node)) dismiss();
+    });
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && picker.open) {
+        event.preventDefault();
+        dismiss();
+        summary.focus();
+      }
+      if (!['ArrowDown','ArrowUp','Home','End'].includes(event.key) || !choices.length) return;
+      event.preventDefault();
+      picker.open = true;
+      const index = choices.indexOf(document.activeElement as HTMLAnchorElement);
+      const last = choices.length - 1;
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? last
+        : event.key === 'ArrowDown' ? (index + 1) % choices.length : index <= 0 ? last : index - 1;
+      choices[next].focus();
+    });
+  }
+  const groups = { mode:'view', lang:'language', pair:'compare' };
+  const storage = 'biwoom:reader:v1:' + root.dataset.work;
+  const params = new URLSearchParams(location.search);
+  let saved = new URLSearchParams();
+  try { saved = new URLSearchParams(localStorage.getItem(storage) ?? ''); } catch {}
+  const buttons = (key:string) => [...options.querySelectorAll<HTMLButtonElement>('[data-'+key+']')];
+  const translated = buttons('compare').length > 0;
+  const valid = (key:string, value:string|null) => buttons(key).some(b => b.dataset[key] === value);
+  const position = () => {
+    const limit = (root.querySelector('.ol-reader-toolbar') ?? options).getBoundingClientRect().bottom + 42;
+    const rows = [...root.querySelectorAll<HTMLElement>(translated ? '.reading-translation [data-segment]' : '.ol-story-chapter :is(h2,h3,h4,h5)')];
+    return rows.filter(el=>el.getBoundingClientRect().top <= limit && el.getClientRects().length).at(-1);
+  };
+  const peerMenu = root.querySelector<HTMLDetailsElement>('[data-peer-choice]');
+  const peers = buttons('against');
+  const primary = root.querySelector<HTMLElement>('[data-current-edition]')?.dataset.currentEdition;
+  let against = peers.find(b => b.dataset.against === params.get('against')) ?? peers[0];
+  const showPeer = () => {
+    if (!against || !peerMenu) return;
+    for (const b of peers) b.setAttribute('aria-pressed',String(b===against));
+    for (const element of root.querySelectorAll<HTMLElement>('[data-other]')) {
+      element.hidden = element.dataset.other !== against.dataset.against;
+    }
+    peerMenu.querySelector<HTMLElement>('[data-peer-label]')!.textContent=against.dataset.code!;
+  };
+  for (const button of peers) button.addEventListener('click',()=>{
+    const current=position();
+    const top=current?.getBoundingClientRect().top;
+    against=button;
+    showPeer();
+    const address=new URL(location.href);
+    address.searchParams.set('view','compare');
+    address.searchParams.set('compare','versions');
+    address.searchParams.set('against',button.dataset.against!);
+    if (current) address.hash=current.id;
+    else address.hash='';
+    history.replaceState(history.state,'',address);
+    peerMenu!.open=false;
+    peerMenu!.querySelector('summary')!.focus({preventScroll:true});
+    if (current && top!==undefined) window.scrollBy(0,current.getBoundingClientRect().top-top);
+  });
+  const apply = (modeChange:boolean) => {
+    for (const [attr,key] of Object.entries(groups)) {
+      for (const button of buttons(key)) button.setAttribute('aria-pressed', String(root.dataset[attr] === button.dataset[key]));
+    }
+    showPeer();
+    if (modeChange) {
+      const original = root.querySelector<HTMLButtonElement>('[data-original-toggle]');
+      if (original && (original.getAttribute('aria-pressed') === 'true') !== (root.dataset.mode === 'read')) original.click();
+      root.dispatchEvent(new Event('reader:view'));
+    }
+  };
+  for (const [attr,key] of Object.entries(groups)) {
+    const fallback = attr === 'lang' && root.dataset.mode === 'read' ? 'ko' : root.dataset[attr];
+    const value = [params.get(key),saved.get(key)].find(v=>valid(key,v));
+    root.dataset[attr] = value ?? fallback;
+    for (const button of buttons(key)) button.addEventListener('click', () => {
+      const current = position() ?? document.getElementById(location.hash.slice(1))?.closest<HTMLElement>('[data-segment]');
+      const top = current?.getBoundingClientRect().top;
+      root.dataset[attr] = button.dataset[key];
+      if (attr === 'mode' && root.dataset.mode !== 'compare') root.dataset.lang = root.dataset.mode === 'read' ? 'ko' : 'both';
+      apply(attr === 'mode');
+      const address = new URL(location.href);
+      const state = new URLSearchParams();
+      for (const [name,param] of Object.entries(groups)) if (buttons(param).length) {
+        state.set(param,root.dataset[name]!);
+        address.searchParams.set(param,root.dataset[name]!);
+      }
+      address.searchParams.delete('panels');
+      if (against && root.dataset.mode==='compare' && root.dataset.pair==='versions') address.searchParams.set('against',against.dataset.against!);
+      else address.searchParams.delete('against');
+      if (current?.id) address.hash = current.id;
+      history.replaceState(history.state,'',address);
+      try { localStorage.setItem(storage,state.toString()); } catch {}
+      if (current && top !== undefined) window.scrollBy(0,current.getBoundingClientRect().top-top);
+    });
+  }
+  const hash = document.getElementById(location.hash.slice(1));
+  if (hash?.matches('.reading-address')) {
+    root.dataset.mode='study'; root.dataset.lang='both';
+  } else if (translated && hash?.closest('[data-other]')) {
+    const key=hash.closest<HTMLElement>('[data-other]')?.dataset.other;
+    against=peers.find(b=>b.dataset.against===key) ?? against;
+    root.dataset.mode='compare'; root.dataset.pair='versions';
+  } else if (hash?.closest('.reading-source')) {
+    root.dataset.lang='both'; root.dataset.pair='source';
+  } else if (hash?.closest('.reading-target')) root.dataset.lang='both';
+  apply(true);
+  if (translated && params.has('panels')) {
+    root.dispatchEvent(new CustomEvent('reader:restore',{detail:params.get('panels')}));
+  }
+  for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-edition-link]')) {
+    link.addEventListener('click', () => {
+      const address = new URL(link.href);
+      for (const [attr,key] of Object.entries(groups)) address.searchParams.set(key,root.dataset[attr]!);
+      const right = root.querySelector('[data-docked][open]')?.id.replace('ol-reader-','') ?? 'none';
+      if (matchMedia('(min-width: 1360px)').matches) {
+        address.searchParams.set('panels',(root.hasAttribute('data-text-left-hidden')?'closed':'open')+'-'+right);
+      }
+      const segment = position() ?? document.getElementById(location.hash.slice(1))?.closest('[data-segment]');
+      address.hash = segment?.id ?? '';
+      if (against && root.dataset.mode==='compare' && root.dataset.pair==='versions') {
+        const peer = against.dataset.against!;
+        const target = address.pathname.split('/editions/')[1]?.replace(/\/$/,'');
+        address.searchParams.set('against',target===peer && primary ? primary : peer);
+      } else address.searchParams.delete('against');
+      const menu = root.querySelector<HTMLDetailsElement>('[data-edition-choice]');
+      if (menu?.contains(link)) menu.open = false;
+      link.href = address.href;
+    });
+  }
+}

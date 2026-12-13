@@ -1,19 +1,13 @@
 ---
 import OLMobileMenuTrigger from "./OLMobileMenuTrigger.astro";
 import { BRAND, REPOSITORY_URL } from "../../lib/site-config";
-import { navItems } from "../../data/nav";
+import { navItems, isCurrentMenu } from "../../data/nav";
 import { url } from "../../lib/url";
 
 const { articlePage = false, articleReader = false } = Astro.props;
 const articleLanding = articlePage && Astro.url.pathname === "/articles/";
 const currentPath = Astro.url.pathname;
-const visibleNavItems = navItems.filter(item => item.visible !== false);
 const wordmark = BRAND.nameKo;
-
-function isActive(href: string): boolean {
-  const sectionPath = href.replace(/\/$/, "");
-  return currentPath === sectionPath || currentPath.startsWith(`${sectionPath}/`);
-}
 ---
 
 <header class="ol-header" data-home-header={articlePage || undefined} data-home-landing-header={articleLanding || undefined}
@@ -28,10 +22,11 @@ function isActive(href: string): boolean {
 
     <!-- Nav -->
     <nav class="ol-nav" aria-label="주요 메뉴">
-      {visibleNavItems.map((item) => (
+      {navItems.map((item) => (
         <a
           href={item.href}
-          class:list={["ol-nav-link", { active: isActive(item.href) }]}
+          aria-current={isCurrentMenu(currentPath, item.href) ? "location" : undefined}
+          class:list={["ol-nav-link", { active: isCurrentMenu(currentPath, item.href) }]}
         >
           {item.label}
         </a>
@@ -102,11 +97,6 @@ function isActive(href: string): boolean {
       </button>
 
       <OLMobileMenuTrigger />
-
-      <!-- Blog link -->
-      <a href={url("/blog/")} class="ol-btn ol-btn-outline ol-btn-sm">
-        BLOG
-      </a>
 
       <!-- GitHub -->
       <a

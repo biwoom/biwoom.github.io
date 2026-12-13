@@ -96,15 +96,29 @@ export function initReaderTools() {
       const reference = lastReferences.get(note.id) ?? hashTarget(note.dataset.footnoteReturn ?? "");
       if (!reference) return;
       event.preventDefault();
+      // A reader may open the notes drawer while only the original is visible.
+      if (reader.dataset.lang === 'zh' && reader.dataset.mode !== 'compare' && reference.hasAttribute('data-note')) {
+        reader.querySelector<HTMLButtonElement>('[data-language="both"]')?.click();
+      }
       history.replaceState(null, "", `#${encodeURIComponent(reference.id)}`);
-      reference.scrollIntoView({ block: "center" });
-      markReference(reference);
+      const restore = () => {
+        reference.scrollIntoView({block:'center'});
+        if (reference.hasAttribute('data-note')) reference.focus({preventScroll:true});
+        markReference(reference);
+      };
+      if (!reference.hasAttribute('data-note') || drawer.dataset.docked === 'true') restore();
+      else controller.close(restore, false);
     };
     drawer.addEventListener("click", returnToReference);
     drawer.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") returnToReference(event);
     });
     const followHash = () => {
+      if (location.hash === '#ol-reader-footnotes') {
+        // Let the workspace dock or relocate the drawer before opening it.
+        requestAnimationFrame(() => { if (location.hash === '#ol-reader-footnotes') open(trigger); });
+        return;
+      }
       const note = hashTarget(location.hash);
       if (note && drawer.contains(note) && note.closest(".footnotes li")) open(trigger, note);
     };

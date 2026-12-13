@@ -15,7 +15,7 @@ const filters = [
     <div>
       <div class="kicker">02 / RECENT LIBRARY</div>
       <h2 id="ol-home-recent-title">최근 공개 문헌</h2>
-      <p>문헌별 소개와 목차로 연결합니다.</p>
+      <p>문헌정보에서 판본과 공개 범위, 자료별 목차를 확인할 수 있습니다.</p>
     </div>
     <div class="filter-bar" role="group" aria-label="문헌 분류">
       {filters.map(({ value, label, count }) =>
@@ -28,7 +28,7 @@ const filters = [
       const day = publicationDay.format(work.date);
       const updated = work.updated && publicationDay.format(work.updated);
       return <article class="work-card filter-item" data-kind={work.kind}>
-        <div class="work-meta"><span class:list={["type", work.kind]}>{work.kind}</span><span>{work.category}</span></div>
+        <div class="work-meta"><span class:list={["type", work.kind]}>{work.kind}</span><span>{work.category}</span>{work.publication && <span class="published-scope">{work.publication}</span>}</div>
         <a class="work-title" href={work.url}>
           {work.originalTitle && <span class="original" lang={work.originalTitleLang}>{work.originalTitle}</span>}
           <h3>{work.title}</h3>

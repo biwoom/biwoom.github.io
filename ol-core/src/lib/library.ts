@@ -1,3 +1,5 @@
+import { publishedEntries } from "./translation";
+import { isLiterature } from "../../scripts/lib/library-works.mjs";
 import { getCollection } from "astro:content";
 import { categoryFolders, compareNames } from "../../scripts/lib/content.mjs";
 export type Section = "text" | "story";
@@ -9,6 +11,7 @@ export async function getDocuments(section: Section) {
   ]);
   return [
     ...documents,
+    ...(section === "text" ? await publishedEntries(documents.filter(e => e.collection === "text")) : []),
     ...media.filter((e) => e.data.source.startsWith(section + "/")),
   ].filter((e) => e.data.published && e.data.kind !== "category");
 }
@@ -18,7 +21,7 @@ export async function getLibrary(section: Section) {
   return keys
     .map((key) => {
       const items = entries.filter((e) => e.data.seriesKey === key);
-      const meta = items.find((e) => e.data.kind === "series");
+      const meta = items.find((e) => e.collection !== "published" && e.data.kind === "series");
       const documents = items.filter((e) => e.data.kind !== "series");
       const first = meta ?? documents[0];
       const parts = [...new Set(documents.map((e) => e.data.partKey))]
@@ -37,6 +40,7 @@ export async function getLibrary(section: Section) {
         }));
       return {
         key,
+        literature: isLiterature(meta?.id),
         label: first.data.series,
         url: first.data.seriesUrl,
         category: first.data.category,
@@ -63,6 +67,15 @@ export function entryUrl(entry: { data: { url: string } }) {
 }
 
 export type Library = Awaited<ReturnType<typeof getLibrary>>[number];
+
+// Only editions returned by the verified publication loader belong in a stage label.
+export function getWorkEditions(work: Library) {
+  const units = work.entries.filter(entry => entry.collection === 'published');
+  const codes = [...new Set(units.flatMap(entry => entry.editions.map(key => key.split('/')[1])))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+  const primary = units.map(u=>u.defaultEdition).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).at(-1)?.split('/')[1];
+  const scope = [...new Set(units.map(entry => entry.data.part))].join('·');
+  return { units, codes, primary, scope };
+}
 
 export function getRecentLibraryDocuments(library: Library[]) {
   const publicationDay = new Intl.DateTimeFormat("en-CA", {

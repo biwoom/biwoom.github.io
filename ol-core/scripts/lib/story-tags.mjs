@@ -9,7 +9,7 @@ export const storyTagFields = /** @type {const} */ ({
 
 export const storyTagTypes = /** @type {StoryTagType[]} */ (Object.keys(storyTagFields));
 export const storyTagInputFields = [...Object.values(storyTagFields), "aliasTags"];
-export const storyTagsPath = "/story/tags/";
+export const storyTagsPath = "/text/tags/";
 export const storyTagsPageSize = 30;
 export const storyTagInitials = [..."가나다라마바사아자차카타파하"];
 

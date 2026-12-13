@@ -1,216 +1,215 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCategories, getLibrary, getRecentLibraryDocuments } from "../../lib/library";
-import type { Category, Section } from "../../lib/library";
+import { getCategories, getLibrary, getWorkEditions, getRecentLibraryDocuments, type Category } from "../../lib/library";
+import { publicationDay } from "../../lib/home-archive";
+import { editionUrl, exampleUrl, seongsi } from "../../lib/translation";
+import { stageName, stages } from "../../lib/translation-stages";
+import { textIndex, translationGuide, literatureIndex } from "../../data/nav";
 import { url } from "../../lib/url";
-import { LIBRARY_LABELS } from "../../lib/site-config";
 import { storyTagsPath } from "../../../scripts/lib/story-tags.mjs";
-interface Props {
-  section: Section;
-  category?: Category;
-  view?: "works" | "categories";
-}
-const { section, category, view = "works" } = Astro.props;
-const library = category?.series ?? await getLibrary(section);
-const categories = category ? [] : getCategories(section, library).filter((item) => item.series.length > 0);
-const showCategories = !category && view === "categories";
-const showWorks = !category && view === "works";
-const showStoryCards = showWorks && section === "story";
-const showTextAside = showWorks && section === "text" && library.length > 0;
-const usePostPaginationStyle = showCategories && section === "text";
-const recent = showWorks ? getRecentLibraryDocuments(library) : [];
-const label = section === "text" ? "TEXT" : LIBRARY_LABELS.story;
-const workLabel = section === "text" ? "문헌" : LIBRARY_LABELS.story;
-const categoriesUrl = url(`/${section}/categories/`);
-const pageTitle = category?.label ?? (showCategories ? "카테고리" : "");
-const heroDesign = section === "text"
-  ? { label: "TEXT ARCHIVE · 01", first: "한 권의 문헌에서", second: "깊은 사유까지", caption: "Translation / Original / Study" }
-  : { label: "불전문학 · 02", first: "전기와 설화에서", second: "삶을 돌아보다", caption: "전기 / 전승 / 게송" };
-const listTitle = section === "text"
-  ? (showCategories ? "분야에 따라 문헌을 읽다" : "문헌을 찾아 읽다")
-  : (showCategories ? "갈래별로 보는 불전문학" : "불전문학 작품을 찾아 읽다");
-const listDescription = section === "text"
-  ? (showCategories ? "경전과 논서의 사상적·문헌적 분류를 따라 탐색합니다." : "번역과 원문, 연구를 함께 읽을 수 있는 문헌들을 찾아보세요.")
-  : (showCategories ? "전기, 일화, 설화와 전승, 순례기와 게송을 갈래별로 살펴봅니다." : "인물과 사건의 흐름을 따라가며 문헌에 전하는 가르침과 삶의 선택을 읽습니다.");
-const listCount = showCategories ? `${categories.length}개 카테고리`
-  : `${library.length}개 ${section === "text" ? "문헌" : "작품"} · ${categories.length}개 카테고리`;
-const WorkHeading = category ? "h2" : "h3";
----
+import FilterPanel from './FilterPanel.astro';
+import StageGuide from './StageGuide.astro';
+import '../../styles/pages/edition-archive.css';
 
-<BaseLayout
-  title={pageTitle ? `${pageTitle} · ${label}` : label}
-  description={category
-    ? category.description || (section === "text" ? `${category.label}의 문헌 시리즈` : `${category.label} 분류의 불전문학 작품`)
-    : section === "text" ? "불교 문헌의 번역·연구·시각자료" : "붓다와 고승의 전기, 본생담과 설화, 순례기와 게송의 원전과 번역"}
-  pagefindBody={false}
->
-  <main class="ol-library-index-page" data-library-index>
-    <section class:list={[
-      "ol-hero ol-hero--compact",
-      category && "ol-library-category-hero",
-      !category && `ol-library-menu-hero ol-grid-bg ol-grid-bg--${section}`,
-    ]}>
-      <div class:list={["ol-container", { "ol-library-hero-grid": !category }]}>
-        <div>
-          {category ? (
-            <nav class="ol-text-breadcrumb" aria-label="현재 위치">
-              <a href={url(`/${section}/`)}>{label}</a><span>/</span><a href={categoriesUrl}>카테고리</a><span>/</span><span>{category.label}</span>
-            </nav>
-          ) : <span class="ol-section-label">{label}</span>}
-          <h1 class="ol-kr">{pageTitle || (section === "text" ? "불교 문헌을 읽고 연구하다." : "불전문학을 읽다")}</h1>
-          <p class="ol-lead ol-kr">
-            {category ? `${category.series.length}개 시리즈 · ${category.count}개 자료`
-              : section === "text" ? "불교 문헌을 현대 한국어로 읽고 원문과 번역, 연구를 함께 살펴봅니다."
-              : "붓다와 고승의 전기, 본생담과 설화, 순례기와 게송을 원전과 번역으로 읽습니다."}
-          </p>
-          {category?.description && <p class="ol-lead ol-kr">{category.description}</p>}
-        </div>
-        {!category && (
-          <div class="ol-library-hero-design">
-            <span>{heroDesign.label}</span>
-            <strong class="ol-kr">{heroDesign.first}<br />{heroDesign.second}</strong>
-            <small>{heroDesign.caption}</small>
-          </div>
-        )}
-      </div>
-    </section>
-    {!category && (
-      <div class="ol-container">
-        <nav class="ol-library-view-nav" aria-label={`${label} 보기`}>
-          <a href={url(`/${section}/`)} aria-current={showWorks ? "page" : undefined}>{workLabel}</a>
-          <a href={categoriesUrl} aria-current={showCategories ? "page" : undefined}>카테고리</a>
-          {section === "story" && <a href={url(storyTagsPath)}>태그</a>}
-        </nav>
-      </div>
-    )}
-    <section class="ol-section" aria-labelledby="ol-library-list-label">
-      <div class="ol-container">
-        {category ? <p class="ol-library-list-label" id="ol-library-list-label">시리즈 목록</p> : (
-          <div class="ol-library-title-row">
-            <div>
-              <h2 id="ol-library-list-label" class="ol-kr">{listTitle}</h2>
-              <p>{listDescription}</p>
-            </div>
-            <span>{listCount}</span>
-          </div>
-        )}
-        {showWorks && library.length > 0 && (
-          <div class="ol-library-tools" data-library-tools hidden>
-            <div class="ol-library-filters" role="group" aria-label="카테고리 필터">
-              <button type="button" data-library-filter="" aria-pressed="true">전체</button>
-              {categories.map((item) => (
-                <button type="button" data-library-filter={item.key} aria-pressed="false">{item.label}</button>
-              ))}
-            </div>
-            <label class="ol-library-search">
-              <span class="sr-only">{workLabel} 검색</span>
-              <input type="search" placeholder={`${workLabel} 검색`} data-library-search />
-            </label>
-          </div>
-        )}
-        <div class:list={{ "ol-library-split": showTextAside }}>
-          <div>
-            <div class:list={showCategories ? "ol-grid-3" : showStoryCards ? "ol-library-story-grid" : "ol-library-series-list"} data-library-grid data-library-view={showCategories ? "categories" : "series"}>
-              {!showCategories ? library.map((series, index) => (
-                <a class:list={showStoryCards ? ["ol-card", "ol-library-story-work"] : ["ol-library-series-row", { "ol-library-work-row": showWorks }]} href={url(series.url)} data-library-item data-library-work-category={showWorks ? series.categoryKey : undefined}>
-                  {category && <span class="ol-library-series-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>}
-                  <div class="ol-library-series-body">
-                    {showWorks && <span class="ol-library-work-category">{series.category}</span>}
-                    <WorkHeading class="ol-kr">{series.label}</WorkHeading>
-                    {series.description && <p class="ol-kr">{series.description}</p>}
-                    <div class="ol-library-series-meta">
-                      <span>{series.count}개 자료</span>
-                      {category && series.parts.length > 0 && <span>{series.parts.map((part) => part.label).join(" · ")}</span>}
-                    </div>
-                  </div>
-                  <svg class="ol-library-series-arrow" width="20" height="20" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 12h16m-6-6 6 6-6 6" />
-                  </svg>
-                </a>
-              )) : categories.map((item) => (
-                <a class="ol-card ol-story-library-card" href={url(item.url)} data-library-item data-library-category={item.key}>
-                  <span class="ol-meta-label">{section === "text" ? "TEXT CATEGORY" : "불전문학 카테고리"}</span>
-                  <h3 class="ol-kr">{item.label}</h3>
-                  {item.description && <p class="ol-kr">{item.description}</p>}
-                  <span class="ol-meta-label">{item.series.length}개 시리즈 · {item.count}개 자료</span>
-                </a>
-              ))}
-            </div>
-            <div class={usePostPaginationStyle ? "ol-list-loadmore" : "ol-loadmore-wrap"} data-library-more hidden>
-              <button type="button" class:list={["ol-btn", usePostPaginationStyle ? "ol-btn-outline" : "ol-btn-ghost"]} data-library-more-button>
-                더 보기 <span data-library-remaining></span>
-              </button>
-            </div>
-            {showWorks && <p class="ol-library-no-results" role="status" data-library-empty hidden>검색 결과가 없습니다.</p>}
-            {(showCategories ? categories.length === 0 : library.length === 0) && <p>준비 중입니다.</p>}
-          </div>
-          {showTextAside && (
-            <aside class="ol-library-aside" aria-label="분류별 문헌">
-              <h2>분류별 문헌</h2>
-              {categories.filter((item) => item.series.length > 0).map((item) => (
-                <a href={url(item.url)}><span>{item.label}</span><span>{item.series.length}개 문헌</span></a>
-              ))}
-              <div class="ol-library-aside-note">
-                <h3>문헌을 읽는 방법</h3>
-                <p>문헌 개요에서 원문·번역 자료와 파트 목차를 확인하고, 개별 문서에서 본문과 각주를 읽습니다.</p>
-                <a href={categoriesUrl}>카테고리 전체 보기 →</a>
-              </div>
-            </aside>
-          )}
+interface Props { category?: Category; view?: "works" | "categories" | "literature" }
+const { category, view = "works" } = Astro.props;
+const directory = view === "categories";
+const literary = view === "literature";
+const home = !category && !directory && !literary;
+const collection = category?.series ?? await getLibrary("text");
+const literature = collection.filter(work => work.literature && work.count);
+const works = literary ? literature : collection;
+const recent = getRecentLibraryDocuments(works);
+const categories = [...new Set(works.map(work=>work.category))];
+const listed = directory ? getCategories("text", works).filter(group=>group.series.length) : [];
+const count = works.reduce((n,work) => n+work.count,0);
+const title = category?.label ?? (directory ? '카테고리' : literary ? literatureIndex.label : textIndex.label);
+const description = category?.description || (literary ? '문헌을 선택하면 작품 소개와 전체 목차를 볼 수 있습니다.' : directory ? '분류별로 문헌의 주제와 공개된 자료를 살펴봅니다.' :
+  '경론과 불전문학의 문헌 목록에서 원전, 한국어 번역과 연구를 찾아 읽습니다.');
+const categoriesUrl = url('/text/categories/');
+const displayDay = (date:Date) => publicationDay.format(date).replaceAll('-','.');
+const cards = (literary || directory ? [] : works).map(work => {
+  const { units, codes, primary } = getWorkEditions(work);
+  const editions = codes.map(code => {
+    const links = units.flatMap(entry=>entry.editions.filter(key=>key.split('/')[1]===code).slice(-1).map(key=>({
+      url: editionUrl(entry.data.url,key), part:entry.data.part, unit:entry.unit, projectId:entry.projectId,key
+    })));
+    const scope = [...new Set(links.map(l=>l.part))].join('·') + ' ' + links.length + '편';
+    const sample = links.find(l=>l.projectId===seongsi.projectId && l.unit===seongsi.unit && ['C01/D1/p001','C01/D2/p001'].includes(l.key));
+    return {code, label:stageName(code), scope, sample:sample?.url};
+  });
+  const date = work.meta?.data.date ?? work.entries[0].data.date;
+  const search = [work.label,work.originalTitle,work.category,work.bibliography,work.description,
+    work.literature ? '불전문학' : '경론', ...codes,...units.flatMap(e=>[e.data.title,e.data.description])].filter(Boolean).join(' ');
+  return {work,date,editions,search,filter:codes.join(' ') || 'legacy',primary};
+});
+const choices = stages.filter(stage=>cards.some(c=>c.editions.some(e=>e.code===stage.code)))
+  .map(stage=>({value:stage.code as string,label:stage.code+' · '+stage.name}));
+for (const code of new Set(cards.flatMap(c=>c.editions.map(e=>e.code)))) {
+  if (!choices.some(item=>item.value===code)) choices.push({value:code,label:code+' · 역경완료'});
+}
+if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',label:'단계 미연계'});
+---
+<BaseLayout title={home ? '불교문헌 · TEXT' : title + ' · 불교문헌'} description={description} pagefindBody={false}>
+<main class="edition-archive layout-c" data-archive-frame data-library-index data-library-view={directory ? "categories" : literary ? "literature" : "series"}>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="kicker">BIWOOM / TEXT INDEX</div>
+        <h1 aria-label={title}>TEXT<span>.</span></h1>
+        <p class="lead">{home ? '불교문헌 — 원전, 번역, 연구의 열린 색인.' : directory ? '불교문헌 — 분류별 목차' : literary ? '불교문헌 — 불전문학 모아 읽기' : '불교문헌 / '+category?.label}</p>
+        <div class="c-summary">
+          <span><b>{works.length}</b> 종 문헌</span><span><b>{count}</b> 개 문서</span>
+          {recent[0] && <span class="meta">최근 등록 · {displayDay(recent[0].document.data.date)}</span>}
         </div>
       </div>
-    </section>
-    {recent.length > 0 && (
-      <section class="ol-section ol-library-recent" aria-labelledby="ol-library-recent-title">
-        <div class="ol-container">
-          <h2 id="ol-library-recent-title">최근 공개 글</h2>
-          <ul>
-            {recent.map(({ document: { data }, day }) => (
-              <li>
-                <a href={url(data.url)}>{data.title}</a>
-                <span>{data.series} <span aria-hidden="true">·</span> <time datetime={day}>{day.replaceAll("-", ".")}</time></span>
-              </li>
-            ))}
-          </ul>
+      {literary ? <div class="c-note">
+        <div class="kicker">BUDDHIST LITERATURE</div>
+        <h2>이야기로 만나는 불전.</h2>
+        <p>붓다와 제자들의 삶, 가르침이 전해진 인연을 읽습니다.</p>
+        <a class="small" href={url(storyTagsPath)}>인물 · 장소 · 주제로 찾기 ↗</a>
+      </div> : <div class="c-note">
+        <div class="kicker">EDITION &amp; PROVENANCE</div>
+        <h2>문헌과 그 판을 읽다.</h2>
+        <p>번역 단계와 적용 범위를 서지 정보의 일부로 기록합니다.</p>
+        <a class="small" href="#stage-guide">단계 안내 →</a>
+      </div>}
+    </div>
+  </section>
+  <div class="wrap" id="works">
+    <nav class="view-nav" aria-label="불교문헌 보기">
+      <a href={textIndex.href} aria-current={home ? 'page':undefined}>문헌</a>
+      <a href={categoriesUrl} aria-current={directory ? 'page':category ? 'location':undefined}>카테고리</a>
+      <a href={literatureIndex.href} aria-current={literary ? 'page' : undefined}>{literatureIndex.label}</a>
+      <a href={url(storyTagsPath)}>태그</a>
+    </nav>
+    {literary ? (
+      <section class="section" id="literature-view">
+        <div class="heading">
+          <div><div class="kicker">01 / LITERATURE</div><h2>{literatureIndex.label}</h2><p>{description}</p></div>
+          <span class="meta">{literature.length}종 문헌</span>
         </div>
+        <div class="categories literature-cards" aria-label="불전문학 문헌 목록">
+          {literature.map(work => (
+            <a class="cat" data-literature-work={work.meta?.id} href={url(work.url)}>
+              <div class="kicker">{work.category}</div>
+              <h3>{work.label}</h3>
+              {work.originalTitle && <p class="original" lang={work.originalTitleLang}>{work.originalTitle}</p>}
+              <p>{work.description || work.bibliography}</p>
+              <div class="meta"><span>{work.count}개 문서</span><span>문헌정보와 목차 →</span></div>
+            </a>
+          ))}
+        </div>
+        {!literature.length && <p class="empty">공개 문헌을 준비 중입니다.</p>}
+      </section>
+    ) : directory ? (
+      <section class="section" id="category-view">
+        <div class="heading">
+          <div><div class="kicker">01 / CATEGORIES</div><h2>분야에 따라 문헌을 읽다</h2><p>{description}</p></div>
+          <span class="meta">{listed.length}개 분류 · {works.length}종 문헌 · {count}개 문서</span>
+        </div>
+        <div class="categories" aria-label="분류별 문헌과 공개 편수">
+          {listed.map(group => <a class="cat" href={url(group.url)} data-library-category={group.key}>
+            <div class="kicker">TEXT CATEGORY · 공개</div>
+            <h3>{group.label}</h3><p>{group.description}</p>
+            <p>{group.series.map(item=>item.label).join(' · ')}</p>
+            <span class="meta">{group.series.length}종 · {group.count}개 문서 →</span>
+          </a>)}
+        </div>
+        {!listed.length && <p class="empty">공개 문헌을 준비 중입니다.</p>}
+      </section>
+    ) : (
+      <section class="section" id="works-view">
+        <div class="heading">
+          <div><div class="kicker">01 / COLLECTIONS</div><h2>{category?.label ?? '문헌을 찾아 읽다'}</h2>
+            <p>{category?.description || '원제와 서지, 번역판의 범위를 함께 살펴봅니다.'}</p>
+          </div>
+          <span class="meta">{works.length}종 문헌 · {count}개 문서</span>
+        </div>
+        {works.length ? <>
+          <form class="filterbar" data-catalog-tools role="search" aria-label="문헌 목록 필터" hidden>
+            <label class="search"><span>문헌 검색</span><input id="query" type="search" placeholder="문헌명·원제·서지 검색" autocomplete="off" /></label>
+            <FilterPanel id="category" label="분류" choices={categories.map(label=>({value:label,label}))}/>
+            <FilterPanel id="stage" label="공개판 단계" choices={choices}/>
+            <button type="reset">초기화</button>
+          </form>
+          <div class="resultsbar"><span id="result-count" role="status" aria-live="polite">문헌 {works.length}종</span><span>표 제목을 눌러 문헌명과 등록일로 정렬하세요.</span></div>
+          <div class="table-wrap">
+            <table class="catalog" aria-label="공개 문헌과 서지">
+              <colgroup><col style="width:35%"/><col style="width:22%"/><col style="width:23%"/><col style="width:13%"/><col style="width:7%"/></colgroup>
+              <thead><tr>
+                <th scope="col"><button type="button" data-sort="name">문헌 / 원제</button></th>
+                <th scope="col">서지</th><th scope="col">공개판 단계 / 범위</th>
+                <th scope="col"><button type="button" data-sort="date">자료 / 등록일</button></th><th scope="col">열람</th>
+              </tr></thead>
+              <tbody>
+                {cards.map(({work,date,editions,primary,filter,search})=>(
+                  <tr data-library-item data-work-row data-category={work.category} data-stage={filter} data-default-stage={primary}
+                    data-search={search} data-name={work.label} data-date={date.toISOString()}>
+                    <td>
+                      <div class="meta"><span class="dot"></span> {work.category}</div>
+                      <h3><a data-work-link href={url(work.url)}>{work.label}</a></h3>
+                      {work.originalTitle && <p class="original" lang={work.originalTitleLang}>{work.originalTitle}</p>}
+                      {work.description && <p class="desc">{work.description}</p>}
+                    </td>
+                    <td>{work.bibliography || '—'}</td>
+                    <td>
+                      {editions.length ? editions.map(edition=><div data-edition={edition.code} hidden={primary !== edition.code}>
+                        <span class="chip stage">{edition.code} · {edition.label}</span>
+                        <span class="scope">{edition.scope} · {editions.map(e=>e.code).join('·')} 공개{['D1','D2'].includes(edition.code) && <><br/>전문가 전편 감수 전</>}</span>
+                        {edition.sample && <a class="small compare-link" href={url(exampleUrl(edition.sample, 'versions'))}>성시 중각서 대조 ↗</a>}
+                      </div>) : <><span class="chip">단계 미연계</span><span class="scope">기존 기록 참조</span></>}
+                    </td>
+                    <td>{work.count}개<br/><time class="meta" datetime={date.toISOString()}>{displayDay(date)}</time></td>
+                    <td><a class="tablelink" href={url(work.url)} aria-label={work.label+' 목차'}>목차 →</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p id="empty" class="empty" hidden>선택한 조건에 해당하는 문헌이 없습니다. 분류나 공개판 단계를 바꿔 보세요.</p>
+          <p class="catalog-note">단계 표시는 해당 판의 공개 범위에만 적용합니다. 기존 문헌의 감수 기록은 각 문헌의 서지정보에서 확인하세요.</p>
+        </> : <p class="empty">이 카테고리의 문헌은 준비 중입니다. <a href={categoriesUrl}>공개 문헌이 있는 분류 보기 →</a></p>}
       </section>
     )}
-  </main>
+    {!literary && <StageGuide />}
+  </div>
+  {home && <>
+    <section class="lower section wrap">
+      <div>
+        <div class="heading"><div><div class="kicker">02 / RECENT DOCUMENTS</div><h2>최근 등록 문서</h2><p>최근 공개한 자료를 본문에서 바로 읽습니다.</p></div></div>
+        <div class="recent-list">{recent.map(({document:entry})=><a class="recent-row" href={url(entry.data.url)}>
+          <div><span class="meta">{[entry.data.series, entry.data.part].filter(Boolean).join(' · ')}</span><h3>{entry.data.title}</h3></div>
+          <span class="date">{displayDay(entry.data.date)}<br/>읽기 →</span>
+        </a>)}</div>
+      </div>
+      <aside class="method-box">
+        <div class="kicker">HOW WE WORK / ACADEMIC EDITION</div>
+        <h3>비움 번역과정 안내</h3>
+        <p>원전의 한 구절이 한국어 문장이 되기까지, 어떤 판본을 읽고 어떤 표현을 골랐을까요?</p>
+        <p>원전의 글자를 확인하는 일부터 AI 초역과 전문가 감수, 판을 공개하고 인용하는 방법까지 살펴보세요.</p>
+        <a class="button-link" href={translationGuide.href}>역경안내 →</a>
+      </aside>
+    </section>
+    <section class="section wrap" id="literature">
+      <div class="heading"><div><div class="kicker">03 / LITERATURE</div><h2>불전문학</h2></div>
+        <div class="row">
+          <a class="button-link" href={literatureIndex.href}>불전문헌 전체 보기 ↗</a>
+          <a class="button-link" href={url(storyTagsPath)}>인물 · 장소 · 주제로 찾기 ↗</a>
+        </div>
+      </div>
+      <div class="categories">
+        {literature.map(work=><article class="cat">
+          <div class="kicker">{work.category} · {work.count}개 문서</div>
+          <h3><a href={url(work.url)}>{work.label}</a></h3><p>{work.description || work.bibliography}</p>
+          <nav class="row" aria-label={work.label}><a href={url(work.entries[0].data.url)}>첫 편 읽기 →</a><a href={url(work.url)}>전체 목차</a></nav>
+        </article>)}
+      </div>
+    </section>
+  </>}
+</main>
 </BaseLayout>
 <script>
-  import { createPaginator } from "../../lib/client/paginated-list";
-  document.querySelectorAll("[data-library-index]").forEach((root) => {
-    const items = [...root.querySelectorAll<HTMLElement>("[data-library-item]")];
-    const tools = root.querySelector<HTMLElement>("[data-library-tools]");
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-library-filter]")];
-    const search = root.querySelector<HTMLInputElement>("[data-library-search]");
-    const empty = root.querySelector<HTMLElement>("[data-library-empty]");
-    const paginator = createPaginator({
-      allItems: items,
-      pageSize: 9,
-      loadMoreWrap: root.querySelector("[data-library-more]"),
-      loadMoreButton: root.querySelector("[data-library-more-button]"),
-      loadMoreRemaining: root.querySelector("[data-library-remaining]"),
-      onRender: ({ matchedItems }) => {
-        if (empty) empty.hidden = matchedItems.length !== 0 || items.length === 0;
-      },
-    });
-    let category = "";
-    function filterWorks() {
-      const query = (search?.value ?? "").trim().normalize("NFC").toLowerCase();
-      paginator.reset(items.filter((item) =>
-        (!category || category === item.dataset.libraryWorkCategory) &&
-        (item.textContent ?? "").normalize("NFC").toLowerCase().includes(query),
-      ));
-    }
-    if (tools) tools.hidden = false;
-    buttons.forEach((button) => button.addEventListener("click", () => {
-      category = button.dataset.libraryFilter ?? "";
-      buttons.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
-      filterWorks();
-    }));
-    search?.addEventListener("input", filterWorks);
-    filterWorks();
-  });
+  import { initCatalog } from '../../lib/client/edition-catalog';
+  initCatalog();
 </script>

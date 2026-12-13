@@ -55,8 +55,10 @@ export function initReaderCopy(root: Document | HTMLElement, readerBoundary?: ()
           break;
         }
         case 'section': {
-          const boundary = readerBoundary?.() ?? 160;
-          const current = [...root.querySelectorAll<HTMLElement>('.ol-story-chapter > .ol-prose :is(h2,h3,h4,h5)')]
+          const settings = root.querySelector<HTMLElement>('.reading-options');
+          const boundary = Math.max(readerBoundary?.() ?? 160,(settings?.getBoundingClientRect().bottom ?? 0)+42);
+          const selector = root.querySelector('.reading-translation') ? '.reading-translation [data-segment]' : '.ol-story-chapter > .ol-prose :is(h2,h3,h4,h5)';
+          const current = [...root.querySelectorAll<HTMLElement>(selector)]
             .filter(heading => heading.getBoundingClientRect().top <= boundary).at(-1);
           if (current) address.hash = current.id;
           value = address.href;
@@ -69,7 +71,14 @@ export function initReaderCopy(root: Document | HTMLElement, readerBoundary?: ()
             tellReader(feedback, '본문에서 인용할 문장을 먼저 선택해 주세요.');
             return;
           }
-          value = `${selected}\n\n${title} — ${BRAND.name} · TEXT\n${address.href}`;
+          const translated = root.querySelector('.reading-translation');
+          const segment = translated && selection.anchorNode.parentElement.closest<HTMLElement>('[data-segment]');
+          const version = translated && selection.anchorNode.parentElement.closest<HTMLElement>('[data-cite]');
+          const link = new URL(version?.dataset.cite ?? address.href, window.location.origin);
+          if (segment) link.hash = segment.id;
+          const label = version?.dataset.version ? title.replace(/ · C\d+\/[DR]\d+\/p\d+$/, '') + ' · ' + version.dataset.version : title;
+          const source = segment ? [segment.id, (segment.dataset.sourceLabel || '저본')+' ' + segment.dataset.sourceAddress, segment.dataset.transcription, version?.dataset.versionDate ?? segment.dataset.issued].join(' · ') : '';
+          value = `${selected}\n\n${label}${source ? ' · ' + source : ''} — ${BRAND.name} · TEXT\n${link.href}`;
           break;
         }
       }

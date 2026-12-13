@@ -3,10 +3,11 @@ import type { Library } from "./library";
 
 export type TextPart = Library["parts"][number];
 export const textMaterialPageSize = 30;
-const inlineWorkLimit = 60;
+// Only older bookmarks and the existing materials.json feed use these thresholds.
+const legacyWorkLimit = 60;
 
-export function usesSeparateMaterialLists(work: Library) {
-  return work.count > inlineWorkLimit
+export function hasLegacyMaterialPages(work: Library) {
+  return work.count > legacyWorkLimit
     || work.parts.some(part => part.entries.length > textMaterialPageSize);
 }
 

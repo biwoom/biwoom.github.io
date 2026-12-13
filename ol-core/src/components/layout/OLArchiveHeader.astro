@@ -3,10 +3,8 @@ import OLMobileMenuTrigger from "./OLMobileMenuTrigger.astro";
 import HomeArrow from "../home/HomeArrow.astro";
 import { BRAND } from "../../lib/site-config";
 import { site } from "../../lib/site";
-import { navItems } from "../../data/nav";
+import { navItems, isCurrentMenu } from "../../data/nav";
 import "../../styles/layout/archive-frame.css";
-
-const primaryLinks = [...navItems.filter(item => item.visible !== false), { href: "/blog/", label: "블로그" }];
 ---
 
 <header class="site-header" data-archive-frame data-pagefind-ignore>
@@ -16,10 +14,9 @@ const primaryLinks = [...navItems.filter(item => item.visible !== false), { href
       <span class="brand-sub">{BRAND.tagline}</span>
     </a>
     <nav aria-label="주요 메뉴">
-      {primaryLinks.map(item => {
-        const href = item.href.replace(/\/?$/, "/");
-        return <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? "location" : undefined}>{item.label}</a>;
-      })}
+      {navItems.map(item => (
+        <a href={item.href} aria-current={isCurrentMenu(Astro.url.pathname, item.href) ? "location" : undefined}>{item.label}</a>
+      ))}
     </nav>
     <div class="tools">
       <button class="icon-button" id="ol-search-trigger" title="자료 검색" aria-label="자료 검색">

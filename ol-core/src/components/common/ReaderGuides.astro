@@ -1,0 +1,103 @@
+---
+import { editionUrl, type Reading } from '../../lib/translation';
+import { stages } from '../../lib/translation-stages';
+import { url } from '../../lib/url';
+import ReaderIcon from './ReaderIcon.astro';
+interface Props { reading?: Reading; href: string }
+const { reading, href } = Astro.props;
+const doc = reading?.primary;
+const changes = doc?.comparison.changes ?? [];
+const sourceRoot = reading?.sourceRoot;
+const cycle = doc?.key.split('/')[0];
+const releaseCode = 'R'+Number(cycle?.slice(1));
+const data = sourceRoot + '/data/';
+const files = [
+  ['translation.jsonl','한국어 역문'],['notes.jsonl','각주'],['variants.jsonl','판본별 이문'],
+  ['alignments.jsonl','원문과 번역의 대응'],['tokens.jsonl','원문 분절'],['senses.jsonl','어의 후보'],
+  ['uses.jsonl','역어 용례'],['checks.json','구조 검사'],
+];
+const panels = reading ? ['history','help'] : ['help'];
+---
+{panels.map(id => {
+  const title = id === 'history' ? '감수이력' : '읽기 도움말';
+  return <dialog class="ol-reader-toc reader-guide" id={'ol-reader-'+id} aria-labelledby={'guide-'+id} data-pagefind-ignore>
+    <section class="ol-reader-toc-panel">
+      <header class="ol-reader-toc-head">
+        <h2 id={'guide-'+id} tabindex="-1">{title}</h2>
+        <button type="button" class="ol-text-tool-btn" data-guide-close aria-label={title+' 닫기'}><ReaderIcon name="close" /></button>
+      </header>
+      <div class="reader-guide-body">
+        {id === 'history' && reading && doc ? <>
+          <span class="reader-kicker">VERSION / REVIEW</span>
+          <h3>감수이력 · {cycle} / {reading.stage}</h3>
+          <p>이 글에 공개된 판을 표시합니다. 발행일은 감수를 마친 날짜와 다를 수 있습니다.</p>
+          <ol class="review-timeline">
+            {stages.map(stage => {
+              const code = stage.code==='R1' ? releaseCode : stage.code;
+              const matching = reading.editions.filter(e => e.cycle===cycle && e.stage===code);
+              const item = matching.find(e=>e.current) ?? matching.at(-1);
+              return <li aria-current={item?.current ? 'step' : undefined} data-released={!!item}>
+                <strong>{code} · {item?.label ?? (code.startsWith('R') ? '역경완료' : stage.name)}</strong>
+                <small>{code.startsWith('R') ? '완료본 출판·공개 승인' : stage.short}</small>
+                {item ? <a href={url(editionUrl(href,item.key))} data-edition-link>
+                  {item.date} 공개 · {item.current ? '현재 판' : '이 판 읽기 →'}
+                </a> : <small>{stage.code === 'D0' ? '저본 · '+(doc.metadata.sigla.B || doc.metadata.source.title) : '공개 기록 없음'}</small>}
+              </li>;
+            })}
+          </ol>
+          <p>{doc.warning}</p>
+          {changes.length > 0 && <details open>
+            <summary>{doc.comparison.from} → {doc.comparison.to} 변경 내역</summary>
+            <p>원서주를 포함한 대조 기록 {changes.length}건 중 {changes.filter(c => c.before !== c.after).length}건의 문구가 달라졌습니다. 학술·대조 모드에서 구절 아래 ‘수정 근거’를 펼쳐 보세요.</p>
+            <a href={data+doc.comparison.citation+'/changes.jsonl'}>해당 판의 변경표 ↗</a>
+          </details>}
+          <details>
+            <summary>판 정보와 출처</summary>
+            <p>고정판 {doc.key}<br />전사 {reading.transcription}<br />저장소 버전 {reading.commit.slice(0,12)}</p>
+            <a href={url(editionUrl(href,doc.key))} data-edition-link>이 판의 고정 주소</a> · <a href={url(href)} data-edition-link>기본판</a>
+            <p><a href={doc.metadata.source.catalog}>영인본</a> · <a href={data+reading.source}>전사 원문</a> · <a href={reading.receiptUrl}>발행 기록</a></p>
+            <p>{doc.metadata.restriction}</p>
+            <a href={sourceRoot+'/RIGHTS.md'}>이용 조건 ↗</a>
+          </details>
+          <details>
+            <summary>연구 자료와 원본 파일</summary>
+            <p>이문 {doc.variants.length}건 · 용어 {doc.glossary.length}건 · 어의 후보 {doc.senses.length}건 · 원문 분절 {doc.tokens.length}건 · 역어 용례 {doc.uses.length}건</p>
+            <p>어의는 검토 중인 후보입니다. 역어 용례의 위치는 {doc.usesVersion.split('/')[1]} 번역을 기준으로 합니다. 구조 검사는 파일과 연결을 점검합니다.</p>
+            <div class="guide-files">
+              <a href={data+reading.metadata}>문서 정보</a>
+              <a href={data+reading.glossary}>공통 용어집</a>
+              {files.filter(([file]) => reading.files.includes(file) && (file !== 'notes.jsonl' || doc.paragraphs.some(p => p.notes.length))).map(([file,label]) =>
+                <a href={data+doc.citation+'/'+file}>{label} ↗</a>)}
+            </div>
+            <p>GitHub에서 공개한 JSON·JSONL 형식의 연구용 파일입니다.</p>
+          </details>
+        </> : <>
+          <span class="reader-kicker">READER / GUIDE</span>
+          <h3>{reading ? '약어와 판 번호' : '읽기 도움말'}</h3>
+          {reading && doc && <>
+            <p>지금 읽는 판은 <strong>{reading.stage} · {doc.label}</strong>입니다.</p>
+            <dl>
+              <dt>D1 · AI 초역</dt><dd>AI가 원문을 한국어로 처음 옮긴 판입니다.</dd>
+              <dt>D2 · AI 학술감수본</dt><dd>같은 계열의 AI가 원문과 초역을 대조하고 문장과 불교 용어를 검토한 판입니다. D2는 전문가 전편 감수 전의 판입니다.</dd>
+              {stages.filter(s=>!['D0','D1','D2','R1'].includes(s.code) && reading.editions.some(e=>e.stage===s.code))
+                .map(s=><><dt>{s.code} · {s.name}</dt><dd>{s.detail}</dd></>)}
+              {reading.editions.some(e=>e.stage.startsWith('R')) && <><dt>R · 완료본</dt><dd>출판과 공개를 승인한 판입니다. 숫자는 완료본의 차수를 뜻합니다.</dd></>}
+              <dt>{doc.key}</dt><dd>앞에서부터 번역 주기({cycle}), 번역·승인 단계({reading.stage}), 공개판 번호({doc.key.split('/')[2]})입니다. 정정판은 끝 번호가 달라집니다.</dd>
+              <dt>원문과 전사</dt><dd>원본의 글자를 옮겨 적은 텍스트가 전사입니다. {reading.transcription}은 이 글에 사용한 전사판 번호입니다.</dd>
+              <dt>각주 번호</dt><dd>본문 위의 작은 숫자는 이 판에서의 각주 순서입니다. 각주 아래의 번호는 각주를 다시 찾기 위한 식별자입니다.</dd>
+              <dt>판본 기호</dt><dd>{Object.entries(doc.metadata.sigla).map(([siglum,label]) => <div>{siglum} · {label}{siglum === 'B' && ' (번역 저본)'}</div>)}</dd>
+              <dt>구절 번호와 위치</dt><dd>첫 구절의 고유 번호는 {doc.paragraphs[0].id}입니다. 이 구절의 저본 위치는 {doc.paragraphs[0].address}입니다.</dd>
+              <dt>원서주와 역주</dt><dd>원서주는 책에 실린 주석이고, 역주는 번역하면서 덧붙인 설명입니다. 각주 아래에서 출처와 확인 상태를 볼 수 있습니다.</dd>
+              <dt>이문과 어의 후보</dt><dd>이문은 판본에 따라 다른 글자나 구절입니다. 어의 후보는 문맥상 가능한 낱말의 뜻입니다.</dd>
+            </dl>
+          </>}
+          <h3>읽기 도구</h3>
+          <p><b>독서</b>는 본문에 집중할 때, <b>학술</b>은 목차와 각주를 함께 볼 때 사용합니다.</p>
+          {reading && <p><b>병기</b>는 원문 아래에 번역을 보여 줍니다. <b>대조</b>에서는 원문과 번역 또는 두 번역판을 비교합니다. 첫 칸에는 현재 판이 나옵니다. 여러 판이 있으면 ‘대조판’에서 다른 한 판을 고를 수 있습니다. 좁은 화면에서는 위아래로 이어집니다.</p>}
+          <p>각주 번호를 눌러 주석을 열고 주석 본문을 누르면 읽던 자리로 돌아갑니다. 글자 도구로 본문과 각주의 크기를 조절할 수 있습니다.</p>
+          <p>문장을 선택한 뒤 복사 메뉴에서 ‘선택문 인용 복사’를 누르세요.{reading && ' 인용할 때는 판 번호와 구절 번호를 함께 남겨 주세요.'}</p>
+        </>}
+      </div>
+    </section>
+  </dialog>;
+})}

@@ -26,8 +26,8 @@ description: Maintain BIWOOM manuals, brand documents, AGENTS.md, README.md, and
 ## Current BIWOOM Facts
 
 - The production target is `https://biwoom.github.io/` from `biwoom/biwoom.github.io`. The build preserves older `/hub/` links through redirects.
-- `content/` is the Obsidian vault. Desktop and mobile primary menus use 카드, 경론, 문학 throughout the site. The library names are 불교경론 and 불전문학, with the existing `text` and `story` route keys. The wordmark opens the root landing. The 카드 menu and 이야기카드 links on the landing page and below BLOG series in the footer lead to `/articles/`.
-- TEXT uses category/work/material-section/item folders and STORY uses category/series/part/item. Their menu roots show work rows and story cards respectively. Separate `/text/categories/` and `/story/categories/` pages list category cards. Order comes from numeric prefixes and title/body writing is supported without YAML.
+- `content/` is the Obsidian vault. The common header links to 불교문헌 and 역경안내. Maintain the [공통 연동 매뉴얼](../../references/biwoom-translation-integration-manual.md) as the authoritative workflow for translation projects.
+- All library manuscripts use `content/text/` under category/work/part/item. Preserve historical story IDs and redirects. The literature tab lists works at `/text/literature/`.
 - DESIGN/NET and Entity/Ontology systems have been removed after general asset/prose migration. Do not restore their authoring rules or environment settings.
 - `ol-core/src/content.config.ts` defines normalized data; `ol-core/scripts/lib/content.mjs` shares source interpretation with validation.
 - `content-registry.json` is committed source metadata for stable URLs/dates/paths. `ol-core/public/generated/content/` is derived output and is not committed.
@@ -70,6 +70,10 @@ rg "ol-home|/biwoom|base:" astro.config.mjs ol-core/public ol-core/src README.md
 ```
 
 ## 수정 변경사항
+
+### 2026-12-13 — 정식 연동 매뉴얼
+
+문헌 경로와 역경프로젝트 공통 연동 규칙의 관리 위치를 갱신했다.
 
 ### 2026-12-11 — 운영 배경 표기
 

@@ -1,40 +1,45 @@
 ---
+import { editionUrl } from "../../lib/translation";
 import { render } from "astro:content";
 import { getLibrary, type Library } from "../../lib/library";
+import RedirectLayout from "../../layouts/RedirectLayout.astro";
 import TextLibrary from "../../components/common/TextLibrary.astro";
 import TextReader from "../../components/common/TextReader.astro";
-import { textMaterialPageSize, textMaterialPageUrl, textRouteParam, usesSeparateMaterialLists, type TextPart } from "../../lib/text-materials";
+import { textMaterialPageSize, textMaterialPageUrl, textRouteParam, hasLegacyMaterialPages, type TextPart } from "../../lib/text-materials";
 
 export async function getStaticPaths() {
   const library = await getLibrary("text");
   return library.flatMap((series) => [
     { params: { path: textRouteParam(series.url) }, props: { series } },
-    ...series.parts.flatMap(part => part.entries.map((entry, index) => ({
-      params: { path: textRouteParam(entry.data.url) },
-      props: { series, reader: { entry, part, index } },
-    }))),
-    ...(usesSeparateMaterialLists(series) ? series.parts.flatMap(part => {
+    ...series.parts.flatMap(part => part.entries.flatMap((entry, index) => {
+      const versions = entry.collection === 'published' ? [undefined, ...entry.editions] : [undefined];
+      return versions.map(edition => ({
+        params: { path: textRouteParam(edition ? editionUrl(entry.data.url, edition) : entry.data.url) },
+        props: { series, reader: { entry, part, index, edition } },
+      }));
+    })),
+    ...(hasLegacyMaterialPages(series) ? series.parts.flatMap(part => {
       const total = Math.ceil(part.entries.length / textMaterialPageSize);
       return Array.from({ length: total }, (_, index) => ({
         params: { path: textRouteParam(textMaterialPageUrl(series, part, index + 1)) },
-        props: { series, materials: { part, page: index + 1, total } },
+        props: { series, redirectTo: series.url + '#text-material-' + part.entries[index * textMaterialPageSize].id },
       }));
     }) : []),
   ]);
 }
 interface Props {
   series: Library;
-  reader?: { entry: TextPart["entries"][number]; part: TextPart; index: number };
-  materials?: { part: TextPart; page: number; total: number };
+  reader?: { entry: TextPart["entries"][number]; part: TextPart; index: number; edition?: string };
+  redirectTo?: string;
 }
-const { series, reader, materials } = Astro.props;
-const Intro = !reader && !materials && series.meta ? (await render(series.meta)).Content : undefined;
+const { series, reader, redirectTo } = Astro.props;
+const Intro = !reader && !redirectTo && series.meta && series.meta.collection !== 'published' ? (await render(series.meta)).Content : undefined;
 ---
 
-{reader ? (
+{redirectTo ? <RedirectLayout to={redirectTo} /> : reader ? (
   <TextReader {...reader} series={series} />
 ) : (
-  <TextLibrary series={series} materials={materials}>
+  <TextLibrary series={series}>
     {Intro && (
       <div class="ol-prose">
         <Intro />

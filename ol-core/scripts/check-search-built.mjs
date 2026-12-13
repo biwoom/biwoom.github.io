@@ -20,7 +20,15 @@ const page = route => {
 };
 const catalog = JSON.parse(read(searchPaths.catalog));
 const originals = JSON.parse(read(searchPaths.originals));
+import { frontIdentity } from './lib/library-works.mjs';
+import { loadProjects, projectDocuments } from './lib/translation-v1/projects.mjs';
 const routes = publicRoutes(readRegistry());
+routes.set('/translation/', 'translation-guide');
+routes.set('/text/literature/', 'literature-directory');
+assert.ok(catalog.some(row => row.id === 'literature-directory' && row.title === '불전문학' && row.url === '/text/literature/'));
+assert.ok(catalog.some(row => row.id === 'translation-guide' && row.url === '/translation/' && row.title === '역경안내' && row.section === 'PAGES'));
+const publications=projectDocuments(loadProjects());
+for (const {url,id} of publications) routes.set(url,id);
 const articles = new Set(readHomeArticles().filter(({ article }) => article.published).map(({ article }) => `/stories/${article.id}/`));
 const editions = readNewsEditions();
 const [latest, ...pastEditions] = editions;
@@ -87,9 +95,9 @@ for (const { url, id, passages } of originals) {
 }
 const catalogueMatches = query => findCatalogRecords(catalog, query, 'ALL');
 for (const [query, route] of [
-  ['마하붓다왐사', '/story/library/0e519513f4c7c9/'],
-  ['담마빠다이야기', '/story/library/2e523ea50c1cac/'],
-  ['붓다왐사', '/story/library/0e519513f4c7c9/'],
+  ['마하붓다왐사', '/text/library/0e519513f4c7c9/'],
+  ['담마빠다이야기', '/text/library/2e523ea50c1cac/'],
+  ['붓다왐사', '/text/library/0e519513f4c7c9/'],
 ]) assert.equal(catalogueMatches(query)[0]?.url, route, query);
 for (const query of ['사리불', '사리뿟따', 'Sāriputta', 'Sa\u0304riputta']) {
   assert.equal(catalogueMatches(query)[0]?.url, storyTagPath({ type: 'person', label: '사리불' }), query);
@@ -141,9 +149,20 @@ try {
   const matchingPosts = await Promise.all(blog.results.map(result => result.data()));
   assert.ok(matchingPosts.every(result => result.meta.section === 'BLOG'));
   assert.ok(matchingPosts.some(result => result.url === samplePost.url));
-  const target = '/story/read/723cff2e0fab35/';
+  const published = frontIdentity('02').url;
+  if (publications.find(item=>item.url===published)?.defaultEdition==='C01/D2/p001') {
+    const phrase = '업식의 마음으로';
+    const matched = await engine.search(phrase, {filters:{section:'TEXT'}});
+    const found = (await Promise.all(matched.results.map(result=>result.data()))).filter(hit=>hit.url.startsWith(published));
+    assert.deepEqual(found.map(hit=>hit.url), [published], 'D2 is indexed once');
+    assert.equal(bestPagefindPassage(found[0].sub_results,phrase)?.anchor?.id, 'passage-FRONT-02-038');
+    const draft = await engine.search('전칭하여', {filters:{section:'TEXT'}});
+    assert.ok(!(await Promise.all(draft.results.map(result=>result.data()))).some(hit=>hit.url.startsWith(published)), 'D1 excluded');
+    assert.ok(originals.find(entry=>entry.url===published)?.passages.some(([id,body])=>id==='han-FRONT-02-038' && body.includes('專稱')));
+  }
+  const target = '/text/read/723cff2e0fab35/';
   for (const query of ['무상한 것을 영원하다고', '"무상한 것을 영원하다고"']) {
-    const match = await engine.search(query, { filters: { section: 'STORY' } });
+    const match = await engine.search(query, { filters: { section: 'TEXT' } });
     const hits = await Promise.all(match.results.slice(0, 8).map(result => result.data()));
     const first = bestPagefindPassage(hits.find(result => result.url === target)?.sub_results, query);
     assert.ok(first?.anchor?.id, query);

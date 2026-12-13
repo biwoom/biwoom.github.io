@@ -9,7 +9,7 @@ import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { markdownRemarkPlugins } from './lib/markdown.mjs';
 
 class Element {
-  attrs = {}; handlers = {}; props = {}; hidden = true; open = false; value = ''; disabled = true;
+  dataset = {}; attrs = {}; handlers = {}; props = {}; hidden = true; open = false; value = ''; disabled = true;
   style = { overflow: '', setProperty: (k,v) => this.props[k] = v, getPropertyValue: k => this.props[k] ?? '', removeProperty: k => { delete this.props[k]; } };
   classList = { add() {}, remove() {} };
   setAttribute(k,v) { this.attrs[k] = v; }
@@ -98,6 +98,28 @@ test('footnote references open selected note, backreferences keep the panel open
   assert.equal(h.scroller.scrollTop,640);
   h.drawer.fire('cancel'); assert.equal(h.drawer.open,false); assert.equal(h.doc.body.style.overflow,'');
   h.noteTrigger.fire('click'); h.drawer.fire('click'); assert.equal(h.drawer.open,false);
+});
+
+test('a published footnote returns focus to the last originating reference on mobile',()=>{
+  const h = setup({reducedMotion:true});
+  h.drawer.dataset = {};
+  h.reference.setAttribute('data-footnote-ref','');
+  h.reference.setAttribute('data-note','FRONT-02-P30');
+  h.reference.fire('click');
+  assert.ok(h.drawer.open);
+  h.drawer.fire('keydown',{key:'Enter',target:h.note});
+  assert.equal(h.drawer.open,false);
+  assert.ok(h.reference.focused && h.reference.scrolled);
+});
+test('returning from a translation note reveals its anchor in original-only view', () => {
+  const h = setup({reducedMotion:true});
+  h.reader.dataset = {lang:'zh',mode:'study'};
+  h.reader.select['[data-language="both"]'] = { click() { h.reader.dataset.lang='both'; } };
+  h.reference.setAttribute('data-note','FRONT-02-P30');
+  h.reference.fire('click');
+  h.drawer.fire('click',{target:h.note});
+  assert.equal(h.reader.dataset.lang,'both');
+  assert.ok(h.reference.focused && h.reference.scrolled);
 });
 
 test('TEXT and STORY Unicode footnotes resolve generated IDs for clicks, returns and incoming hashes',async()=>{

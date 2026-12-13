@@ -54,73 +54,47 @@ test('TEXT library searches title/description, expands matches, hides empty grou
   ga.open=false;gb.open=true;const ca=new El(),cb=new El();
   ga.lists={'[data-text-material-item]':[a]};gb.lists={'[data-text-material-item]':[b]};ga.select={'[data-text-group-count]':ca};gb.select={'[data-text-group-count]':cb};
   const document={querySelector:s=>({'#text-material-search':search,'[data-text-search-status]':status,'[data-text-search-empty]':empty,'[data-text-search-reset]':reset}[s]),querySelectorAll:s=>s==='[data-text-material-group]'?[ga,gb]:[a,b]};
-  evaluate('ol-core/src/lib/client/text-library.ts',{document}).initTextLibrary();
+  const window=Object.assign(new El(), {location:{hash:''}});
+  evaluate('ol-core/src/lib/client/text-library.ts',{document,window}).initTextLibrary();
   search.value='이제';search.fire('input');assert.equal(a.hidden,false);assert.equal(b.hidden,true);assert.equal(ga.open,true);assert.equal(gb.hidden,true);assert.equal(status.textContent,'1개 자료');
   search.value='없음';search.fire('input');assert.equal(empty.hidden,false);
   reset.fire('click');assert.equal(ga.open,false);assert.equal(gb.open,true);assert.equal(status.textContent,'2개 자료');assert.ok(search.focused);
 });
-test('large TEXT library requests its catalog on demand, bounds result pages, and restores directory on reset', async () => {
-  const makeNode = () => Object.assign(new El(), {
-    append(...children) { this.children.push(...children); },
-    replaceChildren(...children) { this.children = children; },
+test('large works start closed, reveal a linked chapter, and filter every group without pagination', () => {
+  const search = new El(), reset = new El(), status = new El(), empty = new El();
+  const groups = [new El(),new El()];
+  const items = Array.from({length:374},(_,i)=>{
+    const row = new El();
+    row.dataset.searchText = '공개 자료 '+i;
+    row.closest = () => groups[i<60 ? 0 : 1];
+    row.scrollIntoView = () => { row.scrolled = true; };
+    return row;
   });
-  const form = makeNode(), search = makeNode(), status = makeNode(), reset = makeNode(), directory = makeNode();
-  const results = makeNode(), list = makeNode(), pagination = makeNode(), prev = makeNode(), next = makeNode();
-  const page = makeNode(), empty = makeNode();
-  form.dataset = { textMaterialCatalog: '/text/library/work/materials.json', pageSize: '30' };
-  form.select = { '[data-text-search-status]': status, '[data-text-search-reset]': reset };
-  search.form = form;
-  status.textContent = '100개 자료';
-  results.select = { '[data-text-material-matches]': list, '[data-text-result-pages]': pagination };
-  pagination.select = { '[data-text-result-page]': page, '[data-text-result-prev]': prev, '[data-text-result-next]': next };
-  const document = {
-    createElement: makeNode,
-    querySelector: key => ({
-      '#text-material-search': search, '[data-text-material-directory]': directory,
-      '[data-text-material-results]': results, '[data-text-search-empty]': empty,
-    })[key],
-  };
-  let requests = 0, respond;
-  const fetch = href => {
-    assert.equal(href, form.dataset.textMaterialCatalog);
-    requests++;
-    return new Promise(resolve => { respond = resolve; });
-  };
-  const settle = () => new Promise(setImmediate);
-  evaluate('ol-core/src/lib/client/text-library.ts', { document, fetch }).initTextLibrary();
-  assert.equal(requests, 0);
-  search.value = '설명';
-  search.fire('input', { isComposing: true });
-  assert.equal(requests, 0);
-  search.fire('input');
-  respond({ ok: false });
-  await settle();
-  assert.equal(directory.hidden, false);
-  assert.match(status.textContent, /다시 시도/);
-  form.fire('submit');
+  for (const group of groups) group.lists = {'[data-text-material-item]':items.filter(row=>row.closest()===group)};
+  const document = new El();
+  document.select = {'#text-material-search':search,'[data-text-search-status]':status,'[data-text-search-empty]':empty,'[data-text-search-reset]':reset};
+  document.lists = {'[data-text-material-group]':groups,'[data-text-material-item]':items};
+  document.getElementById = id => id==='text-material-last' ? items.at(-1) : null;
+  const window = Object.assign(new El(),{location:{hash:''}});
+  evaluate('ol-core/src/lib/client/text-library.ts',{document,window}).initTextLibrary();
+  assert.ok(groups.every(group=>!group.open));
+  search.value='공개'.normalize('NFD');
+  search.fire('input',{isComposing:true});
+  assert.ok(groups.every(group=>!group.open));
+  search.fire('compositionend');
+  assert.equal(status.textContent,'374개 자료');
+  assert.ok(groups.every(group=>group.open));
   reset.fire('click');
-  respond({ ok: true, json: async () => Array.from({ length: 100 }, (_, index) => ({
-    title: '문헌 ' + index, description: '자료 설명', url: '/text/read/' + index + '/', part: '교감 원문',
-  })) });
-  await settle();
-  assert.equal(status.textContent, '100개 자료');
-  assert.equal(results.hidden, true, 'an old response cannot overwrite a reset');
-  search.value = '설명'.normalize('NFD');
+  assert.ok(groups.every(group=>!group.open));
+  search.value='자료 0';
   search.fire('input');
-  await settle();
-  assert.equal(requests, 2);
-  assert.equal(list.children.length, 30);
-  assert.equal(page.textContent, '1 / 4');
-  next.fire('click');
-  assert.equal(page.textContent, '2 / 4');
-  assert.equal(list.children[0].children[0].href, '/text/read/30/');
-  search.value = '찾을 수 없음';
-  search.fire('input');
-  await settle();
-  assert.equal(empty.hidden, false);
-  reset.fire('click');
-  assert.equal(directory.hidden, false);
-  assert.equal(empty.hidden, true);
+  assert.equal(status.textContent,'1개 자료');
+  window.location.hash='#text-material-last';
+  window.fire('hashchange');
+  assert.equal(search.value,'');
+  assert.equal(groups[0].open,false);
+  assert.equal(groups[1].open,true);
+  assert.ok(!items.at(-1).hidden && items.at(-1).scrolled);
 });
 test('docked document panels are nonmodal, do not lock body scroll, and close without animation',()=>{
   const dialog=new El(),trigger=new El(),panel=new El(),root=new El(),active=new El();dialog.dataset.docked='true';dialog.select={'.ol-reader-toc-panel':panel};dialog.parentElement=new El();dialog.closest=()=>root;
@@ -190,7 +164,8 @@ function workspace({ opened = true, initialNote = false, wideScreen = true, empt
   const dialogs=withNotes?[toc,notes]:[toc],tabs=['toc','footnotes'].map(type=>{const e=new El();e.dataset.textPanel=type;return e;});
   const wide=new El(),narrow=new El();wide.matches=wideScreen;narrow.matches=false;
   const mobilePanel = new El(), closeBtn = new El();
-  root.select={'[data-text-panel-slot]':slot,'[data-text-print-notes]':printSlot,'#text-document-list':left,'[data-text-list-content]':list,'#text-list-dialog':mobile,'[data-text-left-toggle]':leftBtn,'[data-text-focus]':focusBtn,'[data-text-focus-label]':focusLabel};
+  const closeAid=new El();
+  root.select={'[data-close-aid]':closeAid,'[data-text-panel-slot]':slot,'[data-text-print-notes]':printSlot,'#text-document-list':left,'[data-text-list-content]':list,'#text-list-dialog':mobile,'[data-text-left-toggle]':leftBtn,'[data-text-focus]':focusBtn,'[data-text-focus-label]':focusLabel};
   root.lists={'.ol-reader-toc':dialogs,'[data-text-panel]':tabs};mobile.select={'[data-reader-mobile-list-slot]':mobileSlot,'.ol-reader-list-panel':mobilePanel,'[data-reader-list-close]':closeBtn};
   for(const dialog of dialogs){
     dialog.addEventListener('reader:open',()=>{dialogs.forEach(d=>{d.open=false;});dialog.open=true;root.removeAttribute('data-text-right-hidden');root.fire('reader:panel');});
@@ -202,7 +177,7 @@ function workspace({ opened = true, initialNote = false, wideScreen = true, empt
   const Event=class{constructor(type){this.type=type;}};
   const drawer=evaluate('ol-core/src/lib/client/reader-drawer.ts',{document,window});
   evaluate('ol-core/src/lib/client/text-workspace.ts',{document,Event,window},{'./reader-drawer':drawer}).initTextWorkspace();
-  return {root,slot,printSlot,window,left,list,mobile,mobileSlot,mobilePanel,closeBtn,leftBtn,focusBtn,focusLabel,toc,notes,tabs,wide,narrow,body};
+  return {root,closeAid,slot,printSlot,window,left,list,mobile,mobileSlot,mobilePanel,closeBtn,leftBtn,focusBtn,focusLabel,toc,notes,tabs,wide,narrow,body};
 }
 test('TEXT focus restores the actual previous panel/list state and selecting a panel leaves focus mode',()=>{
   const h=workspace();assert.ok(h.toc.open);assert.equal(h.tabs[0].attrs['aria-pressed'],'true');
@@ -442,4 +417,276 @@ test('STORY empty TOC defaults to notes on desktop, permits the empty TOC and ke
   assert.equal(compact.dialogs.some(dialog => dialog.open), false);
   const empty = storyWorkspace(true, false, { emptyToc: true, withNotes: false });
   assert.equal(empty.dialogs[0].open, true); assert.equal(empty.buttons[1].disabled, true);
+});
+
+test('published reader restores shared settings and keeps the active segment, edition and panels together',()=>{
+  const root=new El(), settings=new El(), swap=new El(), segment=new El();
+  root.dataset={work:'text-6f14593ddc5b97',mode:'study',lang:'both',pair:'source'};
+  settings.getBoundingClientRect=()=>({bottom:120});
+  const group=(key,values)=>values.map(value=>{const button=new El();button.dataset[key]=value;return button;});
+  const views=group('view',['read','study','compare']);
+  const languages=group('language',['ko','zh','both']);
+  const pairs=group('compare',['source','versions']);
+  settings.lists={'[data-view]':views,'[data-language]':languages,'[data-compare]':pairs};
+  segment.id='FRONT-02-038';
+  segment.getClientRects=()=>[{}];
+  segment.getBoundingClientRect=()=>({top:root.dataset.mode==='read'?10:110});
+  segment.matches=()=>false;
+  root.lists={'.reading-translation [data-segment]':[segment],'[data-edition-link]':[swap]};
+  root.select={'.reading-options':settings,'[data-docked][open]':{id:'ol-reader-footnotes'}};
+  const location=new URL('https://example.test/text/read/d1797f100a278f/?view=compare&compare=versions&language=bogus#FRONT-02-038');
+  swap.href=new URL('editions/C01/D1/p001/',location).href;
+  const document={querySelector:()=>root,getElementById:()=>segment};
+  let saved='view=read&language=both',offset=0;
+  const localStorage={getItem:()=>saved,setItem:(k,v)=>{assert.equal(k,'biwoom:reader:v1:'+root.dataset.work);saved=v;}};
+  const history={replaceState:(_state,_title,address)=>{location.href=address.href;}};
+  const window={scrollBy:(_dx,dy)=>{offset+=dy;}};
+  evaluate('ol-core/src/lib/client/reader-modes.ts',{
+    document,window,history,location,localStorage,URLSearchParams,URL,Event,CustomEvent,matchMedia:()=>({matches:true}),
+  }).initReaderModes();
+  assert.equal(root.dataset.mode,'compare');
+  assert.equal(root.dataset.lang,'both');
+  assert.equal(pairs[1].attrs['aria-pressed'],'true');
+  views[0].fire('click');
+  assert.equal(root.dataset.lang,'ko');
+  assert.equal(offset,-100);
+  views[2].fire('click');
+  assert.equal(offset,0);
+  assert.equal(location.hash,'#FRONT-02-038');
+  swap.fire('click');
+  const target=new URL(swap.href);
+  assert.equal(target.pathname,'/text/read/d1797f100a278f/editions/C01/D1/p001/');
+  assert.equal(target.searchParams.get('panels'),'open-footnotes');
+  assert.equal(target.searchParams.get('compare'),'versions');
+  assert.equal(target.hash,location.hash);
+  assert.equal(new URLSearchParams(saved).get('view'),'compare');
+});
+
+test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 초기화', () => {
+  function panel(values) {
+    const root=new El(), button=new El(), label=new El(), list=new El();
+    const options=values.map(value => {
+      const li=new El();
+      li.dataset.value=value;
+      li.textContent=value || '전체';
+      li.scrollIntoView=()=>{};
+      return li;
+    });
+    root.select={'button':button,'[data-selection]':label,'[role=listbox]':list};
+    root.contains=node=>node===button || options.includes(node);
+    list.lists={'[role=option]':options};
+    list.hidden=true;
+    return {root,button,list,options,label};
+  }
+  const category=panel(['','중관부','정토부']), stage=panel(['','legacy','D1','D2']);
+  const document=new El(), form=new El(), body=new El(), query=new El(), status=new El(), empty=new El();
+  const makeRow=(name,category,stage,date)=>{
+    const el=new El();
+    el.dataset={name,category,stage,date,defaultStage:'D2',search:name};
+    return el;
+  };
+  const old=makeRow('삼론현의','중관부','legacy','2025'), current=makeRow('정토십요','정토부','D1 D2','2026');
+  const d1=new El(), d2=new El();
+  d1.dataset.edition='D1'; d2.dataset.edition='D2';
+  current.lists={'[data-edition]':[d1,d2]};
+  const byDate=new El(), th=new El();
+  byDate.closest=()=>th;
+  byDate.dataset.sort='date';
+  body.lists={'[data-work-row]':[old,current]};
+  body.append=(...items)=>{body.children=items};
+  form.select={'#query':query,'[data-picker=category]':category.root,'[data-picker=stage]':stage.root};
+  document.select={'[data-catalog-tools]':form,'.catalog tbody':body,'#result-count':status,'#empty':empty};
+  document.lists={'[data-sort]':[byDate]};
+  evaluate('ol-core/src/lib/client/edition-catalog.ts',{document}).initCatalog();
+  assert.equal(status.textContent,'문헌 2종');
+  assert.ok(d1.hidden && !d2.hidden);
+  stage.button.fire('keydown',{key:'ArrowUp'});
+  assert.ok(!stage.list.hidden && stage.options[3].focused);
+  stage.options[3].fire('keydown',{key:'ArrowUp'});
+  assert.ok(stage.options[2].focused);
+  stage.options[2].fire('keydown',{key:'Enter'});
+  assert.ok(stage.list.hidden && stage.button.focused && !d1.hidden && d2.hidden);
+  assert.equal(stage.label.textContent,'D1');
+  assert.ok(old.hidden && !current.hidden);
+  category.button.fire('click');
+  category.options[1].fire('click');
+  assert.ok(!empty.hidden && current.hidden);
+  category.button.fire('click');
+  category.options[1].fire('keydown',{key:'Escape'});
+  assert.ok(category.list.hidden && !empty.hidden);
+  category.button.fire('click');
+  document.fire('pointerdown',{target:query});
+  assert.ok(category.list.hidden);
+  form.fire('reset');
+  assert.ok(empty.hidden && !d2.hidden && !current.hidden && !old.hidden);
+  query.value='삼 론'.normalize('NFD');
+  query.fire('input',{isComposing:true});
+  assert.ok(!current.hidden);
+  query.fire('compositionend');
+  assert.ok(!old.hidden && current.hidden);
+  byDate.fire('click');
+  assert.equal(body.children[0],current);
+  assert.equal(th.attrs['aria-sort'],'descending');
+  byDate.fire('click');
+  assert.equal(body.children[0],old);
+  form.fire('reset');
+  assert.equal(query.value,'');
+  assert.ok(!old.hidden && !current.hidden && !th.hasAttribute('aria-sort'));
+});
+
+test('work overview opens the notes drawer after workspace layout only while its hash is current', () => {
+  const reader = new El(), drawer = new El(), trigger = new El(), window = new El();
+  reader.select = {'#ol-reader-footnotes': drawer, '[data-reader-footnotes-trigger]': trigger};
+  const document = {querySelector: () => reader, getElementById: () => null};
+  const location = {hash: '#ol-reader-footnotes'};
+  const frames = [], opened = [];
+  evaluate('ol-core/src/lib/client/reader-tools.ts', {
+    document, window, location, requestAnimationFrame: fn => frames.push(fn),
+  }, {
+    './reader-drawer': {createReaderDrawer: () => ({open(source) { opened.push(source); return true; }})},
+  }).initReaderTools();
+  assert.equal(opened.length, 0);
+  frames.shift()();
+  assert.deepEqual(opened, [trigger]);
+  window.fire('hashchange');
+  location.hash = '#other';
+  frames.shift()();
+  assert.equal(opened.length, 1);
+});
+
+test('edition menu supports keyboard selection, dismissal and outside clicks', () => {
+  const root=new El(), picker=new El(), summary=new El(), settings=new El();
+  const document=new El(), first=new El(), second=new El();
+  document.querySelector=()=>root;
+  document.getElementById=()=>null;
+  document.activeElement=summary;
+  for (const el of [first,second,summary]) el.focus=()=>{document.activeElement=el;};
+  picker.select={summary};
+  picker.lists={'[data-edition-link]':[first,second]};
+  picker.contains=el=>[first,second,summary].includes(el);
+  root.select={'.reading-options':settings,'[data-edition-choice]':picker};
+  root.dataset={mode:'study',lang:'both',pair:'source'};
+  evaluate('ol-core/src/lib/client/reader-modes.ts',{
+    document, location:new URL('https://example.test/text/read/unit/'), URLSearchParams, Event,
+  }).initReaderModes();
+  picker.fire('keydown',{key:'ArrowDown'});
+  assert.ok(picker.open);
+  assert.equal(document.activeElement,first);
+  picker.fire('keydown',{key:'ArrowUp'});
+  assert.equal(document.activeElement,second);
+  picker.fire('keydown',{key:'Escape'});
+  assert.equal(picker.open,false);
+  assert.equal(document.activeElement,summary);
+  picker.fire('keydown',{key:'End'});
+  document.fire('click',{target:root});
+  assert.equal(picker.open,false);
+});
+
+test('desktop tab row closes the active drawer and returns keyboard focus', () => {
+  const h=workspace();
+  const trigger=new El();
+  const controller=evaluate('ol-core/src/lib/client/reader-drawer.ts',{
+    document:{body:h.body},window:h.window,CustomEvent,
+  }).createReaderDrawer(h.notes,trigger,null);
+  const button=new El();
+  button.click=()=>controller.close();
+  h.notes.select={'.ol-reader-toc-head button':button};
+  h.toc.open=false;
+  controller.open();
+  h.closeAid.fire('click');
+  assert.equal(h.notes.open,false);
+  assert.equal(trigger.focused,true);
+});
+
+test('D1 and D5 keep the selected pair, notes and segment, including invalid partner fallback',()=>{
+  const root=new El(), settings=new El(), menu=new El(), label=new El(), hero=new El(), link=new El();
+  root.dataset={mode:'read',lang:'ko',pair:'source',work:'test'};
+  const segment=new El();
+  segment.id='FRONT-02-038';
+  segment.getBoundingClientRect=()=>({top:100});
+  segment.getClientRects=()=>[{}];
+  settings.getBoundingClientRect=()=>({bottom:90});
+  const group=(key,values)=>values.map(value=>{const el=new El();el.dataset[key]=value;return el;});
+  const keys=['C01/D5/p001','C01/D2/p001'];
+  hero.dataset.currentEdition='C01/D1/p001';
+  const choices=group('against',keys);
+  choices.forEach(el=>{ el.dataset.code=el.dataset.against.split('/')[1]; });
+  const rows=group('other',keys),notes=group('other',keys);
+  menu.setAttribute('data-peer-choice','');
+  menu.select={'summary':new El(),'[data-peer-label]':label};
+  menu.lists={'[data-against]':choices};
+  settings.lists={'[data-compare]':group('compare',['source','versions']),'[data-view]':group('view',['read','compare']),'[data-against]':choices};
+  root.select={'.reading-options':settings,'[data-peer-choice]':menu,'[data-current-edition]':hero};
+  root.lists={'[data-other]':[...rows,...notes],'.reading-translation [data-segment]':[segment],'[data-edition-link]':[link]};
+  const location=new URL('https://example.test/text/read/a/editions/C01/D1/p001/?view=compare&compare=versions&against=unknown');
+  link.href=new URL('/text/read/a/editions/C01/D5/p001/',location).href;
+  const document=Object.assign(new El(),{querySelector:()=>root,getElementById:()=>null});
+  const history={replaceState:(_state,_title,value)=>{location.href=value.href;}};
+  evaluate('ol-core/src/lib/client/reader-modes.ts',{
+    document,window:{scrollBy(){}},history,location,URLSearchParams,URL,Event,CustomEvent,matchMedia:()=>({matches:false}),
+  }).initReaderModes();
+  const check=index=>{
+    assert.equal(label.textContent,choices[index].dataset.code);
+    for(const elements of [rows,notes]) assert.deepEqual(elements.map(e=>e.hidden),[index!==0,index!==1]);
+    assert.equal(choices[index].attrs['aria-pressed'],'true');
+    assert.equal(hero.dataset.currentEdition,'C01/D1/p001');
+  };
+  check(0);
+  for (const index of [1,0]) {
+    choices[index].fire('click');
+    check(index);
+    assert.equal(location.searchParams.get('against'),keys[index]);
+    assert.equal(location.hash,'#FRONT-02-038');
+  }
+  link.fire('click');
+  assert.equal(new URL(link.href).searchParams.get('against'),hero.dataset.currentEdition);
+  assert.equal(new URL(link.href).hash,location.hash);
+});
+
+test('mobile reading drawer starts closed, keeps controls usable and resets on desktop transitions',()=>{
+  const root=new El(), settings=new El(), trigger=new El(), first=new El(), picker=new El();
+  const media=Object.assign(new El(),{matches:true});
+  const document=Object.assign(new El(),{querySelector:()=>root,getElementById:()=>null,activeElement:null});
+  settings.contains=target=>[settings,first,picker].includes(target);
+  trigger.contains=target=>target===trigger;
+  settings.select={'summary, button:not([disabled])':first};
+  settings.lists={'details[open]':[picker]};
+  root.dataset={work:'test',mode:'study',lang:'both',pair:'source'};
+  root.select={'.reading-options':settings,'[data-reading-toggle]':trigger};
+  evaluate('ol-core/src/lib/client/reader-modes.ts',{
+    document,window:{matchMedia:q=>{assert.equal(q,'(max-width: 980px)');return media;}},
+    location:new URL('https://example.test/text/read/one/'),URLSearchParams,URL,Event,
+  }).initReaderModes();
+  const check=open=>{
+    assert.equal(settings.hasAttribute('data-reading-open'),open);
+    assert.equal(trigger.attrs['aria-expanded'],String(open));
+    assert.equal(trigger.attrs['aria-label'],open?'읽기 설정 닫기':'읽기 설정 열기');
+  };
+  check(false);
+  trigger.fire('click',{detail:1});
+  document.fire('click',{target:trigger});
+  document.fire('click',{target:first});
+  check(true);
+  trigger.fire('click',{detail:1});
+  check(false);
+  trigger.fire('click',{detail:0});
+  assert.ok(first.focused);
+  picker.open=true;
+  root.fire('keydown',{key:'Escape',target:first,defaultPrevented:true});
+  check(true);
+  root.fire('keydown',{key:'Escape',target:first});
+  check(false);
+  assert.ok(trigger.focused && !picker.open);
+  trigger.fire('click');
+  document.fire('click',{target:new El()});
+  check(false);
+  trigger.fire('click');
+  media.matches=false;
+  media.fire('change');
+  check(false);
+  trigger.fire('click');
+  check(false);
+  media.matches=true;
+  media.fire('change');
+  check(false);
 });

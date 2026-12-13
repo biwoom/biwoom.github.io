@@ -21,8 +21,8 @@ export const BRAND = {
   nameKo: "비움",
   logoMonochrome: "/brand/biwoom-mark-monochrome.png",
   tagline: "붓다의 지혜를 오늘의 삶으로",
-  description: "비움은 불교경론의 번역과 연구, 불전문학의 전기와 설화, 공부와 운영을 기록한 블로그를 함께 읽는 공간입니다.",
+  description: "비움은 불교경론의 번역과 연구, 불전문학의 전기와 설화 등을 담은 열린불교서재입니다.",
 };
-export const LIBRARY_LABELS = { text: "불교경론", story: "불전문학" };
+export const LIBRARY_LABELS = { text: "불교문헌", story: "불전문학" };
 export const CONTENT_DEFAULTS = { author: "비움", lang: "ko", license: "CC0" };
 export const BLOG = { journalSeries: "blog/005.비움제작일지" };

@@ -1,0 +1,20 @@
+---
+import { translationGuide } from '../../data/nav';
+import StageTable from '../common/StageTable.astro';
+import HomeArrow from './HomeArrow.astro';
+---
+<section class="translation-summary" id="translation" aria-labelledby="home-translation-title">
+  <div class="wrap">
+    <div class="section-heading">
+      <div>
+        <div class="kicker">03 / TRANSLATION PROCESS</div>
+        <h2 id="home-translation-title">{translationGuide.label}</h2>
+        <p>비움은 원전을 확인하고 한국어로 옮긴 뒤, 고쳐 읽은 과정과 남은 의문을 기록합니다.<br />
+          문헌정보의 단계 표시를 보면 각 번역을 누가 어디까지 검토했는지 알 수 있습니다.</p>
+      </div>
+      <a href={translationGuide.href+'#stage-guide'}>단계와 판 번호 읽는 법 <HomeArrow /></a>
+    </div>
+    <StageTable />
+    <p class="meta">D(Development)는 번역·감수 진행 단계, R(Release)은 출판·공개 승인 상태입니다. 별도 승인으로 공개된 D1·D2는 전문가가 전편을 감수하기 전의 번역입니다.</p>
+  </div>
+</section>

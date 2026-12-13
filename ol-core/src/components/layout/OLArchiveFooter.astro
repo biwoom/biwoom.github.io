@@ -1,4 +1,5 @@
 ---
+import { textIndex, translationGuide } from "../../data/nav";
 import { BRAND } from "../../lib/site-config";
 import { site } from "../../lib/site";
 import { url } from "../../lib/url";
@@ -28,8 +29,7 @@ import { url } from "../../lib/url";
     <div class="footlinks">
       <div>
         <b>읽기</b>
-        <a href="/text/">불교경론</a>
-        <a href="/story/">불전문학</a>
+        {[textIndex, translationGuide].map(item => <a href={item.href}>{item.label}</a>)}
         <a href="/blog/">블로그</a>
       </div>
       <div>
