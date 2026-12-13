@@ -473,14 +473,23 @@ for (const section of ["text"]) {
   const guideSection = guide.match(/<section[^>]+id="research-guide"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.ok(guide.includes('href="#research-guide"') && guideSection.includes("04 / RESEARCH GUIDE"));
   for (const [file, title, examples] of [
-    ["philosophy", "비움의 역경 철학과 AI 번역의 설계", ["FRONT-01-010", "偏", "徧"]],
-    ["guide", "비움 불교문헌 역경 안내", ["FRONT-02-038", "FRONT-02-P30", "전문가 전편 감수 전"]],
+    ["philosophy", "비움의 불교역경과 AI 번역의 설계", ["국문초록", "FRONT-02-P30", "FRONT-01-010", "편집거리", "16/45", "26/45", "참고문헌", "Abstract", "audit.py", "notes.csv"]],
+    ["guide", "비움 불교문헌 역경 안내", ["FRONT-01-010", "偏", "徧", "FRONT-02-038", "FRONT-02-P30", "전문가 전편 감수 전"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
     assert.equal(researchUrl, `/pages/translation-${file}/`);
     assert.ok(guideSection.includes(title) && guideSection.includes(`href="${researchUrl}"`));
     const research = fs.readFileSync(path.join(dist, researchUrl, "index.html"), "utf8");
-    const toc = research.match(/<nav[^>]+aria-label="연구자 안내서 목차"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    if (file === "philosophy") {
+      const notes = [...research.matchAll(/\sdata-footnote-ref=/g)];
+      assert.ok(notes.length > 0 && notes.length === (research.match(/\sdata-footnote-backref=/g) ?? []).length);
+      for (const asset of ["audit.py", "notes.csv"]) {
+        const href = "/research/front-c01-p001/" + asset;
+        assert.ok(research.includes(`href="${href}"`) && fs.statSync(path.join(dist, href)).size > 0);
+      }
+    }
+    const toc = research.match(/<nav[^>]+aria-label="(?:연구자 안내서|연구논문) 목차"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    assert.ok(toc.includes(file === "philosophy" ? "연구논문 목차" : "연구자 안내서 목차"));
     const download = `/translation/${file}.md`;
     assert.ok(toc.includes(`href="${download}"`) && toc.includes(`download="biwoom-translation-${file}.md"`));
     const anchors = [...toc.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
