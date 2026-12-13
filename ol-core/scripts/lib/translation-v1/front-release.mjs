@@ -1,0 +1,212 @@
+// Server/CLI only. One pinned release. Never import a workstation's staging directory in a site build.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {projectPaths, isMainModule} from '../paths.mjs';
+import {openBundle, compareVersions, contract} from './reader.mjs';
+
+const project='biwoom/jungto-studies';
+const remote='https://github.com/'+project+'.git';
+const release='FRONT-C01-p001';
+const receipt='releases/'+release+'.json';
+const defaultPin=new URL('./front.lock.json',import.meta.url);
+const units=['01','02','03','04','05'];
+const versions=['C01/D1/p001','C01/D2/p001'];
+const digest=b=>createHash('sha256').update(b).digest('hex');
+const checksum=s=>typeof s==='string' && /^[a-f0-9]{64}$/.test(s);
+const readJson=file=>JSON.parse(fs.readFileSync(file,'utf8'));
+
+function checkPin(pin) {
+  assert.equal(pin.project,project);
+  assert.equal(pin.release,release);
+  assert.match(pin.commit,/^[a-f0-9]{40}$/);
+  for (const key of ['receipt_sha256','catalog_sha256','package_sha256']) assert.ok(checksum(pin[key]),key);
+}
+
+function validate(input,hash) {
+  const library=openBundle(input,{mode:'candidate',catalogHash:hash});
+  assert.deepEqual(library.units,units);
+  assert.deepEqual(library.catalog.special,[]);
+  assert.ok(library.catalog.rights.includes('CC0 1.0') && !/미발행|모의|내부|검토 전/.test(library.catalog.rights));
+  const ids=new Set();
+  for (const id of units) {
+    const u=library.catalog.units[id];
+    assert.equal(u.default,versions[1]);
+    assert.deepEqual(Object.keys(u.versions).sort(),versions);
+    const a=library.get(id,versions[0]), b=library.get(id);
+    assert.deepEqual(a.source,b.source);
+    assert.deepEqual(a.variants,b.variants);
+    assert.deepEqual(a.metadata,b.metadata);
+    for (const v of [a,b]) {
+      assert.equal(v.manifest.date,'2026-12-13');
+      assert.match(v.manifest.warning,/전문가 전편 감수 이전/);
+      assert.equal(v.runs.length+v.reviews.length+v.decisions.length,0);
+      assert.equal(v.glossary.length,45);
+      assert.equal(v.segments.length,v.translation.length);
+      for (const t of v.translation) assert.ok(t.ko.trim());
+    }
+    const changes=new Map(b.changes.map(c=>[c.id,c]));
+    assert.equal(changes.size,b.changes.length);
+    assert.equal(changes.size,b.segments.length);
+    assert.equal(a.changes.length,0);
+    for (const row of compareVersions(a,b)) {
+      const id=row.left[0].source.id;
+      assert.ok(!ids.has(id)); ids.add(id);
+      assert.equal(row.right[0].source.id,id);
+      assert.equal(changes.get(id).before,row.left[0].translations[0].ko);
+      assert.equal(changes.get(id).after,row.right[0].translations[0].ko);
+    }
+  }
+  assert.equal(ids.size,203);
+  for (const term of library.get('01').glossary) assert.ok(ids.has(term.segment));
+  return library;
+}
+
+// Build only the selected document and pair on demand. Components must render strings as text.
+export function readerDocument(library,unit,key=versions[1]) {
+  const v=library.get(unit,key);
+  const ids=new Set(v.source.map(s=>s.id));
+  const other=library.get(unit,key===versions[0]?versions[1]:versions[0]);
+  const sideBySide=compareVersions(v,other);
+  const notes=new Map(v.notes.map(n=>[n.id,n]));
+  const paragraphs=v.body.map(r=>({
+    id:r.source.id, role:r.role, original:r.source.original, parent:r.source.parent,
+    address:r.source.address, title:r.source.title,
+    parts:r.translations.flatMap(t=>t.parts),
+    notes:r.translations.flatMap(t=>t.parts.filter(p=>p.noteId).map(p=>notes.get(p.noteId))),
+  }));
+  return {
+    unit,key,metadata:v.metadata,warning:v.manifest.warning,label:v.manifest.label,
+    citation:v.manifest.citation,source:v.source,paragraphs,
+    toc:paragraphs.filter(p=>p.role==='main').map(({id,title,address})=>({id,title,address})),
+    glossary:v.glossary.filter(t=>ids.has(t.segment)), variants:v.variants,
+    tokens:v.tokens,senses:v.senses,uses:v.uses,usesVersion:versions[1],
+    comparison:{other:other.key,sideBySide,notes:other.notes,changes:library.get(unit,versions[1]).changes},
+    checks:v.checks
+  };
+}
+
+export function summary(library) {
+  const stats={catalog:library.catalogHash,documents:0,views:0,segments:0,body:0,originalNotes:0,
+    notesD1:0,notesD2:0,glossary:0,variants:0,tokens:0,changed:0};
+  for (const unit of library.units) {
+    const [draft,view]=versions.map(k=>readerDocument(library,unit,k));
+    for (const page of [draft,view]) {
+      const attached=page.paragraphs.flatMap(p=>p.notes.map(note=>note.id));
+      assert.deepEqual([...new Set(attached)].sort(),library.get(unit,page.key).notes.map(n=>n.id).sort());
+      stats.views++;
+    }
+    stats.documents++;
+    stats.segments+=view.source.length;
+    stats.body+=view.paragraphs.length;
+    stats.originalNotes+=view.source.length-view.paragraphs.length;
+    stats.notesD1+=library.get(unit,versions[0]).notes.length;
+    stats.notesD2+=library.get(unit).notes.length;
+    stats.glossary+=view.glossary.length;
+    stats.variants+=view.variants.length;
+    stats.tokens+=view.tokens.length;
+    stats.changed+=view.comparison.changes.filter(c=>c.before!==c.after).length;
+  }
+  assert.equal(stats.body,158);
+  assert.equal(stats.originalNotes,45);
+  return stats;
+}
+
+function checkRelease(folder,pin) {
+  checkPin(pin);
+  const file=path.join(folder,receipt);
+  const raw=fs.readFileSync(file);
+  assert.equal(digest(raw),pin.receipt_sha256,'발행 확인서 해시');
+  const r=JSON.parse(raw);
+  assert.ok(!Object.hasOwn(r,'rehearsal'),'시험 확인서');
+  assert.equal(r.project,project);
+  assert.equal(r.release,release);
+  assert.equal(r.status,'approved');
+  assert.equal(r.contract,contract.version);
+  assert.equal(r.catalog,'data/catalog.json');
+  assert.equal(r.catalog_sha256,pin.catalog_sha256);
+  assert.equal(r.package_sha256,pin.package_sha256);
+  assert.equal(r.date,'2026-12-13');
+  assert.deepEqual(r.units,units);
+  assert.deepEqual(r.versions,versions);
+  assert.equal(r.default,versions[1]);
+  const library=validate(path.join(folder,'data'),pin.catalog_sha256);
+  assert.equal(r.terms,library.catalog.rights);
+  assert.equal(r.files[r.catalog],pin.catalog_sha256);
+  assert.equal(r.files['schema/v1/bundle.schema.json'],contract.schemaHash);
+  for (const [k,v] of Object.entries(library.catalog.files)) assert.equal(r.files['data/'+k],v.sha256,k);
+  assert.equal(Object.keys(r.files).filter(k=>k.startsWith('data/')).length,Object.keys(library.catalog.files).length+1);
+  return library;
+}
+
+// Read Git blobs by object ID, without checkout, links, remote scripts or a writable working tree.
+function extract(gitDir,pin,folder) {
+  checkPin(pin);
+  const git=(...args)=>execFileSync('git',['--git-dir',gitDir,...args],{maxBuffer:16*1024*1024});
+  assert.equal(git('rev-parse',pin.commit+'^{commit}').toString().trim(),pin.commit);
+  const entries=git('ls-tree','-r','-z',pin.commit,'--','data',receipt).toString().split('\0').filter(Boolean);
+  const objects=entries.map(line=>{
+    const match=/^100644 blob ([0-9a-f]{40})\t([a-zA-Z0-9_./-]+)$/.exec(line);
+    assert.ok(match && !match[2].includes('..') && (match[2]===receipt||match[2].startsWith('data/')),'Git 파일 형식');
+    return {name:match[2],oid:match[1]};
+  });
+  assert.equal(objects.length,154,'발행 파일 수');
+  const bytes=execFileSync('git',['--git-dir',gitDir,'cat-file','--batch'],{
+    input:objects.map(o=>o.oid+'\n').join(''),maxBuffer:16*1024*1024});
+  let start=0;
+  for (const {name,oid} of objects) {
+    const newline=bytes.indexOf(10,start);
+    const [actual,type,size]=bytes.subarray(start,newline).toString().split(' ');
+    assert.ok(actual===oid && type==='blob' && /^\d+$/.test(size));
+    const end=newline+1+Number(size);
+    assert.equal(bytes[end],10);
+    const file=path.join(folder,name);
+    fs.mkdirSync(path.dirname(file),{recursive:true});
+    fs.writeFileSync(file,bytes.subarray(newline+1,end),{flag:'wx'});
+    start=end+1;
+  }
+  assert.equal(start,bytes.length);
+  return checkRelease(folder,pin);
+}
+
+const cache=pin=>path.join(projectPaths().astro,'translation-v1',pin.commit);
+export function loadPublished() {
+  const pin=readJson(defaultPin);
+  checkPin(pin);
+  return checkRelease(cache(pin),pin);
+}
+
+function sync(pin) {
+  checkPin(pin);
+  const parent=path.dirname(cache(pin));
+  fs.mkdirSync(parent,{recursive:true});
+  const tmp=fs.mkdtempSync(path.join(parent,'.fetch-'));
+  try {
+    const gitDir=path.join(tmp,'repo.git'), folder=path.join(tmp,'bundle');
+    execFileSync('git',['init','-q','--bare',gitDir]);
+    execFileSync('git',['--git-dir',gitDir,'fetch','-q','--no-tags','--depth=1',remote,pin.commit],
+      {env:{...process.env,GIT_TERMINAL_PROMPT:'0'},timeout:120000});
+    const lib=extract(gitDir,pin,folder);
+    summary(lib);
+    if (!fs.existsSync(cache(pin))) fs.renameSync(folder,cache(pin));
+    return checkRelease(cache(pin),pin);
+  } finally { fs.rmSync(tmp,{force:true,recursive:true}); }
+}
+
+if (isMainModule(import.meta.url)) {
+  const [cmd,arg,lock]=process.argv.slice(2);
+  if (cmd==='check-candidate' && arg) {
+    console.log(JSON.stringify({purpose:'local-check-only',...summary(validate(path.resolve(arg)))},null,2));
+  } else if (cmd==='check-git' && arg && lock) {
+    const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'biwoom-git-check-'));
+    try { console.log(summary(extract(path.resolve(arg),readJson(lock),tmp))); }
+    finally { fs.rmSync(tmp,{force:true,recursive:true}); }
+  } else if (cmd==='sync' || cmd==='check') {
+    const pin=readJson(defaultPin);
+    const library=cmd==='sync'?sync(pin):loadPublished();
+    console.log(JSON.stringify({release,commit:pin.commit,...summary(library)},null,2));
+  } else throw new Error('check-candidate <data> | check-git <bare repo> <lock> | sync | check');
+}
