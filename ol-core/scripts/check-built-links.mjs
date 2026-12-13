@@ -27,7 +27,8 @@ export function checkBuiltLinks(projectRoot = PROJECT_ROOT) {
       .join("\n");
     for (const [, attribute, value] of tags.matchAll(/\b(href|src)="([^"]+)"/g)) {
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(value)) continue;
-      const [raw, fragment] = value.replaceAll("&amp;", "&").split("#");
+      // Markdown emits &#x26; between query parameters. Decode it before locating the fragment.
+      const [raw, fragment] = value.replace(/&(?:amp|#0*38|#x0*26);/gi, "&").split("#");
       let target;
       try {
         const pathname = raw.split("?")[0];

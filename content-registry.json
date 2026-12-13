@@ -7163,6 +7163,13 @@
       "seriesKey": "text/003.정토부/001.정토십요",
       "hash": "7e98c2961450be12436b4d3ef846ba688a49262e1a5985cbbea7e883c6844a91",
       "updated": "2026-12-13"
+    },
+    "pages/translation-guide.md": {
+      "id": "pages-972dc7ed90f717",
+      "url": "/pages/translation-guide/",
+      "date": "2026-12-13",
+      "seriesKey": "pages/standalone",
+      "hash": "712718e457f4191748eee1a99257abcf5adfd6bc766b1191e52627342a811720"
     }
   },
   "folders": {

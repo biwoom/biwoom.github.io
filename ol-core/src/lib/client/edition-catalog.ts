@@ -87,6 +87,32 @@ export function initCatalog() {
   const form = document.querySelector<HTMLFormElement>("[data-catalog-tools]");
   if (!form) return;
   const query = form.querySelector<HTMLInputElement>("#query")!;
+  const opener = form.querySelector<HTMLButtonElement>(".search-open")!;
+  const mobile = window.matchMedia("(max-width: 700px)");
+  function syncSearch() {
+    opener.setAttribute("aria-expanded", String(!mobile.matches || !!query.value || document.activeElement === query));
+  }
+  mobile.addEventListener("change", syncSearch);
+  syncSearch();
+  opener.addEventListener("click", () => {
+    opener.setAttribute("aria-expanded", "true");
+    query.focus();
+  });
+  function closeSearch() {
+    if (mobile.matches) {
+      opener.setAttribute("aria-expanded", "false");
+      opener.focus({ preventScroll: true });
+    } else {
+      query.focus();
+    }
+  }
+  query.addEventListener("keydown", (event) => {
+    if (!mobile.matches || event.key !== "Escape" || event.isComposing) return;
+    event.preventDefault();
+    query.value = "";
+    update();
+    closeSearch();
+  });
   const body =
     document.querySelector<HTMLTableSectionElement>(".catalog tbody")!;
   const rows = [...body.querySelectorAll<HTMLElement>("[data-work-row]")];
@@ -169,7 +195,7 @@ export function initCatalog() {
     );
     body.append(...rows);
     update();
-    query.focus();
+    closeSearch();
   });
   form.hidden = false;
   update();

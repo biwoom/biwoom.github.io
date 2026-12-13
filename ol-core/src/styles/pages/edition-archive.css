@@ -211,6 +211,9 @@
   align-items: center;
   gap: 7px;
 }
+.edition-archive .filterbar .search-open {
+  display: none;
+}
 .edition-archive .filterbar .search {
   flex: 1;
   min-width: min(100%, 210px);
@@ -435,12 +438,6 @@
   }
   .edition-archive .work {
     padding: 20px;
-  }
-  .edition-archive .filterbar label {
-    flex: 1;
-  }
-  .edition-archive .filterbar .search {
-    flex-basis: 100%;
   }
   .edition-archive .recent-row h3 {
     font-size: 15px;
@@ -754,6 +751,27 @@
 .edition-archive .cat nav {
   font-size: 13px;
 }
+.edition-archive .research-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: clamp(20px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--blue);
+  word-break: keep-all;
+}
+.edition-archive .research-guide .heading {
+  flex: 1 1 460px;
+  margin: 0;
+}
+.edition-archive .research-guide p {
+  max-width: 66ch;
+  line-height: 1.8;
+  color: var(--body);
+}
 .edition-archive .guide-definitions {
   margin-top: 24px;
   border-top: 1px solid var(--strong);
@@ -805,7 +823,48 @@
     grid-template-columns: 1fr;
     gap: 6px;
   }
+  .edition-archive .filterbar .search-open,
+  .edition-archive .filterbar .search {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .edition-archive .filterbar .search-open {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .edition-archive .search-open svg {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 11px;
+    border: 1px solid var(--strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .edition-archive .search-open:hover svg {
+    background: var(--soft);
+  }
+  .edition-archive .filterbar .search-open[aria-expanded="true"],
+  .edition-archive .search-open[aria-expanded="false"] + .search,
+  .edition-archive .search > span {
+    display: none;
+  }
+  .edition-archive .search input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .edition-archive .filterbar button[type="reset"] {
+    min-height: 44px;
+  }
   .edition-archive .picker {
+    order: 1;
     flex: 1 0 100%;
   }
   .edition-archive .picker button {

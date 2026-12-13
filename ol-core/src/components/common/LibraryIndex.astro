@@ -128,7 +128,13 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
         </div>
         {works.length ? <>
           <form class="filterbar" data-catalog-tools role="search" aria-label="문헌 목록 필터" hidden>
-            <label class="search"><span>문헌 검색</span><input id="query" type="search" placeholder="문헌명·원제·서지 검색" autocomplete="off" /></label>
+            <button class="search-open" type="button" aria-label="문헌 검색 열기" aria-controls="query" aria-expanded="false">
+              문헌 검색
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" />
+              </svg>
+            </button>
+            <label class="search"><span>문헌 검색</span><input id="query" type="search" aria-label="문헌 검색" placeholder="문헌명·원제·서지 검색" autocomplete="off" /></label>
             <FilterPanel id="category" label="분류" choices={categories.map(label=>({value:label,label}))}/>
             <FilterPanel id="stage" label="공개판 단계" choices={choices}/>
             <button type="reset">초기화</button>

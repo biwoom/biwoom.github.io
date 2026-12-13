@@ -460,6 +460,9 @@ for (const section of ["text"]) {
     assert.doesNotMatch(page, /<details[^>]*stage-guide|demo-work|시안 1종/);
   }
   const filters = index.match(/<form class="filterbar"[\s\S]*?<\/form>/)?.[0] ?? "";
+  assert.match(filters, /<button[^>]*class="search-open"[^>]*aria-controls="query"[^>]*aria-expanded="false"/);
+  assert.match(filters, /<input[^>]*id="query"[^>]*type="search"[^>]*aria-label="문헌 검색"/);
+  assert.equal(filters.match(/type="reset"/g)?.length, 1);
   assert.doesNotMatch(filters, /<select\b/);
   assert.equal(filters.match(/role="listbox"/g)?.length, 2);
   assert.equal(filters.match(/aria-haspopup="listbox"/g)?.length, 2);
@@ -467,6 +470,24 @@ for (const section of ["text"]) {
   assert.match(index, /비움 번역과정 안내[\s\S]+?href="\/translation\/">역경안내/);
   classes(guide, ["stage-history", "stage-timeline", "edition-key"], "edition history");
   assert.doesNotMatch(guide, /정토십요|성시 중각서|FRONT-02|jungto-studies/);
+  const researchUrl = registry.files["pages/translation-guide.md"].url;
+  assert.equal(researchUrl, "/pages/translation-guide/");
+  assert.ok(guide.includes('href="#research-guide"') && guide.includes(`href="${researchUrl}"`));
+  const research = fs.readFileSync(path.join(dist, researchUrl, "index.html"), "utf8");
+  const toc = research.match(/<nav[^>]+aria-label="연구자 안내서 목차"[\s\S]*?<\/nav>/)?.[0] ?? "";
+  assert.match(toc, /href="\/translation\/guide\.md"[^>]*download=/);
+  const anchors = [...toc.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+  assert.ok(anchors.length > 1 && anchors.every(id => research.includes(`id="${id}"`)));
+  const markdown = fs.readFileSync(path.join(dist, "translation/guide.md"), "utf8");
+  assert.match(markdown, /^# 비움 불교문헌 역경 안내$/m);
+  assert.doesNotMatch(markdown, /\]\(\//);
+  assert.ok(markdown.includes(SITE_URL + "/text/read/"));
+  for (const guideText of [research, markdown]) {
+    assert.match(guideText, /FRONT-02-038/);
+    assert.match(guideText, /FRONT-02-P30/);
+    assert.match(guideText, /전문가 전편 감수 전/);
+    assert.doesNotMatch(guideText, /\/Users\/|\/staging\/|\/development\//);
+  }
   assert.match(guide, /D · Development<\/dt>\s*<dd><strong>번역·감수 진행 단계/);
   assert.match(guide, /R · Release<\/dt>\s*<dd><strong>출판·공개 승인 상태/);
   assert.match(guide, /D1과 D2도 공개될 수 있나요/);

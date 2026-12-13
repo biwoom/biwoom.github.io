@@ -41,13 +41,19 @@ test('built link validation accepts generated Unicode footnotes and still report
   const rendered = await html('본문[^한글각주]\n\n[^한글각주]: 설명');
   const links = '<h2 id="한글">제목</h2><a href="#%ED%95%9C%EA%B8%80">제목</a><i id="literal%broken"></i><a href="#literal%broken">원형 ID</a>';
   fs.writeFileSync(page, rendered + links + `<a href="${sitePath('/')}#한글">공개 주소</a>`);
+  fs.appendFileSync(page, '<p id="FRONT-02-038"></p>');
+  for (const separator of ['&amp;', '&#38;', '&#x26;']) {
+    fs.appendFileSync(page, `<a href="/?view=compare${separator}compare=versions#FRONT-02-038">대조</a>`);
+  }
   assert.deepEqual(checkBuiltLinks(root), { errors: [], pageCount: 1, redirectCount: 0 });
   fs.appendFileSync(page, `<a href="#missing">누락</a><a href="#%xx">잘못된 인코딩</a><a href="${sitePath('/missing/')}">없는 페이지</a><a href="/another-missing/">없는 루트 페이지</a>`);
+  fs.appendFileSync(page, '<a href="/?view=compare&#x26;compare=versions#absent">없는 구절</a>');
   assert.deepEqual(checkBuiltLinks(root).errors, [
     'index.html: missing anchor #missing',
     'index.html: missing anchor #%xx',
     `index.html: missing href ${sitePath('/missing/')}`,
     'index.html: missing href /another-missing/',
+    'index.html: missing anchor /?view=compare&#x26;compare=versions#absent',
   ]);
 });
 

@@ -494,10 +494,16 @@ test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 �
   byDate.dataset.sort='date';
   body.lists={'[data-work-row]':[old,current]};
   body.append=(...items)=>{body.children=items};
-  form.select={'#query':query,'[data-picker=category]':category.root,'[data-picker=stage]':stage.root};
+  const opener=new El(), mobile=new El();
+  mobile.matches=true;
+  form.select={'.search-open':opener,'#query':query,'[data-picker=category]':category.root,'[data-picker=stage]':stage.root};
   document.select={'[data-catalog-tools]':form,'.catalog tbody':body,'#result-count':status,'#empty':empty};
   document.lists={'[data-sort]':[byDate]};
-  evaluate('ol-core/src/lib/client/edition-catalog.ts',{document}).initCatalog();
+  evaluate('ol-core/src/lib/client/edition-catalog.ts',{document,window:{matchMedia:()=>mobile}}).initCatalog();
+  assert.equal(opener.attrs['aria-expanded'],'false');
+  opener.fire('click');
+  assert.equal(opener.attrs['aria-expanded'],'true');
+  assert.ok(query.focused);
   assert.equal(status.textContent,'문헌 2종');
   assert.ok(d1.hidden && !d2.hidden);
   stage.button.fire('keydown',{key:'ArrowUp'});
@@ -519,6 +525,9 @@ test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 �
   assert.ok(category.list.hidden);
   form.fire('reset');
   assert.ok(empty.hidden && !d2.hidden && !current.hidden && !old.hidden);
+  assert.equal(opener.attrs['aria-expanded'],'false');
+  assert.ok(opener.focused);
+  opener.fire('click');
   query.value='삼 론'.normalize('NFD');
   query.fire('input',{isComposing:true});
   assert.ok(!current.hidden);
@@ -532,6 +541,26 @@ test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 �
   form.fire('reset');
   assert.equal(query.value,'');
   assert.ok(!old.hidden && !current.hidden && !th.hasAttribute('aria-sort'));
+  mobile.matches=false;
+  mobile.fire('change');
+  query.value='정토';
+  query.fire('input');
+  mobile.matches=true;
+  mobile.fire('change');
+  assert.equal(opener.attrs['aria-expanded'],'true');
+  query.fire('keydown',{key:'Escape',isComposing:true});
+  assert.equal(query.value,'정토');
+  stage.options[2].fire('click');
+  query.fire('keydown',{key:'Escape'});
+  assert.equal(opener.attrs['aria-expanded'],'false');
+  assert.equal(query.value,'');
+  assert.ok(old.hidden && !current.hidden && !d1.hidden);
+  mobile.matches=false;
+  mobile.fire('change');
+  query.focused=false;
+  form.fire('reset');
+  assert.ok(query.focused && !old.hidden);
+  assert.equal(opener.attrs['aria-expanded'],'true');
 });
 
 test('work overview opens the notes drawer after workspace layout only while its hash is current', () => {
