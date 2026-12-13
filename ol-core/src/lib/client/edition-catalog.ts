@@ -71,8 +71,9 @@ function picker(root: HTMLElement, change: () => void) {
       e.preventDefault();
     });
   });
-  root.addEventListener("focusout", (e) => {
-    if (!root.contains(e.relatedTarget as Node | null)) close();
+  // Safari can blur an option with a null relatedTarget before the trigger click.
+  document.addEventListener("focusin", (e) => {
+    if (!root.contains(e.target as Node)) close();
   });
   document.addEventListener("pointerdown", (e) => {
     if (!root.contains(e.target as Node)) close();

@@ -1,4 +1,5 @@
 ---
+import SaveButton from "./SaveButton.astro";
 import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { literatureIndex, textIndex, translationGuide } from '../../data/nav';
 import { publicationDay } from '../../lib/home-archive';
@@ -27,6 +28,7 @@ const heading = series.literature ? literatureIndex : textIndex;
   <h1 id="work-title">{series.label}
     {series.originalTitle && <span class="original" lang={series.originalTitleLang}>{series.originalTitle}</span>}
   </h1>
+  <SaveButton kind="work" itemId={series.meta?.id ?? series.key} title={series.label} href={url(series.url)} />
   {series.description && <p class="lead">{series.description}</p>}
   <div class="overview">
     <section class="overview-card">

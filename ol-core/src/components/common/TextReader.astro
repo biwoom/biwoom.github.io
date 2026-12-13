@@ -2,6 +2,7 @@
 import { url } from "../../lib/url";
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReaderShelf from "./ReaderShelf.astro";
 import ReaderToolbar from './ReaderToolbar.astro';
 import ReaderListDialog from './ReaderListDialog.astro';
 import ReaderPanelResize from './ReaderPanelResize.astro';
@@ -87,6 +88,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           <ReaderModes {reading} href={entry.data.url} />
         </ReaderToolbar>
         <div class="ol-text-reading-column">
+          <ReaderShelf itemId={entry.id} title={entry.data.title} work={series.label} edition={reading?.primary.key} href={url(citeUrl)} />
           <header class="ol-story-part-content-head"><div><span class="ol-text-eyebrow">{entry.data.part} · 자료 {String(index + 1).padStart(2, '0')}</span><h1>{entry.data.title}</h1><DocumentTags tags={entry.data.tags} storyTags={entry.data.storyTags} /></div></header>
           {reading && <div class="reading-notice" data-pagefind-ignore>
             <strong>{reading.stage} · {reading.primary.label}</strong>

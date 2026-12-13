@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import ContentRights from "../../components/common/ContentRights.astro";
+import PageFont from "../../components/common/PageFont.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { researchGuides } from "../../lib/research-guide";
 import { translationGuide } from "../../data/nav";
@@ -38,6 +39,7 @@ const sections = headings.filter(({ depth }) => depth === 2);
               <p class="ol-page-description ol-kr">{entry.data.description}</p>
             )}
           </header>
+          <PageFont />
           {guide && (
             <nav class="guide-toc" aria-label={guide.toc} data-pagefind-ignore>
               <div>

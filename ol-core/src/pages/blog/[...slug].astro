@@ -3,6 +3,7 @@ import { sharedMenuVisibility } from "../../data/nav";
 import { getCollection, render } from "astro:content";
 import DocumentTags from "../../components/common/DocumentTags.astro";
 import ContentRights from "../../components/common/ContentRights.astro";
+import PageFont from "../../components/common/PageFont.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { url } from "../../lib/url";
 import { getBlogLibrary } from "../../lib/blog";
@@ -62,6 +63,7 @@ const pagefindBreadcrumb = ["BLOG", entry.data.category]
               )}
             </div>
           </header>
+          <PageFont />
           {series && <details class="ol-blog-reading-context"><summary><span>{series.title}</span><span>시리즈 목차 · {position + 1} / {series.count}</span></summary><ol>{series.entries.map(post => <li><a href={url(post.data.url)} aria-current={post.id === entry.id ? 'page' : undefined}>{post.data.title}</a></li>)}</ol></details>}
           <div class="ol-prose">
             <Content />

@@ -1,0 +1,19 @@
+---
+import ReaderFontControl from './ReaderFontControl.astro';
+---
+<div class="page-font" data-reader-font-toolbar data-pagefind-ignore>
+  <ReaderFontControl showLabel />
+</div>
+<script>
+  import { initReaderFont } from '../../lib/client/reader-tools';
+  const column = document.querySelector<HTMLElement>('.ol-reading-column');
+  if (column) initReaderFont(column, 'h1, .ol-prose, .ol-prose :is(p,h2,h3,h4,h5,h6,blockquote,li,pre code,table,td,th,figcaption)');
+</script>
+<style>
+  .page-font { display:flex; justify-content:flex-end; align-items:center; min-height:52px; margin:10px 0; }
+  .page-font :global([data-reader-font-trigger]) { align-items:center; gap:6px; padding:8px 14px; min-height:40px; color:inherit; background:transparent; border:1px solid currentColor; border-radius:24px; font-size:14px; cursor:pointer }
+  .page-font:not([data-reader-font-open]) :global([data-reader-font-trigger]) { display:inline-flex }
+  .page-font :global(.ol-reader-font-panel) { margin:0 0 0 auto; max-width:100% }
+  :global(.ol-reading-column [data-reader-scalable]) { font-size:calc(var(--ol-reader-base-font) * var(--ol-reader-font-scale, 1)) !important }
+  @media print { .page-font { display:none } }
+</style>

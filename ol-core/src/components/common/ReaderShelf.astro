@@ -1,0 +1,73 @@
+---
+import SaveButton from './SaveButton.astro';
+import { colors, palette, type Source } from '../../lib/client/shelf';
+type Props = Source;
+---
+<div class="reader-saves" data-pagefind-ignore>
+  <SaveButton {...Astro.props} kind="document" />
+  <button type="button" data-start-tour aria-haspopup="dialog">사용 안내</button>
+  <span>문장을 선택해 밑줄 긋기</span>
+</div>
+<div data-line-picker hidden role="group" aria-label="밑줄 색 선택" data-pagefind-ignore>
+  {palette.map(c=><button type="button" data-paint={c} aria-label={colors[c][0]+' 밑줄'} title={colors[c][0]}><i style={{background:colors[c][1]}}></i></button>)}
+  <button type="button" data-remove-line hidden>삭제</button>
+  <button type="button" aria-label="밑줄 도구 닫기">×</button>
+</div>
+<div data-line-feedback role="status" data-pagefind-ignore></div>
+<dialog data-reader-tour aria-labelledby="tour-title" aria-describedby="tour-body" data-pagefind-ignore>
+  <div class="tour-spot" aria-hidden="true"></div>
+  <div class="tour-card">
+    <div aria-live="polite">
+      <small></small>
+      <h2 id="tour-title"></h2>
+      <p id="tour-body"></p>
+    </div>
+    <footer>
+      <button type="button" data-skip>건너뛰기</button>
+      <button type="button" data-prev>이전</button>
+      <button type="button" data-next autofocus>다음</button>
+    </footer>
+  </div>
+</dialog>
+<script>
+  import { initLines } from '../../lib/client/reader-lines';
+  import { initTour } from '../../lib/client/reader-tour';
+  function setup() {
+    const button = document.querySelector<HTMLElement>('.reader-saves [data-save-entry]');
+    if (!button) return;
+    initLines(JSON.parse(button.dataset.saveEntry!));
+    initTour();
+  }
+  if (document.readyState === 'complete') setup();
+  else window.addEventListener('load',setup,{once:true});
+</script>
+<style>
+  .reader-saves { display:flex; align-items:center; flex-wrap:wrap; column-gap:14px; margin:6px 0; font:14px/1.5 var(--ol-font-ui); color:var(--ol-ink) }
+  .reader-saves span { margin-left:auto; font-size:13px; color:var(--ol-muted) }
+  [data-start-tour], [data-line-picker] button, .tour-card button { border:none; color:inherit; background:none; font:500 14px/1.45 var(--ol-font-ui); cursor:pointer; min-height:40px; padding:0 6px }
+  [data-start-tour] { text-decoration:underline; text-underline-offset:4px }
+  [data-line-picker], [data-line-feedback], .tour-card { position:fixed; z-index:1200; background:var(--ol-surface); color:var(--ol-ink); border-radius:16px; border:1px solid var(--ol-border); box-shadow:0 10px 36px #0002; padding:5px; font-family:var(--ol-font-ui) }
+  [data-line-picker]:not([hidden]) { display:flex; align-items:center; max-width:calc(100vw - 12px); flex-wrap:wrap; justify-content:center }
+  [data-line-picker] button { width:clamp(36px,12vw,44px); padding:0; font-size:13px }
+  [data-line-picker] button:last-child { font-size:22px }
+  [data-paint] i { display:block; width:26px; height:26px; margin:auto; border-radius:50%; box-shadow:inset 0 0 0 1px #0001 }
+  [data-paint]:is(:hover,[aria-pressed=true]) i { outline:2px solid; outline-offset:2px }
+  [data-line-feedback] { bottom:8vh; left:50%; transform:translateX(-50%); width:max-content; max-width:90vw; padding:12px 18px; font-size:14px; pointer-events:none }
+  [data-line-feedback]:empty { display:none }
+  :global(.ol-prose mark[data-underline]) { padding:0; margin:0; color:inherit; font:inherit; cursor:pointer; background:linear-gradient(to top, color-mix(in srgb,var(--line-color) 78%,transparent) 0 0.18em, color-mix(in srgb,var(--line-color) 35%,transparent) 0.18em 42%,transparent 42%); box-decoration-break:clone; -webkit-box-decoration-break:clone }
+  :global(.ol-prose mark.found-line) { outline:1px dotted currentColor; outline-offset:2px }
+  :global(html:has([data-reader-tour][open])) { overflow:hidden }
+  dialog[data-reader-tour] { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; border:none; margin:0; background:transparent; overflow:hidden }
+  dialog[data-reader-tour]::backdrop { background:transparent }
+  .tour-spot { position:fixed; border-radius:10px; outline:2px solid #b9ebc7; box-shadow:0 0 0 150vmax rgb(12 23 30 / 64%); pointer-events:none }
+  .tour-card { width:min(350px,100vw - 20px); max-height:calc(100dvh - 20px); overflow:auto; padding:22px; text-align:left }
+  .tour-card small { color:var(--ol-muted); font-size:13px; font-variant-numeric:tabular-nums }
+  .tour-card h2 { color:inherit; font:700 21px/1.4 var(--ol-font-ui); margin:8px 0 }
+  .tour-card p { color:inherit; font:15px/1.7 var(--ol-font-ui); margin:0 0 18px; word-break:keep-all }
+  .tour-card footer { display:flex; align-items:center; gap:10px }
+  .tour-card button:disabled { opacity:.4; cursor:default }
+  .tour-card [data-skip] { margin-right:auto; padding:0 }
+  .tour-card [data-next] { padding:0 15px; border-radius:24px; color:var(--ol-surface); background:var(--ol-ink) }
+  @media(max-width:480px) { .reader-saves span { width:100% } }
+  @media print { .reader-saves, [data-line-picker], [data-line-feedback], dialog[data-reader-tour] { display:none !important } }
+</style>

@@ -1,4 +1,5 @@
 ---
+import ShelfLink from "./ShelfLink.astro";
 import OLMobileMenuTrigger from "./OLMobileMenuTrigger.astro";
 import { BRAND, REPOSITORY_URL } from "../../lib/site-config";
 import { navItems, isCurrentMenu } from "../../data/nav";
@@ -97,6 +98,7 @@ const wordmark = BRAND.nameKo;
       </button>
 
       <OLMobileMenuTrigger />
+      <ShelfLink />
 
       <!-- GitHub -->
       <a
