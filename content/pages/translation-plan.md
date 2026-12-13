@@ -2,9 +2,9 @@
 description: 비움의 역경 원칙과 감수 절차, 연구자료를 발행하고 보존하는 방법을 정리했습니다. 공개 저장소와 사이트의 연결 규격, 공통 리더기 설계와 후속 연구 과제를 함께 제시합니다.
 ---
 
-# 비움 불교문헌 역경기획 v0.2
+# 비움 불교문헌 역경기획 v0.3
 
-**비움(BIWOOM) 불교문헌 역경 프로젝트** · 공개 연구기획 v0.2 · 2026년 12월 14일 개정 · [온라인판](https://biwoom.github.io/pages/translation-plan/)
+**비움(BIWOOM) 불교문헌 역경 프로젝트** · 공개 연구기획 v0.3 · 2026년 12월 14일 개정 · [온라인판](https://biwoom.github.io/pages/translation-plan/)
 
 ## 개정 취지와 적용 범위
 
@@ -30,7 +30,7 @@ v0.1에서 제기한 문제를 첫 연구자료 발행의 경험에 비추어 �
 | 후속 절차 | D3 전문가 1차감수, D4 AI 협업감수, D5 전문가 2차감수, R1 첫 완료본 | 절차의 정의와 실제 마감·발행 실적을 구별한다. |
 | 연구 제안 | 다언어 정렬, 오류 평가 실험, 다중 주석서 대조, 학습·문답 연계 | 검증 자료, 인력, 이용 조건을 갖춘 뒤 적용 여부를 결정한다. |
 
-제1–6부의 **[근거]**는 선행 연구 또는 자료에서 확인한 내용, **[제안]**은 검토할 설계, **[검증 과제]**와 **[후속 연구]**는 아직 판정이 필요한 문제를 나타낸다. 부록 C의 R01–R32는 문헌 참조 번호이다. 번역판에 붙는 R1 등의 완료 차수와 구분한다. 이 문서의 v0.2는 기획의 개정 번호이며 개별 번역판이나 공개 데이터 규격의 버전을 바꾸지 않는다.
+제1–6부의 **[근거]**는 선행 연구 또는 자료에서 확인한 내용, **[제안]**은 검토할 설계, **[검증 과제]**와 **[후속 연구]**는 아직 판정이 필요한 문제를 나타낸다. 부록 C의 R01–R38은 문헌 참조 번호이다. 번역판에 붙는 R1 등의 완료 차수와 구분한다. 이 문서의 v0.3는 기획의 개정 번호이며 개별 번역판이나 공개 데이터 규격의 버전을 바꾸지 않는다.
 
 ## 제1부. 역경의 목적과 번역 철학
 
@@ -78,7 +78,7 @@ v0.1에서 제기한 문제를 첫 연구자료 발행의 경험에 비추어 �
 
 ### 2. 직역과 의역을 넘어서 — 번역의 규범적 갈등
 
-[근거] 기능주의 번역학은 목표 텍스트의 목적을 중시한다. Christiane Nord는 목적에 따른 선택과 더불어 저자·독자 등 번역 관련 주체에 대한 책임(loyalty)을 강조한다.[R01] 이 관점을 불전 번역에 적용할 경우, 읽기 쉬운 번역이 필요하다는 이유로 무엇을 바꾸었는지 은폐해서는 안 된다는 원칙을 도출할 수 있다.
+[근거] Nord는 번역의 목적과 관습을 논하면서 번역에 관여하는 사람들 사이의 책임(loyalty)을 강조한다.[R01] 비움은 이 관점을 불전 번역에 적용하여, 독자의 이해를 위해 생략된 주어를 채우거나 반복을 줄인 경우 그 사실과 이유를 밝히도록 제안한다.
 
 [제안] 비움에서는 직역/의역의 이분법 대신, 의미 보존과 표현 재구성의 구체적 선택을 평가한다.
 
@@ -175,7 +175,7 @@ v0.1에서 제기한 문제를 첫 연구자료 발행의 경험에 비추어 �
 
 #### 5.1. 도안(道安) — 오실본·삼불이의 번역 인식
 
-[근거] 『출삼장기집』 권8의 「摩訶鉢羅若波羅蜜經抄序」에서 도안은 두 번역 중 누락으로 본 곳을 보정하고 옳고 그름을 가리기 어려운 곳에는 두 독법을 함께 두었다고 설명한다. 이어 원어의 어순 변경과 반복의 축약을 포함한 오실본과 시대적 간격에 따르는 삼불이를 논한다. [R02, T55, no. 2145, 52b19–28, 52c2–10]
+[근거] 『출삼장기집』 권8 「摩訶鉢羅若波羅蜜經抄序」에서 도안은 새로 역출하는 대목을 『放光』·『光讚』과 대조한 과정을 서술한다. 두 번역에서 누락하였다고 판단한 부분은 보정하되, 뜻이 달라 옳고 그름을 가리기 어려운 곳은 두 독법을 함께 두었다. 이어 번역에서 발생하는 다섯 가지 변형과 세 가지 어려움을 논한다. 아래 표는 [T55, no. 2145, 52b19–c10](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T55/T55n2145.xml#L5530-L5551)을 요약하고 오늘날의 연구 질문을 별도로 제시한 것이다.[R02]
 
 | 구분 | 핵심 취지(요약) | 현대적 연구 질문 |
 |---|---|---|
@@ -185,50 +185,51 @@ v0.1에서 제기한 문제를 첫 연구자료 발행의 경험에 비추어 �
 | 오실본 4 | 앞 내용을 재진술하는 긴 구절의 삭제 | 중복으로 보이는 설명에서 새 의미가 사라지는가? |
 | 오실본 5 | 화제 전환에서 이전 내용을 되짚는 표현의 생략 | 문맥 연결과 회고 구조를 유지하는가? |
 | 삼불이 1 | 시대와 풍속이 달라지는 상황에서 성인의 말씀을 옮기는 어려움 | 역사적 맥락과 현대 이해의 간극을 어떻게 드러내는가? |
-| 삼불이 2 | 번역자의 이해 한계와 시간적 거리 | 번역자의 판단 한계를 어떻게 표시하는가? |
+| 삼불이 2 | 성인과 범인의 인식 차이와 후대의 이해 한계 | 번역자의 판단 한계를 어떻게 표시하는가? |
 | 삼불이 3 | 결집 전통의 신중함에 비추어 후대의 자의적 편집을 경계 | 검증·공동 심의·판단 유보를 어떻게 제도화할 것인가? |
 
-도안은 서로 다른 판본·번역 사이의 뜻을 판정하기 어려울 때 양자를 보존하고 풀이를 덧붙인 사례도 언급한다. 이를 현대적 의미의 문헌비평과 동일시할 수는 없지만, 이견 보존과 함부로 결정하지 않는 태도를 연구할 중요한 자료이다.
+독법을 함께 보존하는 이유와 보존 방법의 선택은 서로 다른 문제이다. 비움은 어떤 증거가 주어졌을 때 독법이 바뀌었는지 후속 연구자가 추적할 수 있도록, 전사한 글자와 채택한 풀이, 보류한 독법 및 그 근거를 각각 남긴다. 이 기록 방식은 현대의 연구 목적에 따른 설계이다.
 
 오실본을 허용 가능한 생략의 목록으로 단순히 읽기보다, 무엇이 변형되고 손실되는지 인식하도록 하는 원칙으로 활용한다. AI에게 반복을 제거하고 문장을 자연스럽게 줄이라는 지시를 일괄적으로 적용하는 것은 이 취지와 충돌할 수 있다.
 
 #### 5.2. 구마라집 역장과 수·당대의 전문화
 
-[근거] 후진의 구마라집 번역은 국가 후원 아래 다수의 승려가 참여한 대표적인 공동 역경 사례이다. 역경은 구두 설명·전달·문자 기록·논의를 포함하였으며, 개인 역경의 사례도 있었다.[R03] 구마라집의 역문을 단순히 의역, 현장의 역문을 단순히 직역이라고만 대조하는 것은 실제 문헌별 번역 전략과 역사적 변화의 복잡성을 충분히 설명하지 못한다.
+[근거] 후진 구마라집 역장의 공동 작업은 [『大品經序』 53b03–10](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T55/T55n2145.xml#L5604-L5611)과 [『출삼장기집』 구마라집전 101b19–21](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T55/T55n2145.xml#L9904-L9906)에서 확인할 수 있다. 참여 인원의 표현은 각각 오백여 명과 팔백여 명이다. 서문과 전기가 포괄하는 작업 시점과 인원 범위의 일치가 입증되지 않아 정원은 확정하지 않는다. 국가 후원 아래 이루어진 공동 작업과 개인 역경의 사례를 구별하고, 구마라집과 현장의 번역 전략은 각 문헌의 대조를 통해 논해야 한다.[R03, R05]
 
-수대 언종(彦琮)의 「변정론(辯正論)」과 팔비(八備)·십조(十條)의 전승은 번역자의 자격과 실제 번역 기술을 함께 다룬 중요한 연구 대상이다. 『번역명의집』(T54 no.2131, p.1067c) 등에서 전하는 팔비는 법에 대한 진정성과 이타적 동기, 계행, 교학, 역사와 문장, 열린 태도, 명리로부터의 독립, 범어, 한문 능력을 함께 요구한다. 십조는 문장·문답·명목과 의미·경론·게송·주문·품명·전문성·문자·음성 등에 관한 능력을 다룬다. [R04, R32] 원전의 이본과 후대 인용 차이를 확인한 뒤 정밀한 역주를 작성한다.
+수대 언종(彥琮)의 「변정론(辯正論)」은 [『대당내전록』의 언종 저작 목록](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T55/T55n2149.xml#L5689-L5697)에 보인다. 이 목록은 서명과 저자의 근거이다. 팔비(八備)와 십조(十條)의 문구는 승전과 후대의 인용을 따로 대조한다.[R32]
+
+| 대조 항목 | 『속고승전』 언종전 | 『번역명의집』의 인용 |
+| --- | --- | --- |
+| 번역자의 요건 중 교학 범위 | 제3비 [兩乘](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T50/T50n2060.xml#L3520-L3528) | 제3비 [五乘](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T54/T54n2131.xml#L2283-L2288) |
+| 십조의 제9항과 제10항 | [異本·各踈](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T50/T50n2060.xml#L3482-L3484) | [字部·字聲](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T54/T54n2131.xml#L2289-L2291) |
+
+여기서는 『번역명의집』에 따라 팔비를 이타적 동기, 계행, 교학, 문사, 포용, 명리로부터의 독립, 범어와 한문 소양으로 요약한다. 같은 책의 십조는 句韻·問答·名義·經論·歌頌·呪功·品題·專業·字部·字聲이다. 끝 두 항목을 문자와 음성에 관한 것으로 읽는 것은 이 전승에 따른 해석이다. 두 자료의 선후만으로 언종의 원문을 확정하거나 各踈의 의미를 결정하기는 어렵다.
 
 [제안] 현대 역경자의 자격은 언어·교학·문헌학의 역량뿐 아니라 타인의 정당한 견해를 존중하고 자신의 오류를 수정하는 연구윤리까지 포함해야 한다. AI는 이 가운데 언어 분석과 자료 정리 같은 기능을 지원할 수 있으나 윤리적 책임 주체가 될 수 없다.
 
-또한 후대 『번역명의집』(T54 no.2131, p.1057c)에 전하는 오종불번(五種不翻)은 비밀스러운 표현, 다의성을 지닌 말, 목표 문화에 대응 대상이 없는 말, 전통적으로 음역된 말, 신앙적 가치를 고려한 표현 등의 음역·불번 이유를 연구할 자료이다. 현장에게 귀속되는 통설과 현장 당대 자료에서 직접 확인되는 원칙은 구분한다. 오늘날에는 음역·원어 병기·의역·설명 각주 중 무엇을 택할지 원어의 의미와 독자 이해를 기준으로 결정하고, 난해함을 권위로 만들지 않도록 한다.
+또한 후대 [『번역명의집』 T54, no. 2131, 1057c07–12](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T54/T54n2131.xml#L1386-L1391)에 전하는 오종불번(五種不翻)은 비밀스러운 표현, 다의성을 지닌 말, 목표 문화에 대응 대상이 없는 말, 전통적으로 음역된 말, 신앙적 가치를 고려한 표현 등의 음역·불번 이유를 연구할 자료이다. 현장에게 귀속되는 통설과 현장 당대 자료에서 직접 확인되는 원칙은 구분한다. 오늘날에는 음역·원어 병기·의역·설명 각주 중 무엇을 택할지 원어의 의미와 독자 이해를 기준으로 결정하고, 난해함을 권위로 만들지 않도록 한다.
 
 초당에는 바라파가라밀다라(Prabhākaramitra, 波羅頗迦羅蜜多羅)의 번역 조직에서 선발된 전문가 집단의 분업이 발전했고 현장 역장으로 이어졌다. [R04] 이는 대규모 공동 참여 자체보다 필요한 언어·교학 역량의 확보, 책임 분담, 단계별 검토를 중시한 전통으로 읽을 수 있다.
 
 #### 5.3. 현장(玄奘)의 역경 조직
 
-[근거] Siu의 당대 역경 연구는 2024년 출판된 전문 단행본으로, 현장과 선행 역경 조직의 관계를 사료와 함께 분석한다. 『유가사지론』 권100의 번역 관련 기록(T30 no.1579, pp.881–882)을 근거로 복수의 증의 담당자, 범어 검증, 정자, 증문, 필수 및 관원의 감열 등을 구체적으로 제시한다.[R04] 현대 한국의 현장 번역 원칙 연구도 다단계 검토와 이본 대조를 강조한다.[R05]
+[근거] [『유가사지론』 권100 권말기](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T30/T30n1579.xml#L54760-L54783)에는 현장의 역출과 담당자의 이름이 직임과 함께 기록되어 있다. 표의 행 번호는 T30, no. 1579, 881c를 기준으로 한다. 명단에서 확인되는 직임과 그 기능에 관한 해석을 구분하였다. 기능 해석에는 Siu의 초당 역장 연구와 조윤경의 제Ⅲ절을 참조한다.[R04, R05]
 
-| 전통 직무(시기별 이칭·차이 존재) | 역사적으로 확인하거나 연구할 기능 | 비움의 기능적 대응(제안) |
+| 권말기의 표기와 행 | 기능에 대한 해석 | 비움의 업무 분담에 관한 제안 |
 |---|---|---|
-| 역주 譯主 | 원문 이해·설명·번역 총괄·쟁점 판단 | 책임 역자·편집위원장 |
-| 증범어·증범본 證梵語·證梵本 | 원어·원본의 오류 및 독해 검토 | 원전 문헌학·어학 감수 |
-| 전어·역어 傳語·譯語 | 원어 의미를 목표 언어로 전달 | 독립 번역자 또는 번역 AI |
-| 필수 筆受 | 구두 전달을 받아 문자화 | 번역문 작성·단위별 기록 및 대조 |
-| 증의 證義 | 의미·교리의 정확성 검토 | 교학 전문 검토 및 이견 심의 |
-| 증문 證文 | 원문이나 전달 내용의 확인·교정 등 시대별 역할 차이 | 원문·번역 대조 검토와 시대별 분업의 차이 조사 |
-| 철문 綴文 | 목표 언어의 문장 구성 | 문장 편집 |
-| 정자·자학 正字·字學 | 문자와 표현의 교정 | 철자·Unicode·원어 표기·문자 감수 |
-| 참역 參譯 | 원문과 번역 대조 | 독립 대조·역번역 진단 |
-| 간정·교감 揀定·校勘 | 문장 및 자료의 교정·정리 | 변경안 심의·원문 이본 교감 분리 |
-| 윤문 潤文 | 목표 언어의 문체 개선 | 한국어 전문 편집자 |
-| 범패 梵唄 | 구송·의식·리듬 등 | 게송·독송용 본문의 호흡과 구조 검토 |
-| 감열·감역·감호 監閱·監譯·監護 | 국가 관원의 감독과 검정 | 편집·품질·운영 책임의 분리 |
+| 玄奘奉詔譯·玄奘譯, 05·26행 | 역출 담당의 명시 | 책임 역자와 편집 책임의 명시 |
+| 證梵語, 18행 | 원어 확인 | 원전 어학 감수 |
+| 筆受, 06–10행 | 구두로 전달된 내용을 기록 | 역문의 단위별 기록과 대조 |
+| 證義, 19–25행 | 의미·교리의 검토 | 교학 검토와 이견 심의 |
+| 證文, 11–15행 | 문장의 정리와 확인 | 역문 표기와 문장 검토 |
+| 正字, 16–17행 | 문자 교정 | 자형과 원어 표기 감수 |
+| 監閱, 27–28행 | 관원의 감독 | 편집 책임과 운영 책임의 구분 |
 
-이 표는 서로 다른 시기와 사료의 직무를 기능별로 정리한 연구용 대조표이지, 현장 당시 모든 직책이 동시에 설치되었다고 주장하는 명단이 아니다. 특히 증문·참역·간정의 구체적 역할은 출전마다 다른 설명을 확인하여야 한다. 전통의 참역을 항상 문자 그대로의 역번역이었다고 단정하지 않는다.
+[후속 연구] 전어·역어, 철문, 참역, 간정·교감, 윤문, 범패와 같은 명칭은 시대와 사료에 따라 그 지위와 기능이 다를 수 있다. 해당 시기의 명단과 작업 기사를 확보한 뒤 용례별로 비교한다. 특히 참역에 현대의 역번역 절차를 소급하지 않는다. 비움의 독립 대조, 문장 편집, 이본 교감과 독송 리듬 검토는 현재의 편집 목적에서 설정한 업무이다.
 
 #### 5.4. 북송 역경원 — 제도의 상설화와 기록
 
-[근거] 풍국동(馮國棟)의 연구는 북송의 세 경록인 『대중상부법보록』, 『천성석교총록』, 『경우신수법보록』과 관련 사료를 비교한다. 태평흥국 5년(980)에 역경원 건립이 추진되었고 7년(982)에 완성되어 천식재·시호 등 역경승이 참여했다는 기록을 검토한다. 중앙에 역경당, 동쪽에 윤문당, 서쪽에 정의당(正義堂)을 설치하였으며, 경록에는 번역 시기와 역할 담당자, 상진 관련 기록 등이 남아 있다.[R06, pp.78–80]
+[근거] 풍국동(馮國棟)의 연구는 북송의 세 경록인 『대중상부법보록』, 『천성석교총록』, 『경우신수법보록』과 관련 사료를 비교한다. 풍국동이 인용한 『宋會要』 계통의 기록을 통해 태평흥국 5년(980)에 역경원 건립이 추진되었고 7년(982)에 완성되어 천식재·시호 등 역경승이 참여했다는 기록을 검토한다. 이 연구에 따르면 중앙에 역경당, 동쪽에 윤문당, 서쪽에 정의당(正義堂)을 설치하였으며, 경록에는 번역 시기와 역할 담당자, 상진 관련 기록 등이 남아 있다.[R06, pp.78–80]
 
 [제안] 비움에서는 이를 물리적 공간보다 기능적 분리로 수용한다.
 
@@ -258,7 +259,7 @@ v0.1에서 제기한 문제를 첫 연구자료 발행의 경험에 비추어 �
 
 #### 6.1. 티베트의 번역 용어 표준과 공동번역
 
-[근거] 티베트 제국 시기의 인도 학승과 티베트 역자는 공동번역을 수행했으며, 『Mahāvyutpatti』와 『sgra sbyor bam po gnyis pa』는 용어 정립과 번역 방법의 국가적 규범화를 연구할 주요 자료이다. Namgyal Tsetan(2024)은 타보 사원에서 발견된 자료와 814년 계열 자료를 비교해 783년의 성립 가능성을 논한다. 연대에 대한 학술적 견해를 하나로 확정하지 않고 관련 전승과 자료를 구분해야 한다.[R08]
+[근거] 티베트 제국 시기의 인도 학승과 티베트 역자는 공동번역을 수행했으며, 『Mahāvyutpatti』와 『sgra sbyor bam po gnyis pa』는 용어 정립과 번역 방법의 국가적 규범화를 연구할 주요 자료이다. Namgyal Tsetan(2024)은 타보 사원에서 발견된 자료와 814년 계열 자료를 비교해 『sgra sbyor bam po gnyis pa』의 783년 성립 가능성을 논한다. 연대에 대한 학술적 견해를 하나로 확정하지 않고 관련 전승과 자료를 구분해야 한다.[R08]
 
 현대 비움에 수용할 것은 용어사전의 체계성, 원어·번역어 관계의 공개, 번역 원칙을 문헌별로 설명하는 규범, 공동 심의의 지속성이다. 다만 역사적 국가의 권위나 획일적 번역어 강제는 수용하지 않는다. 번역어는 가설이자 작업 규약이며 반례가 확인될 경우 개정할 수 있어야 한다.
 
@@ -288,7 +289,7 @@ v0.1에서 제기한 문제를 첫 연구자료 발행의 경험에 비추어 �
 | OpenTipitaka | 다국어 번역·문단 대조·독자 교정·배포. AI 번역에 니싸야 및 미얀마어 번역 참조 [R15] | 대규모 배포, 자료 연계, 오류 제보 시스템, 언어별 품질 표시 |
 | Pali-TransLab | WikiPali 기반의 초역·감수·수정·통합·평가 자동화 설계 [R16] | 단계별 스킬, 참고자료 분리, 본문과 주석의 정렬, 번역 규칙 축적 |
 
-[후속 연구] Zhao와 Ma(2026)의 BDK 번역 정책 연구는 번역 관리·실천·신념이라는 세 층위의 관점에서 AI 도입 정책을 검토한다.[R31] 이는 비움의 상위 헌장·운영 절차·실제 번역 규칙을 구분하여 연구하는 데 참고할 만하다.
+[후속 연구] Zhao와 Ma(2026)의 BDK 번역 정책 연구는 번역 관리·실천·신념이라는 세 층위의 관점에서 AI 활용의 가능성과 명시적 사용 정책의 공백을 검토한다.[R31] 이는 비움의 상위 헌장·운영 절차·실제 번역 규칙을 구분하여 연구하는 데 참고할 만하다.
 
 #### 7.3. 전통에서 계승할 것과 계승하지 않을 것
 
@@ -356,9 +357,9 @@ v0.1에서 제기한 문제를 첫 연구자료 발행의 경험에 비추어 �
 
 #### 9.1. OpenTipitaka와 Pali-TransLab에서 확인한 설계
 
-[근거] OpenTipitaka 공식 소개는 빨리어 원문과 다국어 번역의 문단별 정렬, 독자 교정 제출, AI 번역의 미완전 감수 상태, 니싸야와 미얀마어 번역 활용을 설명한다. 사용 모델은 이전 버전 기록에서 DeepSeek·Gemini 계열로 논의되었고 일부 제4판 중국어 자료의 Gemini 2.5 Pro 표기를 앞선 조사에서 확인한 바 있다. 그러나 한국어 번역 전체의 모델·프롬프트·정렬 알고리즘·비용·검증 통계를 확정할 근거는 확보하지 못했다.[R15] 공식 설명에서 확인된 사실과 내부 번역 설계의 추정을 분리한다.
+[근거] OpenTipitaka는 빨리어 원문과 다국어 번역의 문단별 대조, 독자 교정 제출, 니싸야와 미얀마어 번역의 활용을 소개하고 AI 번역의 감수 범위가 제한적임을 밝힌다.[R15] 사용 모델과 버전은 언어·권·판차별로 표제면이나 해당 발행 기록을 확보한 범위에서만 기재한다. 이번 비교에서는 한국어판 전체의 실행 모형이나 검토율을 특정하지 않는다.
 
-[근거] Pali-TransLab 공개 저장소에서 v0.1 조사 시점에 확인한 설계 문서는 독립 초역, 주석·니싸야를 활용하는 검토·수정, 통합 교정, 마지막 평가, 용어·오류 지식의 축적을 구분한다. 번역은 WikiPali channel에 저장하며 본문·주석·복주석 간 인용 관계와 문헌 내부 일관성을 함께 교정한다.[R16] 이전 대화에서 실제 ARCHITECTURE.md 및 WORKFLOW.md 내용을 확인했다. 이 체계는 해당 프로젝트의 설계 정책이지 독립적으로 검증된 품질 우위의 증명은 아니다.
+[근거] Pali-TransLab의 [작업 절차](https://github.com/iapt-platform/pali-translab/blob/f8c5764e3ee9f802722c9c006e9e986b8e5086df/WORKFLOW.md)와 [구조 설명](https://github.com/iapt-platform/pali-translab/blob/f8c5764e3ee9f802722c9c006e9e986b8e5086df/ARCHITECTURE.md)은 초역, 주석·니싸야 등을 활용한 검토와 수정, 통합과 평가를 구분한다. WikiPali의 채널에 번역을 저장하고 본문과 주석 간 인용 관계와 문헌 내부의 일관성을 검토하는 설계이다. 여기서는 공개 설계의 기능을 비교한다. 개별 판에서의 실제 수행 여부와 품질은 별도 조사 대상이다.[R16]
 
 [제안] 비움은 다음 점에서 차이를 둔다.
 
@@ -421,7 +422,7 @@ v0.1에서 제기한 문제를 첫 연구자료 발행의 경험에 비추어 �
 
 #### 10.1. 다중 AI는 다수결 체계가 아니다
 
-서로 다른 모델을 이용하더라도 학습 자료·기존 번역·교리적 통념을 공유할 수 있으며, 같은 자료와 프롬프트를 사용하면 동일한 오류가 반복될 수 있다. 평가 모델은 문장 순서, 유창성, 분량, 자신 또는 유사 모델의 문체에 영향을 받을 수 있다. LLM 평가 편향에 관한 연구를 참조한다.[R18–R20]
+서로 다른 모델도 학습 자료나 기존 번역을 공유할 수 있다. 평가 요청 안에서 후보를 제시하는 순서의 효과[R19]와 분량 선호[R34]는 별도 요인으로 통제한다. 평가 모델이 생성한 답에 높은 점수를 주었다는 관찰만으로 자기선호를 확정하기 어렵다. 답의 실제 품질 차이를 먼저 고려해야 한다.[R20] 유창한 문체가 한문 불전의 오역을 가리는지는 의미 오류를 고정하고 문체만 바꾸는 실험에서 검증한다.
 
 따라서 모델의 수보다 검토의 독립성, 증거의 다양성, 역할 간 충돌을 해결하는 방식이 중요하다. 세 모델이 동의하더라도 근거가 없으면 채택하지 않는다. 하나의 모델만 문제를 제기하더라도 원문 근거가 있으면 검토한다.
 
@@ -514,9 +515,9 @@ Pali-TransLab의 문자 수 및 문단 수 기반 청킹, 소규모 장 전체 �
 
 #### 12.2. 번역 평가 연구와 표준의 시사점
 
-[근거] MQM(Multidimensional Quality Metrics)은 번역 오류 유형을 분류할 틀을 제공한다. 번역 산출물 평가, 번역 서비스, 기계번역의 후편집에 관한 표준은 각각 다루는 범위가 다르다. 이 기획에서는 비교 연구의 문헌으로 참조한다. 해당 표준의 인증이나 준수를 주장하지 않는다. [R21–R24]
+[근거] MQM(Multidimensional Quality Metrics)은 번역 오류 유형을 분류할 틀을 제공한다. 번역 산출물 평가, 번역 서비스, 기계번역의 후편집에 관한 표준은 각각 다루는 범위가 다르다. 이 기획에서는 비교 연구의 문헌으로 참조한다. 해당 표준의 인증이나 준수를 주장하지 않는다. [R21–R24] MQM을 시험할 때에는 사용한 판과 열람일, 비움에서 추가한 항목과의 대응을 기록한다. D2의 AI 검토와 ISO 18587에서 다루는 사람의 후편집을 구별한다.
 
-Freitag 등(2021)은 문맥을 제공하고 전문 번역가가 명시적인 오류 기준으로 평가한 결과와 일반 평가자의 결과가 다를 수 있음을 연구했다. 2025년의 비교 판단 연구도 번역안 병렬 비교가 평가자 간 합의도를 높일 가능성을 보여준다.[R25–R26] 이 결과는 현대 언어쌍에서 수행된 연구이며, 고전 빨리어·범어·한문에서 재검증할 필요가 있다.
+Freitag 등(2021)은 문맥을 제공하고 전문 번역가가 명시적인 오류 기준으로 평가한 결과와 일반 평가자의 결과가 다를 수 있음을 연구했다. 2025년의 비교 판단 연구도 번역안 병렬 비교가 평가자 간 합의도를 높일 가능성을 보여준다.[R25–R26] 전문성·지침·문맥 등 여러 조건이 함께 다르므로 순위 차이를 한 요인의 효과로 환산하지 않는다. 평가자 간 합의도와 원전 해석의 타당성은 별도로 검증한다. 이 결과는 현대 언어쌍에서 수행된 연구이며, 고전 빨리어·범어·한문에서 재검증할 필요가 있다.
 
 #### 12.3. BIWOOM-MQM — 불교문헌 특화 오류 분류 초안
 
@@ -569,10 +570,12 @@ Freitag 등(2021)은 문맥을 제공하고 전문 번역가가 명시적인 오
 
 | 방법 | 가능한 활용 | 한계 |
 |---|---|---|
-| BLEU·chrF·METEOR | 참고 번역과 표면적 또는 어휘 수준 유사성, 회귀 탐지 | 다른 정당한 번역을 저평가할 수 있음 |
-| TER | 참고 번역으로 바꾸기 위한 편집거리 | 학술적 정확성을 직접 측정하지 않음 |
-| BERTScore·COMET 등 | 의미 유사성 및 학습된 번역 품질 신호 | 고전 언어·불교 개념·한국어 평가에 대한 타당화 필요 [R27] |
-| GEMBA/GEMBA-MQM | AI가 오류 구간과 평가 근거를 탐색 | 편향, 허위 근거, 모델 종속, 언어쌍 일반화의 위험 [R18–R20, R28] |
+| BLEU·chrF·METEOR | 단어 연쇄의 정밀도와 길이 보정, 문자 연쇄 F점수, 어휘 대응과 어순 등 방법별 신호 [R35–R37] | 타당한 다른 번역을 낮게 평가할 수 있음 |
+| TER | 참고역에 맞추는 데 필요한 삽입·삭제·치환·이동 등의 편집량 [R38] | 학술적 정확성을 직접 측정하지 않음 |
+| BERTScore | 문맥에 따른 토큰 표현의 유사도 [R33] | 유사한 표현이라도 부정의 적용 범위가 다를 수 있음 |
+| COMET | 평가 자료로 학습한 모형의 번역 품질 추정 [R27] | 언어쌍·모형 버전·입력 조건에 따른 타당화 필요 |
+| GEMBA | 언어 모델을 이용한 번역 평가 점수 [R28] | 과제와 채점 지시의 영향을 확인해야 함 |
+| GEMBA-MQM | 번역 오류가 의심되는 구간의 검출 [R18] | 구간 검출만으로 이문과 해석 차이의 원인을 확정할 수 없음 |
 | 역번역 | 생략·관계 변형을 의심할 단서 | 그럴듯한 복원으로 원래 오류를 감출 수 있음 |
 | 전문가 평가 | 문헌·어학·교학 판단과 논거 | 시간·비용·개인적 선이해·평가자 편차 |
 
@@ -699,7 +702,7 @@ AI 모델의 발전은 이전에 번역하기 어려웠던 문헌의 번역과 �
 | 진행 단계 | `C01/D2/p001`은 첫 주기 D2의 첫 공개 | 같은 주기의 바로 앞 단계와 변경 사유를 연결한다. |
 | 완료 차수 | `C01/R1/p001`은 첫 완료본의 판 키 형식 | D5 이후 해당 주기의 승인과 함께 부여한다. 권두부에는 아직 발행되지 않았다. |
 | 공개 번호 | `p001` 이후의 `p002`는 정정판 번호의 예 | 같은 학술 내용에서 허용된 공개 정정에만 쓴다. 정정 사유와 이전 공개판을 보존한다. |
-| 방법론 | 기획 v0.2, 프로젝트 기획 v0.5, 데이터 계약 1.0.0 | 지침·규칙·용어·프로그램의 판을 각각 기록한다. 방법론을 개정해도 번역판 번호는 유지한다. |
+| 방법론 | 기획 v0.3, 프로젝트 기획 v0.5, 데이터 계약 1.0.0 | 지침·규칙·용어·프로그램의 판을 각각 기록한다. 방법론을 개정해도 번역판 번호는 유지한다. |
 
 현행 규격에서 같은 단계의 공개 번호를 늘리려면 원문·역문·주석과 내용 식별값이 같아야 한다. 역문의 글자를 고쳐야 한다면 단순한 오기인지와 별개로 이 조건을 검토한다. 정정할 수 없는 경우 우선 정오 내용을 별도로 알리고 의미 변경은 후속 단계 또는 새 개정 주기에서 처리한다. 판을 덮어써 이전 인용의 근거를 없애지 않는다.
 
@@ -742,7 +745,9 @@ AI 모델의 발전은 이전에 번역하기 어려웠던 문헌의 번역과 �
 
 #### 16.1. 진행 단계와 승인 상태를 구별하는 법
 
-**D는 Development(번역·감수 진행 단계), R은 Release(출판·공개 승인 상태)**를 뜻한다. D0는 원자료, D1·D2는 AI 초역과 동일 계열 AI 학술감수, D3·D5는 두 차례의 전문가 전편 감수, D4는 그 사이의 AI 협업감수이다. 완료본은 첫 주기의 R1부터 센다. R은 다음 번역 단계를 하나 더 수행했다는 표시가 아니다.
+비움의 공통 표기에서 **D는 Development(번역·감수 진행 단계), R은 Release(출판·공개 승인 상태)**를 뜻한다. D0는 원자료, D1·D2는 AI 초역과 동일 계열 AI 학술감수, D3·D5는 두 차례의 전문가 전편 감수, D4는 그 사이의 AI 협업감수이다. 완료본은 첫 주기의 R1부터 센다. R은 다음 번역 단계를 하나 더 수행했다는 표시가 아니다.
+
+선행 기획 v0.1의 표본감수와 전수감수 등은 검토 중이던 후보 명칭이다. 이 기획에서는 정토십요 기획안 v0.5의 절차에 맞추어 D3와 D5에서 각각 전편을 확인하도록 정했다. 이전 문서를 인용할 때는 당시 정의와 기획의 판을 함께 밝힌다.
 
 발행 확인서의 `approved`는 그 자료 묶음의 공개를 승인했다는 뜻이다. 중간판인 D1·D2도 이 승인을 받아 연구용으로 공개될 수 있다. 편마다 실제로 마친 단계와 남은 검토를 표시한다. 전편 감수를 마친 서문 한 편의 상태를 문헌 전체에 확대하지 않는다. 감수 마감일, 편집자의 승인일, 자료 발행일도 따로 확인한다.
 
@@ -1002,7 +1007,7 @@ npm run translation -- check
 | 자료 | 주요 항목 | 확인하는 질문 |
 | --- | --- | --- |
 | `releases/발행명.json` | project, release, contract, status, date, units, versions, default, terms, files | 누가 어떤 편과 판의 자료를 언제 발행했는가? |
-| `data/catalog.json` | schema, units, versions, default, files, special, rights | 각 편의 판 키가 어느 폴더를 가리키며 어떤 파일을 제공하는가? |
+| `data/catalog.json` | schema, units, files, special, rights와 편별 `units["02"].versions`·`units["02"].default` 등 | 각 편의 판 키가 어느 폴더를 가리키며 어떤 파일을 제공하는가? |
 | 판별 `manifest.json` | unit, cycle, stage, number, source, stamp, parent, date, closed, assets, files | 이 판의 전사와 선행 판은 무엇이며 어떤 자료를 함께 읽어야 하는가? |
 | `metadata.json` | unit, title, author, genre, source, restriction, sigla | 해당 편의 표제, 찬자, 저본, 약호와 제한은 무엇인가? |
 | `segments.jsonl` | id, original, layer, address, parent, offset, anchor | 판면의 어느 위치에서 읽은 본문 또는 소자인가? |
@@ -1019,12 +1024,12 @@ JSONL 파일은 한 줄에 한 기록을 둔다. 아래의 이름은 [첫 발행
 | 파일 | 연결 방법과 용도 |
 | --- | --- |
 | [translation.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/translation.jsonl) | id로 역문을 찾고 ko의 한국어 문자열을 sha256으로 확인한다. |
-| [alignments.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/alignments.jsonl) | source와 target에 든 식별자, relation과 reason으로 원문·역문의 대응을 명시한다. |
+| [alignments.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/alignments.jsonl) | source와 target에 든 식별자, relation과 reason으로 원문·역문의 대응을 명시한다. 한 판 안의 연결이며 번역판 간 위치 이동을 주지 않는다. |
 | [notes.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/notes.jsonl) | 주석의 id·kind·segment·body와 각 points의 대상 구절, 좌표, 인용문, 본문 해시를 연결한다. 출처와 확인 상태도 보존한다. |
 | [variants.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/variants.jsonl) | segment별로 대조 자료의 기호(witness)와 실제로 다른 표기(cells)를 기록한다. |
 | [tokens.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/tokens.jsonl) | 구절 안에서 어휘가 출현한 범위와 판면 위치, 원형 후보, 분절 및 사전 대조 정보를 둔다. |
 | [senses.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/senses.jsonl) | 어휘의 출현 ID와 문맥상 뜻, 번역어·대안·선택 근거 및 확인 상태를 연결한다. |
-| [uses.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/uses.jsonl) | 원문 어휘와 한국어 표현의 구간을 연결한다. 위치를 해석할 때 기준 단계(stage)를 확인한다. |
+| [uses.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/uses.jsonl) | 원문 어휘와 한국어 표현의 구간을 연결한다. `ko_spans`는 해당 행의 `stage`가 지시하는 판의 역문에서 읽는다. |
 | [changes.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/changes.jsonl) | 대상 ID별로 before, after, reason을 기록한다. 한 구절 전체의 사유를 모든 낱말을 고친 이유로 확대하지 않는다. |
 | [reviews.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/reviews.jsonl) | 대상, 지적 사항, 근거, 대안과 불확실성 등 공개할 수 있는 검토 의견을 둔다. |
 | [decisions.jsonl](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/decisions.jsonl) | 제안의 처분, 검증, 포함·제외 범위, 영향과 재검토 조건을 둔다. |
@@ -1032,6 +1037,8 @@ JSONL 파일은 한 줄에 한 기록을 둔다. 아래의 이름은 [첫 발행
 | [checks.json](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/checks.json) | 구절·주석 수, 검사 범위, 미생성 또는 해당 없는 자료의 내역을 확인한다. |
 
 첫 발행의 다섯 편, 두 판 모두에서 검토 의견·판정·모델 실행 파일은 비어 있다. 파일의 존재, 행의 존재, 기록의 내용은 따로 확인한다. 빈 파일에서 ‘이견 없음’, ‘전문가 확인 완료’ 또는 특정 모델의 사용을 추론하지 않는다. 첫 단계에 선행 판이 없어 변경표가 빈 경우도 구별한다.
+
+첫 발행에서 D1 폴더에 수록된 다섯 편의 `uses.jsonl` 51행은 모두 D2를 가리키며 그중 49행에 한국어 구간이 있다. 예를 들어 `FRONT-02-002`에서 `[9, 13)`은 D2의 ‘법계연기’이다. D1에 같은 좌표를 적용하면 ‘계연기이’가 나온다. 어휘 대응의 기준판은 행에서 확인하고, 주석의 `points`는 각 판의 역문과 대조한다. 판 사이의 변경을 연구할 때는 앞선 판의 `stamp`와 이를 가리키는 다음 판의 `parent`, 대응이 확인된 ID, 양판의 역문·주석과 변경표를 함께 살핀다. D2 변경표 203행 중 역문이 같은 14행도 있다.
 
 ### 25. 구절·주석·용어의 동일성
 
@@ -1050,7 +1057,7 @@ JSONL 파일은 한 줄에 한 기록을 둔다. 아래의 이름은 [첫 발행
 
 전사 전체에서 출현한 어휘를 기록하는 일, 문맥에 따른 뜻을 판정하는 일, 난구를 독립적으로 연구하는 일은 서로 다른 작업량을 요구한다. 1단계에서는 분절과 원래 위치를 복원할 수 있는지 확인한다. 2단계에서는 교학어·인명·부정·수량·다의어와 번역이 달라진 대목의 어의 후보를 비교한다. 3단계에서는 판독 차이와 이설을 관련 문헌과 대조하고 판정에 필요한 추가 증거를 명시한다. 이 구분은 D1–D5와 별개이다.
 
-예를 들어 [인광 발간서의 欲偏界流通](/text/read/93dc581ee7f757/editions/C01/D2/p001/?view=compare&compare=source#FRONT-01-010)에서는 저본 B의 偏을 보존한다. 대조 자료 C의 徧과 뒷문맥 廣布를 근거로 택한 ‘온’은 어의 판단으로 따로 기록한다. 두 판에서 ‘온 세상에’가 유지되어도 그 선택을 설명하는 증거는 늘어날 수 있다. 검토 중인 어의 후보를 모든 문헌의 표준 번역어로 자동 승격하지 않는다.
+예를 들어 [인광 발간서의 欲偏界流通](/text/read/93dc581ee7f757/editions/C01/D2/p001/?view=compare&compare=source#FRONT-01-010)에서는 저본 B의 偏을 보존한다. 대조 자료 C의 徧과 뒷문맥 廣布를 근거로 택한 ‘온’은 어의 판단으로 따로 기록한다. ‘온 세상에’는 유지되고 문장의 다른 부분은 달라졌다. [D1](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D1/p001/senses.jsonl)과 [D2](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/senses.jsonl)에 같은 T02가 들어 있다. 이 기록만으로 근거가 처음 작성된 시점을 추정하지 않는다. 검토 중인 어의 후보를 모든 문헌의 표준 번역어로 자동 승격하지 않는다.
 
 ### 26. 수록 조건과 규격 확장
 
@@ -1099,7 +1106,8 @@ JSONL 파일은 한 줄에 한 기록을 둔다. 아래의 이름은 [첫 발행
 1. [성시 중각서 D2와 원문](/text/read/d1797f100a278f/editions/C01/D2/p001/?view=compare&compare=source#FRONT-02-038)을 열어 민국기 합본 9면 2–3열의 `FRONT-02-038`을 확인한다. 본문의 專稱과 원서 소자 大呼의 관계를 확인한다.
 2. 같은 구절에 붙은 여섯 원서주를 각각 열어 소자의 내용과 한국어 번역, 복귀 위치를 확인한다. 이 중 `FRONT-02-P30`의 D2 주석은 ‘큰 소리로 부른다.’이며 표지는 ‘오로지’ 뒤에 있다.
 3. [D2와 D1 대조](/text/read/d1797f100a278f/editions/C01/D2/p001/?view=compare&compare=versions&against=C01%2FD1%2Fp001#FRONT-02-038)에서 D1의 ‘전칭하여’와 주석 ‘크게 부름이다.’를 확인한다. D2에서는 ‘오로지’와 ‘부르되’ 사이에 목적어가 들어간다. 한문 두 글자에 해당하는 한국어 표현이 떨어져 있다.
-4. 변경 사유를 확인한다. 공개 기록은 未有不의 이중 부정과 親證·親到를 설명한다. 專稱에 붙인 표지의 위치까지 설명한 것으로 해석하지 않는다.
+4. [변경표 66–72행](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/changes.jsonl#L66-L72)을 대조한다. 모구절의 사유는 未有不의 이중 부정과 親證·親到를, P30의 사유는 專稱에 붙은 비유를 설명한다. ‘오로지’ 뒤를 택한 이유는 두 기록에서 확인되지 않는다.
+5. [8면에서 시작하는 비유와 소자](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/source/B-001/p001/segments.jsonl#L62-L72)를 대조한다. 036의 大呼其名을 비롯한 어구들이 037의 전환을 거쳐 038의 소자 여섯 개와 대응한다. 전사의 부착 대상, 앞 문단에서 참조한 말, 한국어 표지 위치를 나누어 기록한다. 개별 소자의 찬자는 판면의 평점 표기만으로 확정하지 않는다.
 5. D1의 고정 주소로 같은 구절을 다시 열고, 편의 기본 주소가 여전히 D2를 가리키는지 확인한다. 후속판 발행 뒤에는 기본 주소의 기대값만 그때의 등록판으로 갱신한다.
 
 #### 29.2. 고정된 첫 발행의 대조 기준
@@ -1112,7 +1120,7 @@ JSONL 파일은 한 줄에 한 기록을 둔다. 아래의 이름은 [첫 발행
 | 각주 | D1 45개, D2 73개. D2는 원서주 45개·역주 25개·교감주 3개 | 각주 표지와 정의, 같은 주석의 두 판을 혼동하는 경우 |
 | 성시 중각서 | 전사 104구절, D1 주석 44개, D2 주석 54개 | 한 편의 통계를 전집에 적용하는 경우 |
 
-두 판의 공통 원서주 45개는 같은 모구절에 귀속되었다. 이전 역문에서 사용한 시작점과 종료점이 모두 그대로 유지된 사례는 없었다. 이 관찰은 **판마다 부착점을 다시 검증**할 이유를 제시한다. 주석 번역이 모두 잘못되었다는 판정으로 사용할 수 없다. 계산 방법과 한계는 [연구논문](/pages/translation-philosophy/), [분석 코드](/research/front-c01-p001/audit.py), [주석별 결과](/research/front-c01-p001/notes.csv)에서 확인할 수 있다.
+두 판의 공통 원서주 45개는 같은 모구절에 귀속되었다. 이전 역문에서 사용한 시작점과 종료점이 모두 그대로 유지된 사례는 없었다. 이 관찰은 **판마다 부착점을 다시 검증**할 이유를 제시한다. 주석 번역이 모두 잘못되었다는 판정으로 사용할 수 없다. 45건 중 44건이 한 편에 집중되며 두 판이 전사를 공유한다. 모구절의 일치를 판독자 간 합의도로 해석할 수 없다. 계산 방법과 한계는 [연구논문](/pages/translation-philosophy/), [분석 코드](/research/front-c01-p001/audit.py), [주석별 결과](/research/front-c01-p001/notes.csv)에서 확인할 수 있다.
 
 #### 29.3. 공개 전에 확인할 질문
 
@@ -1225,12 +1233,12 @@ rule_candidate_id: null
 
 ## 부록 C. 참고문헌 및 자료 접근 상태
 
-R01–R32는 v0.1에서 수집한 문헌 목록이다. 자료를 확인했다는 표시는 당시의 조사 범위(2026년 12월 7일)를 뜻한다. 초록만 검토한 연구, 후속 조사 대상으로 선정한 문헌, 보존된 이전 표준을 구분하여 적었다. v0.2에서 대조한 발행 자료와 구현의 기준은 C.4에 제시한다.
+R01–R32는 2026년 12월 7일 초안의 참조 번호를 유지한다. 이번 개정에서는 주장별로 대조 범위를 구분하고 원전과 판별 자료의 위치를 보완하였다. R33–R38은 평가 방법에 추가한 전거이다. 외부 자료의 대조 기준일은 2026년 12월 14일이다. 미확인 전문·후속 과제와 이전 표준은 별도로 표시하였다. 발행 자료와 구현의 기준은 C.4에 제시한다.
 
 ### C.1. 번역 철학·역경사·현대 역경기관
 
 - **[R01]** Nord, Christiane. 1991. “Scopos, Loyalty, and Translational Conventions.” *Target* 3(1): 91–109. [DOI](https://doi.org/10.1075/target.3.1.06nor). 출판사 초록 확인. 기능과 책임에 대한 번역학적 출발점.
-- **[R02]** 僧祐 撰, 『出三藏記集』 권8, 道安 「摩訶鉢羅若波羅蜜經抄序」, T55 no.2145, p.52 전후. [SAT 원문](https://21dzk.l.u-tokyo.ac.jp/SAT/ddb-sat2.php?key=%EF%A9%87%E9%99%B0&mode=detail&nonum=1&useid=2145_%2C55%2C0052). · [별도 수록본 『釋文紀』 권6](https://tripitaka2.zensoul.org/B/B0192/6). 오실삼불이 및 이견 보존 사례 확인. 정확한 행 및 이본은 후속 교감 대상.
+- **[R02]** 僧祐 編, 『出三藏記集』 권8, 道安 「摩訶鉢羅若波羅蜜經抄序」. [T55, no. 2145, 52b19–c10](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T55/T55n2145.xml#L5530-L5551) · [SAT](https://21dzk.l.u-tokyo.ac.jp/SAT/ddb-sat2.php?kaeri=&mode=detail&nonum=&useid=2145_%2C00%2C0052). b19–23은 대조와 보정, b23–c02는 오실본, c02–10은 삼불이. 『釋文紀』 수록본과의 교감은 남아 있다.
 - **[R03]** 한국학중앙연구원, 『한국민족문화대백과사전』 [「역경」](https://encykorea.aks.ac.kr/Article/E0036560). 개관 및 역사적 맥락 확인.
 - **[R04]** Siu, Sai Yau. 2024. “Dawn of a New Era: Translation Efforts in Early Tang.” In *The Evolution of Team-Based Buddhist Scripture Translation in Tang China*, pp. 27–42. Springer. [DOI 및 공개 본문](https://doi.org/10.1007/978-981-97-2293-8_3). 원문 인용 및 조직 비교 관련 공개 본문 확인.
 - **[R05]** 조윤경. 2019. 「현장의 불전 번역 원칙: 도안 및 구마라집의 번역과 비교하여」. 『불교와 사회』 11(2): 1–26. [DOI](https://doi.org/10.33521/jbs.2019.11.2.1) · [공개 본문](https://www.e-jbs.org/archive/view_article?pid=jbs-11-2-1). 초록·번역 조직 및 판본 대조 부분 확인.
@@ -1238,7 +1246,7 @@ R01–R32는 v0.1에서 수집한 문헌 목록이다. 자료를 확인했다는
 - **[R07]** Sen, Tansen. 2002. “The Revival and Failure of Buddhist Translations during the Song Dynasty.” *T'oung Pao* 88(1–3): 27–80. [DOI](https://doi.org/10.1163/156853202320465440). 후속 비판 연구 대상으로 지정, 전문 검토 미완.
 - **[R08]** Tsetan, Namgyal. 2024. “Tibetan Translation Key: Imperial Decrees of the Two Volume Lexicon.” *Journal of Tibetan Literature* 3(1): 71–105. [DOI](https://doi.org/10.58371/jtl.2024.42). 초록 확인. 티베트 번역 규범과 연대에 대한 연구.
 - **[R09]** Herngseng, Ven. Pannabhoga. 2023. “Burmese Nissaya Literature: A Mainstream Monastic Education Learning Method and its Salient Features.” *MANUSYA: Journal of Humanities* 26(1): 1–23. [DOI](https://doi.org/10.1163/26659077-25010027) · [Chulalongkorn University 서지](https://digital.car.chula.ac.th/manusya/vol26/iss1/22/). 초록 및 공개 본문 일부 확인.
-- **[R10]** 한국학중앙연구원, 『한국민족문화대백과사전』 [「동국역경원」](https://encykorea.aks.ac.kr/Article/E0016285). 여섯 분과 및 예규·용어 사전 심의 확인.
+- **[R10]** 한국학중앙연구원, 『한국민족문화대백과사전』 [「동국역경원」](https://encykorea.aks.ac.kr/Article/E0016285). 여섯 분과 및 예규와 표기·용어의 심의 확인.
 - **[R11]** 동국대학교 불교학술원, [불교기록문화유산 아카이브 사업관리](https://abchome.dongguk.edu/sub/contMasterView?cateType=%EB%B6%88%EA%B5%90%EA%B8%B0%EB%A1%9D%EB%AC%B8%ED%99%94%EC%9C%A0%EC%82%B0%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C&clsType=%EC%82%AC%EC%97%85%EC%86%8C%EA%B0%9C_%EC%82%AC%EC%97%85%EA%B4%80%EB%A6%AC). 역주 사업과 규정 목록 확인. 개별 규정 전문 미확인.
 - **[R12]** Bukkyo Dendo Kyokai, [English Translation of the Buddhist Canon and Publication Project](https://bdk-seiten.com/translation.php?lang=en). 공식 사업 개요 확인.
 - **[R13]** 84000: Translating the Words of the Buddha, [Guiding Principles](https://www.84000.co/about/guiding-principles). 공식 철학 확인. 편집 매뉴얼 및 개정 규정은 추가 확보 필요.
@@ -1247,8 +1255,8 @@ R01–R32는 v0.1에서 수집한 문헌 목록이다. 자료를 확인했다는
 ### C.2. 디지털 역경과 데이터 표준
 
 - **[R15]** OpenTipitaka, [About the Project](https://www.opentipitaka.org/about) · [한국어 가이드](https://www.opentipitaka.org/guide?lang=ko). 공식 번역 상태·니싸야 활용·참여 교정·라이선스 확인. 한국어 DB 실물 및 내부 파이프라인·프롬프트·검증 통계는 미확인.
-- **[R16]** iapt-platform, Pali-TransLab. [README 및 저장소](https://github.com/iapt-platform/pali-translab) · [ARCHITECTURE.md](https://github.com/iapt-platform/pali-translab/blob/main/ARCHITECTURE.md) · [WORKFLOW.md](https://github.com/iapt-platform/pali-translab/blob/main/WORKFLOW.md). 이전 대화에서 실제 설계 문서 일부 직접 확인, v0.1 조사에서는 공개 README 재확인. 구현·출판 번역의 품질은 미평가. 코드 재사용 전 라이선스 확인.
-- **[R17]** Text Encoding Initiative, *TEI P5 Guidelines*, [Critical Apparatus](https://www.tei-c.org/Vault/P5/2.7.0/doc/tei-p5-doc/ko/html/TC.html). 교감 장치와 정렬 표현의 개념 확인. 링크는 보존된 이전 판으로, 실제 구현에서는 최신 규격을 다시 검토.
+- **[R16]** iapt-platform, Pali-TransLab. [README](https://github.com/iapt-platform/pali-translab/blob/f8c5764e3ee9f802722c9c006e9e986b8e5086df/README.md) · [ARCHITECTURE.md](https://github.com/iapt-platform/pali-translab/blob/f8c5764e3ee9f802722c9c006e9e986b8e5086df/ARCHITECTURE.md) · [WORKFLOW.md](https://github.com/iapt-platform/pali-translab/blob/f8c5764e3ee9f802722c9c006e9e986b8e5086df/WORKFLOW.md). 커밋 f8c5764의 공개 설계. 개별 번역의 운영 실적과 품질은 미확인.
+- **[R17]** Text Encoding Initiative, *TEI P5 Guidelines*, [Critical Apparatus](https://www.tei-c.org/Vault/P5/2.7.0/doc/tei-p5-doc/ko/html/TC.html). 보존판 2.7.0 §§12.1, 12.2.3 및 [공개 지침 제13장](https://tei-c.org/release/doc/tei-p5-doc/en/html/TC.html). 이문 기록 방법을 참조했다. 비움의 JSON 자료에 대한 TEI 적합성 평가는 수행하지 않았다.
 
 ### C.3. AI 평가, 번역 품질 및 연구 방법
 
@@ -1257,7 +1265,7 @@ R01–R32는 v0.1에서 수집한 문헌 목록이다. 자료를 확인했다는
 - **[R20]** Chen, Zhi-Yuan et al. 2025. “Beyond the Surface: Measuring Self-Preference in LLM Judgments.” *EMNLP 2025*. [ACL](https://aclanthology.org/2025.emnlp-main.86/). 초록 확인. 자기선호 편향과 품질 차이를 구분하는 문제.
 - **[R21]** MQM Council. [MQM Error Typology](https://www.themqm.org/mqm-pillars/typology/) · [MQM Core](https://www.themqm.org/mqm-pillars/the-mqm-core-typology/) · [Guidance](https://www.themqm.org/guidance/). 오류 유형 및 표본·평가자 신뢰도·가중치 관련 공식 자료 확인.
 - **[R22]** ISO 5060:2024, *Translation services — Evaluation of translation output — General guidance*. [공식 표준 정보](https://www.iso.org/standard/80701.html). 공개 초록 확인, 유료 전문 미확보.
-- **[R23]** ISO 17100:2015, *Translation services — Requirements for translation services*. [공식 표준 정보](https://www.iso.org/standard/59149.html). 공개 초록 확인, AI 원출력 후편집의 적용 범위 제외 확인. 전문 미확보.
+- **[R23]** ISO 17100:2015, *Translation services — Requirements for translation services*. [공식 표준 정보](https://www.iso.org/standard/59149.html). 공개 초록 확인, 기계번역 원출력과 그 후편집의 조합이 적용 범위에서 제외됨을 확인. 전문 미확보.
 - **[R24]** ISO 18587:2017, *Translation services — Post-editing of machine translation output — Requirements*. [공식 표준 정보](https://www.iso.org/standard/62970.html) · [개정안 ISO/DIS 18587](https://www.iso.org/standard/88184.html). 공개 초록과 개정 상태 확인. 조사일 기준 개정안은 개발 중이며 전문 미확보.
 - **[R25]** Freitag, Markus et al. 2021. “Experts, Errors, and Context: A Large-Scale Study of Human Evaluation for Machine Translation.” *Transactions of the Association for Computational Linguistics*. [ACL](https://aclanthology.org/2021.tacl-1.87/). 초록 확인. 전문가·문맥 제공·오류 분석의 중요성.
 - **[R26]** Song, Yixiao; Riley, Parker; Deutsch, Daniel; Freitag, Markus. 2025. “Enhancing Human Evaluation in Machine Translation with Comparative Judgement.” *ACL 2025*, pp. 20536–20551. [ACL](https://aclanthology.org/2025.acl-long.1002/). 초록 확인. 평가자의 병렬 비교 및 합의도 연구.
@@ -1266,7 +1274,13 @@ R01–R32는 v0.1에서 수집한 문헌 목록이다. 자료를 확인했다는
 - **[R29]** Phophichit, Nadnapang; Metzger, Máté. 2026. “Quality estimation of AI-driven translations of ancient Buddhist scriptures: a multi-model automated translation and evaluation framework.” *Digital Scholarship in the Humanities* 41(3): 1594–1615. 2026-05-26 공개. [DOI](https://doi.org/10.1093/llc/fqag075). 공개 초록 및 부록 존재 확인. 전문·부록 미검토. 빨리어→영어의 일부 경전 실험.
 - **[R30]** Creative Commons, [CC BY-NC-SA 4.0 한국어 안내](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko). OpenTipitaka가 자체 자료에 명시한 라이선스. 개별 자료와 법률문을 별도로 확인할 것.
 - **[R31]** Zhao, Yanfei; Ma, Huijuan. 2026. “From Canon to Code: Rethinking the Translation Policy of the BDK Buddhist Canon Project in the Age of AI.” *T&I Review* 16(1): 121–148. [DOI](https://doi.org/10.22962/tnirvw.2026.16.1.005) · [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003351180). 초록 확인. 번역 관리·실천·신념이라는 정책 층위에서 AI 시대의 BDK를 연구하는 후속 필독 자료.
-- **[R32]** 彦琮, 「辯正論」 관련 전승 자료. [中國哲學書電子化計劃 수록문](https://ctext.org/wiki.pl?chapter=424215&if=gb), [SAT 『대당내전록』 T2149 관련 목록](https://21dzk.l.u-tokyo.ac.jp/SAT/ddb-sat2.php?kaeri=&mode=detail&nonum=&useid=2149_%2C55%2C0284). 『속고승전』 T2060의 언종 관련 기록 및 『번역명의집』 T2131 권1 pp.1057, 1067과 교감해야 함.
+- **[R32]** 彥琮, 「辯正論」 관련 목록과 인용. [『大唐內典錄』 T55, no. 2149, 278c27–279a05](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T55/T55n2149.xml#L5689-L5697)의 279a01·05에 서명과 저자가 있다. [281b17–19](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T55/T55n2149.xml#L5916-L5918)의 동명 저술은 법림의 것이다. 『續高僧傳』 T50, no. 2060의 [438c13–15](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T50/T50n2060.xml#L3482-L3484)와 [439a21–29](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T50/T50n2060.xml#L3520-L3528), 『翻譯名義集』 T54, no. 2131의 [1067c05–13](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T54/T54n2131.xml#L2283-L2291)을 대조하였다. 經論 앞의 번호도 『속고승전』 [교감주](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T50/T50n2060.xml#L50375)에서 대정장 五와 고려장 四로 갈린다. 오종불번은 [1057c07–12](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T54/T54n2131.xml#L1386-L1391) 참조.
+- **[R33]** Zhang, Tianyi et al. 2020. [BERTScore: Evaluating Text Generation with BERT](https://arxiv.org/abs/1904.09675). ICLR. 문맥 임베딩을 이용한 비교.
+- **[R34]** Zheng, Lianmin et al. 2023. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685). 대화 평가에서 관찰한 위치와 분량 편향.
+- **[R35]** Papineni, Kishore et al. 2002. [Bleu](https://aclanthology.org/P02-1040/). ACL, 311–318.
+- **[R36]** Popović, Maja. 2015. [chrF](https://aclanthology.org/W15-3049/). WMT, 392–395.
+- **[R37]** Banerjee, Satanjeev, and Alon Lavie. 2005. [METEOR](https://aclanthology.org/W05-0909/). ACL Workshop on Intrinsic and Extrinsic Evaluation Measures for Machine Translation and/or Summarization, 65–72.
+- **[R38]** Snover, Matthew et al. 2006. [A Study of Translation Edit Rate with Targeted Human Annotation](https://aclanthology.org/2006.amta-papers.25/). AMTA, 223–231.
 
 ### C.4. 비움의 기획과 공개 자료
 
@@ -1284,6 +1298,11 @@ R01–R32는 v0.1에서 수집한 문헌 목록이다. 자료를 확인했다는
 첫 공개판의 다음 과제는 실제 감수자가 한 편을 끝까지 검토할 수 있는지, 그 판정과 남은 의문이 다음 판의 각주와 역문에 정확히 이어지는지 확인하는 일이다. 그 과정에서 생긴 자료로 번역의 의미, 편집의 완전성, 독자의 근거 확인을 각각 평가한다. 같은 절차를 다른 문헌으로 옮기려면 보존할 공통 원칙과 문헌마다 새로 정할 조건을 함께 밝혀야 한다.
 
 ## 수정 변경사항
+
+### v0.3 — 2026년 12월 14일
+
+- 도안의 인용 범위와 언종의 전승 차이를 밝히고 직임별 원전 위치를 보완하였다. AI 평가법의 전거를 분리하고 사용 모형이 불분명한 주장을 유보하였다.
+- 발행 자료에서 원문과 역문의 대응, 두 판의 비교, 어휘의 기준판을 구분하였다. 성시 중각서의 소자와 앞선 비유를 함께 대조하였다. 번역 발행판과 데이터 규격은 유지하였다.
 
 ### v0.2 — 2026년 12월 14일
 

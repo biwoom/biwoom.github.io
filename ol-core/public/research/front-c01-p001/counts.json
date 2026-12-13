@@ -1,0 +1,204 @@
+{
+  "python": "3.13.2",
+  "exhaustive_small_tests": 930,
+  "package_sha256": "e827bb89a1157ecc777b4c776e77b54367297d303b967624b9cd469a5ecb4b3e",
+  "catalog_sha256": "f16832203d31a93a59b681a5e9e535f361a034c7e0796fb068f2aab7723055a0",
+  "receipt": "60a45b2227fcd19ab6460fa30656c3c2bb9ddd1bde39c426ea6ec09b4d78dac9",
+  "receipt_files": 161,
+  "catalog_assets": 152,
+  "data_files": 153,
+  "submitted_csv_sha256": "dbd2661b6b1fcfc506612fd647d2b497fc81ce2c334ea39e0c30f608ab5a764f",
+  "matched_rows": 45,
+  "matched_cols": 21,
+  "units": {
+    "01": {
+      "units": 16,
+      "small": 0,
+      "display": 16,
+      "changed": 16,
+      "changed_visible": 16,
+      "changed_alnum": 16,
+      "changes_rows": 16,
+      "notes_D1": 0,
+      "notes_D2": 3,
+      "new_notes_on_unchanged": [],
+      "small_other": []
+    },
+    "02": {
+      "units": 104,
+      "small": 46,
+      "display": 60,
+      "changed": 104,
+      "changed_visible": 60,
+      "changed_alnum": 104,
+      "changes_rows": 104,
+      "notes_D1": 44,
+      "notes_D2": 54,
+      "new_notes_on_unchanged": [],
+      "small_other": [
+        "FRONT-02-P01",
+        "FRONT-02-P46"
+      ]
+    },
+    "03": {
+      "units": 21,
+      "small": 0,
+      "display": 21,
+      "changed": 21,
+      "changed_visible": 21,
+      "changed_alnum": 21,
+      "changes_rows": 21,
+      "notes_D1": 0,
+      "notes_D2": 5,
+      "new_notes_on_unchanged": [],
+      "small_other": []
+    },
+    "04": {
+      "units": 17,
+      "small": 1,
+      "display": 16,
+      "changed": 16,
+      "changed_visible": 15,
+      "changed_alnum": 16,
+      "changes_rows": 17,
+      "notes_D1": 1,
+      "notes_D2": 6,
+      "new_notes_on_unchanged": [],
+      "small_other": []
+    },
+    "05": {
+      "units": 45,
+      "small": 0,
+      "display": 45,
+      "changed": 32,
+      "changed_visible": 32,
+      "changed_alnum": 27,
+      "changes_rows": 45,
+      "notes_D1": 0,
+      "notes_D2": 5,
+      "new_notes_on_unchanged": [
+        "FRONT-05-005"
+      ],
+      "small_other": []
+    }
+  },
+  "counts": {
+    "mode_candidate": 10,
+    "closed_구판 일시 미확인": 10,
+    "zero_files": 30,
+    "aligned": 406,
+    "point_checks": 118,
+    "shared_variants": 148,
+    "shared_tokens": 3073,
+    "shared_senses": 49,
+    "shared_uses": 51,
+    "shared_alignments": 203,
+    "D1_folder_D2_stage": 51,
+    "D2_use_intervals": 49,
+    "counterfactual_D1_out_of_bounds": 15,
+    "counterfactual_D1_changed_slice": 48,
+    "units": 203,
+    "small": 47,
+    "display": 158,
+    "changed": 189,
+    "changed_visible": 144,
+    "changed_alnum": 184,
+    "changes_rows": 203,
+    "notes_D1": 45,
+    "notes_D2": 73,
+    "역주": 25,
+    "author_null": 90,
+    "원서주": 45,
+    "exact_MDI": 16,
+    "exact_MID": 16,
+    "exact_DMI": 17,
+    "exact_DIM": 26,
+    "exact_IMD": 23,
+    "exact_IDM": 25,
+    "optional": 17,
+    "variable": 22,
+    "impossible": 13,
+    "agree_impossible": 8,
+    "agree_with_variation": 0,
+    "forced": 15,
+    "agree_forced": 15,
+    "교감주": 3
+  },
+  "parents": 30,
+  "all": {
+    "A": {
+      "candidates": 45,
+      "starts": 2,
+      "ends": 0,
+      "exact": 0
+    },
+    "B": {
+      "candidates": 7,
+      "starts": 7,
+      "ends": 6,
+      "exact": 6
+    },
+    "C": {
+      "candidates": 45,
+      "starts": 26,
+      "ends": 29,
+      "exact": 16
+    },
+    "C2": {
+      "candidates": 45,
+      "starts": 34,
+      "ends": 34,
+      "exact": 26
+    }
+  },
+  "without_038": {
+    "A": {
+      "candidates": 39,
+      "starts": 2,
+      "ends": 0,
+      "exact": 0
+    },
+    "B": {
+      "candidates": 3,
+      "starts": 3,
+      "ends": 2,
+      "exact": 2
+    },
+    "C": {
+      "candidates": 39,
+      "starts": 21,
+      "ends": 24,
+      "exact": 11
+    },
+    "C2": {
+      "candidates": 39,
+      "starts": 29,
+      "ends": 29,
+      "exact": 21
+    }
+  },
+  "pairs": 29,
+  "inversions": [
+    [
+      "FRONT-02-P30",
+      "FRONT-02-P31"
+    ],
+    [
+      "FRONT-02-P30",
+      "FRONT-02-P32"
+    ]
+  ],
+  "hits": {
+    "0": 38,
+    "1": 7
+  },
+  "changed_notes": 45,
+  "changed_anchors": 39,
+  "tie_comparison": {
+    "differ_01": 11,
+    "differ_00": 10,
+    "agree_00": 8,
+    "differ_10": 1,
+    "agree_11": 15
+  }
+}

@@ -14,7 +14,7 @@ description: 한 글자를 어떻게 읽을지 결정하는 과정부터 AI와 �
 
 이 글의 앞부분에서는 비움이 번역할 때 무엇을 지키려 하는지, AI에 어떤 일을 맡기는지 이야기합니다. 뒤에서는 [불교문헌](/text/)에서 한 편을 골라 두 번역을 대조하고, 원문을 찾아 인용하는 과정을 따라갑니다. 전체 순서는 [역경안내](/translation/)에서 먼저 훑어볼 수 있습니다.
 
-**비움(BIWOOM) 불교문헌 역경 프로젝트** · 안내서 v1.1 · 2026년 12월 13일 갱신 · [온라인판](https://biwoom.github.io/pages/translation-guide/)
+**비움(BIWOOM) 불교문헌 역경 프로젝트** · 안내서 v1.2 · 2026년 12월 14일 갱신 · [온라인판](https://biwoom.github.io/pages/translation-guide/)
 
 ## 한 문장을 옮길 때 지키고 싶은 것
 
@@ -52,11 +52,13 @@ AI는 처음 옮긴 문장을 만들어 보고, 원문과 번역에서 서로 �
 - **두 독법에 모두 근거가 있을 때**는 각각이 살리는 뜻을 살핍니다. 본문에서 하나를 택하더라도 다른 독법을 검토할 자료를 남깁니다.
 - **근거가 부족할 때**는 현재의 선택과 남은 의문을 함께 적습니다. 어느 판을 더 찾거나 어떤 용례를 확인해야 판단을 이어 갈 수 있는지도 기록합니다.
 
-처음에 보았던 ‘온 세상에’로 돌아가 봅시다. 초역과 재검토판에서 번역어는 그대로입니다. 그런데 재검토의 기록을 펴면 다른 판의 글자와 ‘널리 펴다’라는 뒷문맥이 보입니다. 바뀐 문장만 세면 이 작업은 드러나지 않습니다. 거꾸로 수백 군데를 다듬었더라도 빠진 부정어 하나를 놓쳤다면 핵심 주장이 달라질 수 있습니다.
+처음에 보았던 ‘온 세상에’로 돌아가 봅시다. 두 판을 나란히 놓으면 문장은 달라졌어도 이 말은 그대로입니다. 왜 이 표현을 남겼을까요? 두 판에 실린 어휘 풀이에는 모두 다른 판의 글자 ‘徧’과 뒤에 나오는 ‘널리 펴다’가 근거로 적혀 있습니다. 글을 얼마나 고쳤는지만 세면 그 표현을 남긴 이유는 알 수 없습니다.
+
+문장 전체를 그대로 두고 설명을 보탠 예도 있습니다. [총목의 『아미타경요해』](/text/read/fbd4201efbfab5/editions/C01/D2/p001/#FRONT-05-005)는 두 판의 번역이 같습니다. 두 번째 판의 각주를 열어 보면 다른 책에서는 제목 앞에 ‘불설(佛說)’이 붙는다는 설명이 새로 나옵니다. 판을 비교할 때 각주도 함께 읽는 이유입니다.
 
 비움은 개정할 때 이전 판과 같은 대목을 비교하며 원문에 있던 뜻을 되살렸는지, 한국어로 오해 없이 읽히는지, 다른 곳에 새 오류를 만들지 않았는지 확인하려 합니다. 한 사례에서 배운 것을 다른 책에 적용할 때에는 그 규칙이 맞지 않는 경우도 먼저 찾아봅니다.
 
-‘온 세상에’의 출처는 인광의 〈정토십요원문발간서〉, 민국기 합본 4면 3–4열, 구절 `FRONT-01-010`입니다. [판본별 글자 대조](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/variants.jsonl)와 [번역 변경 기록](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/changes.jsonl), [어휘 해석과 검토 상태](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/senses.jsonl)에서 해당 구절 번호를 찾을 수 있습니다. ‘여름에’와 ‘여름 어느 날’은 번역 판단을 설명하기 위해 든 예입니다.
+‘온 세상에’의 출처는 인광의 〈정토십요원문발간서〉, 민국기 합본 4면 3–4열, 구절 `FRONT-01-010`입니다. [판본별 글자 대조](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/variants.jsonl)와 [번역 변경 기록](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/changes.jsonl), [초역 폴더의 어휘 풀이](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D1/p001/senses.jsonl)와 [재검토판의 어휘 풀이](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/senses.jsonl)에서 해당 구절 번호를 찾을 수 있습니다. 두 폴더에 같은 기록(`FRONT-01-010-T02`)이 들어 있어 이 풀이를 처음 적은 시점까지는 알 수 없습니다. ‘여름에’와 ‘여름 어느 날’은 번역 판단을 설명하기 위해 든 예입니다.
 
 ## 번역을 인용하기 전에
 
@@ -83,7 +85,7 @@ AI는 처음 옮긴 문장을 만들어 보고, 원문과 번역에서 서로 �
 
 ## 3. 번역과 감수의 일곱 단계
 
-**D는 Development, 번역·감수 진행 단계**입니다. **R은 Release, 출판·공개 승인 상태**입니다. D의 숫자는 작업 순서를, R의 숫자는 승인한 완료본의 차수를 셉니다. 중간 단계의 번역도 범위를 정해 공개할 수 있습니다. 이때 공개 승인은 해당 연구 자료를 읽고 검토할 수 있다는 뜻이며 전문가 감수 범위는 D 표시로 확인합니다.
+**D는 Development, 번역·감수 진행 단계**입니다. **R은 Release, 출판·공개 승인 상태**입니다. D의 숫자는 작업 순서를, R의 숫자는 승인한 완료본의 차수를 셉니다. 중간 단계의 번역도 범위를 정해 공개할 수 있습니다. D2가 공개되었다면 AI가 다시 검토한 단계의 번역을 읽어 볼 수 있다는 뜻입니다. 전문가 몇 사람이 어느 대목을 살폈는지는 판 번호만으로 알 수 없습니다. 해당 판의 감수 기록에서 확인하고, 기록이 없다면 확인할 수 없는 부분으로 남겨 둡니다.
 
 ### D0 원자료
 
@@ -145,7 +147,8 @@ AI가 저본과 앞뒤 문맥에서 출발해 첫 번역을 만듭니다. 누가
 1. [원문과 D2 열기](/text/read/d1797f100a278f/editions/C01/D2/p001/?view=compare&compare=source#FRONT-02-038). 성시의 〈영봉 우익대사 선정 정토십요 중각서〉에서 `FRONT-02-038`을 찾습니다. 합본 B의 `9.02–9.03`은 영인 PDF 9면 2열에서 3열까지를 뜻합니다. 본문에는 ‘令其專稱阿彌陀佛名號’가 있고, ‘專稱’에는 작은 글씨 ‘大呼’가 붙어 있습니다.
 2. [D2와 D1 대조하기](/text/read/d1797f100a278f/editions/C01/D2/p001/?view=compare&against=C01%2FD1%2Fp001&compare=versions#FRONT-02-038). 현재 판을 D2로 두고 ‘두 번역판’에서 대조판 D1을 선택한 화면입니다. D1의 ‘아미타불의 명호를 전칭하여’는 D2에서 ‘오로지 아미타불의 명호를 부르되’로 바뀝니다. 한문 두 글자의 뜻이 한국어에서는 떨어진 두 자리에 나타납니다.
 3. **원서주를 엽니다.** `FRONT-02-P30`은 D1의 ‘전칭하여’ 뒤에 붙고 ‘크게 부름이다.’로 번역됩니다. D2에서는 ‘오로지’ 뒤에 붙고 ‘큰 소리로 부른다.’로 바뀝니다. 같은 주석을 따라가려면 화면에 매겨진 순번보다 고정된 주석 번호가 유용합니다. 서문에 평점자가 명시되어 있어도 이 주 하나의 찬자는 미확정입니다.
-4. **‘수정 근거’를 펼칩니다.** 이 구절의 [변경표](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/changes.jsonl)에 명시된 이유는 뒤의 ‘未有不’이라는 이중 부정을 긍정으로 풀고 ‘親證’과 ‘親到’를 각각 살렸다는 것입니다. ‘專稱’의 표현 변화는 두 판을 대조해 관찰할 수 있습니다. 그 변화의 동기까지 변경표에 적혀 있다고 인용하면 기록의 범위를 넘게 됩니다.
+4. **‘수정 근거’를 펼칩니다.** [변경표](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/changes.jsonl#L66-L72)에서 문장 전체에 관한 설명과 각주에 관한 설명을 구분해 보세요. 본문은 ‘未有不’이라는 이중 부정을 긍정으로 풀고 ‘親證’과 ‘親到’를 각각 살렸다고 적습니다. P30은 ‘專稱’에 붙은 비유라고 설명합니다. ‘오로지’ 뒤에 표지를 둔 이유는 적혀 있지 않습니다.
+5. **두 문단 앞으로 돌아갑니다.** [가위눌린 사람의 이야기](/text/read/d1797f100a278f/editions/C01/D2/p001/#FRONT-02-036)에서 그 사람을 잘 아는 이가 어둠 속에서 이름을 크게 부릅니다. 바로 이때 ‘大呼’가 나옵니다. 다시 038로 돌아와 여섯 각주를 차례로 읽어 보세요. ‘어둠 속에서’, ‘큰 소리로 부른다’처럼 앞의 이야기를 떠올리게 하는 말이 이어집니다.
 
 이 예에서 **원서주**는 원서에 이미 붙어 있던 글입니다. 원서주를 한국어로 옮긴 문장도 판마다 달라집니다. **역주**는 번역 과정에서 뜻이나 배경을 풀이한 글이고, **교감주**는 대조본의 차이나 판독의 근거를 설명한 글입니다. 주의 종류, 출처, 작성·검토 상태를 함께 확인해 주세요.
 
@@ -176,10 +179,13 @@ AI가 저본과 앞뒤 문맥에서 출발해 첫 번역을 만듭니다. 누가
 | --- | --- |
 | 어느 글자를 어떻게 옮겼나 | `segments.jsonl`의 `id`·`address`·`original`과 [D1 역문](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D1/p001/translation.jsonl)·[D2 역문](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/translation.jsonl)의 `id`·`ko`를 대조합니다. |
 | 각주는 어디에 붙나 | [주석](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/notes.jsonl)의 `id`로 주를 찾고 `points`의 `segment`와 `anchor`로 본문과 부착 표현을 확인합니다. 원서주의 전사에는 상위 본문을 가리키는 `parent`가 있습니다. |
-| 두 판이 어떻게 이어지나 | [대응표](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/alignments.jsonl)의 `source`와 `target`을 확인합니다. `changes.jsonl`에서 이전 문장과 새 문장, 기록된 이유를 함께 읽습니다. |
+| 원문과 번역은 어떻게 이어지나 | [대응표](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/alignments.jsonl)에서 한 판 안의 전사 구절(`source`)과 역문(`target`)을 확인합니다. |
+| 두 번역판 사이에 무엇이 바뀌었나 | 나중 판의 명세에서 `parent`와 값이 같은 `stamp`를 가진 앞선 판을 찾습니다. 같은 구절의 두 역문과 `changes.jsonl`을 대조하세요. 각주는 두 판의 `notes.jsonl`에서 같은 주석 번호를 찾습니다. |
 | 다른 판본은 어떻게 읽나 | [이문](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/variants.jsonl)의 `witness`와 `cells`를 함께 봅니다. 글자 대조와 소자 대조는 열의 뜻이 다릅니다. |
-| 어휘 판단은 어디까지 진행됐나 | [출현과 분절](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/tokens.jsonl), [어의 후보](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/senses.jsonl), [역어 대응](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/uses.jsonl)을 구절과 출현 식별자로 연결합니다. 분석 대상과 확정 범위를 구별합니다. |
+| 어휘 판단은 어디까지 진행됐나 | [출현과 분절](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/tokens.jsonl), [어의 후보](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/senses.jsonl), [역어 대응](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/uses.jsonl)을 구절과 출현 식별자로 연결합니다. `uses.jsonl`의 `stage`가 가리키는 판에서 `ko_spans`의 위치를 읽습니다. |
 | 감수 결과가 있는가 | [검사 기록](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/checks.json)의 `scope`와 `missing`을 확인합니다. 이 판의 `reviews.jsonl`·`decisions.jsonl`·`runs.jsonl`은 비어 있습니다. 검토를 마치고 지적이 없었다는 뜻으로 셀 수 없습니다. |
+
+**폴더 이름과 자료의 기준판이 다를 때가 있습니다.** 이번 공개 자료의 [D1 폴더에 있는 역어 대응](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D1/p001/uses.jsonl)도 D2를 가리킵니다. 예를 들어 `FRONT-02-002`의 위치 9부터 13 직전까지 읽으면 D2에서는 ‘법계연기’가 나오고 D1에서는 말이 중간에 잘립니다. 첫 글자의 위치는 0입니다. 각주에 딸린 `points`는 그 각주가 실린 판에서 확인합니다.
 
 ### 한 구절을 다시 확인하는 절차
 
@@ -197,7 +203,7 @@ python3 -IB tools/reader.py data 02 --edition C01/D2/p001 --id FRONT-02-038 --co
 
 권두 5편의 전사 203구절에는 작은 글씨 47건이 포함됩니다. 그중 원서주 45건은 각주로 읽고 나머지 2건은 원래 자리에 남습니다. 따라서 본문 자리에서 읽는 158건과 전사 203건은 같은 자료를 서로 다른 단위로 센 결과입니다.
 
-주석 정의를 판마다 한 번씩 세면 D1은 45건, D2는 73건입니다. 그중 성시 중각서 한 편은 전사 104구절에 D1 주석 44건, D2 주석 54건입니다. D2는 원서주 45건, 역주 25건, 교감주 3건으로 구성됩니다. 한 주가 붙은 자리 수와 주석의 수를 구분해야 합니다. 두 판에서 바뀐 문장 수만으로 오류가 몇 개 고쳐졌는지도 알 수 없습니다. 표현 변경, 해석 변경, 판독 정정으로 나눠 근거를 확인하고, 전문가 판단이 남아 있는 대목은 따로 표시합니다.
+주석 정의를 판마다 한 번씩 세면 D1은 45건, D2는 73건입니다. 그중 성시 중각서 한 편은 전사 104구절에 D1 주석 44건, D2 주석 54건입니다. 다섯 편을 합한 D2의 각주는 원서주 45건, 역주 25건, 교감주 3건으로 구성됩니다. 한 주가 붙은 자리 수와 주석의 수를 구분해야 합니다. 두 판에서 바뀐 문장 수만으로 오류가 몇 개 고쳐졌는지도 알 수 없습니다. 표현 변경, 해석 변경, 판독 정정으로 나눠 근거를 확인하고, 전문가 판단이 남아 있는 대목은 따로 표시합니다.
 
 ## 8. 인용과 재이용
 
@@ -233,6 +239,8 @@ python3 -IB tools/reader.py data 02 --edition C01/D2/p001 --id FRONT-02-038 --co
 번역이 바뀌면 각주를 어디에 다시 붙여야 할까요? [비움의 불교역경과 AI 번역의 설계](/pages/translation-philosophy/)에서는 이 문제를 권두 다섯 편의 공개 자료로 분석했습니다.
 
 ## 수정 변경사항
+
+- 2026-12-14 · v1.2 — 판에 따라 달라진 문장과 각주를 구별하고, 앞선 비유를 따라 읽는 예와 자료별 기준판 확인 방법을 보완했습니다.
 
 - 2026-12-13 · v1.1 — 「비움의 역경 철학과 AI 번역의 설계」의 사례와 역경 원칙, AI 활용의 이유와 한계, 후속 연구 구상을 이 안내서에 통합했습니다.
 

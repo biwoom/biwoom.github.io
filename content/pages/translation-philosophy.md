@@ -8,7 +8,7 @@ description: AI가 초역과 감수에 참여할 때 번역 판단의 근거를 
 
 ## 국문초록
 
-이 연구의 목적은 인공지능(AI)을 이용한 불교문헌 번역에서 후속 검토자가 앞선 해석의 근거와 적용 범위를 식별하기 위한 조건을 규명하는 데 있다. 도안의 역경론에서 결락의 보정과 이설의 병존을 구별한 대목에 주목하여, 비움의 역경 절차를 전사·해석·역문·감수 판정의 관계로 기술하였다. 이어 민국기 『원본정토십요』 합본의 권두 네 서문과 총목을 대상으로 AI 초역(D1)과 동일 계열 AI의 검토판(D2)을 대조하였다. 전사 단위 203개 중 189개에서 역문이 달라졌다. 양판에 공통된 원서주 45건은 모두 같은 본문 구절에 속했으나 해당 구절 안에서 주석이 지시하는 문자열의 시작점과 끝점이 함께 보존된 예는 없었다. 이전 판의 표현이 새 판에 한 번만 나타나고 지시 범위까지 일치한 예는 6건이다. 최소 편집거리로 문자를 정렬했을 때에는 동률 처리에 따라 16건과 26건이 일치하였다. 「성시 중각서」에서 專稱을 분리하여 옮긴 대목은 순서를 보존하는 정렬만으로 세 주석의 위치를 동시에 복원할 수 없는 사례이다. 이 결과에 근거하여 원서주의 귀속, 번역어의 의미 범위, 화면의 표시 위치를 구별하는 감수 절차를 제안한다. 일치 건수의 준거는 발행판에 기록된 범위이며 그 독법의 타당성은 별도의 문헌학적 검토를 요한다.
+본고는 인공지능(AI)을 이용한 불교문헌 번역에서 원서주의 소속과 해석 근거를 개정 후에도 추적할 조건을 검토한다. 도안이 구별한 결락의 보정과 이설의 병존을 출발점으로 삼아 전사·독법·역문·편집 판정의 기록을 구분하였다. 민국기 『원본정토십요』 합본의 네 서문과 총목에 대하여 발행 명세상 AI 초역인 D1과 동일 계열 AI 검토판인 D2를 대조하였다. 실행 기록은 공개 자료에서 복원할 수 없다. 전사 단위 203개 중 189개에서 한국어 문자열이 바뀌었다. 공통 원서주 45건 중 44건은 「성시 중각서」에 속한다. 이전 판의 양 끝점이 모두 유지된 예는 없었다. 유일 문자열 검색은 6건, 두 최소 편집거리 정렬 규칙은 각각 16건과 26건에서 발행 구간을 복원하였다. 추가 분석에서 모든 최소비용 경로가 발행 구간과 일치한 것은 15건이었다. 專稱의 번역이 목적어 양쪽으로 나뉜 사례에서는 세 주석의 위치를 동시에 복원하는 순서 보존 대응이 성립하지 않는다. 專稱 곁의 大呼와 인접한 다섯 소자는 앞 문단의 비유와 대응한다. 따라서 모구절, 선행문의 참조 대상, 한국어 풀이의 범위와 화면 표지 위치를 구별하여 기록할 것을 제안한다. 위치의 일치 여부는 번역의 적절성이나 AI의 효과를 측정하지 않는다.
 
 **주제어** 불교문헌 번역, 역경, 정토십요, 대규모 언어 모델, 원서주, 판본 대조
 
@@ -16,23 +16,23 @@ description: AI가 초역과 감수에 참여할 때 번역 판단의 근거를 
 
 ### 1. 연구 문제
 
-성시(成時)의 「영봉 우익대사 선정 정토십요 중각서」에는 아미타불의 명호를 부르는 행위를 서술한 專稱 두 글자에 大呼라는 소자(小字)가 붙어 있다. 비움의 첫 한국어 번역에서 소자에 대응하는 주석은 ‘전칭하여’에 달렸다. 개정한 번역에서 주석 표지는 ‘오로지’ 뒤에 놓이고, 부르는 행위를 나타내는 동사는 목적어 다음에 나타난다.[^1] 원서에서 大呼가 붙은 대상을 확인하는 일과 한국어판에서 ‘큰 소리로 부른다’라는 풀이를 어느 어절에 달지 결정하는 일은 서로 다른 증거를 요구한다. 이 차이는 같은 원전으로부터 두 번째 번역판을 생산하는 순간에 드러난다.
+민국기 『원본정토십요』 합본에 수록된 성시(成時)의 「영봉 우익대사 선정 정토십요 중각서」에는 아미타불의 명호를 부르는 행위를 서술한 專稱 두 글자에 大呼라는 소자(小字)가 붙어 있다. 비움의 첫 한국어 번역에서 소자에 대응하는 주석은 ‘전칭하여’에 달렸다. 개정한 번역에서 주석 표지는 ‘오로지’ 뒤에 놓이고, 부르는 행위를 나타내는 동사는 목적어 다음에 나타난다.[^1] 원서에서 大呼가 붙은 대상을 확인하는 일과 한국어판에서 ‘큰 소리로 부른다’라는 풀이를 어느 어절에 달지 결정하는 일은 서로 다른 증거를 요구한다. 더욱이 大呼는 앞 문단의 비유에도 나온다. 원서의 어느 대목을 되받는지에 따라 한국어 표지가 독자에게 제공해야 할 문맥도 달라진다.
 
 비움의 역경 기획은 원전 보존, 문헌의 이해와 탐구, 교육과 실천, 연구 성과의 공유를 사업의 목적으로 제시한다.[^2] 이들 목적 사이에는 긴장이 있다. 한국어 독자를 위해 한문 술어를 나누어 옮기면 술어와 목적어의 관계는 분명해지는 한편, 원서의 짧은 주석이 수식하는 범위는 불분명해질 수 있다. 이때 초역과 개정역 중 한 문장을 채택하는 것만으로는 주석을 옮길 근거가 확보되지 않는다. 판을 거듭해도 검토 가능한 번역을 생산하려면 편집자가 무엇을 동일한 대상으로 보고 어떤 관계를 다시 정했는지 밝혀야 한다.
 
-이 연구는 세 가지 문제를 다룬다. 첫째, 전승 문헌의 판독과 번역자의 해석을 구별하는 원칙은 AI에 제공할 자료의 순서와 감수자의 판정 권한을 어떻게 제약하는가. 둘째, 저본 및 구절의 대응이 확정된 조건에서 이전 판의 위치와 문자열, 두 역문 사이의 문자 정렬만으로 새 판의 원서주 위치를 어느 정도 복원할 수 있는가. 셋째, 자동 복원에 실패한 사례 중 어떤 유형이 원문의 재검토를 요구하는가.
+이 연구는 세 가지 문제를 다룬다. 첫째, 전승 문헌의 판독과 번역자의 해석을 구별하는 원칙은 AI에 제공할 자료의 순서와 감수자의 판정 권한을 어떻게 제약하는가. 둘째, 저본 및 구절의 대응이 확정된 조건에서 이전 판의 위치와 문자열, 두 역문 사이의 문자 정렬만으로 새 판의 원서주 위치를 어느 정도 복원할 수 있는가. 셋째, 자동 복원에 실패한 사례 중 어떤 유형이 원문의 재검토를 요구하는가. 첫 물음에는 절차를 선택하는 규범적 이유로, 둘째에는 발행 좌표의 재구성 결과로, 셋째에는 판면과 전후문의 대조로 답한다.
 
 ### 2. 연구 범위와 접근 방법
 
-연구의 전반부에서는 기획서의 규범적 전제와 실제 발행 규격을 대조하여 작업의 순서와 각 판단의 증거를 명시한다. 후반부에서는 고정된 두 판 사이에 이미 성립한 대응을 가리고 이를 단순한 규칙으로 복원하는 후향적 분석을 수행한다. 원서주는 저본에서 그 존재와 귀속을 확인할 수 있고 번역이 개정된 뒤에도 동일 대상을 식별할 수 있어 이 분석에 적합하다. 새 판에서 역자가 처음 작성한 주석은 이전 판에 대응 항목이 없으므로 복원 실험에서 제외한다.
+연구의 전반부에서는 기획서의 규범적 전제와 실제 발행 규격을 대조하여 작업의 순서와 각 판단의 증거를 명시한다. 후반부에서는 고정된 두 판 사이에 이미 성립한 대응을 가리고 이를 단순한 규칙으로 복원하는 후향적 분석을 수행한다. 두 판에서 같은 식별자를 가진 원서주를 짝지어 모구절과 지시 구간의 수를 확인한다. 이때 모구절은 전사가 해당 소자를 연결한 본문 단위이다. 연결의 유지, 소자를 쓴 사람의 신원, 풀이가 미치는 범위는 각각 별개로 판정한다. 새 판에서 역자가 처음 작성한 주석은 이전 판에 대응 항목이 없으므로 복원 실험에서 제외한다.
 
-분석의 범위는 비움이 공개한 『정토십요』 권두부의 두 한국어판에 한정한다. 원자료의 자형을 영인본에서 새로 판독하거나 전체 문헌의 전승 계통을 수립하는 작업은 수행하지 않았다. 이 연구가 검증할 수 있는 것은 공개된 기록 간의 관계 및 재구성 가능성이다. AI를 사용하지 않은 대조군이 없으므로 작업 시간의 단축이나 번역 품질에 대한 AI의 인과 효과는 추정하지 않는다.
+분석의 범위는 비움이 공개한 『정토십요』 권두부의 두 한국어판에 한정한다. 분석 사례의 자형과 배치는 영인에서 대조하였다. 영인 전체의 독립 전사와 판본 간 계통 수립은 연구 범위에서 제외하였다. 이 연구가 검증할 수 있는 것은 공개된 기록 간의 관계 및 재구성 가능성이다. AI를 사용하지 않은 대조군이 없으므로 작업 시간의 단축이나 번역 품질에 대한 AI의 인과 효과는 추정하지 않는다.
 
 ## Ⅱ. 역경의 규범과 선행연구
 
 ### 1. 이설의 보존과 번역에 수반되는 손실
 
-도안(道安)은 「摩訶鉢羅若波羅蜜經抄序」에서 두 번역을 대조하여 누락으로 판단한 곳을 보정하는 일과, 뜻이 달라 어느 쪽이 타당한지 알 수 없는 곳에 두 독법을 함께 두는 일을 구별한다. 이어 오실본(五失本)을 논하면서 원어의 어순을 바꾸는 경우와 거듭하는 표현을 줄이는 경우를 별도로 든다. 삼불이(三不易)의 논의는 전승 당시와 번역 당시의 시간적 간격을 문제 삼는다.[^3] 같은 서문에서 대조의 결과에 따른 처분과 번역 과정에서 일어나는 변형을 함께 논했다는 점이 중요하다.
+도안(道安)은 「摩訶鉢羅若波羅蜜經抄序」에서 새로 역출하는 대목을 『放光』·『光讚』과 대조하면서 누락으로 판단한 곳을 보정하는 일과, 뜻이 달라 어느 쪽이 타당한지 알 수 없는 곳에 두 독법을 함께 두는 일을 구별한다. 이어 오실본(五失本)을 논하면서 원어의 어순을 바꾸는 경우와 거듭하는 표현을 줄이는 경우를 별도로 든다. 삼불이(三不易)의 논의는 전승 당시와 번역 당시의 시간적 간격, 성인과 범인의 인식 차이, 결집 당시의 신중함에 비추어 후대의 재단이 지닌 위험을 논한다.[^3] 같은 서문에서 대조의 결과에 따른 처분과 번역 과정에서 일어나는 변형을 함께 논했다는 점이 중요하다.
 
 누락을 보정하려면 대응하는 단위가 양쪽에 있어야 할 근거를 먼저 제시해야 한다. 이본에 구절이 더 있다는 사실만으로 단본의 탈락이 증명되지는 않는다. 또한 번역에서 어순을 바꾸는 일과 전승 과정의 탈문은 원인과 판정 절차가 다르다. 전자의 경우 목표 언어의 통사 구조에서 수식 관계가 유지되는지를, 후자의 경우 판본 간의 관계와 해당 증거의 독립성을 검토한다. 이 구별을 적용하면 전사 오류, 해석상의 이견, 역문 편집을 하나의 수정 횟수로 합산하기 어렵다.
 
@@ -52,6 +52,8 @@ description: AI가 초역과 감수에 참여할 때 번역 판단의 근거를 
 
 디지털 문서의 개정에 따른 주석 위치의 복원은 독자적인 연구 주제이다. 브러시와 바저런은 개정된 문서에서 주석을 찾기 위해 핵심어를 사용하는 방법을 제시하였다. W3C의 웹 주석 데이터 모형은 인용 문자열과 앞뒤 문맥으로 대상을 특정하는 방식과 문자 위치를 기록하는 방식을 구분한다.[^8] 이들 방법은 문서의 특정 부분을 재식별하는 데 유용하다. 불전의 원서주에는 추가 조건이 있다. 원서에서 주석이 달린 단위가 동일해도, 그 단위에 대응하는 번역 표현이 연속성을 잃을 수 있다. 따라서 재식별한 한국어 문자열이 원서주의 해석 범위를 대표할 수 있는지 별도로 검토할 필요가 있다.
 
+TEI의 교감 장치는 이문과 이를 전하는 증거를 관련짓는다. 같은 자리에 여러 독법을 기록할 수 있다는 사실만으로 어느 소자가 문단 밖의 어떤 비유를 되받는지 알 수는 없다. 웹 주석 모형 역시 위치나 인용문으로 대상을 특정하는 절차와 대상을 선택한 해석의 근거를 구분하여 이용할 수 있다. 본고는 이 두 기능을 판별 주석의 비교에 적용한다. 아래의 유일 문자열 검색은 앞뒤 문맥을 쓰지 않으므로 웹 주석 모형 전체를 평가하는 실험으로 해석할 수 없다.
+
 ## Ⅲ. AI 보조 역경의 설계와 구현
 
 ### 1. 번역과 검토에 필요한 정보의 비대칭
@@ -60,7 +62,7 @@ description: AI가 초역과 감수에 참여할 때 번역 판단의 근거를 
 
 초역과 감수에는 서로 다른 입력이 필요하다. 기존 번역을 먼저 제시하면 초역이 기존의 보충어를 계승했는지, 원문만으로도 같은 해석에 도달했는지 판별하기 어렵다. 반면 기존 번역을 끝까지 배제하면 선행 독법과의 차이를 설명하기 어렵다. 따라서 원문에 기초한 일차 독법을 고정한 뒤 참고역을 제시하고, 새로 수용한 독법과 그 근거를 기록한다. 이때 독립성은 해당 실행에서 선행 해석을 제시하지 않았다는 절차적 의미에 한정된다. 모형의 학습 자료에 해당 번역이 있었는지는 이 조작으로 통제할 수 없다.
 
-예를 들어 『정토십요』에서 다른 언어의 풀이를 대조할 때에는 해당 풀이가 실제로 포괄하는 권·절의 범위를 확인한다. 비움의 기획안은 법선(法宣)의 백화천역을 참조하는 시점과 대응이 확인된 부분을 기록하도록 정한다.[^9] 참고역이 특정한 주어를 명시하더라도 그 주어를 지지하는 단서가 원문에 있는지 다시 검토해야 한다. 자료가 없는 경우, 자료를 열람하지 않은 경우, 대응문이 없는 경우를 구분해야 참고역의 침묵을 부정적 증거로 잘못 쓰는 일을 줄일 수 있다.
+예를 들어 『정토십요』에서 다른 언어의 풀이를 대조할 때에는 해당 풀이가 실제로 포괄하는 권·절의 범위를 확인한다. 비움의 기획안은 법선(法宣)의 백화천역을 참조하는 시점과 대응이 확인된 부분을 기록하도록 정한다.[^9] 이 규정에서 지시한 순서대로 권두부 전체를 처리했는지는 공개 기록만으로 알 수 없다. 참고역이 특정한 주어를 명시하더라도 그 주어를 지지하는 단서가 원문에 있는지 다시 검토해야 한다. 자료가 없는 경우, 자료를 열람하지 않은 경우, 대응문이 없는 경우를 구분해야 참고역의 침묵을 부정적 증거로 잘못 쓰는 일을 줄일 수 있다.
 
 ### 2. 판독·번역·감수의 단위
 
@@ -82,7 +84,7 @@ description: AI가 초역과 감수에 참여할 때 번역 판단의 근거를 
 
 ### 3. 감수 단계와 판정 권한
 
-기본기획서 v0.1은 연구 의제를 제시한 초안이다. 아래 단계의 정의는 『정토십요』 기획안 v0.5를 따랐다.[^10] D(Development)는 번역·감수의 진행 단계, R(Release)은 출판·공개 승인 상태를 나타낸다. 연구용 중간판도 범위를 정하여 발행할 수 있으므로 공개 사실만으로 완료본의 지위를 추론할 수 없다.
+기본기획서 v0.1은 연구 의제를 제시한 초안이다. 아래 단계의 정의는 『정토십요』 기획안 v0.5를 따랐다.[^10] 비움의 공통 표기에서 D(Development)는 번역·감수의 진행 단계, R(Release)은 출판·공개 승인 상태를 나타낸다. 연구용 중간판도 범위를 정하여 발행할 수 있으므로 공개 사실만으로 완료본의 지위를 추론할 수 없다.
 
 **표 2. 감수 단계의 입력, 산출물 및 조사 대상에서의 상태**
 
@@ -96,7 +98,7 @@ description: AI가 초역과 감수에 참여할 때 번역 판단의 근거를 
 | D5 | 전문가가 반영본 전편 재감수 | 재검토 결과와 잔여 이견 | 후속 절차 |
 | R1 | 책임 편집자가 첫 완료본 승인 | 승인 대상과 범위 | 후속 절차 |
 
-표 2의 ‘공개’는 해당 산출물을 열람할 수 있음을 뜻한다. 실제 생성 당시의 모든 입력과 실행 순서를 발행 파일로 재구성할 수 있다는 의미까지 포함하지 않는다. 특히 D2에 사용된 모델은 초역 모델과 오류 원인을 공유할 가능성이 있다. 두 판이 일치한다는 사실을 독립된 두 역자의 일치로 환산해서는 안 된다.
+표 2의 ‘공개’는 해당 산출물을 열람할 수 있음을 뜻한다. 실제 생성 당시의 모든 입력과 실행 순서를 발행 파일로 재구성할 수 있다는 의미까지 포함하지 않는다. 표 2의 D1과 D2의 작업 주체는 발행자가 밝힌 분류를 따른다. 동일 계열의 검토 모델은 초역 모델과 오류 원인을 공유할 가능성이 있다. 두 판이 일치한다는 사실을 독립된 두 역자의 일치로 환산해서는 안 된다.
 
 D4는 세 시점으로 구획한다. 먼저 원문과 D3 역문·주석을 제공하고, 앞선 변경 이유와 미결 목록을 보이기 전에 발견 사항을 고정한다. 다음으로 이문·용례·선행 판단을 제공하여 최초 지적의 유지·철회와 추가 발견을 구분한다. 끝으로 사람이 각 제안에 대하여 전면수용·부분수용·불수용·판단보류 중 하나를 기록한다. 부분수용의 경우 원제안과 실제 반영문을 모두 남겨야 처분의 범위가 특정된다. 판단보류에는 판정을 재개할 자료나 조건을 명시한다.
 
@@ -104,7 +106,7 @@ D4는 세 시점으로 구획한다. 먼저 원문과 D3 역문·주석을 제�
 
 ### 4. 공개판에서 구현된 검증과 그 한계
 
-조사 대상에서 전사는 B-001/p001, 번역은 C01/D1/p001과 C01/D2/p001로 식별된다. C01은 개정 주기, p001은 해당 판의 발행 번호이다. 전사 파일은 구절의 식별자와 저본 위치를 제공한다. 역문 파일은 같은 식별자에 판마다 별도의 한국어 문자열을 부여한다. 주석은 대상 구절과 문자열의 해시, 시작·종료 위치 및 실제 인용 문자열을 가진다. 비움의 리더기는 이 정보를 사용하여 같은 전사를 공유하는 두 판의 원문·역문·주석을 대조한다.[^12]
+조사 대상에서 전사는 B-001/p001, 번역은 C01/D1/p001과 C01/D2/p001로 식별된다. C01은 개정 주기, p001은 해당 판의 발행 번호이다. 전사 파일은 구절의 식별자와 저본 위치를 제공한다. 역문 파일은 같은 식별자에 판마다 별도의 한국어 문자열을 부여한다. 주석은 대상 구절과 문자열의 해시, 시작·종료 위치 및 실제 인용 문자열을 가진다. 각 판의 alignments는 전사와 해당 판의 역문을 연결한다. D1의 문자 위치에서 D2의 위치로 가는 대응은 이 파일에 주어지지 않는다. 비움의 리더기는 이 정보를 사용하여 같은 전사를 공유하는 두 판의 원문·역문·주석을 대조한다.[^12]
 
 여기서 세 검사를 구별한다. 첫째, 발행 확인서에 적힌 파일의 해시를 대조하여 분석 자료의 동일성을 확인한다. 둘째, 해당 역문의 지정 범위를 추출하여 주석에 기록된 표현과 일치하는지 검사한다. 셋째, 그 표현이 원서에서 풀이한 대상의 의미를 포괄하는지를 검토한다. 앞의 두 검사는 고정된 입력에 대하여 같은 결과를 산출한다. 세 번째 검사에는 원문의 통사와 주석의 기능에 대한 판단이 개입한다. 다음 실험은 두 번째 조건을 만족하는 발행 기록을 사용하여, 이전 판의 정보만으로 새 위치를 산출할 때의 제약을 조사한다.
 
@@ -122,11 +124,11 @@ D4는 세 시점으로 구획한다. 먼저 원문과 D3 역문·주석을 제�
 
 ### 1. 분석 자료의 확정
 
-자료는 2026년 12월 13일자 발행 확인서 FRONT-C01-p001에 등재된 권두 5편이다.[^14] 확인서 자체의 SHA-256을 고정하고 그 안에 열거된 data 디렉터리의 파일 153개를 대조하였다. 분석에는 전사, 역문, 주석을 사용하고 이문·어의·변경 사유는 사례 해석에 참조하였다. 개발용 예시나 비공개 감수 자료는 포함하지 않았다. 전사 구절과 양판 역문의 식별자 집합이 같은지, 각 집합 안에서 식별자가 유일한지 확인하였다.
+자료는 2026년 12월 13일자 발행 확인서 FRONT-C01-p001에 등재된 권두 5편이다.[^14] 확인서 자체의 SHA-256을 고정하고 그 안에 열거된 data 디렉터리의 파일 153개를 대조하였다. 개정 시에는 별도 구현으로 발행 확인서에 든 161개 전체의 해시와 자료 목록 자체를 제외한 개별 항목 152개의 크기·해시도 검사하였다. 분석에는 전사, 역문, 주석을 사용하고 이문·어의·변경 사유는 사례 해석에 참조하였다. 개발용 예시나 비공개 감수 자료는 포함하지 않았다. 전사 구절과 양판 역문의 식별자 집합이 같은지, 각 집합 안에서 식별자가 유일한지 확인하였다.
 
 원서주는 원서에 이미 존재하는 주석을 가리킨다. 원서의 소자는 서체 크기에 따른 분류이므로 소자 전체를 원서주로 간주할 수 없다. 전사 203개 중 소자는 47개이고 이 중 45개가 원서주로 처리된다. 원서주를 각주로 제시하는 화면의 본문 단위는 158개이다. 원서주의 한국어 본문은 해당 소자의 역문과 같으므로 역문 변경 건수에 주석의 변경 건수를 다시 더하지 않았다.
 
-분석 단위는 두 가지이다. 역문의 변경 여부는 같은 식별자의 한국어 문자열 전체를 비교한다. 주석 위치의 복원은 편 번호와 원서주 식별자가 일치하는 쌍을 기준으로 한다. 쌍을 이룬 각 주석은 판마다 하나의 연속 구간을 가리켰고, 대상 구절은 전사에 기록된 소자의 상위 구절과 일치하였다. 아래에서는 이 상위 구절을 ‘모구절’이라 한다.
+분석 단위는 두 가지이다. 역문의 변경 여부는 같은 식별자의 한국어 문자열 전체를 비교한다. 주석 위치의 복원은 편 번호와 원서주 식별자가 일치하는 쌍을 기준으로 한다. 쌍을 이룬 각 주석은 판마다 하나의 연속 구간을 가리켰고, 대상 구절은 전사에 기록된 소자의 상위 구절과 일치하였다. 공통 전사 한 벌을 두 판이 참조하므로 모구절의 일치를 독립된 판독자 간 일치도로 해석하지 않는다.
 
 ### 2. 위치 복원 규칙
 
@@ -140,17 +142,19 @@ D1과 D2의 동일 모구절 역문을 각각 X와 Y로 놓고, D1의 지시 구
 
 종점에서 원점으로 역추적할 때 최솟값이 같은 경로의 우선순위를 C에서는 대각·삭제·삽입, C′에서는 삭제·삽입·대각으로 정하였다. 경로 위에서 첫 좌표가 s인 점들의 둘째 좌표 중 최댓값을 왼쪽 경계로, 첫 좌표가 e인 점들의 둘째 좌표 중 최솟값을 오른쪽 경계로 취한다. 이 규칙은 양쪽 경계에 바로 인접하여 삽입된 문자를 제외한다. 폭이 0 이하이면 후보를 내지 않는다. C′는 같은 최적 비용 아래에서 경로 선택의 영향을 확인하기 위한 민감도 분석이다.
 
+**최적 경로 전체에 대한 추가 분석.** 초고의 두 규칙만으로는 다른 동률 처리에서도 같은 구간이 나오는지 알 수 없다. 이에 개정 단계에서 최종 칸으로부터 최솟값을 이룬 선행 칸을 모두 역추적하였다. 남은 경로를 원점에서 순방향으로 순회하면서 X의 첫 대상 문자를 소비하기 직전의 Y 위치와 마지막 대상 문자를 소비한 직후의 Y 위치를 한 쌍으로 전파하였다. 같은 칸에서 경계쌍이 같으면 이후의 가능한 경계도 같으므로 중복을 제거했다. 종점에서는 폭이 없는 결과도 ‘후보 없음’으로 남겼다. 발행 구간이 유일한 결과인지, 여러 결과 중 하나인지, 어느 경로로도 얻을 수 없는지를 주석별로 구별하였다.
+
 ### 3. 평가 지표와 사례 선정
 
 발행 구간의 양 끝점과 후보의 양 끝점이 모두 같을 때 완전 일치로 판정한다. 전체 복원율의 분모는 공통 원서주 수, 후보 내 일치율의 분모는 각 방법이 후보를 제시한 건수이다. 시작점과 종료점의 일치도 별도로 계수하였다. 같은 모구절의 주석 두 건에 대해서는 D1에서의 시작점 차이와 D2에서의 시작점 차이를 곱한 값이 음수일 때 순서가 역전된 것으로 정의하였다.
 
-사례 분석에서는 순서 역전이 관찰된 구절 전부와, B에서 유일한 후보를 얻었으나 완전 일치하지 않은 사례 전부를 검토한다. 역문이 같아도 검토 내용이 변할 수 있는지를 살피기 위해 이문과 번역어 선택이 결부된 발간서 및 역문에 새 주석이 붙은 총목을 함께 분석한다. 이들 사례는 결과를 해석하기 위해 선정하였다. 자료를 탐색한 뒤 구성한 규칙과 사례를 사용하므로 별도 검증 자료에 대한 예측 성능으로 해석하지 않는다.
+사례 분석에서는 순서 역전이 관찰된 구절 전부와, B에서 유일한 후보를 얻었으나 완전 일치하지 않은 사례 전부를 검토한다. 번역어의 유지와 구절 전체의 유지를 구분하기 위해 발간서와 총목을 대조한다. 같은 구간에 놓인 두 주석의 기능은 관여의 서문에서 살핀다. 이들 사례는 결과를 해석하기 위해 선정하였다. 자료를 탐색한 뒤 구성한 규칙과 사례를 사용하므로 별도 검증 자료에 대한 예측 성능으로 해석하지 않는다.
 
 ## Ⅴ. 분석 결과
 
 ### 1. 역문의 변경과 주석의 분포
 
-양판의 전사 식별자 203개 가운데 한국어 문자열이 달라진 것은 189개(93.1%)이다. 파이썬의 str.isalnum으로 문자와 숫자만 남기는 보조 비교에서는 184개가 달랐다. 이 차이는 공백·문장부호 등을 제외하는 비교 규칙의 영향이며, 어느 쪽도 의미가 변경된 구절의 수를 직접 나타내지 않는다.
+양판의 전사 식별자 203개 가운데 한국어 문자열이 달라진 것은 189개(93.1%)이다. 본문에 놓인 158개 중 144개와 각주로 옮긴 소자 45개가 그 내역이다. 파이썬의 str.isalnum으로 문자와 숫자만 남기는 보조 비교에서는 184개가 달랐다. 이 차이는 공백·문장부호 등을 제외하는 비교 규칙의 영향이며, 어느 쪽도 의미가 변경된 구절의 수를 직접 나타내지 않는다.
 
 **표 3. 편별 역문 변경과 주석 수**
 
@@ -184,9 +188,11 @@ C와 C′가 같은 구간을 제시한 것은 23건이다. 이 중 15건은 발
 
 성시 중각서의 한 구절(FRONT-02-038)에 B의 완전 일치 6건 중 4건이 속한다. 이 구절의 원서주 6건을 모두 제외하면 B는 2/39, C는 11/39, C′는 21/39이다. 특정 구절의 영향이 방법별로 다르다. 표 4는 고정된 두 판의 전수 기술치이다. 자료의 편중과 동일 모구절 내 의존성을 고려하여 개별 주석이 독립 표본이라는 가정에 기초한 유의성 검정은 실시하지 않았다.
 
+개정 시 추가한 전 경로 분석에서는 15건이 모든 최소비용 경로에서, 17건이 일부 경로에서 발행 구간과 일치하였다. 나머지 13건은 어느 최소비용 경로에서도 일치하지 않았다. 따라서 이 비용과 경계 규칙을 유지한 채 동률 처리만 달리하면 개별적으로 복원 가능한 상한은 32건이다. 32건을 모두 복원하는 단일한 경로 선택 규칙이 존재하는지는 이 합계로 알 수 없다. 또한 13건은 번역 오류의 수가 아니다.
+
 ### 3. 專稱과 大呼의 대응 및 순서 역전
 
-같은 모구절에 속한 원서주 두 건을 짝지으면 모두 29쌍이다. 시작점의 순서가 바뀐 두 쌍은 모두 성시 중각서 9면 2–3열의 令其專稱阿彌陀佛名號에 해당한다. 표 5는 이 대목의 세 주석을 원서의 순서로 배열한 것이다.[^16]
+같은 모구절에 속한 원서주 두 건을 짝지으면 모두 29쌍이다. 시작점의 순서가 바뀐 두 쌍은 모두 성시 중각서 9면 2–3열의 令其專稱阿彌陀佛名號에 해당한다. 두 쌍 모두 P30을 포함하므로 역전이 일어난 모구절은 하나다. 표 5는 이 대목의 세 주석을 원서의 순서로 배열한 것이다.[^16]
 
 **표 5. FRONT-02-038의 원서주 세 건과 한국어 지시 구간**
 
@@ -196,27 +202,46 @@ C와 C′가 같은 구간을 제시한 것은 23건이다. 이 중 15건은 발
 | P31 | 阿彌陀佛 | 아미타불의 | [26, 31) | 아미타불의 | [34, 39) |
 | P32 | 名號 | 명호를 | [32, 35) | 명호를 | [40, 43) |
 
-표의 주석 번호는 공통 접두부 FRONT-02-를 생략하였다. D1의 세 시작점은 P31, P32, P30의 순서이다. D2에서는 P30, P31, P32의 순서가 된다. D1의 시작점을 D2의 시작점으로 보내는 단조 비감소 함수를 f라 하면 26이 36보다 작으므로 f(26) ≤ f(36)이어야 한다. 그러나 발행 구간은 f(26)=34, f(36)=30을 요구한다. 따라서 이 조건을 만족하는 함수는 존재하지 않는다. 이 불일치는 최소 편집경로의 동률 처리만 조정하여 해소할 수 없다.
+표 5의 주석 번호는 공통 접두부 FRONT-02-를 생략하였다. D1의 세 시작점은 P31, P32, P30의 순서이다. D2에서는 P30, P31, P32의 순서가 된다. D1의 시작점을 D2의 시작점으로 보내는 단조 비감소 함수를 f라 하면 26이 36보다 작으므로 f(26) ≤ f(36)이어야 한다. 그러나 발행 구간은 f(26)=34, f(36)=30을 요구한다. 따라서 이 조건을 만족하는 함수는 존재하지 않는다. 이 불일치는 최소 편집경로의 동률 처리만 조정하여 해소할 수 없다.
 
-C와 C′는 모두 P30에 대해 [44, 47), 곧 ‘부르되’를 산출한다. 발행 구간인 ‘오로지’와 다르므로 표 4에서는 불일치로 처리하였다. 그러나 專이 행위의 전일성을 한정하고 稱이 명호를 부르는 행위를 나타낸다고 분석하면, 大呼의 呼와 직접 호응하는 말은 후자의 동사이다. ‘오로지’만을 풀이의 대상으로 읽을 경우 큰 소리라는 방식의 한정과 전일성이라는 한정을 혼동할 가능성이 있다. 반대로 ‘부르되’만 취하면 원서에서 주석이 붙은 단위 專稱 중 專의 대응이 사라진다. 원서의 소자가 두 글자 전체에 붙었다는 기록만으로 그 풀이의 초점까지 두 글자에 균등하게 배분할 수는 없다.
+C와 C′가 P30에 대해 산출한 [44, 47)은 ‘부르되’이다. 발행 구간 [30, 33)의 ‘오로지’와 달라 표 4에서는 불일치로 처리하였다. 專을 행위의 전일성을 한정하는 말로, 稱을 명호를 부르는 동사로 분석하면 呼에 가까운 쪽은 ‘부르되’이다. 이 어휘적 대응만 고려하면 大呼는 부르는 방식에 대한 풀이로 읽힌다. 그러나 소자의 기능을 판정하려면 같은 두 글자가 이미 쓰인 문맥을 살펴야 한다.
 
-이 사례의 해석은 발행판의 표지 위치를 곧바로 오류로 판정하는 것과 구별되어야 한다. 표지를 수식어 뒤에 한 번만 두고도 독자를 원문의 專稱 및 역문의 ‘오로지’와 ‘부르되’ 양쪽으로 안내할 수 있다. 주석의 표시 지점과 해석을 검토할 표현의 집합을 따로 기록하면 가능하다. 해당 구절의 공개 변경 사유는 未有不의 이중 부정과 親證·親到의 처리에 관한 것이다. 이를 專稱의 번역이나 P30의 위치를 결정한 직접적인 동기로 인용할 수 없다.
+8면 10–12열에서 성시는 가위눌린 사람을 깨우는 일을 든다. 빛을 비추거나 안아 일으키지 말고, 어둠 속에서 그를 잘 아는 이가 이름을 크게 연거푸 부르면 풀린다는 비유이다(036). 다음 구절의 淨土法門亦如是는 이 비유의 적용을 명시한다(037). 이어 명호를 부르는 대목(038)에 붙은 소자 여섯 개를 앞의 비유와 대조하면 표 6과 같다.
+
+**표 6. 민국기 합본 8–9면의 비유와 소자 대조**
+
+| 소자 번호 | 038의 부착 대상 | 소자 | 036의 대응 어구 |
+| --- | --- | --- | --- |
+| P29 | 無明 | 闇中 | 唯就闇中 |
+| P30 | 專稱 | 大呼 | 大呼其名 |
+| P31 | 阿彌陀佛 | 熟識 | 俾熟識者 |
+| P32 | 名號 | 其名 | 大呼其名 |
+| P33 | 無間一心 | 連聲 | 連聲呼之 |
+| P34 | 親證 | 解 | 無不解者 |
+
+판면과 전사의 접속 지점은 앞의 세 열에, 본고가 대조한 어구는 마지막 열에 실었다. P31에서 熟識者는 남의 이름을 부르는 사람인 데 비해 阿彌陀佛은 명호가 불리는 쪽이다. P32의 其名도 비유에서는 가위눌린 사람의 이름이다. 이처럼 행위자의 역할이 교차하므로 일련의 소자를 각 표제어와 동의인 어휘 풀이로만 처리하기 어렵다. 037의 명시적인 전환과 여섯 어구의 공기(共起)는 大呼가 稱의 행위를 풀이하면서 선행 비유를 환기한다는 해석을 지지한다. 이 자료만으로 모든 專稱에 발성의 크기를 규정하는 뜻이 있다고 일반화할 수 없다.
+
+대조한 『卍新纂大日本續藏經』 전자본의 해당 행에는 두 문단의 본문이 있으나 위 여섯 소자가 병기되어 있지 않다. 합본 5면의 此序西蜀潘存評點은 서문 단위의 평점 표지이다. 이 표지와 전자본의 차이만으로 개별 소자의 찬자나 가필 시점을 확정할 수 없다. 두 한국어판에서도 이들 원서주의 찬자 필드는 비어 있다.
+
+변경표 66행은 모구절의 未有不와 親證·親到를 다루고, 68행은 P30을 專稱에 붙은 비유로 명시한다. 후자는 발행자의 독법을 보여 주지만 표지를 ‘오로지’ 뒤에 둔 이유까지 설명하지는 않는다. 소자의 해석은 앞선 비유와 판면으로 검토하고 표지의 위치는 판별 기록으로 재현할 수 있다.
 
 ### 4. 단일 일치의 한계와 역문 밖의 변화
 
 B가 후보를 하나만 찾고도 완전 일치하지 않은 사례는 FRONT-02-P07이다. D1의 ‘원왕’은 [28, 30)에 있었고 D2에서 [34, 36)에 한 번 나타난다. 발행판은 한자를 병기한 ‘원왕(願王)’ 전체를 [34, 40)으로 지정하였다.[^17] 시작점만 평가하면 일치한다. 주석 번호가 표현 뒤에 붙는 편집에서는 이 차이로 번호의 위치가 괄호 앞과 뒤로 갈린다. 한자 병기의 포함 여부는 편집 규칙을 명시하여 처리할 수 있는 유형이다. 앞의 專稱과 달리 두 요소의 통사 관계를 다시 분석해야 할 이유가 약하다.
 
-역문에 차이가 없을 때에도 검토 기록은 달라질 수 있다. 인광의 발간서 4면 3–4열(FRONT-01-010)에서 저본 B는 欲偏界流通의 偏을 보이며 대조 자료 C에는 徧이 기록되어 있다. 두 판은 모두 해당 부분에 ‘온 세상에’를 썼다. D2 어의 기록은 徧과 뒤의 廣布를 근거로 제시하고 전문가 어의 확인을 기다리는 상태로 분류하였다.[^18] 문맥은 널리 유통하려 한다는 독법을 지지한다. 다만 그 독법이 성립한다고 하여 B의 자형을 고치거나 C의 계통적 우위를 인정해야 하는 것은 아니다. 이 예에서 유지된 것은 번역어이며 구절 전체의 역문은 달라졌다.
+번역어의 유지와 기록의 추가는 구별해야 한다. 인광의 발간서 4면 3–4열(FRONT-01-010)에서 저본 B는 欲偏界流通의 偏을 보이며 대조 자료 C에는 徧이 기록되어 있다. 두 판은 모두 해당 부분에 ‘온 세상에’를 썼다. 양판에 동일하게 수록된 어의 기록 T02는 徧과 뒤의 廣布를 근거로 제시하고 전문가 어의 확인을 기다리는 상태로 분류하였다.[^18] 문맥은 널리 유통하려 한다는 독법을 지지한다. 다만 그 독법이 성립한다고 하여 B의 자형을 고치거나 C의 계통적 우위를 인정해야 하는 것은 아니다. 이 예에서 유지된 것은 번역어이며 구절 전체의 역문은 달라졌다. 이 자료로는 T02가 처음 작성된 시점을 특정할 수 없다.
 
 총목 FRONT-05-005는 역문 전체가 같은 경우이다. 두 판 모두 『아미타경요해』로 옮겼으나 D2는 역주 FRONT-05-N002를 추가하여 佛說이 있는 표제와 저본의 약칭을 구별하였다.[^19] 역문 변경분만 추려 감수자에게 제시하면 이 주석이 새로 도입한 서지적 판단은 검토 대상에서 누락된다.
+
+주석의 위치가 같아도 발언의 층위가 달라질 수 있다. 관여의 양주 중각서 12면 11열에서 此書 옆의 現身說法을 옮긴 원서주 P01과 이 배치를 설명하는 현대 역주 N001은 [D2의 같은 ‘이 책’](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/04/cycles/C01/D2/p001/notes.jsonl#L1-L2)에 붙는다. 좌표를 주석의 식별자로 삼으면 원서의 말과 후대의 해설이 구별되지 않는다.
 
 ## Ⅵ. 논의
 
 ### 1. 주석의 동일성과 각 판의 표현
 
-분석에서 보존된 관계는 원서주와 모구절 사이의 귀속이다. 그 관계를 확인하는 데에는 전사 식별자가 유효하였다. 반면 한 구절 안에서 번역 표현의 순서가 바뀌면 동일한 식별자만으로 새 좌표를 결정할 수 없었다. 특히 P30에서는 발행 구간을 재현한 결과와 원서주의 의미를 잘 설명하는 결과가 다를 수 있다. 따라서 발행 위치의 복원과 주석의 적정성 평가에는 별도의 준거가 필요하다.
+두 판의 자료에서 공통으로 확인한 관계는 원서주와 모구절의 연결이다. 그 관계를 확인하는 데에는 전사 식별자가 유효하였다. 반면 한 구절 안에서 번역 표현의 순서가 바뀌면 동일한 식별자만으로 새 좌표를 결정할 수 없었다. 특히 P30에서는 발행 구간을 재현한 결과와 원서주의 의미를 잘 설명하는 결과가 다를 수 있다. 따라서 발행 위치의 복원과 주석의 적정성 평가에는 별도의 준거가 필요하다.
 
-이에 따라 감수 기록을 다음과 같이 확장할 것을 제안한다. 원서주에는 저본 위치, 원문에서 지시한 범위, 소자 원문과 귀속을 둔다. 각 번역판에는 원서주와 대응하는 한국어 표현을 하나 이상의 구간으로 기록한다. 각 구간에 수식어·술어 등 해석상 기능을 부여하고 표지를 출력할 위치를 별도로 정한다. P30의 경우 원서의 專稱을 보존한 채 D2의 [30, 33)과 [44, 47)을 검토 대상으로 함께 제시한다. 이는 본고의 편집 제안이다. 공개판에 두 범위가 이미 지정되어 있거나 이 독법이 감수에서 채택되었다고 볼 수 없다.
+이에 따라 감수 기록을 다음과 같이 확장할 것을 제안한다. 원서주에는 저본 위치, 원문에서 지시한 범위, 소자 원문, 찬자 표기와 그 근거를 둔다. 다른 문단을 참조할 때에는 대상 구절과 관계의 종류, 근거가 되는 어구를 함께 남긴다. 각 번역판에는 원서주와 대응하는 한국어 표현을 하나 이상의 구간으로 기록한다. 각 구간에 수식어·술어 등 해석상 기능을 부여하고 표지를 출력할 위치를 별도로 정한다. P30의 경우 원서의 專稱을 보존한 채 D2의 [30, 33)과 [44, 47)을 검토 대상으로 함께 제시한다. 여기에 036의 大呼其名을 선행 비유로, 037의 亦如是를 연결의 근거로 기록한다. 이는 본고의 편집 제안이다. 공개판에 두 범위가 이미 지정되어 있거나 이 독법이 감수에서 채택되었다고 볼 수 없다.
 
 절차상 기존 구간과 인용 문자열이 불일치하면 일단 자동 이관을 보류한다. 병기 문자나 문장부호의 경계 차이는 명시된 편집 원칙에 따라 검토한다. 주석의 상대 순서가 바뀌거나 대응어가 분리된 경우에는 원문과 신구 역문을 함께 제시하여 사람이 적용 범위를 판정한다. 원서주의 귀속 자체가 달라지면 전사와 판면의 대조로 돌아간다. 이 구분은 검토자가 필요로 하는 자료에 따라 업무를 배분하는 기준이 된다.
 
@@ -228,25 +253,27 @@ B가 후보를 하나만 찾고도 완전 일치하지 않은 사례는 FRONT-02
 
 ### 3. 후속 연구의 검증 설계
 
-본 연구의 자료는 서문 네 편과 총목 한 편이며 원서주의 대부분은 한 편에 속한다. 관찰된 이동 비율은 해당 서문의 번역 방침과 D1에서 D2로의 개정 폭에 의존할 수 있다. 원문의 독립 재판독, 전문가가 확정한 복수 허용 구간, 모델을 사용하지 않은 편집 결과가 없다. 특히 C′의 높은 일치 건수로부터 후속 판에서도 삭제 우선 규칙이 우세하다고 예측할 수 없다.
+본 연구의 자료는 서문 네 편과 총목 한 편이며 원서주의 대부분은 한 편에 속한다. 관찰된 이동 비율은 해당 서문의 번역 방침과 D1에서 D2로의 개정 폭에 의존할 수 있다. 원문 전체에 대한 복수 연구자의 독립 재판독, 전문가가 확정한 복수 허용 구간, 모델을 사용하지 않은 편집 결과가 없다. 특히 C′의 높은 일치 건수로부터 후속 판에서도 삭제 우선 규칙이 우세하다고 예측할 수 없다.
 
-AI 보조의 효용을 검증할 후속 연구에서는 작품 단위로 개발 자료와 평가 자료를 분리한다. 동일 전거의 반복 인용은 같은 집단에 배정한다. 먼저 두 명 이상의 평가자가 발행 위치와 자동 후보를 가린 상태에서 원서주별 필수 대응어, 허용 가능한 복수의 경계, 보류 사유를 기록한다. 합의 전의 범주별 일치율과 두 평가자의 명목 척도에 대한 코헨의 κ를 제시한다. 구간은 완전 일치와 선택한 문자 집합의 교집합 크기를 합집합 크기로 나눈 값을 함께 보고한다. 판독 자체가 미결인 사례는 별도로 집계한다.
+후속 연구에서는 작품 단위로 개발 자료와 평가 자료를 나누고 동일한 전거를 반복 인용한 대목은 같은 집단에 둔다. 두 명의 전문가가 발행 위치와 자동 후보를 가린 상태에서 각각 필수 대응어, 허용할 수 있는 복수의 경계, 보류 사유를 기록한다. 합의 전 명목 범주의 단순 일치율과 코헨의 κ를 함께 보고하고, 기대 일치율이 1이면 κ를 산출하지 않는다. 구간은 양 끝점의 일치 여부와 해당 판에서 선택한 유니코드 코드 포인트 위치 집합의 교집합 크기를 합집합 크기로 나눈 값을 보고한다. 동일 글자가 반복되어도 각 위치는 구별한다. 양쪽이 모두 빈 구간인 경우와 판독 보류는 별도로 센다. 이견을 조정한 뒤에도 남는 복수의 허용안을 평가 전에 고정한다.
 
-이어 원문과 양판만 제공하는 조건, 문자 정렬 후보를 더한 조건, 원문 분석과 AI의 대응 후보를 더한 조건을 비교한다. 검토자마다 동일 대목을 한 번만 보게 하되 조건별로 작품과 검토자가 균형을 이루도록 배정한다. 주된 결과는 감수 후 남은 중대한 귀속·의미 오류의 비율로 정하고, 보조 결과로 주석당 검토 시간과 잘못된 후보를 수용한 비율을 기록한다. 후보 생성과 근거 확인의 비용도 포함한다. 분석 단위가 작품과 검토자 안에 중첩됨을 고려하여 불확실성을 추정하고, 허용할 오류 증가의 상한과 필요한 표본 규모는 예비조사 후 본시험 전에 정한다.
+조건마다 원문·전후문·두 역문과 동일한 통사 분석을 제공한다. 첫 조건은 이 자료만, 둘째는 여기에 문자 정렬 후보를, 셋째는 둘째와 같은 자료에 AI의 대응 후보를 추가한다. AI 후보의 추가 효과는 셋째와 둘째의 차이로 추정한다. 제안의 출처 표시는 가리고 후보 순서는 무작위화한다. 동일한 검토자가 한 대목을 거듭 보지 않도록 하고 각 작품과 검토자가 세 조건에 균형 있게 배정되도록 한다. 기준을 정한 전문가와 실험에 참여하는 검토자는 구분한다.
 
-이 설계에서 검증할 가설은 AI가 제안한 대응어를 함께 제시하면 문자 정렬만 제공할 때보다 통사적으로 분리된 대응어의 누락이 감소한다는 것이다. 검토 시간이 줄더라도 중대한 귀속 오류가 허용 한도를 넘거나 제안에 유도된 오독이 증가하면 해당 절차의 채택을 유보한다. 모델·입력 자료·실행 조건을 기록하고 감수자의 기여 및 의견 공개 범위에 관한 동의를 확보해야 후속 판에서 판단의 출처를 확인할 수 있다.
+주된 가설은 통사적으로 분리된 필수 대응어가 있는 주석 중 검토 후에도 하나 이상 누락된 주석의 비율이 셋째 조건에서 낮아진다는 것이다. 분모는 실험 전에 확정하며 보류율과 보류를 누락에 포함한 민감도 분석을 함께 보고한다. 표지의 위치가 허용안과 달라도 필수 대응어를 모두 기록했으면 누락으로 세지 않는다. 중대한 발언 귀속 오류, 잘못된 후보의 수용, 주석당 검토 시간과 후보 생성·검증 비용도 집계한다. 작품과 검토자에 따른 결과의 의존성을 고려하여 불확실성을 추정한다. 필요한 표본 규모와 허용할 중대 오류 증가의 상한은 예비조사 후 본시험 전에 정한다. 상한을 넘으면 검토 시간이 줄어도 채택을 유보한다.
 
 ## Ⅶ. 결론
 
-도안이 구별한 보정과 이설의 병존을 현대의 판 관리에 적용하려면 전사, 독법, 번역, 감수 처분을 서로 다른 기록으로 유지해야 한다. 비움의 단계별 설계에서 초역을 먼저 고정하고 이후에 참고역과 선행 판단을 제공하는 절차는 특정한 독법이 언제 어떤 자료에 의해 달라졌는지 조사하기 위한 조건이다. 이 조건의 충족 여부는 실행 기록과 독립된 감수를 통해 확인해야 한다.
+도안의 보정과 이설 병존의 구별은 처리 근거를 묻는 출발점이다. 본고는 후속 검토자가 판단이 바뀐 계기를 추적할 수 있게 하려는 목적에서 전사, 독법, 번역, 감수 처분을 분리하는 방식을 제안하였다. 비움의 단계별 설계에서 초역을 먼저 고정하고 이후에 참고역과 선행 판단을 제공하는 절차는 특정한 독법이 언제 어떤 자료에 의해 달라졌는지 조사하기 위한 조건이다. 이 조건의 충족 여부는 실행 기록과 독립된 감수를 통해 확인해야 한다.
 
-『정토십요』 권두부의 공통 원서주 45건은 모구절을 공유하였으나 이전 좌표를 그대로 사용할 수 있는 경우는 없었다. 專稱의 사례에서는 목적어 양쪽에 나뉜 한국어 표현 때문에 순서를 보존하는 정렬의 한계가 확인되었다. 한편 ‘원왕(願王)’의 사례는 편집 원칙에 따른 경계 설정 문제였다. 두 사례를 같은 불일치로 계수할 수는 있으나 필요한 재검토 절차는 다르다.
+『정토십요』 권두부의 공통 원서주 45건은 모구절을 공유하였으나 이전 좌표를 그대로 사용할 수 있는 경우는 없었다. 專稱의 사례에서는 목적어 양쪽에 나뉜 한국어 표현 때문에 순서를 보존하는 정렬의 한계가 확인되었다. 大呼를 포함한 소자 여섯 건은 앞 문단의 비유를 함께 읽을 근거를 제공하였다. 발행 구간의 위치만으로 이 참조 관계를 복원할 수는 없다. 한편 ‘원왕(願王)’의 사례는 편집 원칙에 따른 경계 설정 문제였다. 두 사례를 같은 불일치로 계수할 수는 있으나 필요한 재검토 절차는 다르다.
 
-따라서 판을 개정할 때 보존해야 할 최소 정보에는 원서주의 귀속과 각 판의 지시 표현 외에, 그 표현을 해석의 대상으로 채택한 근거가 포함되어야 한다. 이 구별은 번역판의 재현과 해석의 재검토를 각각 가능하게 한다. AI를 도입한 절차가 실제로 검토 비용과 중대한 오독을 함께 줄이는지는 별도의 비교 실험에서 검증할 과제이다.
+따라서 판을 개정할 때 보존해야 할 최소 정보에는 원서주와 모구절의 연결, 선행문의 참조 대상, 각 판의 지시 표현과 더불어 그 표현을 해석의 대상으로 채택한 근거가 포함되어야 한다. 이 구별은 번역판의 재현과 해석의 재검토를 각각 가능하게 한다. AI를 도입한 절차가 실제로 검토 비용과 중대한 오독을 함께 줄이는지는 별도의 비교 실험에서 검증할 과제이다.
 
 ## 자료 및 연구 투명성
 
 **자료와 재현 절차.** [정토십요 연구자료 저장소의 고정판](https://github.com/biwoom/jungto-studies/tree/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197)에서 커밋 680f3a8f2e37daefb58dfdf65ae6c953fdb4a197의 파일을 확보한다. Python 3.13.2 표준 라이브러리로 집계하였다. [분석 코드](/research/front-c01-p001/audit.py)를 저장한 위치에서 `python3 audit.py /path/to/jungto-studies > reproduced.csv`를 실행한다. 인수는 해당 커밋을 내려받은 폴더이다. 표 3과 표 4의 계수는 표준 오류로 출력되며, 표준 출력에 기록한 결과를 [주석별 결과표](/research/front-c01-p001/notes.csv)와 대조할 수 있다. 결과표에서 C2는 C′, 빈 좌표는 후보 없음, exact는 양 끝점의 일치를 뜻한다. 발행판 데이터의 대조와 원래 번역을 생성한 모델 실행의 재현은 범위가 다르다.
+
+**개정 시 추가 분석.** 빈 작업 폴더에 [전 경로 분석 코드](/research/front-c01-p001/paths.py)와 위 결과표를 저장한 뒤 `python3 -IB paths.py /path/to/jungto-studies notes.csv`를 실행한다. 기존 45행 21열의 일치를 확인한 뒤 [경로별 판정표](/research/front-c01-p001/projection.csv)와 [검산 집계](/research/front-c01-p001/counts.json)를 생성한다. 판정표 끝 열에서 forced는 모든 경로, optional은 일부 경로에서 일치함을, impossible은 일치 경로가 없음을 뜻한다. 이 분석은 초고 작성 후 경로 선택의 영향을 살피기 위해 추가하였다.
 
 **생성형 AI 사용 내역.** 연구 문제의 구체화, 문헌 탐색, 분석 코드 작성, 결과 해석 및 국·영문 원고 작성에 OpenAI의 생성형 AI를 사용하였다. 수치는 고정된 공개 자료에 분석 코드를 실행하여 산출하였다. 본고의 문헌 해석과 편집 제안은 독립된 불교학 전문가의 감수나 학술지의 동료 심사를 거치지 않았다.
 
@@ -255,6 +282,10 @@ AI 보조의 효용을 검증할 후속 연구에서는 작품 단위로 개발 
 ### 원전 및 연구 자료
 
 道安. 「摩訶鉢羅若波羅蜜經抄序」. 僧祐 編, 『出三藏記集』 卷八. [『大正新脩大藏經』 55, no. 2145, 52b–c](https://21dzk.l.u-tokyo.ac.jp/SAT/ddb-sat2.php?kaeri=&mode=detail&nonum=&useid=2145_%2C00%2C0052). SAT 大藏經テキストデータベース.
+
+成時. 「靈峯蕅益大師選定淨土十要重刻序」. [『原本淨土十要』 민국기 합본 영인](https://commons.wikimedia.org/wiki/File:NLC416-07jh007012-96333_原本淨土十要.pdf), PDF 5–10면. 대조본 [『卍新纂大日本續藏經』 61, no. 1164, 642a–b](https://cbetaonline.dila.edu.tw/zh/X61n1164_p0642a15).
+
+『瑜伽師地論』 권100 말미. [『大正新脩大藏經』 30, no. 1579, 881c05–28](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T30/T30n1579.xml#L54760-L54783).
 
 비움. 『비움 불교문헌 AI 역경 연구 기본기획서』. v0.1, 2026년 12월 7일. 미간행 연구·토론 자료.
 
@@ -268,6 +299,8 @@ AI 보조의 효용을 검증할 후속 연구에서는 작품 단위로 개발 
 
 Brush, A. J. Bernheim, and David Bargeron. [Robustly Anchoring Annotations Using Keywords](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2001-107.pdf). Microsoft Research Technical Report MSR-TR-2001-107, 2001.
 
+Cohen, Jacob. “[A Coefficient of Agreement for Nominal Scales](https://doi.org/10.1177/001316446002000104).” Educational and Psychological Measurement 20, no. 1 (1960), 37–46.
+
 Freitag, Markus, George Foster, David Grangier, Viresh Ratnakar, Qijun Tan, and Wolfgang Macherey. “[Experts, Errors, and Context: A Large-Scale Study of Human Evaluation for Machine Translation](https://aclanthology.org/2021.tacl-1.87/).” Transactions of the Association for Computational Linguistics 9 (2021), 1460–1474.
 
 Nord, Christiane. “[Scopos, Loyalty, and Translational Conventions](https://benjamins.com/catalog/target.3.1.06nor).” Target 3, no. 1 (1991), 91–109.
@@ -275,6 +308,8 @@ Nord, Christiane. “[Scopos, Loyalty, and Translational Conventions](https://be
 Phophichit, Nadnapang, and Máté Metzger. “[Quality Estimation of AI-Driven Translations of Ancient Buddhist Scriptures: A Multi-Model Automated Translation and Evaluation Framework](https://academic.oup.com/dsh/article-abstract/41/3/1594/8694726).” Digital Scholarship in the Humanities 41, no. 3 (2026), 1594–1615.
 
 Sanderson, Robert, Paolo Ciccarese, and Benjamin Young, eds. [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/#text-quote-selector). W3C Recommendation, February 23, 2017.
+
+TEI Consortium. “[Critical Apparatus](https://tei-c.org/release/doc/tei-p5-doc/en/html/TC.html).” TEI P5 Guidelines, ch. 13. 2026년 12월 14일 참조.
 
 Wagner, Robert A., and Michael J. Fischer. “[The String-to-String Correction Problem](https://doi.org/10.1145/321796.321811).” Journal of the ACM 21, no. 1 (1974), 168–173.
 
@@ -286,30 +321,31 @@ Wang, Peiyi, Lei Li, Liang Chen, Zefan Cai, Dawei Zhu, Binghuai Lin, Yunbo Cao, 
 
 **Editorial Decisions and the Alignment of Source Notes across Two Korean Versions of the Front Matter of the Jingtu shiyao**
 
-This study examines what an editor must record to make an interpretation traceable across revisions of an AI-assisted Buddhist translation. Drawing on Dao’an’s distinction between supplying omissions and preserving unresolved readings, it distinguishes transcription, interpretation, translation, and editorial judgment. The study compares an initial AI translation with a revision produced by the same model family. Both versions cover four prefaces and the table of contents of the Jingtu shiyao. The Korean text changed in 189 of 203 transcription units. All 45 notes inherited from the source retained their parent segments, yet none retained both character offsets. A unique exact search for the earlier wording recovered six published spans. Minimum edit distance alignment recovered either 16 or 26 spans, depending on how ties were resolved. In Chengshi’s preface, the Korean rendering of a two-character predicate straddles its object. No order-preserving alignment can reproduce the published positions of all three notes in this passage. The findings support recording the source attachment, the semantic scope of the translation, and the placement of the note marker separately. The comparison measures agreement with recorded editorial boundaries. It leaves the philological adequacy of those boundaries open to independent review.
+This study examines what an editor must record to make an interpretation traceable across revisions of an AI-assisted Buddhist translation. Drawing on Dao’an’s distinction between supplying omissions and preserving unresolved readings, it distinguishes transcription, interpretation, translation, and editorial judgment. The publisher classifies D1 as an AI draft and D2 as a revision by the same model family. The public files do not document the model runs. Both versions cover four prefaces and the table of contents of the Jingtu shiyao. The Korean text changed in 189 of 203 transcription units. All 45 notes inherited from the source retained their parent segments, yet none retained both character offsets. Forty-four notes occur in a single preface. A unique exact search for the earlier wording recovered six published spans. Minimum edit distance alignment recovered either 16 or 26 spans, depending on how ties were resolved. A supplementary analysis found that every minimum-cost path reproduced the published span for 15 notes. In Chengshi’s preface, the Korean rendering of a two-character predicate straddles its object. No order-preserving alignment can reproduce the published positions of all three notes in this passage. Six small-print annotations, including 大呼 beside 專稱, recall a preceding analogy. The findings support recording the source attachment, the earlier passage invoked, the semantic scope of the translation, and the placement of the note marker separately. The comparison measures agreement with recorded editorial boundaries. It leaves the philological adequacy of those boundaries open to independent review.
 
 **Keywords** Buddhist translation, Jingtu shiyao, large language models, textual scholarship, annotation alignment
 
-[^1]: 成時, 「靈峯蕅益大師選定淨土十要重刻序」, 민국기 합본 9면 2–3열, [본문 및 소자 전사](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/source/B-001/p001/segments.jsonl), FRONT-02-038 및 FRONT-02-P30. [한국어 두 판 대조](/text/read/d1797f100a278f/editions/C01/D2/p001/?view=compare&against=C01%2FD1%2Fp001&compare=versions#FRONT-02-038).
-[^2]: 비움, 『비움 불교문헌 AI 역경 연구 기본기획서』 v0.1 (2026), §§1–4, 8–16. 사업의 목적과 기술적 제안은 기획서의 연구 의제이며 후술하는 집계와 사례 해석은 본 연구의 분석 결과이다.
-[^3]: 道安, 「摩訶鉢羅若波羅蜜經抄序」, 僧祐 編, 『出三藏記集』 卷八, [T55, no. 2145, 52b19–28, 52c2–10](https://21dzk.l.u-tokyo.ac.jp/SAT/ddb-sat2.php?kaeri=&mode=detail&nonum=&useid=2145_%2C00%2C0052). 특히 52b21–22의 보정과 양존에 관한 구별을 참조하였다.
-[^4]: 조윤경, 「[현장의 불전 번역 원칙](https://www.e-jbs.org/archive/view_article?pid=jbs-11-2-1)」, 『불교와 사회』 11권 2호 (2019), 제Ⅲ절.
+[^1]: 成時, 「靈峯蕅益大師選定淨土十要重刻序」, [민국기 합본](https://commons.wikimedia.org/wiki/File:NLC416-07jh007012-96333_原本淨土十要.pdf) PDF 5면 1열, 8면 10–12열 및 9면 2–3열, [본문 및 소자 전사](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/source/B-001/p001/segments.jsonl#L62-L72), FRONT-02-036–038 및 P29–34. [한국어 두 판 대조](/text/read/d1797f100a278f/editions/C01/D2/p001/?view=compare&against=C01%2FD1%2Fp001&compare=versions#FRONT-02-038).
+[^2]: 비움, 『비움 불교문헌 AI 역경 연구 기본기획서』 v0.1 (2026), §1.2. 초고 작성 이후 공개된 [역경기획 v0.2 §1.2](https://github.com/biwoom/biwoom.github.io/blob/f4db0b8950fb8a4477fe7b982918a9a85e3d93e7/content/pages/translation-plan.md#L45-L63)에도 이 목적이 제시되어 있다.
+[^3]: 道安, 「摩訶鉢羅若波羅蜜經抄序」, 僧祐 編, 『出三藏記集』 卷八, [T55, no. 2145, 52b19–c10](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T55/T55n2145.xml#L5530-L5551). 보정과 양존은 b21–22, 오실본은 b23–c02, 삼불이는 c02–10 참조.
+[^4]: 조윤경, 「[현장의 불전 번역 원칙](https://www.e-jbs.org/archive/view_article?pid=jbs-11-2-1)」, 『불교와 사회』 11권 2호 (2019), 제Ⅲ절. 직임의 명단은 [『瑜伽師地論』 권말기, T30, no. 1579, 881c11–25](https://github.com/cbeta-org/xml-p5/blob/7a838f655fbcc8232caccf9c155857e658452779/T/T30/T30n1579.xml#L54766-L54780) 참조.
 [^5]: Christiane Nord, “[Scopos, Loyalty, and Translational Conventions](https://benjamins.com/catalog/target.3.1.06nor),” Target 3, no. 1 (1991), 91–109. 목적과 책임의 관계는 저자 초록을 참조하였다.
 [^6]: Nadnapang Phophichit and Máté Metzger, “[Quality Estimation of AI-Driven Translations of Ancient Buddhist Scriptures](https://academic.oup.com/dsh/article-abstract/41/3/1594/8694726),” Digital Scholarship in the Humanities 41, no. 3 (2026), 1594–1615. 연구 대상 및 절차에 관한 기술은 공개 초록에 한정하였다.
 [^7]: Markus Freitag et al., “[Experts, Errors, and Context](https://aclanthology.org/2021.tacl-1.87/),” Transactions of the Association for Computational Linguistics 9 (2021), 1460–1474, 초록 및 실험 개요.
-[^8]: A. J. Bernheim Brush and David Bargeron, [Robustly Anchoring Annotations Using Keywords](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2001-107.pdf) (2001), 초록 및 서론. Robert Sanderson, Paolo Ciccarese, and Benjamin Young, eds., [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/#text-quote-selector) (2017), §§4.2.4–4.2.5.
+[^8]: A. J. Bernheim Brush and David Bargeron, [Robustly Anchoring Annotations Using Keywords](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2001-107.pdf) (2001), 초록 및 서론. Robert Sanderson, Paolo Ciccarese, and Benjamin Young, eds., [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/#text-quote-selector) (2017), §§4.2.4–4.2.5. 이문과 증거의 관계는 TEI Consortium, [Critical Apparatus](https://tei-c.org/release/doc/tei-p5-doc/en/html/TC.html), §13.1 참조.
 [^9]: 비움, [『정토십요』 학술역경·공개 연구데이터·AI 협업 역경시스템 기획안](https://github.com/biwoom/jungto-studies/blob/77358e9011d9f1e6941a2b7b300bfc35f235e816/docs/학술역경_기획안_v0.5.md) v0.5 (2026), §2.
-[^10]: 비움, [『정토십요』 기획안](https://github.com/biwoom/jungto-studies/blob/77358e9011d9f1e6941a2b7b300bfc35f235e816/docs/학술역경_기획안_v0.5.md) v0.5, §§1–4, 7–8. 제Ⅲ장의 절차와 표 2에서의 공개 범위를 구별하였다.
+[^10]: 비움, [『정토십요』 기획안](https://github.com/biwoom/jungto-studies/blob/77358e9011d9f1e6941a2b7b300bfc35f235e816/docs/학술역경_기획안_v0.5.md) v0.5, §§1–4, 7–8. 제Ⅲ장의 절차와 표 2에서의 공개 범위를 구별하였다. D와 R의 영문 풀이는 비움의 [공통 표기](https://github.com/biwoom/biwoom.github.io/blob/f4db0b8950fb8a4477fe7b982918a9a85e3d93e7/content/pages/translation-plan.md#L745)에 따른다.
 [^11]: Peiyi Wang et al., “[Large Language Models are not Fair Evaluators](https://aclanthology.org/2024.acl-long.511/),” Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics 1 (2024), 9440–9450, 초록.
-[^12]: 비움, [권두 02 D2의 공개 자료](https://github.com/biwoom/jungto-studies/tree/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001). translation.jsonl, notes.jsonl, alignments.jsonl. [같은 구절의 원문과 역문](/text/read/d1797f100a278f/editions/C01/D2/p001/?view=compare&compare=source#FRONT-02-038).
+[^12]: 비움, [권두 02 D2의 공개 자료](https://github.com/biwoom/jungto-studies/tree/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001). translation.jsonl, notes.jsonl, alignments.jsonl. [같은 구절의 원문과 역문](/text/read/d1797f100a278f/editions/C01/D2/p001/?view=compare&compare=source#FRONT-02-038). [자료의 대응 단위](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/docs/guide.md#L15-L19) 및 [리더의 표시 방식](https://github.com/biwoom/biwoom.github.io/blob/f4db0b8950fb8a4477fe7b982918a9a85e3d93e7/ol-core/src/components/common/TranslationBody.astro#L20-L85) 참조.
 [^13]: 비움, [성시 중각서 D2 검사 기록](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/checks.json), missing 항목. 전체 10개 묶음의 파일 존재 여부와 행 수는 부속 코드에서 확인한다.
 [^14]: 비움, [FRONT-C01-p001 발행 확인서](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/releases/FRONT-C01-p001.json), 2026년 12월 13일. 분석 코드는 확인서의 해시를 상수로 보존한다.
 [^15]: Robert A. Wagner and Michael J. Fischer, “[The String-to-String Correction Problem](https://doi.org/10.1145/321796.321811),” Journal of the ACM 21, no. 1 (1974), 168–173. 동률 처리와 구간 투영 방식은 이 연구에서 정한 규칙이다.
-[^16]: 비움, 성시 중각서 [D1 주석](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D1/p001/notes.jsonl), [D2 주석](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/notes.jsonl), [변경 기록](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/changes.jsonl), FRONT-02-038 및 FRONT-02-P30–P32.
-[^17]: 비움, 성시 중각서 6면 7열, [D2 원서주](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/notes.jsonl) FRONT-02-P07, 모구절 FRONT-02-013.
-[^18]: 비움, 인광 발간서 [FRONT-01-010](/text/read/93dc581ee7f757/editions/C01/D2/p001/?view=compare&compare=source#FRONT-01-010), [이문](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/variants.jsonl) 및 [어의 기록](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/senses.jsonl) FRONT-01-010-T02.
-[^19]: 비움, [총목 14면 5열](/text/read/fbd4201efbfab5/editions/C01/D2/p001/#FRONT-05-005), FRONT-05-005 및 [D2 역주](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/05/cycles/C01/D2/p001/notes.jsonl) FRONT-05-N002. 표제에 관한 기술은 공개 역주의 내용을 따른다.
+[^16]: 비움, 성시 중각서 FRONT-02-P30·P31·P32. [D1 원서주](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D1/p001/notes.jsonl#L29-L31), [D2 원서주](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/notes.jsonl#L36-L38), [변경표 66–72행](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/changes.jsonl#L66-L72). 표 6은 주 1의 전사 및 판면을 대조하였다. X61, no. 1164의 [642a15–17](https://cbetaonline.dila.edu.tw/zh/X61n1164_p0642a15)과 [642b01–03](https://cbetaonline.dila.edu.tw/zh/X61n1164_p0642b01) 참조.
+[^17]: 비움, 성시 중각서 6면 7열, [D1 원서주](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D1/p001/notes.jsonl#L6) 및 [D2 원서주](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/notes.jsonl#L9) FRONT-02-P07, 모구절 FRONT-02-013.
+[^18]: 비움, 인광 발간서 [FRONT-01-010](/text/read/93dc581ee7f757/editions/C01/D2/p001/?view=compare&compare=source#FRONT-01-010), [이문](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/variants.jsonl) 및 [D1 어의](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D1/p001/senses.jsonl)·[D2 어의](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/01/cycles/C01/D2/p001/senses.jsonl) FRONT-01-010-T02. [타이중연사 전자본문의 발간서](https://www.tclotus.net/tcbl/99move/up/book/zu_shi/bookedit/00/fd000001.htm) 참조.
+[^19]: 비움, [총목 14면 5열](/text/read/fbd4201efbfab5/editions/C01/D2/p001/#FRONT-05-005), FRONT-05-005 및 [D2 역주](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/05/cycles/C01/D2/p001/notes.jsonl) FRONT-05-N002. 佛說을 포함한 표제는 [X61, no. 1164, 643a06](https://cbetaonline.dila.edu.tw/zh/X61n1164_p0643a06)과 [T37, no. 1762, 363c17](https://cbetaonline.dila.edu.tw/zh/T37n1762_p0363c17)을 대조하였다.
 
 ## 수정 변경사항
 
+- 2026-12-14 · 논문 원고 v1.1 · 비움(BIWOOM) 불교문헌 역경 프로젝트 · [온라인판](https://biwoom.github.io/pages/translation-philosophy/). 민국기 합본의 소자와 선행 비유를 대조하고 최적 경로 전체에 대한 분석을 추가하였다. 발행 자료의 범위와 후속 실험의 조건을 명시하였다.
 - 2026-12-13 · 논문 원고 v1.0 · 비움(BIWOOM) 불교문헌 역경 프로젝트 · [온라인판](https://biwoom.github.io/pages/translation-philosophy/). 기존 해설은 [비움 불교문헌 역경 안내](/pages/translation-guide/)에 통합하였다.

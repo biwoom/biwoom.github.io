@@ -474,9 +474,9 @@ for (const section of ["text"]) {
   assert.ok(guide.includes('href="#research-guide"') && guideSection.includes("04 / RESEARCH GUIDE"));
   assert.match(guideSection, /연구논문 읽기\s*→\s*<\/a>\s*<a[^>]*href="\/pages\/translation-plan\/"[^>]*>\s*연구기획 읽기\s*→/);
   for (const [file, title, examples] of [
-    ["philosophy", "비움의 불교역경과 AI 번역의 설계", ["국문초록", "FRONT-02-P30", "FRONT-01-010", "편집거리", "16/45", "26/45", "참고문헌", "Abstract", "audit.py", "notes.csv"]],
-    ["plan", "비움 불교문헌 역경기획 v0.2", ["전문가 1차감수", "AI 협업감수", "전문가 2차감수", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "수정 변경사항"]],
-    ["guide", "비움 불교문헌 역경 안내", ["FRONT-01-010", "偏", "徧", "FRONT-02-038", "FRONT-02-P30", "전문가 전편 감수 전"]],
+    ["philosophy", "비움의 불교역경과 AI 번역의 설계", ["국문초록", "FRONT-02-P30", "FRONT-01-010", "편집거리", "16/45", "26/45", "大呼其名", "전 경로 분석", "참고문헌", "Abstract", "audit.py", "notes.csv"]],
+    ["plan", "비움 불교문헌 역경기획 v0.3", ["전문가 1차감수", "AI 협업감수", "전문가 2차감수", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
+    ["guide", "비움 불교문헌 역경 안내", ["FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "전문가 전편 감수 전"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
     assert.equal(researchUrl, `/pages/translation-${file}/`);
@@ -484,8 +484,8 @@ for (const section of ["text"]) {
     const research = fs.readFileSync(path.join(dist, researchUrl, "index.html"), "utf8");
     if (file === "philosophy") {
       const notes = [...research.matchAll(/\sdata-footnote-ref=/g)];
-      assert.ok(notes.length > 0 && notes.length === (research.match(/\sdata-footnote-backref=/g) ?? []).length);
-      for (const asset of ["audit.py", "notes.csv"]) {
+      assert.ok(notes.length === 19 && notes.length === (research.match(/\sdata-footnote-backref=/g) ?? []).length);
+      for (const asset of ["audit.py", "notes.csv", "paths.py", "projection.csv", "counts.json"]) {
         const href = "/research/front-c01-p001/" + asset;
         assert.ok(research.includes(`href="${href}"`) && fs.statSync(path.join(dist, href)).size > 0);
       }
