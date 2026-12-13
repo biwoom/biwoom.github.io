@@ -2,7 +2,7 @@
 import { getCollection, render } from "astro:content";
 import ContentRights from "../../components/common/ContentRights.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { researchGuideSource, researchGuideDownload } from "../../lib/research-guide";
+import { researchGuides } from "../../lib/research-guide";
 import { translationGuide } from "../../data/nav";
 import { url } from "../../lib/url";
 
@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
-const isGuide = entry.data.source === researchGuideSource;
+const guide = researchGuides.find(({ source }) => source === entry.data.source);
 const sections = headings.filter(({ depth }) => depth === 2);
 ---
 
@@ -37,22 +37,22 @@ const sections = headings.filter(({ depth }) => depth === 2);
               <p class="ol-page-description ol-kr">{entry.data.description}</p>
             )}
           </header>
-          {isGuide && (
+          {guide && (
             <nav class="guide-toc" aria-label="연구자 안내서 목차" data-pagefind-ignore>
               <div>
                 <strong>안내서 목차</strong>
-                <a href={url(researchGuideDownload)} download="biwoom-translation-guide.md">마크다운 내려받기 ↓</a>
+                <a href={url(`/translation/${guide.file}.md`)} download={`biwoom-translation-${guide.file}.md`}>마크다운 내려받기 ↓</a>
               </div>
               <ul>{sections.map(({slug, text}) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
             </nav>
           )}
-          <div class:list={["ol-prose", {"guide-prose": isGuide}]}>
+          <div class:list={["ol-prose", {"guide-prose": !!guide}]}>
             <Content />
           </div>
           <ContentRights data={entry.data} />
           <footer class="ol-page-return">
-            <a href={isGuide ? translationGuide.href : url("/")} class="ol-page-return-link">
-              ← {isGuide ? translationGuide.label : "홈으로"}
+            <a href={guide ? translationGuide.href + "#research-guide" : url("/")} class="ol-page-return-link">
+              ← {guide ? translationGuide.label : "홈으로"}
             </a>
           </footer>
         </div>

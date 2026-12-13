@@ -26,7 +26,7 @@
       "id": "pages-53dfbb7cee6fb5",
       "url": "/pages/brand/",
       "date": "2026-10-30",
-      "hash": "45d35eeb2318ff3b506f6d57b35d7e31fa2be0754b9d4084e5716f544c9e3f95",
+      "hash": "7f803afd25f388550003126e440f4d095e99a3085d0d8773cda72af85cbbd77b",
       "seriesKey": "pages/standalone"
     },
     "text/980.참고자료/001.불교 참고 노트/001.자료/연기.md": {
@@ -2768,21 +2768,21 @@
       "url": "/pages/support/",
       "date": "2026-11-08",
       "seriesKey": "pages/standalone",
-      "hash": "cf0aa9630eeedb73c2844777727e8ff03265f51e25abf391477136b3c5a55b27"
+      "hash": "7db1dca6e366b94debe7ffe8cd02e4d0c2a322b9bf16b96ec7df8ec1afcd5eb4"
     },
     "pages/cc0.md": {
       "id": "pages-a439d4fc8acf85",
       "url": "/pages/cc0/",
       "date": "2026-11-28",
       "seriesKey": "pages/standalone",
-      "hash": "03a40ecc1acb79dfea14df298cf67013fdcaf9276487317c67b48cc544c33589"
+      "hash": "65ec3186aaeffb82837df5f339a9fbe6f37692c0d0693a749181400e977092aa"
     },
     "pages/contact.md": {
       "id": "pages-1b5c06233b44b9",
       "url": "/pages/contact/",
       "date": "2026-11-28",
       "seriesKey": "pages/standalone",
-      "hash": "1ccdc5f3366f13c06c24516d5005ce5a05f93ae7a253e1b977e34847f1c65c26"
+      "hash": "a93992a56ff637fb58325de29905d61850cab9500e14028e92879bbf12175dce"
     },
     "blog/005.비움제작일지/006.일지/비움의 안내 페이지를 새롭게 정리했습니다.md": {
       "id": "blog-68b92d3826ef76",
@@ -2798,7 +2798,7 @@
       "date": "2026-12-11",
       "seriesKey": "blog/005.비움제작일지",
       "categoryKey": "blog/005.비움제작일지/005.비움",
-      "hash": "dcdefd61581c77517e61d5d668f0b3cea9715949140a38d1e332c6cb5d54838b"
+      "hash": "ce9eef42bfae3c692ff968c1ba5d03600db45a6457846990e59cce4021e9cb56"
     },
     "text/011.붓다전기/001.마하붓다왐사/01.서문/01-01-예경과 저술의 서원.md": {
       "id": "story-dcd8b46b83cb40",
@@ -7170,6 +7170,13 @@
       "date": "2026-12-13",
       "seriesKey": "pages/standalone",
       "hash": "712718e457f4191748eee1a99257abcf5adfd6bc766b1191e52627342a811720"
+    },
+    "pages/translation-philosophy.md": {
+      "id": "pages-40f63d44827456",
+      "url": "/pages/translation-philosophy/",
+      "date": "2026-12-13",
+      "seriesKey": "pages/standalone",
+      "hash": "febf37bebb64720ebf9fdc3c225b4a35b764064e26fd106fd7f58bd758afcda8"
     }
   },
   "folders": {

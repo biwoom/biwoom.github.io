@@ -752,25 +752,35 @@
   font-size: 13px;
 }
 .edition-archive .research-guide {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 32px;
   padding: clamp(20px, 4vw, 42px);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--blue);
   word-break: keep-all;
 }
-.edition-archive .research-guide .heading {
-  flex: 1 1 460px;
-  margin: 0;
+.edition-archive .research-books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(22px, 4vw, 54px);
 }
-.edition-archive .research-guide p {
-  max-width: 66ch;
+.edition-archive .research-books article {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  border-top: 1px solid var(--strong);
+  padding-top: 20px;
+}
+.edition-archive .research-books h3 {
+  font-size: clamp(18px, 2vw, 22px);
+}
+.edition-archive .research-books p {
+  margin: 10px 0 20px;
+  font-size: 15px;
   line-height: 1.8;
   color: var(--body);
+}
+.edition-archive .research-books a {
+  margin-top: auto;
 }
 .edition-archive .guide-definitions {
   margin-top: 24px;

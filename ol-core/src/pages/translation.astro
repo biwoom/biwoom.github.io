@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { researchGuideSource } from '../lib/research-guide';
+import { researchGuides } from '../lib/research-guide';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StageGuide from '../components/common/StageGuide.astro';
 import { translationGuide, textIndex } from '../data/nav';
@@ -8,7 +8,11 @@ import { REPOSITORY_URL } from '../lib/site-config';
 import { url } from '../lib/url';
 import '../styles/pages/edition-archive.css';
 
-const [researchGuide] = await getCollection('pages', ({data}) => data.published && data.source === researchGuideSource);
+const pages = await getCollection('pages', ({ data }) => data.published);
+const guides = researchGuides.flatMap(({ source, link }) => {
+  const page = pages.find(({ data }) => data.source === source);
+  return page ? [{ ...page.data, link }] : [];
+});
 const description = '역경은 전해 오는 불교문헌을 깊이 읽고 오늘의 말로 옮기는 일입니다. 비움은 누구나 원문을 짚어 가며 번역의 뜻을 살피고, 스스로 사유하고 실천할 수 있도록 번역의 근거와 남은 물음을 함께 나눕니다.';
 const principles = [
   {
@@ -66,7 +70,7 @@ const resources = [
       <nav class="view-nav" aria-label="역경안내 목차">
         <a href="#principles">역경 철학</a><a href="#stage-guide">역경 단계와 약어</a>
         <a href="#terms">주요 용어</a>
-        {researchGuide && <a href="#research-guide">연구자 안내서</a>}
+        {guides.length > 0 && <a href="#research-guide">연구자 안내서</a>}
         <a href="#sources">원본 저장소</a>
       </nav>
       <section class="section" id="principles">
@@ -86,22 +90,29 @@ const resources = [
         <div class="heading"><div><div class="kicker">03 / GLOSSARY</div><h2>원문과 번역을 읽을 때 쓰는 말</h2></div></div>
         <dl class="guide-definitions">{terms.map(([term,meaning])=><div><dt>{term}</dt><dd>{meaning}</dd></div>)}</dl>
       </section>
-      {researchGuide && (
+      {guides.length > 0 && (
         <section class="research-guide" id="research-guide" aria-labelledby="research-title">
           <div class="heading">
             <div>
               <div class="kicker">04 / RESEARCH GUIDE</div>
-              <h2 id="research-title">{researchGuide.data.title}</h2>
-              <p>{researchGuide.data.description}</p>
+              <h2 id="research-title">역경의 원칙과 연구 방법</h2>
             </div>
           </div>
-          <a class="button-link primary" href={url(researchGuide.data.url)}>연구자 안내서 읽기 →</a>
+          <div class="research-books">
+            {guides.map(guide => (
+              <article>
+                <h3>{guide.title}</h3>
+                <p>{guide.description}</p>
+                <a class="button-link primary" href={url(guide.url)}>{guide.link} →</a>
+              </article>
+            ))}
+          </div>
         </section>
       )}
     </div>
     <section class="lower section wrap" id="sources">
       <div>
-        <div class="heading"><div><div class="kicker">{researchGuide ? '05' : '04'} / SOURCES</div><h2>원본 저장소와 공개 자료</h2>
+        <div class="heading"><div><div class="kicker">{guides.length ? '05' : '04'} / SOURCES</div><h2>원본 저장소와 공개 자료</h2>
           <p>누구나 가입 없이 무료로 읽을 수 있습니다. 문헌마다 공개한 자료의 종류와 범위가 다릅니다.</p></div></div>
         <div class="recent-list">{resources.map(([title,desc,href]) =>
           <a class="recent-row" href={href}><div><h3>{title}</h3><span class="meta">{desc}</span></div><span class="date">{href.startsWith('https:') ? 'GitHub ↗' : '보기 →'}</span></a>)}

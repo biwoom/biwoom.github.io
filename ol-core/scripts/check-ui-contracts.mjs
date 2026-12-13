@@ -470,23 +470,29 @@ for (const section of ["text"]) {
   assert.match(index, /비움 번역과정 안내[\s\S]+?href="\/translation\/">역경안내/);
   classes(guide, ["stage-history", "stage-timeline", "edition-key"], "edition history");
   assert.doesNotMatch(guide, /정토십요|성시 중각서|FRONT-02|jungto-studies/);
-  const researchUrl = registry.files["pages/translation-guide.md"].url;
-  assert.equal(researchUrl, "/pages/translation-guide/");
-  assert.ok(guide.includes('href="#research-guide"') && guide.includes(`href="${researchUrl}"`));
-  const research = fs.readFileSync(path.join(dist, researchUrl, "index.html"), "utf8");
-  const toc = research.match(/<nav[^>]+aria-label="연구자 안내서 목차"[\s\S]*?<\/nav>/)?.[0] ?? "";
-  assert.match(toc, /href="\/translation\/guide\.md"[^>]*download=/);
-  const anchors = [...toc.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
-  assert.ok(anchors.length > 1 && anchors.every(id => research.includes(`id="${id}"`)));
-  const markdown = fs.readFileSync(path.join(dist, "translation/guide.md"), "utf8");
-  assert.match(markdown, /^# 비움 불교문헌 역경 안내$/m);
-  assert.doesNotMatch(markdown, /\]\(\//);
-  assert.ok(markdown.includes(SITE_URL + "/text/read/"));
-  for (const guideText of [research, markdown]) {
-    assert.match(guideText, /FRONT-02-038/);
-    assert.match(guideText, /FRONT-02-P30/);
-    assert.match(guideText, /전문가 전편 감수 전/);
-    assert.doesNotMatch(guideText, /\/Users\/|\/staging\/|\/development\//);
+  const guideSection = guide.match(/<section[^>]+id="research-guide"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(guide.includes('href="#research-guide"') && guideSection.includes("04 / RESEARCH GUIDE"));
+  for (const [file, title, examples] of [
+    ["philosophy", "비움의 역경 철학과 AI 번역의 설계", ["FRONT-01-010", "偏", "徧"]],
+    ["guide", "비움 불교문헌 역경 안내", ["FRONT-02-038", "FRONT-02-P30", "전문가 전편 감수 전"]],
+  ]) {
+    const researchUrl = registry.files[`pages/translation-${file}.md`].url;
+    assert.equal(researchUrl, `/pages/translation-${file}/`);
+    assert.ok(guideSection.includes(title) && guideSection.includes(`href="${researchUrl}"`));
+    const research = fs.readFileSync(path.join(dist, researchUrl, "index.html"), "utf8");
+    const toc = research.match(/<nav[^>]+aria-label="연구자 안내서 목차"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    const download = `/translation/${file}.md`;
+    assert.ok(toc.includes(`href="${download}"`) && toc.includes(`download="biwoom-translation-${file}.md"`));
+    const anchors = [...toc.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+    assert.ok(anchors.length > 1 && anchors.every(id => research.includes(`id="${id}"`)));
+    const markdown = fs.readFileSync(path.join(dist, download), "utf8");
+    assert.ok(markdown.split("\n").includes("# " + title));
+    assert.doesNotMatch(markdown, /\]\(\//);
+    assert.ok(markdown.includes(SITE_URL + "/text/read/"));
+    for (const guideText of [research, markdown]) {
+      for (const example of examples) assert.ok(guideText.includes(example), `${file}: ${example}`);
+      assert.doesNotMatch(guideText, /\/Users\/|\/staging\/|\/development\//);
+    }
   }
   assert.match(guide, /D · Development<\/dt>\s*<dd><strong>번역·감수 진행 단계/);
   assert.match(guide, /R · Release<\/dt>\s*<dd><strong>출판·공개 승인 상태/);
