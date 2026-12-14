@@ -1,0 +1,81 @@
+{
+  "project": "biwoom/jungto-studies",
+  "release": "FRONT-C01-p001",
+  "catalog": "f16832203d31a93a59b681a5e9e535f361a034c7e0796fb068f2aab7723055a0",
+  "commit": "a118fd79e29f7eda30b81291f978dfe05abec46f",
+  "path": "docs/학술역경_기획안_v0.6.md",
+  "sha256": "67f55293bd84af2555a307d6ed5a3390ebb3bbbf254b9cdb4bc0e4ce937ad90b",
+  "confirmed": "2026-12-14",
+  "entries": [
+    {
+      "unit": "01",
+      "key": "C01/D1/p001",
+      "day": "2026-12-11",
+      "model": "GPT-6.2 Astra Extra High",
+      "manifest": "737dbf39c15fd877996ce634186174e49acf9eed5a6913289f4c9f05c8da255e"
+    },
+    {
+      "unit": "01",
+      "key": "C01/D2/p001",
+      "day": "2026-12-11",
+      "model": "GPT-6.2 Astra Extra High",
+      "manifest": "76d913102d67e57d1b29fc7a3aae7ea11b5e52668f329dbbea43ac3d10900e05"
+    },
+    {
+      "unit": "02",
+      "key": "C01/D1/p001",
+      "day": "2026-12-12",
+      "model": "GPT-6.3 Astra Extra High",
+      "manifest": "ba8ef6c789f48e17b47c8649be9b687587706c688314aea463f604cf1cf05bae"
+    },
+    {
+      "unit": "02",
+      "key": "C01/D2/p001",
+      "day": "2026-12-12",
+      "model": "GPT-6.3 Astra Extra High",
+      "manifest": "a5aa21f31f65684536a673f0951bc551d91bc7d717b001367f51681e23e04974"
+    },
+    {
+      "unit": "03",
+      "key": "C01/D1/p001",
+      "day": "2026-12-12",
+      "model": "GPT-6.3 Astra Extra High",
+      "manifest": "78ee1ae6ef440f79def99367a9fabdb059f756816609f28595b0eb58c76dc4c1"
+    },
+    {
+      "unit": "03",
+      "key": "C01/D2/p001",
+      "day": "2026-12-12",
+      "model": "GPT-6.3 Astra Extra High",
+      "manifest": "b506024f26e332bcacce2b343959e0f04b47104423769ec2925c17981f4934e3"
+    },
+    {
+      "unit": "04",
+      "key": "C01/D1/p001",
+      "day": "2026-12-12",
+      "model": "GPT-6.3 Astra Extra High",
+      "manifest": "7c161176ed4b228a8204c65e59617eb46705e5647b763a59b491b3f19f57a943"
+    },
+    {
+      "unit": "04",
+      "key": "C01/D2/p001",
+      "day": "2026-12-12",
+      "model": "GPT-6.3 Astra Extra High",
+      "manifest": "7ac11e808fceadeba8d17e72141f508318ca52b834cb75beb7f30e53ba9d7e2d"
+    },
+    {
+      "unit": "05",
+      "key": "C01/D1/p001",
+      "day": "2026-12-12",
+      "model": "GPT-6.3 Astra Extra High",
+      "manifest": "f811b59ba8f70650ca700d4679dd625cadef364ea2f556de9d756b82c8c41328"
+    },
+    {
+      "unit": "05",
+      "key": "C01/D2/p001",
+      "day": "2026-12-12",
+      "model": "GPT-6.3 Astra Extra High",
+      "manifest": "a96e6d7b46f3155aea0fc341ac83332c3e21478035d786a524bd67f7d296da46"
+    }
+  ]
+}

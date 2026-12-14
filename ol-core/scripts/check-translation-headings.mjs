@@ -9,18 +9,23 @@ import {PROJECT_ROOT} from './lib/paths.mjs';
 import {createHash} from 'node:crypto';
 import {loadProjects,readerDocument,editionKeys,editionSelection,comparisonKeys} from './lib/translation-v1/projects.mjs';
 import {openBundle as legacy} from './lib/translation-v1/reader.mjs';
-import {openBundle,contract,outline} from './lib/translation-v1/v1.1/reader.mjs';
+import * as headings from './lib/translation-v1/v1.1/reader.mjs';
+import * as rules from './lib/translation-v1/v1.2/reader.mjs';
+import {editionModels} from './lib/translation-v1/models.mjs';
 import {cache} from './lib/translation-v1/front-release.mjs';
 
 if (!process.argv[2]) throw new Error('번역 프로젝트의 publication 폴더를 지정하세요.');
 const root=path.resolve(process.argv[2]);
-const sample=path.join(root,'development/headings-v1.1');
+const next=Boolean(process.argv[3]);
+const version=next?'v1.2':'v1.1';
+const {openBundle,contract,outline}=next?rules:headings;
+const sample=next?path.resolve(process.argv[3]):path.join(root,'development/headings-v1.1');
 const digest=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 for(const file of ['bundle.schema.json','reader.mjs']) {
-  assert.equal(digest(path.join(root,'contract/v1.1',file)),
-    digest(new URL('./lib/translation-v1/v1.1/'+file,import.meta.url)),file+' 시안 불일치');
+  assert.equal(digest(path.join(root,'contract',version,file)),
+    digest(new URL('./lib/translation-v1/'+version+'/'+file,import.meta.url)),file+' 시안 불일치');
 }
-assert.equal(contract.version,'1.1.0');
+assert.equal(contract.version,next?'1.2.0-rc.1':'1.1.0');
 const {pin,library:published,readingPolicy}=loadProjects().find(p=>p.id==='jungto-front');
 const key=stage=>'C01/'+stage+'/p001';
 const id='FRONT-02-002';
@@ -39,12 +44,18 @@ for(const unit of published.units) for(const stage of ['D1','D2']) {
 }
 console.log('잠금 검증을 통과한 공개 D1·D2 복원',restored,'판');
 
-assert.throws(()=>legacy(sample,{mode:'simulation'}),/additional properties/);
+assert.throws(()=>legacy(sample,{mode:'simulation'}));
+if (next) assert.throws(()=>headings.openBundle(sample,{mode:'simulation'}));
 assert.throws(()=>openBundle(sample,{mode:'candidate'}));
 const library={...openBundle(sample,{mode:'simulation'}),readingPolicy};
 const keys=editionKeys(library,'02');
 assert.deepEqual(keys,['D1','D2','D3','D4','D5','R1'].map(key));
 const docs=new Map(keys.map(k=>[k,readerDocument(library,'02',k,null)]));
+if (next) {
+  assert.deepEqual(keys.map(k=>docs.get(k).rule),['0.5','0.5','0.6','0.6','0.6','0.6']);
+  for (const k of keys) assert.deepEqual(editionModels({pin,library},'02',k),[]);
+  console.log(contract.version,'구판·신판 운영 규칙 구별 및 모의 모델 차단');
+}
 const target=s=>docs.get(key(s)).paragraphs.find(p=>p.id===id);
 for (const stage of ['D1','D2']) {
   assert.equal(target(stage).title,'법계와 눈앞의 한 생각');

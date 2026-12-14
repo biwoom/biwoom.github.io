@@ -1,8 +1,20 @@
 # Current State
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
+
+## 2026-12-14 — 정토십요 사용 모델과 공개 근거
+
+로컬 리더기의 ‘감수이력’과 ‘어느 판을 읽고 있는가?’에 권두 5편의 D1·D2 사용 모델을 표시한다. 기획안 v0.6 §2.3의 사후 확인 자료만 해당 10판에 연결했다. 1.0.0 발행판과 약어 잠금, 편별 최신 공개판 정책은 유지한다. 후속 운영 규칙 0.6에 대한 1.2.0-rc.1 판독 검사는 [기술 안내](../references/translation-v1.md)를 따른다.
+
+## 2026-12-14 — 다언어·다문헌 공통 발행
+
+정토십요 권두는 규격 1.0.0과 기존 잠금을 유지한다. 신규 작품은 공통 발행 2.0.0을 지원한다. 삼론현의 연동은 비공개 검사로 한정했다.
 
 ## 역경학술모드 v1.1
+
+- 불교문헌 [보관함](../../ol-core/src/pages/saved.astro)은 문헌·문서 북마크와 발췌를 관리한다. 이야기카드는 `/articles/saved/`에서 관리한다. 리더기 첫 방문 안내는 중앙 모달로 열고 북마크 옆에서 다시 연다.
+
+- 역경안내 04는 [비움의 불교역경과 AI 번역의 설계](../../content/pages/translation-philosophy.md), [역경기획 v0.2](../../content/pages/translation-plan.md), [통합 안내서](../../content/pages/translation-guide.md)를 연결한다. 논문·기획 버튼은 같은 줄에 배치한다. 기획서 주소는 /pages/translation-plan/이고 내려받기는 /translation/plan.md이다. 연구 부록은 ol-core/public/research/front-c01-p001의 audit.py와 notes.csv이다. 불교문헌 검색은 700px 이하에서 돋보기로 펼치고 초기화로 접는다.
 
 - 기본 작업 브랜치는 `main`이다. [통합 전 검증 기록](academic-v11-local.md)은 학술모드 개발 사본의 이력이다. 문헌 5종 690편, 독서·학술·대조와 권두 5편 D1·D2를 연결했다. 모바일에서 설정 도구는 기본으로 닫힌다.
 - 프로젝트 연결·등록판 갱신 전에 [정식 연동 매뉴얼](../references/biwoom-translation-integration-manual.md)을 읽는다. `npm run translation -- ensure`는 등록된 커밋에 한해 없는 캐시를 준비한다. 신규 공개판 등록과 갱신은 명시적으로 진행한다.
@@ -56,7 +68,7 @@ Last updated: 2026-12-13
 - TEXT/STORY modal TOC/footnote shells use overflow: clip so native autofocus cannot horizontally scroll the wrapper around the animated right-hand panel. Clear shell scroll offsets immediately after showModal; retain the resting transform, 360ms entrance/280ms exit, reduced motion, internal content scrolling and the shared desktop dock.
 
 - 카테고리 목록과 상세도 불교문헌 홈의 제호와 표를 쓴다. 문헌정보 상단은 서지·판별 읽기와 자료 탐색을 두 칸에 배치한다. 하단에 상세 서지와 검색을 유지한다. 자료 목록은 한 페이지의 접힌 구분으로 시작한다. 검색과 주소 이동은 해당 구분을 열며 검색어를 지우면 이전 상태를 복원한다. 이전 페이지별 목차 주소는 구분 안의 첫 해당 자료로 연결한다. 인물·장소·주제 태그가 있는 작품은 태그 목록과 상세에 자동 표시한다.
-- 30편을 넘는 자료 구분의 리더는 좌측에 현재 글과 인접 자료를 표시하고, 해당 자료의 목차 위치로 연결한다. 빌드 검사는 문헌 목록·자료 구분·좌측 목차·본문 목차의 항목 수와 HTML gzip 크기, 한문 원문 검색 파일 크기를 기록한다.
+- 리더 상단은 모든 파트 탭을 표시한다. 문헌 목차에는 현재 파트의 전체 글을 표시하고 불전문학에서는 다른 파트도 열 수 있다. PC와 모바일에서 ‘읽기 설정’을 여닫는다. 공개판 미연계 문서는 하단 단계표를 표시하지 않는다. [도움말 관리 방식](../references/biwoom-content-management-manual.md#약어도움말-관리)을 참고한다.
 
 - TEXT/STORY body TOCs share reader-toc.ts to collect H2–H5 in source order, including documents containing only H4/H5. Both docked and modal TOCs indent H3/H4/H5 by depth; active heading tracking and current-section link copying cover the same range. H1 remains the title and H6 stays outside the TOC.
 

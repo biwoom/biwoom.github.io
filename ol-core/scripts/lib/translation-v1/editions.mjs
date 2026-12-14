@@ -51,7 +51,8 @@ export function editionSelection(library,unit,explicit) {
 
 // Never infer correspondence from display order, pagination or translated text.
 export function canCompare(left,right) {
-  if (left.manifest.unit!==right.manifest.unit || left.manifest.source!==right.manifest.source ||
+  if (left.manifest.work!==right.manifest.work || left.manifest.language!==right.manifest.language ||
+      left.manifest.unit!==right.manifest.unit || left.manifest.source!==right.manifest.source ||
       !isDeepStrictEqual(left.source,right.source) || left.body.length!==right.body.length ||
       left.body.some((r,i)=>r.source.id!==right.body[i].source.id || r.role!==right.body[i].role)) return false;
   compareVersions(left,right);

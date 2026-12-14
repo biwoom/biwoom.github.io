@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
+import {verifyReference} from './models.mjs';
+export {editionModels} from './models.mjs';
 import {frontIdentity, jungtoWorkId} from '../library-works.mjs';
 import {checkAbbreviationsLock,loadAbbreviations} from './abbreviations.mjs';
 import {checkPin,loadPublished,cache,sync,defaultEdition,latestEdition,editionKeys} from './front-release.mjs';
@@ -44,7 +46,18 @@ export function registry(entries=read('projects.json')) {
       checkAbbreviationsLock(lock,pin);
       return lock;
     });
-    return {id,workId,part,order,pin,abbreviationPin,readingPolicy};
+    const modelReference=inProject(id,()=>{
+      if (!Object.hasOwn(item,'modelReference')) return;
+      const {file,sha256}=item.modelReference;
+      assert.equal(id,'jungto-front','미지원 모델 출처');
+      assert.match(file,lockName);
+      const url=new URL(file,import.meta.url);
+      assert.ok(fs.lstatSync(url).isFile(),'모델 근거 파일');
+      const raw=fs.readFileSync(url);
+      assert.equal(createHash('sha256').update(raw).digest('hex'),sha256,'모델 근거 해시');
+      return JSON.parse(raw.toString('utf8'));
+    });
+    return {id,workId,part,order,pin,abbreviationPin,readingPolicy,modelReference};
   });
 }
 export function identity(id,unit) {
@@ -58,6 +71,7 @@ export function loadProjects(action='check') {
     const library=action==='sync' || (action==='ensure' && !fs.existsSync(cache(pin)))
       ? sync(pin) : loadPublished(pin);
     library.readingPolicy=project.readingPolicy;
+    verifyReference(pin,library,project.modelReference);
     const abbreviations=loadAbbreviations(project.abbreviationPin,pin,library,action);
     return {...project,library,abbreviations};
   }));
@@ -77,7 +91,7 @@ export function projectDocuments(projects,claimed=new Set()) {
         projectId,workId,unit,id,url,editions,defaultEdition:defaultKey,latestEdition:latestEdition(library,unit),part,
         partKey:String(order).padStart(4,'0')+'.'+part,
         title:metadata.title, date:manifest.date, rights:manifest.rights,
-        source:pin.project+'/FRONT/'+unit,
+        source:pin.project+'/'+(library.catalog.work??'FRONT')+'/'+unit,
         description:[metadata.author,labels+' 공개',manifest.warning].filter(Boolean).join(' · '),
       };
     }));
@@ -85,6 +99,10 @@ export function projectDocuments(projects,claimed=new Set()) {
 
 // An upgrade must continue to serve every fixed citation from the previous release.
 export function changes(previous,next) {
+  if(previous && previous.catalog.work){
+    assert.equal(next.catalog.work,previous.catalog.work,'작품 변경');
+    assert.equal(next.catalog.language,previous.catalog.language,'원전 언어 변경');
+  }
   const added=[];
   for (const unit of previous?.units ?? []) {
     assert.ok(next.units.includes(unit),'기존 편 누락 '+unit);

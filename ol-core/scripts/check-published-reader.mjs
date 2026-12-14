@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { parse } from 'parse5';
 import { projectPaths } from './lib/paths.mjs';
-import { loadProjects, identity, readerDocument, editionKeys, defaultEdition, latestEdition, abbreviationsForUnit, comparisonKeys } from './lib/translation-v1/projects.mjs';
+import { editionModels, loadProjects, identity, readerDocument, editionKeys, defaultEdition, latestEdition, abbreviationsForUnit, comparisonKeys } from './lib/translation-v1/projects.mjs';
 
 const {dist} = projectPaths();
 const read = route => fs.readFileSync(path.join(dist, route, 'index.html'),'utf8');
@@ -14,7 +14,9 @@ const walk = el => [el,...(el.childNodes??[]).flatMap(walk)];
 const plain = el => el.nodeName==='#text' ? el.value : (el.childNodes??[]).map(plain).join('');
 const text = s=>s.replace(/\s+/g,' ').trim();
 let pages=0, markers=0;
-for (const {library,id:projectId,pin,abbreviations} of loadProjects()) for (const unit of library.units) {
+let citations=0;
+for (const project of loadProjects()) for (const unit of project.library.units) {
+  const {library,id:projectId,pin,abbreviations}=project;
   const {url,id} = identity(projectId,unit);
   const keys=editionKeys(library,unit);
   const preferred=defaultEdition(library,unit);
@@ -107,15 +109,43 @@ for (const {library,id:projectId,pin,abbreviations} of loadProjects()) for (cons
     const timeline = walk(ids.get('ol-reader-history')).filter(n=>attr(n,'data-released')!==undefined);
     assert.equal(timeline.length,7);
     assert.deepEqual(timeline.filter(n=>attr(n,'data-released')==='true').map(n=>plain(n).trim().split(' ')[0]),[...released]);
-    assert.equal(nodes.filter(n=>attr(n,'data-version-card')).length,choices.length);
+    const cards=nodes.filter(n=>attr(n,'data-version-card'));
+    assert.equal(cards.length,choices.length);
+    const verifyModels=(container,k,compact)=>{
+      const expected=k ? editionModels(project,unit,k) : [];
+      const rows=walk(container).filter(n=>attr(n,'data-model-origin'));
+      assert.equal(rows.length,expected.length,route+' '+k);
+      for(const [i,row] of rows.entries()) {
+        const info=expected[i];
+        assert.equal(attr(row.parentNode,'data-model-edition'),k);
+        assert.equal(attr(row,'data-model-origin'),info.origin);
+        const part=cls=>walk(row).find(n=>hasClass(n,cls));
+        assert.equal(text(plain(part('edition-model-name'))),info.model);
+        assert.equal(text(plain(part('edition-model-label'))),info.role.endsWith('모델')?info.role:info.role+' 모델');
+        const detail=part('edition-model-detail');
+        assert.equal(detail?text(plain(detail)):'',compact?'':info.detail);
+        const link=walk(row).find(n=>n.tagName==='a');
+        assert.equal(decodeURI(attr(link,'href')),info.href);
+        assert.ok(text(plain(link)).includes(info.source));
+        let parent=row;
+        while(parent && attr(parent,'data-pagefind-ignore')===undefined) parent=parent.parentNode;
+        assert.ok(parent,'모델 정보가 검색 본문에 노출됨');
+        if (info.origin==='plan') assert.ok(!JSON.stringify([records,passages]).includes(info.model));
+        citations++;
+      }
+    };
+    for(const step of timeline) {
+      const code=plain(step).trim().split(' ')[0];
+      const matches=keys.filter(k=>k.startsWith(cycle+'/'+code+'/'));
+      verifyModels(step,matches.includes(primary.key)?primary.key:matches.at(-1),false);
+    }
+    cards.forEach((card,i)=>verifyModels(card,keys[i],true));
     assert.equal(nodes.filter(n=>attr(n,'data-revision')).length,primary.comparison.changes.length,route);
     assert.equal(nodes.filter(n=>attr(n,'data-variant')).length,primary.variants.length,route);
     assert.doesNotMatch(html,/D2 → D1|원문 · B|예시 판|시나리오/);
     const rail = walk(nodes.find(n=>attr(n,'data-text-reader-links')!==undefined));
     const all=library.units.slice().sort((a,b)=>Number(a)-Number(b));
-    const i=all.indexOf(unit);
-    const nearby=all.length>30 ? all.slice(Math.max(0,i-1),i+2) : all;
-    assert.deepEqual(rail.filter(n=>n.tagName==='a').map(n=>attr(n,'href')),nearby.map(id=>{
+    assert.deepEqual(rail.filter(n=>n.tagName==='a').map(n=>attr(n,'href')),all.map(id=>{
       const route=identity(projectId,id).url;
       return key && editionKeys(library,id).includes(key) ? route+'editions/'+key+'/' : route;
     }));
@@ -174,3 +204,5 @@ for (const {library,id:projectId,pin,abbreviations} of loadProjects()) for (cons
   }
 }
 console.log('Verified '+pages+' published reader routes, original text, all comparable editions and '+markers+' references with returns.');
+
+console.log('감수이력과 하단 판별 카드의 모델명·근거 검증',citations,'곳');

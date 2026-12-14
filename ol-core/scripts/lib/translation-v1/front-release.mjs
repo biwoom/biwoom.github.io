@@ -7,8 +7,11 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {projectPaths, isMainModule} from '../paths.mjs';
 import {openBundle, compareVersions, contract} from './reader.mjs';
-// Only the presentation function is shared. Published inputs still pass the locked 1.0 verifier.
-import {outline} from './v1.1/reader.mjs';
+import * as multilingual from './v2/reader.mjs';
+// The signed receipt chooses exactly one contract. No retry on failure.
+import * as rules from './v1.2/reader.mjs';
+import {validateRuns} from './models.mjs';
+const {outline}=rules;
 import {catalogEdition, editionKeys, latestEdition, comparisonKeys, editionInfo, defaultEdition} from './editions.mjs';
 export {editionKeys, latestEdition, comparisonKeys, editionInfo, defaultEdition};
 
@@ -110,7 +113,7 @@ export function readerDocument(library,unit,key=undefined,against=undefined) {
     ...d,review:reviews.get(d.id),heading:sections.find(p=>p.id===d.target).headings[d.heading_index],
   }));
   return {
-    unit,key,date:v.manifest.date,metadata:v.metadata,warning:v.manifest.warning,label:v.manifest.label,
+    unit,key,rule:v.manifest.rule,date:v.manifest.date,metadata:v.metadata,warning:v.manifest.warning,label:v.manifest.label,
     citation:v.manifest.citation,source:v.source,paragraphs,
     toc:toc.map(h=>({...h,address:body.get(h.segment).source.address})),headingReviews,
     glossary:v.glossary.filter(t=>ids.has(t.segment)), variants:v.variants,
@@ -158,7 +161,12 @@ export function checkRelease(folder,pin) {
   assert.equal(r.project,pin.project);
   assert.equal(r.release,pin.release);
   assert.equal(r.status,'approved');
-  assert.equal(r.contract,contract.version);
+  const common=r.contract===multilingual.contract.version;
+  const mixed=r.contract===rules.contract.version;
+  const spec=common ? multilingual.contract : mixed ? rules.contract : contract;
+  if(mixed) assert.equal(pin.project,project,'권두 운영 규칙의 저장소 확인');
+  assert.equal(r.contract,spec.version,'지원하지 않는 공개 규격');
+  if (original(pin)) assert.ok(!common && !mixed,'최초 권두판의 공개 규격 고정');
   assert.equal(r.catalog,'data/catalog.json');
   assert.equal(r.catalog_sha256,pin.catalog_sha256);
   assert.equal(r.package_sha256,pin.package_sha256);
@@ -170,7 +178,16 @@ export function checkRelease(folder,pin) {
   assert.equal(digest('{'+fields.join(', ')+'}'),pin.package_sha256,'발행 묶음 해시');
   const input=path.join(folder,'data');
   const library=original(pin) ? validate(input,pin.catalog_sha256)
-    : openBundle(input,{mode:'candidate',catalogHash:pin.catalog_sha256});
+    : (common ? multilingual.openBundle : mixed ? rules.openBundle : openBundle)(input,{mode:'candidate',catalogHash:pin.catalog_sha256});
+  if(common){
+    assert.deepEqual(Object.keys(r).sort(),
+      'project release date contract work language catalog catalog_sha256 package_sha256 units versions default terms files status'.split(' ').sort(),
+      '발행 확인서 항목');
+    assert.equal(r.work,library.catalog.work,'발행 문헌');
+    assert.equal(r.language,library.catalog.language,'원전 언어');
+    assert.deepEqual(Object.keys(r.files).sort(),['data/catalog.json','schema/v2/bundle.schema.json',
+      ...Object.keys(library.catalog.files).map(f=>'data/'+f)].sort(),'공개 파일 범위');
+  }
   if (original(pin)) {
     assert.equal(r.date,'2026-12-13');
     assert.deepEqual(r.units,units);
@@ -192,6 +209,11 @@ export function checkRelease(folder,pin) {
     for (const key of editionKeys(library,unit)) {
       supplied.add(key);
       const view=library.get(unit,key);
+      validateRuns(view);
+      if (mixed) {
+        const initial=units.includes(unit) && ['D1','D2'].includes(view.manifest.stage) && view.manifest.cycle==='C01';
+        assert.equal(view.manifest.rule,initial?'0.5':'0.6','판별 운영 규칙 불일치');
+      }
       assert.ok(view.manifest.date<=r.date,'발행일 이후의 판 '+key);
       assert.ok(!/모의|미발행|배포 금지/.test(view.manifest.warning),'공개용 경고문 확인');
       assert.ok(view.body.length && view.segments.every(s=>s.alignment.source.length===1 && s.translations.length===1),
@@ -203,10 +225,11 @@ export function checkRelease(folder,pin) {
   assert.deepEqual([...r.versions].sort(),[...supplied].sort(),'발행판 범위');
   assert.equal(r.terms,library.catalog.rights);
   assert.equal(r.files[r.catalog],pin.catalog_sha256);
-  assert.equal(r.files['schema/v1/bundle.schema.json'],contract.schemaHash);
+  const schemaPath='schema/'+(common?'v2':mixed?'v1.2':'v1')+'/bundle.schema.json';
+  assert.equal(r.files[schemaPath],spec.schemaHash,'발행 확인서의 규격 해시');
   for (const [k,v] of Object.entries(library.catalog.files)) assert.equal(r.files['data/'+k],v.sha256,k);
   assert.equal(Object.keys(r.files).filter(k=>k.startsWith('data/')).length,Object.keys(library.catalog.files).length+1);
-  return {...library,receiptFiles:new Set(Object.keys(r.files))};
+  return {...library,contractVersion:spec.version,receiptFiles:new Set(Object.keys(r.files))};
 }
 
 // Read Git blobs by object ID, without checkout, links, remote scripts or a writable working tree.
@@ -237,7 +260,15 @@ export function extract(gitDir,pin,folder) {
     start=end+1;
   }
   assert.equal(start,bytes.length);
-  return checkRelease(folder,pin);
+  const library=checkRelease(folder,pin);
+  if (library.catalog.schema==='v2' || library.contractVersion===rules.contract.version) {
+    const common=library.catalog.schema==='v2';
+    const file=common?'schema/v2/bundle.schema.json':'schema/v1.2/bundle.schema.json';
+    const entry=git('ls-tree','-z',pin.commit,'--',file).toString();
+    assert.ok(/^100644 blob [0-9a-f]{40}\t/.test(entry) && entry.split('\t')[1]===file+'\0','공통 스키마 파일');
+    assert.equal(digest(git('cat-file','blob',pin.commit+':'+file)),(common?multilingual:rules).contract.schemaHash,'Git 규격 해시');
+  }
+  return library;
 }
 
 export const cache=pin=>path.join(projectPaths().astro,'translation-v1',...(original(pin)?[]:[pin.project,pin.release]),pin.commit);

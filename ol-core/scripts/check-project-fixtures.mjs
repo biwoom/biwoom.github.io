@@ -5,6 +5,9 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { editionModels, verifyReference } from './lib/translation-v1/models.mjs';
+import { contract as rules } from './lib/translation-v1/v1.2/reader.mjs';
 import { inspectCommit,requireWork } from './lib/translation-v1/cli.mjs';
 import { cache, checkRelease, replaceVerified, readerDocument } from './lib/translation-v1/front-release.mjs';
 import { abbreviationsCache, abbreviationsForUnit, checkAbbreviationsLock, loadAbbreviations, validateTable } from './lib/translation-v1/abbreviations.mjs';
@@ -95,6 +98,20 @@ test('an independent Git release can be inspected, validated and indexed without
   assert.equal(new Set(docs.map(x=>x.url)).size,docs.length);
   assert.deepEqual(identity('jungto-front','02'),{id:'text-d1797f100a278f',url:'/text/read/d1797f100a278f/'});
   assert.equal(docs.find(x=>x.projectId==='second' && x.unit==='02').id,identity('second','02').id);
+  // Only the scratch repository receives this synthetic receipt, never the site registry.
+  const schema='schema/v1.2/bundle.schema.json';
+  const files={...record.files,[schema]:rules.schemaHash};
+  delete files['schema/v1/bundle.schema.json'];
+  const fields=Object.keys(files).sort().map(k=>JSON.stringify(k)+': '+JSON.stringify(files[k]));
+  const mixed={files,project:pin.project,contract:rules.version,
+    package_sha256:createHash('sha256').update('{'+fields.join(', ')+'}').digest('hex')};
+  const inspectMixed=(fields,where)=>inspectCommit(dir,pin.project,snapshot(fields),path.join(root,where),release);
+  assert.throws(()=>inspectMixed(mixed,'no-schema'),/스키마/);
+  add(schema,fs.readFileSync(new URL('./lib/translation-v1/v1.2/bundle.schema.json',import.meta.url)));
+  const accepted=inspectMixed(mixed,'compatible');
+  assert.equal(checkRelease(path.join(root,'compatible'),accepted.lock).contractVersion,rules.version);
+  assert.throws(()=>inspectMixed({...mixed,contract:'1.2.0'},'unknown'),/지원하지 않는/);
+  assert.throws(()=>inspect(snapshot({...mixed,project:fake}),'wrong-repo'),/저장소 확인/);
   const perUnit=Object.fromEntries(library.units.map(u=>[u,library.catalog.units[u].default]));
   inspect(snapshot({default:perUnit}),'unit-defaults');
   for (const [name,value] of Object.entries({missing:null,wrong:draft,partial:{'01':review},mismatch:{...perUnit,'01':draft}})) {
@@ -277,4 +294,48 @@ test('synthetic editions: publisher defaults, exact corrections and mixed units 
     record.default=value;
     assert.throws(()=>editionSelection(lib,'02'),/기본판/);
   }
+});
+
+test('retrospective disclosures match exactly ten original manifests and the cited public plan',()=>{
+  const ref=current.modelReference;
+  assert.equal(ref.entries.length,10);
+  for (const unit of ['01','02','03','04','05']) for (const key of [draft,review]) {
+    const [info]=editionModels(current,unit,key);
+    assert.equal(info.origin,'plan');
+    assert.equal(info.role,key===draft?'초역':'학술감수');
+    assert.equal(info.model,unit==='01'?'GPT-6.2 Astra Extra High':'GPT-6.3 Astra Extra High');
+    assert.equal(info.detail,'작업일 2026-12-'+(unit==='01'?'11':'12')+' · 연구책임자 사후 확인 2026-12-14');
+    assert.equal(info.href,'https://github.com/biwoom/jungto-studies/blob/'+ref.commit+'/docs/학술역경_기획안_v0.6.md#model-history');
+  }
+  assert.deepEqual(editionModels({...current,modelReference:undefined},'02',draft),[]);
+  const first=ref.entries[0];
+  for(const entries of [ref.entries.slice(1),[...ref.entries,first],
+    [{...first,manifest:'0'.repeat(64)},...ref.entries.slice(1)]]) {
+    assert.throws(()=>verifyReference(pin,library,{...ref,entries}));
+  }
+  const row={...make(current.id,1,pin),modelReference:{file:'front-models.lock.json',sha256:'0'.repeat(64)}};
+  assert.throws(()=>registry([row]),/모델 근거 해시/);
+});
+
+test('public runs take precedence only on their own edition, simulated and unknown names stay hidden',()=>{
+  const raw=library.get('01',draft);
+  const run=(stage,model='모델 가')=>({stage,family:'계열 가',version:'미확인',model,time:'작업일 미확인',prompt_version:'1'});
+  const read=(stage,runs,mode='candidate',num='p001')=>{
+    const key='C01/'+stage+'/'+num;
+    const manifest={...raw.manifest,stage,mode,citation:'FRONT/01/cycles/'+key};
+    return editionModels({...current,library:{...library,get:()=>({manifest,runs})}},'01',key);
+  };
+  const [actual]=read('D1',[run('D1')]);
+  assert.equal(actual.origin,'runs');
+  assert.equal(actual.model,'모델 가');
+  assert.equal(actual.href,'https://github.com/'+pin.project+'/blob/'+pin.commit+'/data/FRONT/01/cycles/C01/D1/p001/runs.jsonl');
+  assert.deepEqual(read('D1',[],'candidate','p002'),[]);
+  assert.deepEqual(read('D1',[run('D1','미확인')]),[]);
+  assert.deepEqual(read('D1',[run('D1')],'simulation'),[]);
+  for (const stage of ['D3','D4','D5','R1']) assert.deepEqual(read(stage,[]),[]);
+  assert.deepEqual(read('D4',[run('A'),run('B'),run('D4')]).map(v=>v.role),
+    ['A 독립 검토','B 근거 검토','C 협의 주모델']);
+  assert.throws(()=>read('D1',[run('D2')]),/단계 불일치/);
+  for (const value of ['TEST01','<span>','/Users/private/','모의 실행'])
+    assert.throws(()=>read('D1',[run('D1',value)]),/표시값/);
 });

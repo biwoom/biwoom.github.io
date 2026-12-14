@@ -60,8 +60,14 @@ export function validate(root = PROJECT_ROOT) {
       if (data.thumbnailAsset) checkReference(data.thumbnailAsset);
     } catch(error) { errors.push(`${relative}: ${error.message}`); }
   }
-  for (const collection of ["text", "story"])
-    for (const category of categoryFolders(collection, root)) claim(category.url, category.key);
+  for (const collection of ["text", "story"]) {
+    for (const category of categoryFolders(collection, root)) {
+      // Finder can leave an otherwise empty legacy folder after a Git move.
+      if (collection === "story" && registry.redirects[category.url]?.startsWith("/text/category/")
+        && !walk(contentFile(category.key, root), { assets: true }).length) continue;
+      claim(category.url, category.key);
+    }
+  }
   try {
     claim(storyTagsPath, "STORY tag directory");
     for (const tag of indexStoryTags(taggedStories)) claim(storyTagPath(tag), `STORY tag ${tag.type}/${tag.label}`);

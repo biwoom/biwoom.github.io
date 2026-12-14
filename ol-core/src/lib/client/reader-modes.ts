@@ -1,9 +1,10 @@
-// The same controls stay inline on large screens. Mobile opens a fresh drawer per visit.
+// Use one drawer on every screen. Opening or closing it never changes the reading mode.
 function initReadingDrawer(root: HTMLElement, options: HTMLElement) {
   const trigger = root.querySelector<HTMLButtonElement>('[data-reading-toggle]');
   if (!trigger) return;
   const mobile = window.matchMedia('(max-width: 980px)');
   const show = (open: boolean) => {
+    options.hidden = !open;
     options.toggleAttribute('data-reading-open', open);
     trigger.setAttribute('aria-expanded', String(open));
     const label = open ? '읽기 설정 닫기' : '읽기 설정 열기';
@@ -16,13 +17,12 @@ function initReadingDrawer(root: HTMLElement, options: HTMLElement) {
   const isOpen = () => options.hasAttribute('data-reading-open');
   const reset = () => {
     const moveFocus = mobile.matches && options.contains(document.activeElement);
-    show(false);
+    show(!mobile.matches);
     if (moveFocus) trigger.focus({preventScroll:true});
   };
   reset();
   mobile.addEventListener('change', reset);
   trigger.addEventListener('click', event => {
-    if (!mobile.matches) return;
     show(!isOpen());
     if (isOpen() && event.detail === 0) {
       options.querySelector<HTMLElement>('summary, button:not([disabled])')?.focus({preventScroll:true});
@@ -38,7 +38,7 @@ function initReadingDrawer(root: HTMLElement, options: HTMLElement) {
   document.addEventListener('click', event => {
     // Keep the trigger visible while interacting with its guide, including the close click.
     if ((event.target as Element | null)?.closest?.('.reader-guide')) return;
-    if (!isOpen() || trigger.contains(event.target as Node) || options.contains(event.target as Node)) return;
+    if (!mobile.matches || !isOpen() || trigger.contains(event.target as Node) || options.contains(event.target as Node)) return;
     show(false);
   });
 }

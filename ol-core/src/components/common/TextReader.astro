@@ -11,7 +11,8 @@ import MaterialBody from './MaterialBody.astro';
 import ContentRights from './ContentRights.astro';
 import DocumentTags from './DocumentTags.astro';
 import { categoryUrl, type Entry, type Library } from '../../lib/library';
-import { textMaterialPageSize, type TextPart } from '../../lib/text-materials';
+import { translationGuide } from '../../data/nav';
+import type { TextPart } from '../../lib/text-materials';
 import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { readerTocHeadings } from '../../lib/reader-toc';
 import TextReaderToc from './TextReaderToc.astro';
@@ -34,9 +35,7 @@ const headings = reading ? translationHeadings(reading.primary) : readerTocHeadi
 const order = series.literature ? series.entries : currentPart.entries;
 const position = series.literature ? order.findIndex(e => e.id === entry.id) : index;
 const prev = order[position - 1], next = order[position + 1];
-const compact = currentPart.entries.length > textMaterialPageSize;
-const listStart = compact ? Math.max(0, index - 1) : 0;
-const nearby = compact ? currentPart.entries.slice(listStart, index + 2) : currentPart.entries;
+const listParts = series.literature ? series.parts : [currentPart];
 // Only carry an explicitly selected release into units that also publish that key.
 const siblingUrl = (item: Entry) => url(edition && item.collection === 'published' && item.editions.includes(edition)
   ? editionUrl(item.data.url, edition) : item.data.url);
@@ -69,21 +68,45 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
         </div> : <div>
           <span class="reader-kicker">EDITION / 역경 단계</span>
           <strong>단계 미연계</strong>
-          <a href="#stage-guide">역경 단계 안내 ↓</a>
+          <a href={translationGuide.href+'#stage-guide'}>역경 단계 안내 ↗</a>
         </div>}
       </aside>
     </header>
     <nav class="ol-story-part-nav ol-text-parts" aria-label={`${series.label} 자료 구분 바로가기`}>
       <a href={url(series.url)} class="ol-story-part-home" aria-label={`${series.label} 문헌 목차로`}><span aria-hidden="true">⌂</span><strong>문헌정보</strong></a>
-      {series.literature ? <a href={materialUrl} class="active"><strong>{currentPart.label} 목차</strong><small>{currentPart.entries.length}</small></a>
-        : series.parts.map((part, i) => <a href={siblingUrl(part.entries[0])} class:list={{ active: part.key === currentPart.key }} aria-current={part.key === currentPart.key ? 'location' : undefined}><span>{String(i + 1).padStart(2, '0')}</span><strong>{part.label}</strong><small>{part.entries.length}</small></a>)}
+      {series.parts.map((part, i) => (
+        <a href={siblingUrl(part.entries[0])} class:list={{ active: part.key === currentPart.key }}
+           aria-current={part.key === currentPart.key ? 'location' : undefined}>
+          <span>{String(i + 1).padStart(2, '0')}</span><strong>{part.label}</strong><small>{part.entries.length}</small>
+        </a>
+      ))}
     </nav>
     <div class="ol-text-workspace-grid" data-reader-resizable-grid>
       <aside class="ol-story-part-sidebar ol-text-document-list" id="text-document-list" aria-label="문헌 자료 목록" data-pagefind-ignore>
         <div data-text-list-content>
           <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
-          <p class="ol-text-list-part">{currentPart.label} · {currentPart.entries.length}개 자료</p>
-          <nav aria-label={`${currentPart.label} 자료 목록`} data-text-reader-links>{nearby.map((item, i) => <a href={siblingUrl(item)} class:list={{ active: item.id === entry.id }} aria-current={item.id === entry.id ? 'page' : undefined}><span>{String(listStart + i + 1).padStart(2, '0')}</span><strong>{item.data.title}</strong></a>)}</nav>
+          {listParts.map((part, partIndex) => {
+            const current = part.key === currentPart.key;
+            const links = (
+              <nav aria-label={part.label+' 자료 목록'} data-text-reader-links={current || undefined}>
+                {part.entries.map((item, i) => (
+                  <a href={siblingUrl(item)} class:list={{ active: item.id === entry.id }}
+                     aria-current={item.id === entry.id ? 'page' : undefined}>
+                    <span>{String(i + 1).padStart(2, '0')}</span><strong>{item.data.title}</strong>
+                  </a>
+                ))}
+              </nav>
+            );
+            return listParts.length > 1 ? (
+              <details class="reader-list-part" open={current} data-current-part={current || undefined}>
+                <summary>
+                  <span>{String(partIndex + 1).padStart(2, '0')}</span>
+                  <strong>{part.label}</strong><small>{part.entries.length}편</small>
+                </summary>
+                {links}
+              </details>
+            ) : <><p class="ol-text-list-part">{part.label} · {part.entries.length}개 자료</p>{links}</>;
+          })}
           <a class="ol-text-all-materials" href={materialUrl}>← 이 자료가 있는 목차</a>
         </div>
       </aside>
@@ -102,7 +125,11 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           <div class="ol-story-chapter active">{reading ? <TranslationBody {reading} href={entry.data.url} /> : entry.collection !== 'published' && <ReaderBody searchOriginals><MaterialBody entry={entry}>{Content && <Content />}</MaterialBody></ReaderBody>}</div>
           <div data-text-print-notes></div>
           <ContentRights data={entry.data} />
-          <nav class="ol-text-document-next" aria-label="자료 탐색"><a href={url(series.url)}>← 문헌 목차</a>{prev && <a href={siblingUrl(prev)}>이전 {series.literature ? prev.data.title : entry.data.part + " 자료"}</a>}{next && <a href={siblingUrl(next)}>다음 {series.literature ? next.data.title : entry.data.part + " 자료"} →</a>}</nav>
+          {(prev || next || !series.literature) && <nav class="ol-text-document-next" aria-label="자료 탐색">
+            {!series.literature && <a href={url(series.url)}>← 문헌 목차</a>}
+            {prev && <a rel="prev" href={siblingUrl(prev)} aria-label={'이전 문서 · '+prev.data.title} title={prev.data.title}>이전 {prev.data.part} 자료</a>}
+            {next && <a rel="next" href={siblingUrl(next)} aria-label={'다음 문서 · '+next.data.title} title={next.data.title}>다음 {next.data.part} 자료 →</a>}
+          </nav>}
         </div>
       </article>
       <aside id="reader-aid" class="ol-text-reader-rail" aria-label="문서 보조 패널" data-pagefind-ignore>
@@ -117,7 +144,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
         <div data-text-panel-slot></div>
       </aside>
     </div>
-    <ReaderEdition {reading} href={entry.data.url} />
+    {reading && <ReaderEdition {reading} href={entry.data.url} />}
     <ReaderGuides {reading} href={entry.data.url} />
     <ReaderListDialog id="text-list-dialog" titleId={series.literature ? 'story-list-dialog-title' : undefined} />
     <TextReaderToc {headings} {reading} />

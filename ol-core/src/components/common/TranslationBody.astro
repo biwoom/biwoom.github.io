@@ -4,7 +4,8 @@ import { editionAnchor, editionUrl, type Reading, type Page, type Paragraph } fr
 import { url } from '../../lib/url';
 interface Props { reading: Reading; href: string }
 const {reading: {primary, peers}, href} = Astro.props;
-const base = primary.metadata.sigla.B || primary.metadata.source.title;
+const sourceLanguage = primary.metadata.language ?? 'zh-Hant';
+const base = primary.metadata.work ? primary.metadata.source.title : primary.metadata.sigla.B || primary.metadata.source.title;
 const docs = [primary,...peers].map(doc => {
   const notes = [...new Map(doc.paragraphs.flatMap(p => p.notes).map(note => [note.id,note])).values()];
   const paragraphs = new Map(doc.paragraphs.map(p => [p.id,p]));
@@ -47,8 +48,8 @@ const rows = primary.paragraphs.map(p => {
       <div class="reading-columns">
         <div class="reading-source">
           <small data-pagefind-ignore>원문 · {base}</small>
-          <p id={'han-'+p.id} lang="zh-Hant">{p.original}</p>
-          {sourceNotes.map(s => <p class="source-note" id={s.id}><small data-pagefind-ignore>{s.id.split('-').at(-1)} · {s.address} · {s.anchor}　</small><span lang="zh-Hant">{s.original}</span></p>)}
+          <p id={'han-'+p.id} lang={sourceLanguage}>{p.original}</p>
+          {sourceNotes.map(s => <p class="source-note" id={s.id}><small data-pagefind-ignore>{s.id.split('-').at(-1)} · {s.address} · {s.anchor}　</small><span lang={sourceLanguage}>{s.original}</span></p>)}
         </div>
         {docs.map(({doc,paragraphs,number,label,anchor,cite},i) => {
           const row=paragraphs.get(p.id)!;
@@ -106,7 +107,7 @@ const rows = primary.paragraphs.map(p => {
           <b>판본에 따라 달라지는 글자와 구절</b>
           {variants.map(({cells,witness,segment}) => <div class="variant-row" data-variant={segment}>
             {['A','C'].includes(witness) && [3,5].includes(cells.length) ? <>
-              <p>저본 <strong lang="zh-Hant">{cells.length===3 ? cells[1] : cells[2]}</strong> · {primary.metadata.sigla[witness] || witness} <strong lang="zh-Hant">{cells.at(-1)}</strong></p>
+              <p>저본 <strong lang={sourceLanguage}>{cells.length===3 ? cells[1] : cells[2]}</strong> · {primary.metadata.sigla[witness] || witness} <strong lang={sourceLanguage}>{cells.at(-1)}</strong></p>
               <small>저본 {cells[0]}{cells.length===5 && ' · 위치 '+cells[1]+' / '+cells[3]}</small>
             </> : <p><b>{witness}</b> · {cells.join(' / ')}</p>}
           </div>)}
@@ -136,7 +137,7 @@ const rows = primary.paragraphs.map(p => {
       return <li id={'fn-'+key} data-footnote-return={back} tabindex="0">
         <div class="note-copy">
           <p class="note-body">{note.body}</p>
-          {source && <p class="note-original" lang="zh-Hant">{source.anchor}　〔{source.original}〕</p>}
+          {source && <p class="note-original" lang={sourceLanguage}>{source.anchor}　〔{source.original}〕</p>}
           <div class="note-meta">
             <small>{label} · {note.kind} · {note.id}</small>
             <small>{[note.source,note.responsibility,note.status].filter(Boolean).join(' · ')}</small>

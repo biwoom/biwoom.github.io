@@ -174,6 +174,14 @@
 .reader-guide-body summary {font-weight:650}
 .reader-guide-body a,.reader-edition a {color:var(--ol-accent);text-decoration:underline;text-underline-offset:3px}
 .guide-files {display:flex;flex-wrap:wrap;gap:6px 14px}
+.edition-models {display:grid;gap:.5rem;margin:.5rem 0;min-inline-size:0}
+.edition-model {display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.45rem;row-gap:.14rem;font-size:.85rem;line-height:1.55;overflow-wrap:anywhere}
+.edition-model-label,.edition-model-detail,.edition-model-note {color:var(--ol-muted)}
+.edition-model-name {font-weight:600}
+.edition-model-detail {flex-basis:100%;font-size:.8rem}
+.reader-edition .edition-models.is-compact {border-block-start:1px solid var(--ol-border-strong);padding-block-start:.6rem}
+.reader-edition .edition-models a,.review-timeline .edition-models a {margin:0;font-weight:500;font-size:.8rem}
+.reader-guide-body .edition-model-note {font-size:.87rem;line-height:1.7}
 .review-timeline {list-style:none;padding:0; margin:22px 0 10px 6px}
 .review-timeline li {position:relative; padding:0 0 18px 18px; border-inline-start:1px solid var(--ol-border-strong)}
 .review-timeline li:last-child {border-color:transparent;padding-bottom:6px}
@@ -234,18 +242,18 @@
   .ol-text-reader .peer-choice {position:static; margin-inline-start:auto}
 }
 
-/* The mobile settings drawer expands in the sticky toolbar's normal flow. */
-.ol-text-reader .ol-reader-toolbar [data-reading-toggle] {display:none}
+/* The drawer participates in toolbar sizing. CSS supplies the initial state before hydration. */
+.ol-text-reader .ol-reader-toolbar [data-reading-toggle] {display:inline-flex; padding-inline:7px}
+.ol-text-reader .ol-reader-toolbar [data-reading-toggle] .reader-icon {width:19px;height:19px}
+.ol-text-reader .ol-reader-toolbar [data-reading-toggle][aria-expanded=true] {
+  background:var(--ol-text-selected); color:var(--ol-accent); border-color:var(--ol-border-strong)
+}
+.ol-text-reader .reading-options[hidden] {display:none}
+.ol-text-reader .reading-options :is(button,summary):focus-visible,
+.ol-text-reader [data-reading-toggle]:focus-visible {outline:2px solid var(--ol-accent);outline-offset:2px}
 @media screen and (max-width:980px) {
-  .ol-text-reader .ol-reader-toolbar [data-reading-toggle] {display:inline-flex; padding-inline:7px}
-  .ol-text-reader .ol-reader-toolbar [data-reading-toggle] .reader-icon {width:19px;height:19px}
-  .ol-text-reader .ol-reader-toolbar [data-reading-toggle][aria-expanded=true] {
-    background:var(--ol-text-selected); color:var(--ol-accent); border-color:var(--ol-border-strong)
-  }
   .ol-text-reader .reading-options:not([data-reading-open]) {display:none}
   .ol-text-reader .reading-options[data-reading-open] {padding-block:9px 2px; min-width:0}
-  .ol-text-reader .reading-options :is(button,summary):focus-visible,
-  .ol-text-reader [data-reading-toggle]:focus-visible {outline:2px solid var(--ol-accent);outline-offset:2px}
   @container tools (max-width:370px) {
     .ol-text-reader .ol-reader-toolbar .ol-text-list-label-compact {display:none}
   }
@@ -255,7 +263,7 @@
     .ol-text-reader .ol-reader-toolbar .ol-story-part-tools {gap:0}
   }
 }
-@media screen and (max-width:980px) and (prefers-reduced-motion:no-preference) {
+@media screen and (prefers-reduced-motion:no-preference) {
   .ol-text-reader .reading-options[data-reading-open] {animation:reading-open 150ms ease-out}
 }
 @keyframes reading-open {from {opacity:0; transform:translateY(-6px)} to {opacity:1; transform:translateY(0)}}

@@ -335,6 +335,19 @@ test("empty categories are sorted, retain their labels, and exclude reserved fol
     assert.ok(categories.every((category) => /^\/story\/category\/[a-f0-9]+\/$/.test(category.url)));
     assert.equal(new Set(categories.map((category) => category.url)).size, 2);
   }));
+test("an empty migrated STORY folder keeps its redirect, new source files still collide", () =>
+  fixture(root => {
+    const key = "story/001.붓다전기";
+    const file = path.join(root, "content-registry.json");
+    const registry = JSON.parse(fs.readFileSync(file,"utf8"));
+    const url = categoryUrl(key);
+    registry.redirects[url] = categoryUrl("text/011.붓다전기");
+    fs.writeFileSync(file, JSON.stringify(registry));
+    write(root, key + "/.DS_Store", "");
+    assert.deepEqual(validate(root), []);
+    write(root, key + "/index.md", "# 붓다전기");
+    assert.ok(validate(root).includes("Redirect collides with public URL " + url));
+  }));
 test("STORY requires category/series/part/document and keeps private series hidden", () =>
   fixture((root) => {
     const series = "story/001.불전문학/010.시리즈";

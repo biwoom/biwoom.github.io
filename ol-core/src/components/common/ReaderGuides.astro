@@ -3,6 +3,7 @@ import { editionUrl, type Reading } from '../../lib/translation';
 import { stages } from '../../lib/translation-stages';
 import { url } from '../../lib/url';
 import ReaderIcon from './ReaderIcon.astro';
+import EditionModels from './EditionModels.astro';
 interface Props { reading?: Reading; href: string }
 const { reading, href } = Astro.props;
 const doc = reading?.primary;
@@ -40,6 +41,7 @@ const panels = reading ? ['history','help'] : ['help'];
               return <li aria-current={item?.current ? 'step' : undefined} data-released={!!item}>
                 <strong>{code} · {item?.label ?? (code.startsWith('R') ? '역경완료' : stage.name)}</strong>
                 <small>{code.startsWith('R') ? '완료본 출판·공개 승인' : stage.short}</small>
+                {item && <EditionModels edition={item} />}
                 {item?.current ? <small>{item.date} 공개{item.status && ' · '+item.status} · 읽는 중</small>
                   : item ? <a href={url(editionUrl(href,item.key))} data-edition-link>
                   {item.date} 공개{item.status && ' · '+item.status} · 이 판 읽기 →
@@ -47,6 +49,8 @@ const panels = reading ? ['history','help'] : ['help'];
               </li>;
             })}
           </ol>
+          {reading.editions.some(e=>e.cycle===cycle && e.models?.some(m=>m.origin==='plan')) &&
+            <p class="edition-model-note">기획안에 표시된 모델명은 연구책임자가 작업 후 확인한 정보입니다. 최초 공개판에는 모델 실행 기록이 없습니다. Extra High는 추론 강도입니다.</p>}
           <p>{doc.warning}</p>
           {changes.length > 0 && <details open>
             <summary>{doc.comparison.from} → {doc.comparison.to} 변경 내역</summary>
@@ -55,7 +59,7 @@ const panels = reading ? ['history','help'] : ['help'];
           </details>}
           <details>
             <summary>판 정보와 출처</summary>
-            <p>고정판 {doc.key}<br />전사 {reading.transcription}<br />저장소 버전 {reading.commit.slice(0,12)}</p>
+            <p>고정판 {doc.key}<br />전사 {reading.transcription}<br />운영 규칙 {doc.rule}<br />저장소 버전 {reading.commit.slice(0,12)}</p>
             {!reading.fixed && <a href={url(editionUrl(href,doc.key))} data-edition-link>이 판의 고정 주소</a>}
             {reading.defaultKey !== doc.key && <a href={url(href)} data-edition-link>기본판으로 이동</a>}
             <p><a href={doc.metadata.source.catalog}>영인본</a> · <a href={data+reading.source}>전사 원문</a> · <a href={reading.receiptUrl}>발행 기록</a></p>
@@ -98,6 +102,7 @@ const panels = reading ? ['history','help'] : ['help'];
             </dl>
           </>}
           <h3>읽기 도구</h3>
+          <p>문헌 목차 옆의 ‘읽기 설정’을 누르면 도구를 펼치거나 접을 수 있습니다. PC에서는 펼친 상태로, 모바일에서는 접힌 상태로 시작합니다.</p>
           <p><b>독서</b>는 본문에 집중할 때, <b>학술</b>은 목차와 각주를 함께 볼 때 사용합니다.</p>
           {reading && <p><b>병기</b>는 원문 아래에 번역을 보여 줍니다. <b>대조</b>에서는 원문과 번역 또는 두 번역판을 비교합니다. 첫 칸에는 현재 판이 나옵니다. 여러 판이 있으면 ‘대조판’에서 다른 한 판을 고를 수 있습니다. 좁은 화면에서는 위아래로 이어집니다.</p>}
           <p>각주 번호를 눌러 주석을 열고 주석 본문을 누르면 읽던 자리로 돌아갑니다. 글자 도구로 본문과 각주의 크기를 조절할 수 있습니다.</p>

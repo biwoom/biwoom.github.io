@@ -1,0 +1,23 @@
+---
+import type { Reading } from '../../lib/translation';
+interface Props {
+  edition: Reading['editions'][number];
+  compact?: boolean;
+}
+const { edition, compact = false } = Astro.props;
+const label = (role: string) => role.endsWith('모델') ? role : role+' 모델';
+---
+{edition.models?.length > 0 &&
+  <div class:list={['edition-models',{'is-compact':compact}]} data-model-edition={edition.key}>
+    {edition.models.map(item =>
+      <div class="edition-model" data-model-origin={item.origin}>
+        <span class="edition-model-label">{label(item.role)}</span>
+        <span class="edition-model-name">{item.model}</span>
+        {!compact && item.detail && <span class="edition-model-detail">{item.detail}</span>}
+        <a href={item.href} aria-label={edition.display+' '+label(item.role)+' 출처 · '+item.source}>
+          {item.source} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    )}
+  </div>
+}

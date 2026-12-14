@@ -5,28 +5,28 @@ import { stages } from '../../lib/translation-stages';
 import { translationGuide } from '../../data/nav';
 import { url } from '../../lib/url';
 import StageTable from './StageTable.astro';
-interface Props { reading?: Reading; href: string }
+import EditionModels from './EditionModels.astro';
+interface Props { reading: Reading; href: string }
 const { reading, href } = Astro.props;
 ---
 <section class="reader-edition" aria-labelledby="reader-edition-heading" data-pagefind-ignore>
   <span class="reader-kicker">EDITION DESIGN / 단계별 표시</span>
-  <h2 id="reader-edition-heading">{reading ? '어느 판을 읽고 있는가?' : '이 문헌의 번역 단계'}</h2>
-  {reading ? <>
-    <p>이 글의 공개판은 {reading.editions.length}개입니다. {reading.primary.warning}</p>
-    <div class="reader-version-grid">
-      {reading.editions.map(item => <div data-version-card={item.stage} class:list={{'is-active':item.current}}>
-        <h3>{item.display} · {item.label}</h3>
-        <p>{stages.find(s => s.code === item.stage)?.short ?? '완료본 출판·공개 승인'}</p>
-        <p>{item.date} 공개 · 각주 {item.noteCount}개{item.status && ' · '+item.status}</p>
-        {item.current ? <span aria-current="true">읽는 중</span>
-          : <a href={url(editionUrl(href,item.key))} data-edition-link>{item.display} 판으로 읽기 →</a>}
-      </div>)}
-    </div>
-  </> : <p>이 문서에는 단계별 공개판 기록이 연결되지 않았습니다. 아래는 비움의 공통 번역 과정입니다.</p>}
+  <h2 id="reader-edition-heading">어느 판을 읽고 있는가?</h2>
+  <p>이 글의 공개판은 {reading.editions.length}개입니다. {reading.primary.warning}</p>
+  <div class="reader-version-grid">
+    {reading.editions.map(item => <div data-version-card={item.stage} class:list={{'is-active':item.current}}>
+      <h3>{item.display} · {item.label}</h3>
+      <p>{stages.find(s => s.code === item.stage)?.short ?? '완료본 출판·공개 승인'}</p>
+      <p>{item.date} 공개 · 각주 {item.noteCount}개{item.status && ' · '+item.status}</p>
+      <EditionModels edition={item} compact />
+      {item.current ? <span aria-current="true">읽는 중</span>
+        : <a href={url(editionUrl(href,item.key))} data-edition-link>{item.display} 판으로 읽기 →</a>}
+    </div>)}
+  </div>
   <div id="stage-guide">
     <h3>역경 단계 안내 · D0–D5 / R{Number(reading?.primary.key.split('/')[0].slice(1) ?? 1)}</h3>
     <p>D(Development)는 번역·감수 진행 단계입니다. R(Release)은 출판·공개 승인 상태이며 R1은 첫 완료본입니다.</p>
-    <StageTable released={reading?.editions.filter(e=>e.cycle===reading.primary.key.split('/')[0]).map(e=>e.stage)} current={reading?.stage} cycle={reading?.primary.key.split('/')[0]} />
+    <StageTable released={reading.editions.filter(e=>e.cycle===reading.primary.key.split('/')[0]).map(e=>e.stage)} current={reading.stage} cycle={reading.primary.key.split('/')[0]} />
     <a href={translationGuide.href+'#stage-guide'}>역경 과정과 판 번호 자세히 보기 ↗</a>
   </div>
 </section>

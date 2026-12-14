@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {isMainModule,contentFile,projectPaths} from '../paths.mjs';
 import {readRegistry,normalize,isPublicSource} from '../content.mjs';
 import {loadAbbreviations,abbreviationsForUnit} from './abbreviations.mjs';
+import {verifyReference} from './models.mjs';
 import {checkCoordinates,extract,editionKeys,defaultEdition,latestEdition,loadPublished,keepRelease,withRelease} from './front-release.mjs';
 import {registry,projectFile,projectDocuments,loadProjects,changes} from './projects.mjs';
 
@@ -93,7 +94,10 @@ function run([cmd,...args]) {
       const verified=keepRelease(folder,result.lock);
       checkWorks(projects.map(p=>{
         const library=p.id===id ? verified : loadPublished(p.pin);
-        try { loadAbbreviations(p.abbreviationPin,p.pin,library,'ensure'); }
+        try {
+          verifyReference(p.pin,library,p.modelReference);
+          loadAbbreviations(p.abbreviationPin,p.pin,library,'ensure');
+        }
         catch(error) { throw new Error('역경프로젝트 '+p.id+': '+error.message,{cause:error}); }
         return {...p,library};
       }));

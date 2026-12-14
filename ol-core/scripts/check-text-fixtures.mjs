@@ -672,9 +672,9 @@ test('D1 and D5 keep the selected pair, notes and segment, including invalid par
   assert.equal(new URL(link.href).hash,location.hash);
 });
 
-test('mobile reading drawer starts closed, keeps controls usable and resets on desktop transitions',()=>{
+for(const mobileStart of [true,false]) test('reading drawer supports both layouts, initial mobile='+mobileStart,()=>{
   const root=new El(), settings=new El(), trigger=new El(), first=new El(), picker=new El();
-  const media=Object.assign(new El(),{matches:true});
+  const media=Object.assign(new El(),{matches:mobileStart});
   const document=Object.assign(new El(),{querySelector:()=>root,getElementById:()=>null,activeElement:null});
   settings.contains=target=>[settings,first,picker].includes(target);
   trigger.contains=target=>target===trigger;
@@ -687,10 +687,24 @@ test('mobile reading drawer starts closed, keeps controls usable and resets on d
     location:new URL('https://example.test/text/read/one/'),URLSearchParams,URL,Event,
   }).initReaderModes();
   const check=open=>{
+    assert.equal(settings.hidden,!open);
     assert.equal(settings.hasAttribute('data-reading-open'),open);
     assert.equal(trigger.attrs['aria-expanded'],String(open));
     assert.equal(trigger.attrs['aria-label'],open?'읽기 설정 닫기':'읽기 설정 열기');
   };
+  check(!mobileStart);
+  if (!mobileStart) {
+    document.fire('click',{target:new El()});
+    check(true);
+    trigger.fire('click',{detail:1});
+    check(false);
+    trigger.fire('click',{detail:1});
+    check(true);
+    root.fire('keydown',{key:'Escape',target:trigger});
+    check(false);
+    media.matches=true;
+    media.fire('change');
+  }
   check(false);
   trigger.fire('click',{detail:1});
   document.fire('click',{target:trigger});
@@ -712,10 +726,39 @@ test('mobile reading drawer starts closed, keeps controls usable and resets on d
   trigger.fire('click');
   media.matches=false;
   media.fire('change');
-  check(false);
+  check(true);
   trigger.fire('click');
   check(false);
+  trigger.fire('click');
+  check(true);
   media.matches=true;
   media.fire('change');
   check(false);
+});
+
+test('the desktop and mobile document panels reveal the selected chapter without scrolling the article',()=>{
+  const h=workspace({opened:false,wideScreen:false});
+  const active=new El(), part=new El(), strip=new El(), tab=new El();
+  active.closest=q=>q==='details'?part:null;
+  active.getBoundingClientRect=()=>({top:1220,bottom:1260,height:40});
+  h.list.select={'[aria-current="page"]':active};
+  for(const container of [h.left,h.mobile]){
+    container.clientHeight=400;container.scrollTop=0;
+    container.getBoundingClientRect=()=>({top:20,bottom:420});
+  }
+  h.leftBtn.fire('click');
+  assert.ok(part.open);
+  assert.equal(h.left.scrollTop,1020);
+  h.root.select['.ol-text-parts']=strip;
+  strip.clientWidth=460;strip.scrollWidth=1880;strip.scrollLeft=0;
+  strip.select={'[aria-current="location"]':tab};
+  strip.getBoundingClientRect=()=>({left:10,right:470});
+  tab.getBoundingClientRect=()=>({left:980,right:1080,width:100});
+  h.narrow.matches=true;
+  h.narrow.fire('change');
+  assert.equal(strip.scrollLeft,790);
+  part.open=false;
+  h.leftBtn.fire('click');
+  assert.ok(h.mobile.open && part.open);
+  assert.equal(h.mobile.scrollTop,1020);
 });

@@ -64,8 +64,8 @@ export interface Paragraph {
   notes: Reference[];
 }
 export interface Page {
-  key: string; date:string; label: string; warning: string; citation: string;
-  metadata: {title: string; author: string; source: {catalog: string; title:string}; sigla: Record<string,string>; restriction: string};
+  key: string; rule:string; date:string; label: string; warning: string; citation: string;
+  metadata: {language?:string; work?:string; title: string; author: string; source: {catalog: string; title:string}; sigla: Record<string,string>; restriction: string};
   paragraphs: Paragraph[];
   source: {id: string; parent?: string; original: string; address: string; anchor?: string; offset?: number}[];
   toc: (Heading & {address:string})[];
@@ -103,7 +103,7 @@ export async function openReading(entry:{projectId:string;unit:string}, key?:str
   const source=String(manifest.assets.source);
   const transcription=source.split('/').slice(-3,-1).join('/');
   const editions=selection.editions.map(item=>({
-    ...item,display:editionName(item.key,keys),
+    ...item,display:editionName(item.key,keys),models:api.editionModels(project,unit,item.key),
     status:item.default && item.latest ? '기본판·최신판' : item.default ? '기본판' : item.latest ? '최신판' : '',
   }));
   const repository='https://github.com/'+pin.project;

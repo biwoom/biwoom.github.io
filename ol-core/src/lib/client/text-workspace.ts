@@ -38,9 +38,33 @@ export function initTextWorkspace() {
   let listOverflow = '';
   let resizing = false;
   let printing = false;
+  // Scroll only the navigation container. A shared passage URL must keep its place in the article.
+  const revealDocument = (panel: HTMLElement) => {
+    const active = listContent.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!active || !panel.clientHeight) return;
+    const part = active.closest('details');
+    if (part) part.open = true;
+    const box = panel.getBoundingClientRect();
+    const row = active.getBoundingClientRect();
+    const header = panel === mobileList ? mobileList.querySelector('header')?.clientHeight ?? 0 : 0;
+    if (row.top < box.top + header || row.bottom > box.bottom) {
+      panel.scrollTop += row.top - box.top - header - (panel.clientHeight - header - row.height) / 2;
+    }
+  };
+  const revealTab = () => {
+    const tabs = root.querySelector<HTMLElement>('.ol-text-parts');
+    const active = tabs?.querySelector<HTMLElement>('[aria-current="location"]');
+    if (!tabs || !active || tabs.scrollWidth <= tabs.clientWidth) return;
+    const strip = tabs.getBoundingClientRect();
+    const tab = active.getBoundingClientRect();
+    if (tab.left < strip.left || tab.right > strip.right) {
+      tabs.scrollLeft += tab.left - strip.left - (tabs.clientWidth - tab.width) / 2;
+    }
+  };
   const setLeft = (hidden: boolean) => {
     root.toggleAttribute('data-text-left-hidden', hidden);
     leftButton.setAttribute('aria-expanded', String(!hidden && !narrow.matches));
+    if (!hidden && !narrow.matches) revealDocument(left);
   };
   const syncTabs = () => {
     const opened = dialogs.find(dialog => dialog.open);
@@ -77,6 +101,7 @@ export function initTextWorkspace() {
     resizing = true; resetPanels(); resizing = false; syncTabs();
     listOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
     mobileList.showModal(); leftButton.setAttribute('aria-expanded', 'true');
+    revealDocument(mobileList);
   };
   const layout = () => {
     if (printing) return;
@@ -97,6 +122,8 @@ export function initTextWorkspace() {
     if (wide.matches && !focused && (!wasRightHidden || openedBefore)) openPanel(openedBefore ?? activePanel);
     else if (!wide.matches && !focused && openedBefore) openPanel(openedBefore);
     resizing = false; syncTabs();
+    revealTab();
+    if (!narrow.matches && !root.hasAttribute('data-text-left-hidden')) revealDocument(left);
   };
   root.addEventListener('reader:panel', syncTabs);
   for (const button of panelButtons) button.addEventListener('click', () => openPanel(`ol-reader-${button.dataset.textPanel}`));
