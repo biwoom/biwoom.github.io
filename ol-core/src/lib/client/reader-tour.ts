@@ -1,81 +1,118 @@
+const tourKey = 'biwoom:tour:v2';
+type Tool = [selector: string, name: string, detail: string];
+type Step = { title: string; tools: Tool[] };
+
+function stepsForReader() {
+  const steps: Step[] = [];
+  function step(title: string, tools: Tool[]) {
+    const available = tools.filter(([selector]) => document.querySelector(selector));
+    if (available.length) steps.push({title,tools:available});
+  }
+  step('리더기에서 글을 찾는 법', [
+    ['[data-text-left-toggle]', '문헌 목차', '도구 모음 왼쪽에서 같은 문헌에 실린 다른 글을 찾아 이동합니다.'],
+    ['[data-reader-toc-trigger]', '본문 목차', '지금 읽는 글에 소제목이 있으면 원하는 대목으로 바로 이동합니다.'],
+    ['[data-reader-footnotes-trigger]', '각주', '각주가 있는 글에서는 본문의 작은 번호를 눌러 설명을 읽고 본문으로 돌아올 수 있습니다.'],
+  ]);
+  step('읽기 화면 조절하기', [
+    ['[data-reader-font-trigger]', '글자 크기', '조절 막대로 글자 크기를 바꿉니다. 초기화를 누르면 100%로 돌아갑니다.'],
+    ['[data-copy-dropdown]', '복사', '읽는 문서의 링크나 마크다운 형식의 링크를 복사합니다.'],
+    ['[data-text-focus]', '집중', '양쪽 패널을 잠시 숨깁니다. 기본을 누르면 이전 배치로 돌아갑니다.'],
+  ]);
+  step('읽기 설정과 도움말', [
+    ['[data-reading-toggle]', '읽기 설정', '문헌 목차 옆 조절 아이콘으로 읽기 도구를 펼칩니다. 작은 화면에서는 처음에 접혀 있습니다.'],
+    ['[data-view="read"]', '독서', '본문을 중심으로 읽습니다. 번역판은 한국어로 시작합니다.'],
+    ['[data-view="study"]', '학술', '원문이나 주석을 함께 살펴봅니다. 도구 모음의 도움말에서 용어와 약어를 확인할 수 있습니다.'],
+    ['[data-original-toggle]', '원문 보기', '번역과 함께 실린 원문을 표시하거나 숨깁니다.'],
+  ]);
+  step('판본과 번역 대조하기', [
+    ['[data-edition-choice] summary', '판 선택', '현재 번역 단계와 공개일을 확인하고 다른 판을 선택해 같은 구절을 읽습니다.'],
+    ['[data-view="compare"]', '대조', document.querySelector('[data-compare="versions"]')
+      ? '원문과 번역을 나란히 읽거나 두 번역판을 선택해 표현의 차이를 비교합니다.'
+      : '원문과 현재 번역을 나란히 읽습니다.'],
+    ['[data-aid-trigger="history"]', '감수이력', '공개판별 감수 단계와 변경 근거를 살펴봅니다.'],
+  ]);
+  step('다시 읽을 글과 구절 모으기', [
+    ['.reader-saves [data-save-entry]', '북마크', '문헌정보에서는 문헌 전체를, 리더기에서는 읽고 있는 문서와 판본을 보관함에 추가합니다.'],
+    ['[data-line-picker]', '구절 발췌', '한 문단에서 문장을 선택하고 색을 고르세요. 휴대폰에서는 문장을 길게 누릅니다. 표시한 곳을 다시 누르면 색을 바꾸거나 지울 수 있습니다.'],
+    ['.shelf-link', '보관함', '상단 책갈피에서 이 브라우저에 저장한 자료를 열거나 색상별로 발췌록을 내려받습니다.'],
+  ]);
+  return steps;
+}
+
 export function initTour() {
-  const dialog = document.querySelector<HTMLDialogElement>('[data-reader-tour]')!;
-  if (!dialog.showModal) return;
-  const launch = document.querySelector<HTMLButtonElement>('[data-start-tour]')!;
-  const spot = dialog.querySelector<HTMLElement>('.tour-spot')!;
-  const card = dialog.querySelector<HTMLElement>('.tour-card')!;
+  const dialog = document.querySelector<HTMLDialogElement>('[data-reader-tour]');
+  const launch = document.querySelector<HTMLButtonElement>('[data-start-tour]');
+  if (!dialog || !launch || !dialog.showModal) return;
+  const steps = stepsForReader();
+  if (!steps.length) return;
   const prev = dialog.querySelector<HTMLButtonElement>('[data-prev]')!;
   const next = dialog.querySelector<HTMLButtonElement>('[data-next]')!;
-  const drawer = document.querySelector<HTMLButtonElement>('[data-reading-toggle]')!;
-  const published = !!document.querySelector('[data-edition-choice]');
-  const key = 'biwoom:tour:v1:' + (published ? 'edition' : 'reader');
-  const steps: {target: HTMLElement; title:string; body:string}[] = [];
-  function step(selector: string, title: string, body: string) {
-    const target = document.querySelector<HTMLElement>(selector);
-    if (target) steps.push({target,title,body});
-  }
-  step('[data-text-left-toggle]', '문헌 안에서 이동하기', '문헌 목차에서 다른 글을 고릅니다. 위쪽의 자료 구분을 누르면 다른 부분으로 이동할 수 있습니다.');
-  step('.ol-reader-toolbar [data-reader-font-tools]', '본문을 읽는 도구', '목차와 각주가 있는 글은 해당 버튼으로 펼쳐 보세요. Aa로 글자 크기를 조절하고, 복사로 주소를 가져옵니다. 집중을 누르면 본문에 집중할 수 있습니다.');
-  step('[data-original-toggle]', '원문 보기', '원문과 번역을 함께 읽거나 원문을 잠시 숨길 수 있습니다.');
-  step('.reading-options', '읽기 설정', '독서와 학술 모드를 전환합니다. 작은 화면에서는 문헌 목차 옆 설정 버튼으로 이 도구를 엽니다. 도움말에서 용어와 사용법을 다시 확인할 수 있습니다.');
-  step('[data-edition-choice]', '공개판 선택', '판 선택을 눌러 읽을 번역 단계를 고릅니다. 감수이력에서 공개된 판의 변경 근거를 확인하세요.');
-  step('[data-view="compare"]', '나란히 대조하기', document.querySelector('[data-compare="versions"]')
-    ? '대조를 누르면 원문과 번역을 함께 읽거나 두 번역판을 선택해 차이를 살펴볼 수 있습니다.'
-    : '대조를 눌러 원문과 현재 번역을 함께 읽을 수 있습니다.');
-  step('.reader-saves', '문서 저장과 밑줄', '문서 저장을 누르거나 한 문단에서 문장을 드래그하세요. 휴대폰에서는 길게 눌러 선택한 뒤 다섯 가지 색 중 하나를 고릅니다. 밑줄을 다시 누르면 변경하거나 지울 수 있습니다.');
-  step('.shelf-link', '보관함에서 다시 읽기', '상단 책갈피에서 이 브라우저에 저장한 문헌과 문서를 찾고, 밑줄을 색별로 모아 내려받습니다. ‘사용 안내’를 누르면 설명을 다시 볼 수 있습니다.');
-  let index = 0, wasOpen = false, scroll = 0;
-  const expanded = () => drawer.getAttribute('aria-expanded') === 'true';
-  function position() {
-    if (!dialog.open) return;
-    const rect = steps[index].target.getBoundingClientRect();
-    const center = rect.left + rect.width/2;
-    Object.assign(spot.style,{top:rect.top-4+'px',left:rect.left-4+'px',width:rect.width+8+'px',height:rect.height+8+'px'});
-    const below = innerHeight-rect.bottom >= rect.top;
-    const y = below ? rect.bottom + 18 : rect.top - card.offsetHeight - 18;
-    card.style.top = Math.max(10,Math.min(y,innerHeight-card.offsetHeight-10))+'px';
-    card.style.left = Math.max(10,Math.min(center-card.offsetWidth/2,innerWidth-card.offsetWidth-10))+'px';
-  }
-  function show() {
-    const {target,title,body} = steps[index];
-    const needsDrawer = !!target.closest('.reading-options');
-    if ((wasOpen || needsDrawer) !== expanded() && drawer.getClientRects().length) drawer.click();
-    dialog.querySelector('small')!.textContent = '리더기 사용 안내   ' + (index+1) + ' / ' + steps.length;
-    dialog.querySelector('h2')!.textContent = title;
-    dialog.querySelector('p')!.textContent = body;
-    prev.disabled = !index;
-    next.textContent = index === steps.length-1 ? '시작하기' : '다음';
-    card.scrollTop = 0;
-    target.scrollIntoView({block:'center',behavior:'instant'});
-    position();
-    requestAnimationFrame(position);
-    next.focus({preventScroll:true});
+  const title = dialog.querySelector<HTMLElement>('#tour-title')!;
+  const list = dialog.querySelector<HTMLElement>('#tour-body')!;
+  const count = dialog.querySelector<HTMLElement>('[data-tour-count]')!;
+  const progress = dialog.querySelector<HTMLProgressElement>('progress')!;
+  progress.max = steps.length;
+  let index = 0;
+
+  // Show the real icons without moving the reading position or operating the reader.
+  function show(i: number) {
+    index = i;
+    count.textContent = (i+1) + ' / ' + steps.length;
+    progress.value = i+1;
+    title.textContent = steps[i].title;
+    list.replaceChildren();
+    for (const [selector,name,detail] of steps[i].tools) {
+      const row = document.createElement('li');
+      const icon = document.createElement('span');
+      icon.className = 'tour-icon';
+      icon.setAttribute('aria-hidden','true');
+      const svg = document.querySelector(selector)?.querySelector('svg');
+      if (svg) icon.append(svg.cloneNode(true));
+      else if (selector === '[data-line-picker]') icon.classList.add('tour-color');
+      else icon.textContent = 'Aa';
+      const text = document.createElement('div');
+      const label = document.createElement('strong');
+      label.textContent = name;
+      const description = document.createElement('p');
+      description.textContent = detail;
+      text.append(label,description);
+      row.append(icon,text);
+      list.append(row);
+    }
+    prev.disabled = !i;
+    next.textContent = i === steps.length-1 ? '읽기 시작' : '다음';
+    dialog!.scrollTop = 0;
   }
   function start() {
-    if (dialog.open) return;
-    wasOpen = expanded();
-    scroll = window.scrollY;
-    index = 0;
-    document.querySelector<HTMLButtonElement>('[data-reader-font-open] [data-reader-font-close]')?.click();
-    dialog.showModal();
-    show();
+    if (dialog!.open) return;
+    show(0);
+    dialog!.showModal();
   }
-  dialog.addEventListener('click',e=>e.stopPropagation());
-  dialog.querySelector('[data-skip]')!.addEventListener('click',()=>dialog.close());
-  prev.addEventListener('click',()=>{ if (index) { index--; show(); } });
+  prev.addEventListener('click',()=>{ if (index) show(index-1); });
   next.addEventListener('click',()=>{
-    if (index===steps.length-1) dialog.close();
-    else { index++; show(); }
+    if (index === steps.length-1) dialog.close();
+    else show(index+1);
+  });
+  dialog.querySelectorAll('[data-skip]').forEach(b=>b.addEventListener('click',()=>dialog.close()));
+  dialog.addEventListener('click',event=>event.stopPropagation());
+  dialog.addEventListener('keydown',event=>{
+    event.stopPropagation();
+    if (event.key === 'ArrowLeft' && index) show(index-1);
+    if (event.key === 'ArrowRight' && index < steps.length-1) show(index+1);
   });
   dialog.addEventListener('close',()=>{
-    if (expanded()!==wasOpen) drawer.click();
-    window.scrollTo({top:scroll,behavior:'instant'});
-    try { localStorage.setItem(key,'done'); } catch {}
+    try { localStorage.setItem(tourKey,'done'); }
+    catch { try { sessionStorage.setItem(tourKey,'done'); } catch {} }
   });
-  window.addEventListener('resize',position);
-  window.addEventListener('scroll',position,{passive:true});
   launch.addEventListener('click',start);
-  try {
-    if (!location.hash && !location.search && !localStorage.getItem(key) && !document.querySelector('dialog[open]')) start();
-  } catch { /* Private storage may be unavailable. Manual replay still works. */ }
+
+  function welcome() {
+    try { if (localStorage.getItem(tourKey) === 'done') return; }
+    catch { try { if (sessionStorage.getItem(tourKey) === 'done') return; } catch {} }
+    // Wide screens keep the TOC open as a docked, non-modal dialog.
+    const other = document.querySelector('dialog[open]:not([data-docked])');
+    if (other) other.addEventListener('close',welcome,{once:true});
+    else start();
+  }
+  welcome();
 }

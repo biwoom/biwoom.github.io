@@ -1,120 +1,92 @@
 ---
-import OLHomeShell from '../components/home/OLHomeShell.astro';
-import OLStoryCatalog from '../components/home/OLStoryCatalog.astro';
-import { getHomeArticles } from '../lib/home-articles';
-import { palette, colors } from '../lib/client/shelf';
-const articles = await getHomeArticles();
-const tabs = [['work','문헌'],['document','문서'],['line','밑줄'],['story','이야기카드']];
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { palette, colors, type CitationIndex } from '../lib/client/shelf';
+import { getDocuments } from '../lib/library';
+import { editionUrl, openReading } from '../lib/translation';
+import { url } from '../lib/url';
+import { textIndex } from '../data/nav';
+import '../styles/pages/edition-archive.css';
+import '../styles/pages/reading-shelf.css';
+
+// Publish only bibliographic fields. Existing highlights need no migration or request per reader.
+const citations: CitationIndex = {};
+for (const entry of await getDocuments('text')) {
+  if (entry.collection !== 'published') continue;
+  for (const key of entry.editions) {
+    const { primary, transcription } = await openReading(entry, key);
+    citations[url(editionUrl(entry.data.url, key))] = {
+      edition: primary.key,
+      label: primary.metadata.sigla.B || primary.metadata.source.title,
+      transcription,
+      issued: primary.date,
+      addresses: Object.fromEntries(primary.paragraphs.map(p => [p.id, p.address])),
+    };
+  }
+}
+
+const tabs = [['work','문헌'], ['document','문서'], ['line','발췌']];
 ---
-<OLHomeShell title="보관함" detailStories={articles}>
-  <header slot="intro" class="ol-home-intro">
-    <h1>보관함</h1>
-    <p>이 브라우저에만 저장됩니다. 사이트 데이터를 지우기 전에 소중한 밑줄은 파일로 내려받으세요.</p>
-  </header>
-  <section class="shelf" aria-label="저장한 자료" data-pagefind-ignore>
-    <div class="shelf-tabs" role="group" aria-label="자료 종류">
-      {tabs.map(([kind,label]) => <button type="button" data-kind={kind}>{label} <span></span></button>)}
-    </div>
-    <div data-shelf-filters hidden>
-      <div class="shelf-colors" role="group" aria-label="밑줄 색상">
-        <button data-color="">전체</button>
-        {palette.map(c => <button data-color={c}><i style={{background:colors[c][1]}}></i>{colors[c][0]}</button>)}
+<BaseLayout title="보관함 · 불교문헌" description="북마크한 문헌과 문서를 다시 읽고, 발췌한 구절을 정리합니다." pagefindBody={false}>
+  <main class="edition-archive layout-c reading-shelf" data-archive-frame data-shelf>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="kicker">BIWOOM / READING COLLECTION</div>
+          <h1>보관함<span>.</span></h1>
+          <p class="lead">북마크한 문헌과 문서, 읽으며 표시한 구절을 모아 봅니다.</p>
+        </div>
+        <aside class="c-note">
+          <div class="kicker">READER’S NOTE</div>
+          <h2>보관함은 이 브라우저에만 저장됩니다.</h2>
+          <p>비움은 독자님의 북마크와 발췌 내용을 서버에 따로 저장하지 않습니다. 다른 기기나 브라우저와도 동기화되지 않습니다.</p>
+          <p>일반 새로고침 후에는 기록이 유지됩니다. 인터넷 사용 기록에서 사이트 데이터를 삭제하거나 비공개 창을 모두 닫기 전에는 필요한 발췌록을 미리 내려받으세요.</p>
+        </aside>
       </div>
-      <button type="button" data-export>선택한 밑줄 내려받기 (.md)</button>
+    </section>
+    <div class="wrap">
+      <div class="shelf-nav">
+        <div role="group" aria-label="자료 종류">
+          {tabs.map(([kind,label]) => <button type="button" data-kind={kind}>{label}<span>0</span></button>)}
+        </div>
+        <a href={textIndex.href}>불교문헌 <span aria-hidden="true">↗</span></a>
+      </div>
+      <section class="section" aria-labelledby="shelf-title">
+        <div class="shelf-heading">
+          <div>
+            <div class="kicker" data-section-label></div>
+            <h2 id="shelf-title"></h2>
+          </div>
+          <div class="shelf-query">
+            <label>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+              </svg>
+              <input type="search" placeholder="보관함에서 검색" aria-label="선택한 목록에서 검색" data-shelf-search />
+            </label>
+            <button type="button" data-sort-shelf>최근순 ↓</button>
+          </div>
+        </div>
+        <div data-shelf-filters hidden>
+          <div class="shelf-colors" role="group" aria-label="발췌 색상">
+            <button type="button" data-color="">전체</button>
+            {palette.map(c => <button type="button" data-color={c}><i style={{background:colors[c][1]}}></i>{colors[c][0]}</button>)}
+          </div>
+          <button type="button" data-export data-citations={JSON.stringify(citations)} disabled>발췌록 내려받기 (.md)</button>
+        </div>
+        <p class="meta" role="status" data-shelf-summary></p>
+        <ol class="shelf-results"></ol>
+        <div class="shelf-empty" hidden>
+          <h3></h3>
+          <p></p>
+          <a class="button" href={textIndex.href}>불교문헌 둘러보기 ↗</a>
+          <button type="button" data-clear>검색 조건 초기화</button>
+        </div>
+        <noscript>보관함을 열려면 이 브라우저에서 자바스크립트를 허용해 주세요.</noscript>
+      </section>
     </div>
-    <p role="status" data-shelf-summary></p>
-    <div class="shelf-results"></div>
-  </section>
-  <div id="saved-stories" hidden><OLStoryCatalog stories={articles} mode="saved" /></div>
-</OLHomeShell>
+  </main>
+</BaseLayout>
 <script>
-  import { storyBookmarkIds } from '../lib/client/story-bookmarks';
-  import { items, watch, save, colors, description, destination, markdown, type Line, type Saved } from '../lib/client/shelf';
-  const shelf = document.querySelector<HTMLElement>('.shelf')!;
-  const tabs = [...shelf.querySelectorAll<HTMLButtonElement>('[data-kind]')];
-  const filters = [...shelf.querySelectorAll<HTMLButtonElement>('[data-color]')];
-  const download = shelf.querySelector<HTMLButtonElement>('[data-export]')!;
-  const status = shelf.querySelector<HTMLElement>('[data-shelf-summary]')!;
-  const results = shelf.querySelector<HTMLElement>('.shelf-results')!;
-  let tab = '', color = '', lines: Line[] = [];
-  function card(item: Saved) {
-    const row = document.createElement('article');
-    const info = document.createElement('small');
-    info.textContent = description(item);
-    const link = document.createElement('a');
-    link.href = item.kind === 'line' ? destination(item) : item.href;
-    link.textContent = item.title + ' ↗';
-    const remove = document.createElement('button');
-    remove.type = 'button';
-    remove.textContent = '삭제';
-    remove.setAttribute('aria-label', item.title + ' 보관함에서 삭제');
-    remove.addEventListener('click', () => {
-      if (confirm('이 항목을 보관함에서 삭제할까요?') && save(item,true))
-        tabs.find(b => b.dataset.kind === tab)?.focus({preventScroll:true});
-    });
-    row.append(info,remove,link);
-    if (item.kind === 'line') {
-      const quote = document.createElement('blockquote');
-      quote.textContent = item.quote;
-      quote.style.borderColor = colors[item.color][1];
-      info.textContent = colors[item.color][0] + ' · ' + info.textContent;
-      row.append(quote);
-    }
-    return row;
-  }
-  function render() {
-    let all: Saved[] = [];
-    let blocked = false;
-    try { all = items(); } catch { blocked = true; }
-    if (!tab) tab = all[0]?.kind ?? (storyBookmarkIds().length ? 'story' : 'work');
-    for (const button of tabs) {
-      button.setAttribute('aria-pressed',String(button.dataset.kind === tab));
-      button.querySelector('span')!.textContent = String(button.dataset.kind === 'story'
-        ? storyBookmarkIds().length : all.filter(i=>i.kind === button.dataset.kind).length);
-    }
-    for (const button of filters) button.setAttribute('aria-pressed',String(button.dataset.color === color));
-    document.getElementById('saved-stories')!.hidden = tab !== 'story';
-    shelf.querySelector<HTMLElement>('[data-shelf-filters]')!.hidden = tab !== 'line';
-    lines = all.filter((i): i is Line => i.kind === 'line' && (!color || i.color === color));
-    download.disabled = !lines.length;
-    download.textContent = '밑줄 ' + lines.length + '개 내려받기 (.md)';
-    const list = tab === 'line' ? lines : all.filter(i=>i.kind === tab);
-    results.replaceChildren(...list.map(card));
-    status.textContent = tab === 'story' ? '' : blocked ? '사이트 데이터 저장이 차단되어 있습니다.' :
-      list.length ? '최근 저장한 순서 · ' + list.length + '개' :
-      tab === 'line' ? (color ? '이 색의 밑줄이 없습니다.' : '리더기 본문에서 문장을 선택하고 밑줄 색을 골라 보세요.') :
-      tab === 'work' ? '문헌정보에서 ‘문헌 저장’을 눌러 보세요.' : '리더기에서 ‘문서 저장’을 눌러 보세요.';
-  }
-  tabs.forEach(button=>button.addEventListener('click',()=>{ tab = button.dataset.kind!; render(); }));
-  filters.forEach(button=>button.addEventListener('click',()=>{ color = button.dataset.color!; render(); }));
-  download.addEventListener('click', () => {
-    if (!lines.length) return;
-    const link = document.createElement('a');
-    link.download = '비움-밑줄-' + (color ? colors[lines[0].color][0] : '전체') + '.md';
-    link.href = URL.createObjectURL(new Blob([markdown(lines)],{type:'text/markdown;charset=utf-8'}));
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-  });
-  document.addEventListener('home-bookmarks-updated',render);
-  watch(render);
+  import { initShelf } from '../lib/client/reading-shelf';
+  initShelf();
 </script>
-<style>
-  .shelf { margin:24px auto 48px; max-width:900px; color:var(--ol-ink); --edge:color-mix(in srgb,currentColor 22%,transparent) }
-  .shelf-tabs,.shelf-colors,[data-shelf-filters]:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:7px }
-  [data-shelf-filters]:not([hidden]) { justify-content:space-between; margin-top:20px; gap:14px }
-  .shelf :global(button) { background:transparent; color:inherit; padding:9px 13px; min-height:40px; border:1px solid var(--edge); border-radius:24px; font:inherit; font-size:14px; cursor:pointer }
-  .shelf button[aria-pressed=true] { background:var(--ol-ink); color:var(--ol-surface,white); border-color:transparent }
-  .shelf button:disabled { opacity:.55; cursor:default }
-  .shelf button:hover { border-color:currentColor }
-  .shelf-tabs span { font-size:12px }
-  .shelf-colors i { display:inline-block; width:12px; height:12px; margin-right:5px; border-radius:50% }
-  .shelf p, .shelf :global(small) { color:var(--ol-muted); font-size:14px; line-height:1.6 }
-  .shelf p { margin:24px 0 }
-  .shelf-results :global(article) { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; border-top:1px solid var(--edge); padding:24px 0; overflow-wrap:anywhere }
-  .shelf-results :global(button) { grid-column:2; grid-row:1/3; align-self:start }
-  .shelf-results :global(a) { width:fit-content; color:inherit; font-size:19px; font-weight:650 }
-  .shelf-results :global(blockquote) { grid-column:1/-1; white-space:pre-wrap; margin:8px 0 0; border-left:5px solid; padding-left:16px; font-size:17px; line-height:1.85 }
-  @media(max-width:500px) { .shelf button { padding-inline:9px } }
-</style>

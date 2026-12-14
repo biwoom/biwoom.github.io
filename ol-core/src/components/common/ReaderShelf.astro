@@ -1,11 +1,12 @@
 ---
+import ReaderIcon from './ReaderIcon.astro';
 import SaveButton from './SaveButton.astro';
 import { colors, palette, type Source } from '../../lib/client/shelf';
 type Props = Source;
 ---
 <div class="reader-saves" data-pagefind-ignore>
   <SaveButton {...Astro.props} kind="document" />
-  <button type="button" data-start-tour aria-haspopup="dialog">사용 안내</button>
+  <button type="button" data-start-tour aria-haspopup="dialog" aria-controls="reader-tour">사용 안내</button>
   <span>문장을 선택해 밑줄 긋기</span>
 </div>
 <div data-line-picker hidden role="group" aria-label="밑줄 색 선택" data-pagefind-ignore>
@@ -14,39 +15,43 @@ type Props = Source;
   <button type="button" aria-label="밑줄 도구 닫기">×</button>
 </div>
 <div data-line-feedback role="status" data-pagefind-ignore></div>
-<dialog data-reader-tour aria-labelledby="tour-title" aria-describedby="tour-body" data-pagefind-ignore>
-  <div class="tour-spot" aria-hidden="true"></div>
-  <div class="tour-card">
-    <div aria-live="polite">
-      <small></small>
-      <h2 id="tour-title"></h2>
-      <p id="tour-body"></p>
-    </div>
-    <footer>
-      <button type="button" data-skip>건너뛰기</button>
-      <button type="button" data-prev>이전</button>
-      <button type="button" data-next autofocus>다음</button>
-    </footer>
+<dialog id="reader-tour" data-reader-tour aria-labelledby="tour-title" aria-describedby="tour-body" data-pagefind-ignore>
+  <header>
+    <span>리더기 사용 안내</span>
+    <span data-tour-count></span>
+    <button type="button" data-skip aria-label="안내 닫기"><ReaderIcon name="close" /></button>
+  </header>
+  <progress aria-label="안내 진행 단계"></progress>
+  <div aria-live="polite" aria-atomic="true">
+    <h2 id="tour-title"></h2>
+    <ul id="tour-body"></ul>
   </div>
+  <footer>
+    <button type="button" data-skip>건너뛰기</button>
+    <button type="button" data-prev>이전</button>
+    <button type="button" data-next autofocus>다음</button>
+  </footer>
+  <small>언제든 북마크 옆 ‘사용 안내’에서 다시 볼 수 있습니다.</small>
 </dialog>
 <script>
   import { initLines } from '../../lib/client/reader-lines';
   import { initTour } from '../../lib/client/reader-tour';
-  function setup() {
+  // Defer until the reader is initialized, without waiting for images or fonts.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTour, {once:true});
+  else initTour();
+  function setupLines() {
     const button = document.querySelector<HTMLElement>('.reader-saves [data-save-entry]');
-    if (!button) return;
-    initLines(JSON.parse(button.dataset.saveEntry!));
-    initTour();
+    if (button) initLines(JSON.parse(button.dataset.saveEntry!));
   }
-  if (document.readyState === 'complete') setup();
-  else window.addEventListener('load',setup,{once:true});
+  if (document.readyState === 'complete') setupLines();
+  else window.addEventListener('load',setupLines,{once:true});
 </script>
 <style>
   .reader-saves { display:flex; align-items:center; flex-wrap:wrap; column-gap:14px; margin:6px 0; font:14px/1.5 var(--ol-font-ui); color:var(--ol-ink) }
   .reader-saves span { margin-left:auto; font-size:13px; color:var(--ol-muted) }
-  [data-start-tour], [data-line-picker] button, .tour-card button { border:none; color:inherit; background:none; font:500 14px/1.45 var(--ol-font-ui); cursor:pointer; min-height:40px; padding:0 6px }
+  [data-start-tour], [data-line-picker] button { border:none; color:inherit; background:none; font:500 14px/1.45 var(--ol-font-ui); cursor:pointer; min-height:40px; padding:0 6px }
   [data-start-tour] { text-decoration:underline; text-underline-offset:4px }
-  [data-line-picker], [data-line-feedback], .tour-card { position:fixed; z-index:1200; background:var(--ol-surface); color:var(--ol-ink); border-radius:16px; border:1px solid var(--ol-border); box-shadow:0 10px 36px #0002; padding:5px; font-family:var(--ol-font-ui) }
+  [data-line-picker], [data-line-feedback] { position:fixed; z-index:1200; background:var(--ol-surface); color:var(--ol-ink); border-radius:16px; border:1px solid var(--ol-border); box-shadow:0 10px 36px #0002; padding:5px; font-family:var(--ol-font-ui) }
   [data-line-picker]:not([hidden]) { display:flex; align-items:center; max-width:calc(100vw - 12px); flex-wrap:wrap; justify-content:center }
   [data-line-picker] button { width:clamp(36px,12vw,44px); padding:0; font-size:13px }
   [data-line-picker] button:last-child { font-size:22px }
@@ -57,17 +62,38 @@ type Props = Source;
   :global(.ol-prose mark[data-underline]) { padding:0; margin:0; color:inherit; font:inherit; cursor:pointer; background:linear-gradient(to top, color-mix(in srgb,var(--line-color) 78%,transparent) 0 0.18em, color-mix(in srgb,var(--line-color) 35%,transparent) 0.18em 42%,transparent 42%); box-decoration-break:clone; -webkit-box-decoration-break:clone }
   :global(.ol-prose mark.found-line) { outline:1px dotted currentColor; outline-offset:2px }
   :global(html:has([data-reader-tour][open])) { overflow:hidden }
-  dialog[data-reader-tour] { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; border:none; margin:0; background:transparent; overflow:hidden }
-  dialog[data-reader-tour]::backdrop { background:transparent }
-  .tour-spot { position:fixed; border-radius:10px; outline:2px solid #b9ebc7; box-shadow:0 0 0 150vmax rgb(12 23 30 / 64%); pointer-events:none }
-  .tour-card { width:min(350px,100vw - 20px); max-height:calc(100dvh - 20px); overflow:auto; padding:22px; text-align:left }
-  .tour-card small { color:var(--ol-muted); font-size:13px; font-variant-numeric:tabular-nums }
-  .tour-card h2 { color:inherit; font:700 21px/1.4 var(--ol-font-ui); margin:8px 0 }
-  .tour-card p { color:inherit; font:15px/1.7 var(--ol-font-ui); margin:0 0 18px; word-break:keep-all }
-  .tour-card footer { display:flex; align-items:center; gap:10px }
-  .tour-card button:disabled { opacity:.4; cursor:default }
-  .tour-card [data-skip] { margin-right:auto; padding:0 }
-  .tour-card [data-next] { padding:0 15px; border-radius:24px; color:var(--ol-surface); background:var(--ol-ink) }
+  #reader-tour {
+    position:fixed; inset:0; margin:auto; width:min(510px, 100vw - 28px);
+    height:fit-content; max-height:calc(100vh - 36px); max-height:calc(100dvh - 36px);
+    padding:clamp(18px,4vw,30px); box-sizing:border-box; border:1px solid var(--ol-border);
+    border-radius:18px; overflow-y:auto; overscroll-behavior:contain;
+    font:15px/1.6 var(--ol-font-ui); word-break:keep-all; overflow-wrap:anywhere; text-align:left;
+    background:var(--ol-surface); color:var(--ol-ink); box-shadow:0 24px 80px #0004;
+  }
+  #reader-tour::backdrop { background:rgb(12 21 28 / 48%); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px) }
+  #reader-tour :is(header,footer) { display:flex; align-items:center; gap:12px }
+  #reader-tour header { font-size:14px; font-weight:650; color:var(--ol-accent) }
+  #reader-tour [data-tour-count] { margin-left:auto; font-variant-numeric:tabular-nums }
+  #reader-tour button { display:grid; place-items:center; font:600 14px/1.4 var(--ol-font-ui); color:inherit; background:none; border:0; min-height:42px; padding:0 8px; border-radius:9px; cursor:pointer }
+  #reader-tour button:hover { background:var(--ol-surface-2) }
+  #reader-tour button:focus-visible { outline:2px solid var(--ol-accent); outline-offset:3px }
+  #reader-tour header button { width:42px; margin:-6px -8px -6px 0 }
+  #reader-tour progress { display:block; width:100%; height:4px; border:0; margin:12px 0 20px; border-radius:8px; overflow:hidden; accent-color:var(--ol-accent); background:var(--ol-surface-2) }
+  #reader-tour progress::-webkit-progress-bar { background:var(--ol-surface-2) }
+  #reader-tour progress::-webkit-progress-value { background:var(--ol-accent) }
+  #reader-tour h2 { margin:0; font:700 clamp(21px,4.8vw,26px)/1.35 var(--ol-font-ui); letter-spacing:-.04em; color:inherit }
+  #tour-body { display:grid; gap:18px; list-style:none; padding:0; margin:24px 0 }
+  #tour-body :global(li) { display:flex; gap:14px; align-items:flex-start; margin:0; padding:0 }
+  #tour-body :global(.tour-icon) { display:grid; place-items:center; flex:0 0 40px; height:40px; border-radius:11px; background:var(--ol-text-selected); color:var(--ol-accent); font-weight:650 }
+  #tour-body :global(.tour-icon svg) { width:21px; height:21px }
+  #tour-body :global(.tour-color)::before { content:'가'; font-weight:700; background:linear-gradient(transparent 64%,#f5da8799 64%) }
+  #tour-body :global(p) { margin:3px 0 0; color:var(--ol-ink-2); font:14px/1.65 var(--ol-font-ui) }
+  #reader-tour footer { padding-top:16px; border-top:1px solid var(--ol-border) }
+  #reader-tour button:disabled { opacity:.4; cursor:default }
+  #reader-tour footer [data-skip] { margin-right:auto; padding:0 2px; color:var(--ol-muted) }
+  #reader-tour [data-next] { background:var(--ol-accent); color:var(--ol-bg); padding:0 18px }
+  #reader-tour small { display:block; color:var(--ol-muted); margin-top:14px; font:13px/1.5 var(--ol-font-ui) }
+  @media(max-width:390px) { #reader-tour footer { gap:5px } #reader-tour [data-next] { padding:0 12px } }
   @media(max-width:480px) { .reader-saves span { width:100% } }
   @media print { .reader-saves, [data-line-picker], [data-line-feedback], dialog[data-reader-tour] { display:none !important } }
 </style>

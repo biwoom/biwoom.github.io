@@ -1,3 +1,5 @@
+import { selectionCitation } from './reader-copy';
+
 export const colors = {
   yellow: ['노랑', '#f5da87'],
   mint: ['민트', '#91dfc2'],
@@ -72,8 +74,8 @@ export function watch(refresh: () => void) {
   });
   refresh();
 }
-export function destination(line: Line, local = true) {
-  const url = new URL(line.href, location.origin);
+export function destination(line: Line, local = true, origin = location.origin) {
+  const url = new URL(line.href, origin);
   if (local) url.searchParams.set('underline',line.id);
   if (line.edition) {
     url.searchParams.set('view','read');
@@ -83,18 +85,92 @@ export function destination(line: Line, local = true) {
   if (line.passage) url.hash = line.passage;
   return url.href;
 }
-export function description(item: Saved) {
-  return [item.work, item.edition, item.kind === 'line' && item.source && '원문',
-    item.kind === 'line' && item.passage, new Date(item.time).toLocaleDateString('ko-KR')].filter(Boolean).join(' · ');
+export function excerptType(line: Line) {
+  return line.source ? '원문' : line.edition ? '번역문' : '본문';
 }
 function escapeMarkdown(value: string) {
   return value.replace(/([\\\x60*_[\]<>#|~!&])/g, '\\$1');
 }
-export function markdown(lines: Line[]) {
-  return '# 비움에서 밑줄 친 문장\n\n' + lines.map(line => [
-    '## ' + escapeMarkdown(line.title),
-    escapeMarkdown(description(line)) + ' · ' + colors[line.color][0],
-    escapeMarkdown(line.quote).split(/\r?\n/).map(row => '> ' + row).join('\n'),
-    '[본문 읽기](<' + destination(line,false) + '>)',
-  ].join('\n\n')).join('\n\n---\n\n') + '\n';
+function isoDay(date: Date) {
+  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+}
+export function excerptFilename(lines: Line[], now = new Date()) {
+  const work = lines[0]?.work;
+  const collection = work && lines.every(line => line.work === work) ? work : '불교문헌';
+  const safe = collection.normalize('NFC').replace(/[<>:"/\\|?*\x00-\x1f]/g,'').trim().replace(/\s+/g,'_');
+  return '비움_' + Array.from(safe || '불교문헌').slice(0,40).join('') + '_독서발췌록_' + isoDay(now) + '.md';
+}
+
+export type CitationIndex = Record<string, {
+  edition: string;
+  label: string;
+  transcription: string;
+  issued: string;
+  addresses: Record<string,string>;
+}>;
+
+// Ignore duplicate saves of the same range, but keep parallel editions and repeated passages.
+export function uniqueExcerpts(lines: Line[]) {
+  const seen = new Set<string>();
+  return lines.filter(line => {
+    const identity = JSON.stringify([line.href, line.edition, line.source, line.passage, line.block, line.start, line.quote]);
+    if (seen.has(identity)) return false;
+    seen.add(identity);
+    return true;
+  });
+}
+
+function citationBlock(line: Line, origin: string, index: CitationIndex) {
+  const entry = index[line.href];
+  const edition = entry && entry.edition === line.edition ? entry : undefined;
+  const link = new URL(line.href, origin);
+  if (line.passage) link.hash = line.passage;
+  const citation = selectionCitation({
+    quote: line.quote,
+    title: line.title,
+    edition: line.edition,
+    passage: line.passage,
+    label: edition?.label,
+    address: line.passage ? edition?.addresses[line.passage] : undefined,
+    transcription: edition?.transcription,
+    issued: edition?.issued,
+    link,
+  });
+  // A quotation can itself contain a Markdown fence.
+  const length = (citation.match(/`{3,}/g) ?? []).reduce((n,run)=>Math.max(n,run.length+1),3);
+  const fence = '`'.repeat(length);
+  return [fence + 'yaml', citation, fence].join('\n');
+}
+
+// Keep each edition separate. The displayed page URL may be a local preview.
+export function markdown(excerpts: Line[], origin = location.origin, now = new Date(), citations: CitationIndex = {}) {
+  const lines = uniqueExcerpts(excerpts);
+  const works = new Map<string, Map<string, Line[]>>();
+  for (const line of lines) {
+    const work = line.work || '문헌명 미기록';
+    if (!works.has(work)) works.set(work, new Map());
+    const docs = works.get(work)!;
+    if (!docs.has(line.href)) docs.set(line.href, []);
+    docs.get(line.href)!.push(line);
+  }
+  const out = [
+    '# 불교문헌 독서 발췌록',
+    ['- 자료 제공처  비움(BIWOOM)', '- 작성일  ' + isoDay(now),
+      '- 수록 범위  문헌 ' + works.size + '종 · 발췌 ' + lines.length + '건'].join('\n'),
+    '발췌일은 구절을 저장한 날짜입니다. 인용할 때는 연결된 문서에서 판본과 문맥, 각주를 확인하세요.',
+  ];
+  let index = 0;
+  for (const [work, docs] of works) {
+    out.push('## 『' + escapeMarkdown(work) + '』');
+    for (const group of docs.values()) {
+      const doc = group[0];
+      out.push('### 「' + escapeMarkdown(doc.title) + '」' + (doc.edition ? ' · ' + escapeMarkdown(doc.edition) : ''));
+      for (const line of group) {
+        out.push('#### 발췌 ' + String(++index).padStart(2,'0') + ' · ' + excerptType(line));
+        out.push(citationBlock(line,origin,citations));
+        out.push(['- 발췌일  ' + isoDay(new Date(line.time)), '- 분류 색상  ' + colors[line.color][0]].join('\n'));
+      }
+    }
+  }
+  return out.join('\n\n') + '\n';
 }

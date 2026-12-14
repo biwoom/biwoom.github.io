@@ -19,7 +19,7 @@ const topicTags = topics ? indexStoryTags(stories.map(story => ({
 const sortOptions = [{ key: 'published', title: '최신' }, { key: 'created', title: '제작일순' }, { key: 'title', title: '이름순' }];
 const cards = stories.map((story, rank) => ({ story, rank }))
   .sort((a, b) => compareHomePublication(a.story, b.story));
-const label = topics ? '모든 주제' : mode === 'category' ? '수록 이야기' : saved ? '보관한 이야기' : mode === 'tag' ? '관련 이야기' : '이야기를 찾아 읽다';
+const label = topics ? '모든 주제' : mode === 'category' ? '수록 이야기' : saved ? '저장한 이야기' : mode === 'tag' ? '관련 이야기' : '이야기를 찾아 읽다';
 ---
 <section class="ol-story-collection" aria-labelledby="ol-story-collection-title" data-home-catalog={mode} data-page-size={pageSize}>
   {topics && <h2 class="ol-home-topic-group-heading" id="ol-home-main-topics">메인 주제</h2>}
@@ -84,7 +84,7 @@ const label = topics ? '모든 주제' : mode === 'category' ? '수록 이야기
     <style is:inline>.ol-story-collection [data-home-catalog-grid] .ol-postcard[hidden] { display: block; }</style>
   </noscript>}
   <div class="ol-story-saved-empty" data-home-catalog-empty hidden={!saved}>
-    <p data-home-empty-note>{saved ? '아직 보관한 이야기가 없습니다. 이야기카드의 책갈피를 눌러 담아 보세요.' : '일치하는 이야기가 없습니다.'}</p>
+    <p data-home-empty-note>{saved ? '아직 저장한 이야기가 없습니다. 이야기카드의 책갈피를 눌러 담아 보세요.' : '일치하는 이야기가 없습니다.'}</p>
     {saved && <a href={url('/articles/')}>모든 이야기 보기</a>}
   </div>
 </section>

@@ -1,0 +1,13 @@
+---
+import OLHomeShell from '../../components/home/OLHomeShell.astro';
+import OLStoryCatalog from '../../components/home/OLStoryCatalog.astro';
+import { getHomeArticles } from '../../lib/home-articles';
+const articles = await getHomeArticles();
+---
+<OLHomeShell title="저장한 이야기" detailStories={articles}>
+  <header slot="intro" class="ol-home-intro">
+    <h1>저장한 이야기</h1>
+    <p>다시 읽고 싶은 이야기카드를 모아 둡니다.</p>
+  </header>
+  <OLStoryCatalog stories={articles} mode="saved" />
+</OLHomeShell>

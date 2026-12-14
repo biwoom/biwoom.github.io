@@ -1,5 +1,25 @@
 import { BRAND } from "../site-config";
 
+interface SelectionCitation {
+  quote: string;
+  title: string;
+  edition?: string;
+  passage?: string;
+  label?: string;
+  address?: string;
+  transcription?: string;
+  issued?: string;
+  link: URL;
+}
+
+/** The clipboard and the reading notebook use the same plain-text citation. */
+export function selectionCitation(cite: SelectionCitation) {
+  const { quote, title, edition, passage, label, address, transcription, issued, link } = cite;
+  const location = address ? (label || '저본') + ' ' + address : '';
+  const source = [title, edition, passage, location, transcription, issued].filter(Boolean).join(' · ');
+  return quote + '\n\n' + source + ' — ' + BRAND.name + ' · TEXT\n' + link.href;
+}
+
 export function tellReader(feedback: HTMLElement | null, message: string) {
   if (!feedback) return;
   feedback.textContent = message;
@@ -76,9 +96,18 @@ export function initReaderCopy(root: Document | HTMLElement, readerBoundary?: ()
           const version = translated && selection.anchorNode.parentElement.closest<HTMLElement>('[data-cite]');
           const link = new URL(version?.dataset.cite ?? address.href, window.location.origin);
           if (segment) link.hash = segment.id;
-          const label = version?.dataset.version ? title.replace(/ · C\d+\/[DR]\d+\/p\d+$/, '') + ' · ' + version.dataset.version : title;
-          const source = segment ? [segment.id, (segment.dataset.sourceLabel || '저본')+' ' + segment.dataset.sourceAddress, segment.dataset.transcription, version?.dataset.versionDate ?? segment.dataset.issued].join(' · ') : '';
-          value = `${selected}\n\n${label}${source ? ' · ' + source : ''} — ${BRAND.name} · TEXT\n${link.href}`;
+          const edition = version?.dataset.version;
+          value = selectionCitation({
+            quote: selected,
+            title: edition ? title.replace(/ · C\d+\/[DR]\d+\/p\d+$/, '') : title,
+            edition,
+            passage: segment?.id,
+            label: segment?.dataset.sourceLabel,
+            address: segment?.dataset.sourceAddress,
+            transcription: segment?.dataset.transcription,
+            issued: version?.dataset.versionDate ?? segment?.dataset.issued,
+            link,
+          });
           break;
         }
       }

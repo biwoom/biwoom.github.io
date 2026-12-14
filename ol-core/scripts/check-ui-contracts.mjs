@@ -1,6 +1,6 @@
 import { projectPaths, contentFile } from './lib/paths.mjs';
 import { frontIdentity, jungtoWorkId, isLiterature } from './lib/library-works.mjs';
-import { loadProjects, projectDocuments } from './lib/translation-v1/projects.mjs';
+import { loadProjects, projectDocuments, readerDocument } from './lib/translation-v1/projects.mjs';
 const projects=loadProjects(), publications=projectDocuments(projects);
 const jungto=projects.find(p=>p.id==='jungto-front');
 const { dist } = projectPaths();
@@ -254,6 +254,9 @@ for (const [source, record] of Object.entries(registry.files)) {
     }
     const fontInit = html.indexOf('data-reader-font-init');
     assert.ok(fontInit >= 0 && fontInit < html.indexOf('</head>'), `${record.url}: restore saved reading size before first paint`);
+    assert.match(html, /data-save-entry=[^>]+aria-label="북마크"/);
+    assert.match(html, /<dialog[^>]+data-reader-tour/);
+    assert.match(html, /data-start-tour/);
     const panelInit = html.indexOf('data-reader-panel-init');
     assert.ok(panelInit >= 0 && panelInit < html.indexOf('</head>'), `${record.url}: restore saved aid width before first paint`);
     assert.match(html, /data-reader-resizable-grid/);
@@ -802,12 +805,36 @@ assert.doesNotMatch(brandHtml, hiddenMenuLinks);
 const allArticles = readHomeArticles();
 const publishedArticles = allArticles.filter(({ article }) => article.published);
 const articleIds = publishedArticles.map(({ article }) => article.id).sort();
+const shelfHtml = fs.readFileSync(path.join(dist, "saved/index.html"), "utf8");
+assert.match(shelfHtml, /class="site-header"/);
+assert.match(shelfHtml, /data-shelf-search/);
+assert.match(shelfHtml, /data-export/);
+const citationIndex = JSON.parse(decode(shelfHtml.match(/data-citations="([^"]+)"/)?.[1] ?? '{}'));
+assert.equal(Object.keys(citationIndex).length,publications.reduce((count,p)=>count+p.editions.length,0));
+for (const {projectId,unit,url,editions} of publications) {
+  const {library} = projects.find(p=>p.id===projectId);
+  for (const key of editions) {
+    const route = url+'editions/'+key+'/';
+    const page = readerDocument(library,unit,key,null);
+    const {manifest} = library.get(unit,key);
+    assert.deepEqual(citationIndex[route], {
+      edition:key, label:page.metadata.sigla.B || page.metadata.source.title,
+      transcription:manifest.assets.source.split('/').slice(-3,-1).join('/'),
+      issued:page.date, addresses:Object.fromEntries(page.paragraphs.map(p=>[p.id,p.address])),
+    },route+' only exports public citation fields');
+  }
+}
+assert.deepEqual([...shelfHtml.matchAll(/data-kind="([^"]+)"/g)].map(([, kind]) => kind), ["work", "document", "line"]);
+assert.doesNotMatch(shelfHtml, /data-home-(catalog|workspace)|ol-home-menu|data-story-bookmark/);
+const savedCards = fs.readFileSync(path.join(dist, "articles/saved/index.html"), "utf8");
+assert.match(savedCards, /data-home-catalog="saved"/);
+assert.doesNotMatch(savedCards, /data-shelf-search/);
 const articleIndexHtml = fs.readFileSync(path.join(dist, "articles/index.html"), "utf8");
 assert.deepEqual(primaryLinks(articleIndexHtml), [...expectedPrimaryLinks, ...expectedPrimaryLinks], "The article catalog also uses the shared visible navigation");
 assert.ok(articleIndexHtml.includes('class="ol-container ol-home-workspace"'), "Story card uses the page container");
 const articleNav = articleIndexHtml.match(/<nav class="ol-home-menu"[\s\S]*?<\/nav>/)?.[0] ?? "";
 assert.deepEqual([...articleNav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href),
-  ["/articles/", "/series/", "/topics/", "/tags/", "/saved/"]);
+  ["/articles/", "/series/", "/topics/", "/tags/", "/articles/saved/"]);
 assert.ok(articleNav.includes(`<span>${SERIES_LABELS.article}</span>`));
 const articleSeriesIndex = fs.readFileSync(path.join(dist, "series/index.html"), "utf8");
 assert.equal(articleSeriesIndex.match(/<h1>([^<]*)<\/h1>/)?.[1].trim(), SERIES_LABELS.article);

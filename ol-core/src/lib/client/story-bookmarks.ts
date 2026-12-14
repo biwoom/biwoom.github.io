@@ -15,7 +15,7 @@ export const storyBookmarkIds = () => [...saved];
 export function updateStoryBookmarks() {
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-story-bookmark]')) {
     const pressed = saved.has(button.dataset.storyBookmark ?? '');
-    const action = pressed ? '보관함에서 빼기' : '보관함에 담기';
+    const action = pressed ? '이야기 저장 해제' : '이야기 저장';
     button.setAttribute('aria-pressed', String(pressed));
     button.setAttribute('aria-label', `${button.dataset.storyTitle} ${action}`);
     button.title = action;

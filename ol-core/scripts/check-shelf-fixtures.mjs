@@ -13,11 +13,16 @@ function setup() {
     setItem: (k,v) => data.set(k,v),
     removeItem: k => data.delete(k),
   };
-  const code = ts.transpileModule(readFileSync('ol-core/src/lib/client/shelf.ts','utf8'),{
+  const compile = name => ts.transpileModule(readFileSync('ol-core/src/lib/client/'+name+'.ts','utf8'),{
     compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}
   }).outputText;
-  const api = {};
-  vm.runInNewContext(code,{exports:api,localStorage,location:{origin:'https://example.org'},URL,Event,
+  const copy = {}, api = {};
+  vm.runInNewContext(compile('reader-copy'),{exports:copy,require(id){
+    assert.equal(id,'../site-config');
+    return {BRAND:{name:'BIWOOM'}};
+  }});
+  vm.runInNewContext(compile('shelf'),{exports:api,localStorage,location:{origin:'https://example.org'},URL,Event,
+    require(id){assert.equal(id,'./reader-copy');return copy;},
     alert(){},window:new EventTarget()});
   return { ...api, data, localStorage };
 }
@@ -49,8 +54,8 @@ test('five colors, edit in place, keep local navigation out of Markdown',()=>{
   const exported = markdown(items());
   assert.match(exported,/C01\/D2\/p001/);
   assert.match(exported,/FRONT-02-038/);
-  assert.match(exported,/> 처음\n> 둘/);
-  assert.doesNotMatch(exported,/<script>|underline=/);
+  assert.match(exported,/```yaml\n처음\n둘 <script>\n\n가을 · C01\/D2\/p001/);
+  assert.doesNotMatch(exported,/underline=|\?view=/);
   save(line,true);
   assert.equal(items().length,0);
 });
@@ -64,4 +69,94 @@ test('invalid records, unsafe links and storage failure never report successful 
   assert.equal(save({...line,color:'bogus'}),false);
   localStorage.setItem = ()=>{throw new Error('quota')};
   assert.equal(save(line),false);
+});
+
+test('research extracts group editions, identify original text and use public links',()=>{
+  const {excerptFilename,markdown} = setup();
+  const now = new Date(2026,11,14,13);
+  const source = {...line,source:true};
+  const old = {...line,edition:'C01/D1/p001',href:line.href.replace('/D2/','/D1/')};
+  const report = markdown([line,old,source], 'https://biwoom.github.io',now);
+  assert.match(report,/^# 불교문헌 독서 발췌록/);
+  assert.equal(report.match(/^## 『문헌』/gm).length,1);
+  assert.equal(report.match(/^### 「가을」/gm).length,2);
+  assert.equal(report.match(/^#### 발췌/gm).length,3);
+  assert.match(report,/발췌 02 · 원문/);
+  assert.match(report,/발췌 03 · 번역문/);
+  assert.match(report,/https:\/\/biwoom.github.io\/text\/read\/001\/editions\/C01\/D1/);
+  assert.doesNotMatch(report,/밑줄|underline=|example.org/);
+  assert.equal(excerptFilename([{...line,work:'정토십요'.normalize('NFD')}],now),'비움_정토십요_독서발췌록_2026-12-14.md');
+  assert.equal(excerptFilename([line,{...line,work:'다른 문헌'}],now),'비움_불교문헌_독서발췌록_2026-12-14.md');
+});
+
+test('a saved range gets one reader citation with registered provenance, even for earlier saves',()=>{
+  const {markdown} = setup();
+  const selected = {
+    ...line, work:'정토십요', title:'정토십요원문발간서', passage:'FRONT-01-002',
+    href:'/text/read/93dc581ee7f757/editions/C01/D2/p001/',
+    quote:'대승과 소승으로도, 단박에 깨닫게 하는 가르침과 차츰 깨닫게 하는 가르침으로도 나뉜다.',
+  };
+  const source = {edition:selected.edition,label:'민국기 합본',issued:'2026-12-13',transcription:'B-001/p001',
+    addresses:{'FRONT-01-002':'3.02–3.03'}};
+  const report = markdown([selected,{...selected,id:'copy',time:200}], 'https://biwoom.github.io',
+    new Date(2026,11,14), {[selected.href]:source});
+  const link = 'https://biwoom.github.io' + selected.href + '#FRONT-01-002';
+  const reference = '정토십요원문발간서 · C01/D2/p001 · FRONT-01-002 · 민국기 합본 3.02–3.03 · B-001/p001 · 2026-12-13 — BIWOOM · TEXT';
+  assert.ok(report.includes(['```yaml',selected.quote,'',reference,link,'```'].join('\n')));
+  for (const text of [selected.quote,link,reference,' · FRONT-01-002 · ','발췌일  ','분류 색상  '])
+    assert.equal(report.split(text).length,2,text);
+  assert.match(report,/발췌 1건/);
+  assert.doesNotMatch(report,/본문 위치|\[비움 문서 열기\]|undefined/);
+});
+test('embedded code fences, missing metadata and repeated text in different positions stay distinct',()=>{
+  const {markdown} = setup();
+  const legacy = {...line,edition:undefined,passage:undefined,href:'/text/read/001/',quote:'인용\n```\n자료'};
+  const report = markdown([legacy,{...legacy,start:20}], 'https://biwoom.github.io');
+  assert.match(report,/발췌 2건/);
+  assert.equal(report.split('````yaml\n인용\n```\n자료').length,3);
+  assert.ok(report.includes('가을 — BIWOOM · TEXT\nhttps://biwoom.github.io/text/read/001/\n````'));
+  assert.doesNotMatch(report,/undefined|저본|C01\/D2/);
+});
+
+test('a docked desktop TOC and deep link do not suppress onboarding; modal notes wait',()=>{
+  const code = ts.transpileModule(readFileSync('ol-core/src/lib/client/reader-tour.ts','utf8'),{
+    compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}
+  }).outputText;
+  const store = new Map([['biwoom:tour:v1:edition','done']]);
+  const localStorage = {getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+  function reader({modal=false,blocked=false}={}) {
+    class Node extends EventTarget {
+      open=false; nodes=new Map();
+      querySelector(k) {
+        if (k==='dialog[open]' || k==='dialog[open]:not([data-docked])' && modal) return notes;
+        if (k==='dialog[open]:not([data-docked])' || k==='svg') return null;
+        if (!this.nodes.has(k)) this.nodes.set(k,new Node());
+        return this.nodes.get(k);
+      }
+      querySelectorAll(k) {return [this.querySelector(k)]}
+      createElement(){return new Node()}
+      append(){} replaceChildren(){}
+      setAttribute(){} classList={add(){}};
+      showModal(){this.open=true}
+      close(){this.open=false;this.dispatchEvent(new Event('close'))}
+      click(){this.dispatchEvent(new Event('click'))}
+    }
+    const document=new Node(), notes=new Node();
+    const api={};
+    const storage=blocked ? {getItem(){throw new Error()},setItem(){throw new Error()}} : localStorage;
+    vm.runInNewContext(code,{exports:api,document,location:{search:'?view=study',hash:'#p1'},localStorage:storage});
+    api.initTour();
+    return {dialog:document.querySelector('[data-reader-tour]'),launch:document.querySelector('[data-start-tour]'),
+      closeNotes(){modal=false;notes.close()}};
+  }
+  const first = reader({modal:true});
+  assert.equal(first.dialog.open,false);
+  first.closeNotes();
+  assert.equal(first.dialog.open,true);
+  first.dialog.close();
+  const repeat=reader();
+  assert.equal(repeat.dialog.open,false);
+  repeat.launch.click();
+  assert.equal(repeat.dialog.open,true);
+  assert.equal(reader({blocked:true}).dialog.open,true);
 });
