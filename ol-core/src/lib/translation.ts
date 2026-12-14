@@ -30,9 +30,9 @@ export async function publishedEntries(entries: CollectionEntry<'text'>[]) {
   return api.projectDocuments(projects,claimed).map(row=>{
     const intro = entries.find(e=>e.id===row.workId && e.data.published && e.data.kind==='series');
     if (!intro) throw new Error('공개 문헌 소개가 없습니다. '+row.projectId+' / '+row.workId);
-    const {id,projectId,unit,defaultEdition,editions,url,source,part,partKey,title,description}=row;
+    const {id,projectId,unit,defaultEdition,latestEdition,editions,url,source,part,partKey,title,description}=row;
     return {
-      id:String(id), projectId:String(projectId),unit:String(unit),defaultEdition,editions,collection:'published' as const,
+      id:String(id), projectId:String(projectId),unit:String(unit),defaultEdition,latestEdition,editions,collection:'published' as const,
       data: {
         ...intro.data, kind:'document' as const,url,source,part:String(part),partKey,
         order:Number(unit),title:String(title),description,
@@ -68,28 +68,36 @@ export interface Page {
   senses: {surface: string; segment: string; korean: string; status: string; alternatives?: string[]; reason: string}[];
   comparison: {from?:string;to:string;citation:string; changes: {id: string; before: string; after: string; reason: string}[]};
 }
+interface HelpGroup {
+  id: string;
+  label: string;
+  entries: {id:string; code:string; label:string; description:string; example:string; source:string}[];
+}
 export async function openReading(entry:{projectId:string;unit:string}, key?:string) {
   const {api,projects}=verified();
   const project=projects.find(p=>p.id===entry.projectId);
   if (!project) throw new Error('등록되지 않은 역경프로젝트 '+entry.projectId);
   const {library,pin}=project;
   const {unit}=entry;
-  const latest=api.latestEdition(library,unit)!;
-  const selected=key ?? latest;
-  const keys=api.editionKeys(library,unit);
+  const selection=api.editionSelection(library,unit,key);
+  const selected=selection.selectedKey;
+  const keys=selection.editions.map(item=>item.key);
+  const groups:HelpGroup[]=api.abbreviationsForUnit(project.abbreviations,library,unit);
   const primary:Page=api.readerDocument(library,unit,selected,null);
   const peers:Page[]=api.comparisonKeys(library,unit,selected).map(k=>api.readerDocument(library,unit,k,null));
   const {manifest}=library.get(unit,selected);
   const source=String(manifest.assets.source);
   const transcription=source.split('/').slice(-3,-1).join('/');
-  const editions=keys.map(k=>({
-    ...api.editionInfo(library,unit,k),display:editionName(k,keys),
-    current:k===selected,default:k===latest,
+  const editions=selection.editions.map(item=>({
+    ...item,display:editionName(item.key,keys),
+    status:item.default && item.latest ? '기본판·최신판' : item.default ? '기본판' : item.latest ? '최신판' : '',
   }));
   const repository='https://github.com/'+pin.project;
   const sourceRoot=repository+'/blob/'+pin.commit;
   return {
-    primary,peers,editions,stage:String(manifest.stage),repository,sourceRoot,
+    primary,peers,editions,defaultKey:selection.defaultKey,latestKey:selection.latestKey,
+    groups, helpId:'abbr:'+project.id+':'+pin.release+':'+unit,
+    fixed:key!=null,stage:String(manifest.stage),repository,sourceRoot,
     receiptUrl:sourceRoot+'/releases/'+pin.release+'.json',
     date:String(manifest.date),commit:String(pin.commit),source,transcription,
     glossary:String(manifest.assets.glossary),metadata:String(manifest.assets.metadata),

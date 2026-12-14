@@ -36,6 +36,8 @@ function initReadingDrawer(root: HTMLElement, options: HTMLElement) {
     trigger.focus({preventScroll:true});
   });
   document.addEventListener('click', event => {
+    // Keep the trigger visible while interacting with its guide, including the close click.
+    if ((event.target as Element | null)?.closest?.('.reader-guide')) return;
     if (!isOpen() || trigger.contains(event.target as Node) || options.contains(event.target as Node)) return;
     show(false);
   });
@@ -88,7 +90,8 @@ export function initReaderModes() {
   };
   const peerMenu = root.querySelector<HTMLDetailsElement>('[data-peer-choice]');
   const peers = buttons('against');
-  const primary = root.querySelector<HTMLElement>('[data-current-edition]')?.dataset.currentEdition;
+  const edition = root.querySelector<HTMLElement>('[data-current-edition]')?.dataset;
+  const primary = edition?.currentEdition;
   let against = peers.find(b => b.dataset.against === params.get('against')) ?? peers[0];
   const showPeer = () => {
     if (!against || !peerMenu) return;
@@ -176,7 +179,7 @@ export function initReaderModes() {
       address.hash = segment?.id ?? '';
       if (against && root.dataset.mode==='compare' && root.dataset.pair==='versions') {
         const peer = against.dataset.against!;
-        const target = address.pathname.split('/editions/')[1]?.replace(/\/$/,'');
+        const target = address.pathname.split('/editions/')[1]?.replace(/\/$/,'') ?? edition?.defaultEdition;
         address.searchParams.set('against',target===peer && primary ? primary : peer);
       } else address.searchParams.delete('against');
       const menu = root.querySelector<HTMLDetailsElement>('[data-edition-choice]');

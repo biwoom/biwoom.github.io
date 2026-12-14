@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { inspectCommit,requireWork } from './lib/translation-v1/cli.mjs';
-import { cache, checkRelease } from './lib/translation-v1/front-release.mjs';
-import { canCompare } from './lib/translation-v1/editions.mjs';
+import { cache, checkRelease, replaceVerified, readerDocument } from './lib/translation-v1/front-release.mjs';
+import { abbreviationsCache, abbreviationsForUnit, checkAbbreviationsLock, loadAbbreviations, validateTable } from './lib/translation-v1/abbreviations.mjs';
+import { canCompare, defaultEdition, editionSelection } from './lib/translation-v1/editions.mjs';
 import { changes, registry, loadProjects, identity, projectDocuments, latestEdition, editionKeys } from './lib/translation-v1/projects.mjs';
 
 const current=loadProjects().find(p=>p.id==='jungto-front');
@@ -94,6 +95,11 @@ test('an independent Git release can be inspected, validated and indexed without
   assert.equal(new Set(docs.map(x=>x.url)).size,docs.length);
   assert.deepEqual(identity('jungto-front','02'),{id:'text-d1797f100a278f',url:'/text/read/d1797f100a278f/'});
   assert.equal(docs.find(x=>x.projectId==='second' && x.unit==='02').id,identity('second','02').id);
+  const perUnit=Object.fromEntries(library.units.map(u=>[u,library.catalog.units[u].default]));
+  inspect(snapshot({default:perUnit}),'unit-defaults');
+  for (const [name,value] of Object.entries({missing:null,wrong:draft,partial:{'01':review},mismatch:{...perUnit,'01':draft}})) {
+    assert.throws(()=>inspect(snapshot({default:value}),name),/기본판/);
+  }
   assert.throws(()=>inspect(snapshot({status:'candidate'}),'unsigned'),/승인 확인서/);
   assert.throws(()=>inspect(snapshot({rehearsal:true}),'mock'),/승인 확인서/);
   assert.throws(()=>inspect(snapshot({package_sha256:'0'.repeat(64)}),'bad-package'),/묶음 해시/);
@@ -131,7 +137,7 @@ test('upgrades preserve all fixed editions and comparison refuses different sour
   assert.throws(()=>changes(library,{...library,catalog}),/판 누락/);
 });
 
-test('latest edition uses cycle, stage, correction in that order even with a stale catalog default',()=>{
+test('latest edition uses cycle, stage, correction in that order independently of the catalog default',()=>{
   const ordered=[draft,'C01/D1/p010',review,'C01/D5/p001','C01/R1/p001','C02/D1/p001','C02/D2/p001','C02/D2/p002'];
   const versions={};
   const lib={catalog:{units:{'02':{default:draft,versions}}}};
@@ -143,4 +149,124 @@ test('latest edition uses cycle, stage, correction in that order even with a sta
   assert.equal(latestEdition(lib,'02'),ordered.at(-1));
   versions['C02/D6/p001']='invalid';
   assert.throws(()=>latestEdition(lib,'02'),/판 번호/);
+});
+
+test('published FRONT supplement: ordered groups, unit scope and released stages',()=>{
+  const table=current.abbreviations;
+  if (current.abbreviationPin?.commit!=='592c294427eb2312faa6eaf096f5b38f1e49eef6') return;
+  const all=table.groups.flatMap(g=>g.entries);
+  assert.equal(table.groups.length,7);
+  assert.equal(all.length,35);
+  assert.deepEqual(library.units.map(u=>all.filter(e=>e.units.includes(u)).length),[25,32,29,30,31]);
+  for (const [i,u] of library.units.entries()) {
+    const groups=abbreviationsForUnit(table,library,u);
+    const codes=groups.flatMap(g=>g.entries.map(e=>e.code));
+    assert.equal(codes.length,[21,28,25,26,27][i]);
+    assert.deepEqual(groups.find(g=>g.id==='stage').entries.map(e=>e.code),['D0','D1','D2']);
+    for (const c of ['B','A','C']) assert.equal(codes.filter(code=>code===c).length,1);
+    assert.equal(codes.includes('∅'),u==='02');
+    assert.equal(codes.includes('〈 〉'),u==='05');
+    assert.equal(codes.includes('P'),['02','04'].includes(u));
+  }
+});
+
+test('supplements are optional but fail closed on invalid pins, schema, scope, evidence or witnesses',()=>{
+  const row=make('jungto-front',1,pin);
+  assert.equal(registry([row])[0].abbreviationPin,undefined);
+  assert.deepEqual(abbreviationsForUnit(undefined,library,'01'),[]);
+  for (const name of [null,'../front.lock.json','https://example.invalid/x.lock.json','front.lock.json']) {
+    assert.throws(()=>registry([{...row,abbreviationsLock:name}]),/jungto-front/);
+  }
+  const {abbreviationPin:lock,abbreviations:table}=current;
+  if (!lock) return;
+  const schema=JSON.parse(fs.readFileSync(path.join(abbreviationsCache(lock),path.basename(lock.schema_path))));
+  for (const field of Object.keys(lock.target)) {
+    const target={...lock.target,[field]:field==='project'?fake:field==='release'?'other':'0'.repeat(lock.target[field].length)};
+    assert.throws(()=>checkAbbreviationsLock({...lock,target},pin));
+    assert.throws(()=>validateTable({...table,target},schema,pin,library));
+  }
+  for (const field of ['sha256','schema_sha256']) {
+    assert.throws(()=>loadAbbreviations({...lock,[field]:'0'.repeat(64)},pin,library),/SHA-256/);
+  }
+  for (const field of ['path','schema_path']) assert.throws(()=>checkAbbreviationsLock({...lock,[field]:'../bad.json'},pin));
+  for (const invalid of [{}, {...schema,$ref:'https://example.invalid/schema.json'}, {...schema,type:'array'}]) {
+    assert.throws(()=>validateTable(table,invalid,pin,library));
+  }
+  for (const mutate of [
+    t=>t.groups.push(t.groups[0]),
+    t=>t.groups[1].entries[0].id=t.groups[0].entries[0].id,
+    t=>t.groups[0].entries[1].code=t.groups[0].entries[0].code,
+    t=>t.groups[0].entries[0].units=['99'],
+    t=>t.groups[0].entries[0].source='data/missing.json',
+    t=>t.groups[0].entries[0].source='docs/../bad.md',
+    t=>t.groups.find(g=>g.id==='witness').entries[0].label='wrong',
+    t=>t.groups.find(g=>g.id==='stage').entries=t.groups.find(g=>g.id==='stage').entries.filter(e=>e.code!=='D0'),
+    t=>delete t.groups[0].entries[0].example,
+  ]) {
+    const bad=structuredClone(table);
+    mutate(bad);
+    assert.throws(()=>validateTable(bad,schema,pin,library));
+  }
+});
+
+test('a failed cache installation preserves the previous verified copy',t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'biwoom-rollback-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const old=path.join(dir,'cache'), candidate=path.join(dir,'candidate');
+  for (const name of [old,candidate]) {fs.mkdirSync(name); fs.writeFileSync(path.join(name,'id'),name);}
+  assert.throws(()=>replaceVerified(candidate,old,()=>{throw new Error('reject');}),/reject/);
+  assert.equal(fs.readFileSync(path.join(old,'id'),'utf8'),old);
+});
+
+test('synthetic editions: publisher defaults, exact corrections and mixed units remain independent of recency',()=>{
+  const versions={[draft]:{},[review]:{}};
+  const record={versions,default:review};
+  const lib={...library,units:['01','02'],catalog:{...library.catalog,units:{'01':library.catalog.units['01'],'02':record}},
+    get(unit,key) {
+      if (unit==='01') return library.get(unit,key);
+      assert.ok(Object.hasOwn(versions,key));
+      const base=library.get(unit,key===draft?draft:review);
+      const [cycle,stage,number]=key.split('/');
+      return {...base,key,manifest:{...base.manifest,cycle,stage,number,stamp:key,date:key}};
+    }};
+  function verify(preferred,latest) {
+    assert.equal(defaultEdition(lib,'02'),preferred);
+    assert.equal(latestEdition(lib,'02'),latest);
+    assert.equal(readerDocument(lib,'02',undefined,null).key,preferred);
+    const docs=projectDocuments([{...current,library:lib}]);
+    assert.deepEqual(docs.map(d=>d.defaultEdition),[review,preferred]);
+    assert.equal(docs[1].latestEdition,latest);
+    assert.equal(docs[1].date,preferred);
+    for (const explicit of [undefined,...Object.keys(versions)]) {
+      const {selectedKey,editions}=editionSelection(lib,'02',explicit);
+      assert.equal(selectedKey,explicit??preferred);
+      assert.equal(readerDocument(lib,'02',explicit,null).key,selectedKey);
+      for(const [flag,k] of Object.entries({default:preferred,latest,current:selectedKey})) {
+        assert.deepEqual(editions.filter(e=>e[flag]).map(e=>e.key),[k]);
+      }
+    }
+  }
+  verify(review,review);
+  for (const d of [3,4,5]) {const key='C01/D'+d+'/p001'; versions[key]={}; verify(review,key);}
+  record.default='C01/R1/p001';
+  versions[record.default]={};
+  verify(record.default,record.default);
+  versions['C02/D1/p001']={};
+  versions['C02/D2/p001']={};
+  verify('C01/R1/p001','C02/D2/p001');
+  for (const key of ['C02/R2/p001','C02/R2/p002']) {
+    versions[key]={};
+    verify(record.default,key);
+    record.default=key;
+    verify(key,key);
+  }
+  if (current.abbreviations) {
+    const stages=abbreviationsForUnit(current.abbreviations,lib,'02').find(g=>g.id==='stage').entries;
+    assert.equal(stages.filter(e=>e.code==='R').length,1);
+  }
+  assert.throws(()=>editionSelection(lib,'02','C01/D5/p099'),/판 없음/);
+  for (const value of [undefined,'C02/R2/p099']) {
+    record.default=value;
+    assert.throws(()=>editionSelection(lib,'02'),/기본판/);
+  }
 });

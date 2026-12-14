@@ -60,6 +60,7 @@ export function createReaderDrawer(
   let closing = false;
   let previousOverflow = "";
   let locked = false;
+  const guide = trigger.hasAttribute('data-aid-trigger');
   const docked = () => drawer.dataset?.docked === "true";
   const notify = () => {
     if (docked()) drawer.dispatchEvent(new CustomEvent("reader:panel", { bubbles: true }));
@@ -125,6 +126,7 @@ export function createReaderDrawer(
       drawer.classList.add("is-open");
       trigger.setAttribute("aria-expanded", "true");
       notify();
+      if (guide) panel?.querySelector<HTMLElement>('h2')?.focus({preventScroll:true});
       return true;
     }
     locked = true;
@@ -147,6 +149,12 @@ export function createReaderDrawer(
     }
     return true;
   };
+  // Docked guides are non-modal, so Escape does not dispatch a native cancel.
+  drawer.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !docked() || !guide) return;
+    event.preventDefault();
+    close();
+  });
   drawer.addEventListener("reader:open", () => open());
   drawer.addEventListener("reader:close", () => close(undefined, false));
   drawer.addEventListener("reader:reset", () => {

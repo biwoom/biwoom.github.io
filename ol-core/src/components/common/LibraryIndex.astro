@@ -160,6 +160,10 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
                     </td>
                     <td>{work.bibliography || '—'}</td>
                     <td>
+                      {primary === 'mixed' && <div data-edition="mixed">
+                        <span class="chip stage">편별 기본판</span>
+                        <span class="scope">{editions.map(e=>e.code).join('·')} 공개 · 문헌정보에서 편별 기본판 확인</span>
+                      </div>}
                       {editions.length ? editions.map(edition=><div data-edition={edition.code} hidden={primary !== edition.code}>
                         <span class="chip stage">{edition.code} · {edition.label}</span>
                         <span class="scope">{edition.scope} · {editions.map(e=>e.code).join('·')} 공개{['D1','D2'].includes(edition.code) && <><br/>전문가 전편 감수 전</>}</span>

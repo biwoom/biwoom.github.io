@@ -16,7 +16,7 @@ const { reading, href } = Astro.props;
       <strong>이 문서의 공개판</strong>
       {reading.editions.map(item => <a href={url(editionUrl(href, item.key))} data-edition-link aria-current={item.current ? 'true' : undefined}>
         <span>{item.display} · {item.label}</span>
-        <small>{item.date} 공개{item.default && ' · 최신판'}{item.current && ' · 읽는 중'}</small>
+        <small>{item.date} 공개{item.status && ' · '+item.status}{item.current && ' · 읽는 중'}</small>
       </a>)}
       <p>판을 바꾸면 같은 구절로 이동합니다.</p>
     </div>

@@ -586,6 +586,15 @@ for (const section of ["text"]) {
         assert.equal(detail.match(/<h2\b[^>]*>(?:<span[^>]*>)?서지정보(?:<\/span>)?<\/h2>/g)?.length, 1, url);
         assert.ok(detail.includes('id="서지정보"'), url);
       }
+      for (const doc of matched) {
+        const record=projects.find(p=>p.id===doc.projectId).library.catalog.units[doc.unit];
+        assert.equal(doc.defaultEdition,record.default);
+        for (const key of doc.editions) {
+          const label=overview.split('href="'+doc.url+'editions/'+key+'/"')[1].split('</a>')[0];
+          assert.equal(label.includes('기본판'),key===record.default);
+          assert.equal(label.includes('최신판'),key===doc.latestEdition && key!==record.default);
+        }
+      }
       const first=matched[0];
       const lib=projects.find(p=>p.id===first.projectId).library;
       if (lib.get(first.unit,first.defaultEdition).notes.length) assert.match(overview, /#ol-reader-footnotes/);

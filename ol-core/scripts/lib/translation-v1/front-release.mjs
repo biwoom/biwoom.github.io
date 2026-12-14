@@ -7,8 +7,8 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {projectPaths, isMainModule} from '../paths.mjs';
 import {openBundle, compareVersions, contract} from './reader.mjs';
-import {editionKeys, latestEdition, comparisonKeys, editionInfo} from './editions.mjs';
-export {editionKeys, latestEdition, comparisonKeys, editionInfo};
+import {editionKeys, latestEdition, comparisonKeys, editionInfo, defaultEdition} from './editions.mjs';
+export {editionKeys, latestEdition, comparisonKeys, editionInfo, defaultEdition};
 
 const project='biwoom/jungto-studies';
 const release='FRONT-C01-p001';
@@ -78,8 +78,8 @@ function validate(input,hash) {
  * @param {string} [key]
  * @param {string|null} [against] Pass null to project a single text.
  */
-export function readerDocument(library,unit,key=latestEdition(library,unit),against=undefined) {
-  assert.ok(key,'공개판 누락');
+export function readerDocument(library,unit,key=undefined,against=undefined) {
+  key ??= defaultEdition(library,unit);
   const v=library.get(unit,key);
   const ids=new Set(v.source.map(s=>s.id));
   const peers=against===null ? [] : comparisonKeys(library,unit,key);
@@ -174,11 +174,14 @@ export function checkRelease(folder,pin) {
   assert.equal(new Date(r.date).toISOString().slice(0,10),r.date);
   assert.ok(r.terms.trim() && !/미발행|모의|내부|검토 전|배포 금지/.test(r.terms),'공개 이용 조건');
   assert.deepEqual([...r.units].sort(),[...library.units].sort(),'발행 편 범위');
+  if (typeof r.default!=='string') {
+    assert.ok(r.default && typeof r.default==='object' && !Array.isArray(r.default),'확인서 기본판 누락');
+    assert.deepEqual(Object.keys(r.default).sort(),[...library.units].sort(),'확인서 편별 기본판 범위');
+  }
   const supplied=new Set();
   for (const unit of library.units) {
-    const catalog=library.catalog.units[unit];
     const declared=typeof r.default==='string' ? r.default : r.default[unit];
-    assert.equal(declared,catalog.default,'확인서 기본판 '+unit);
+    assert.equal(declared,defaultEdition(library,unit),'확인서 기본판 '+unit);
     for (const key of editionKeys(library,unit)) {
       supplied.add(key);
       const view=library.get(unit,key);
@@ -196,7 +199,7 @@ export function checkRelease(folder,pin) {
   assert.equal(r.files['schema/v1/bundle.schema.json'],contract.schemaHash);
   for (const [k,v] of Object.entries(library.catalog.files)) assert.equal(r.files['data/'+k],v.sha256,k);
   assert.equal(Object.keys(r.files).filter(k=>k.startsWith('data/')).length,Object.keys(library.catalog.files).length+1);
-  return library;
+  return {...library,receiptFiles:new Set(Object.keys(r.files))};
 }
 
 // Read Git blobs by object ID, without checkout, links, remote scripts or a writable working tree.
@@ -253,12 +256,34 @@ export function withRelease(project,commit,visit,parent=os.tmpdir()) {
   } finally { fs.rmSync(tmp,{force:true,recursive:true}); }
 }
 
+// Both caches are staged on the same filesystem. Roll back even if re-opening fails.
+export function replaceVerified(folder,dest,verify) {
+  const parent=path.dirname(dest);
+  fs.mkdirSync(parent,{recursive:true});
+  const previous=fs.existsSync(dest) ? fs.mkdtempSync(path.join(parent,'.previous-')) : null;
+  const old=previous && path.join(previous,'snapshot');
+  if (old) fs.renameSync(dest,old);
+  let moved=false, result;
+  try {
+    fs.renameSync(folder,dest);
+    moved=true;
+    result=verify();
+  } catch (error) {
+    if (moved) fs.renameSync(dest,folder);
+    if (old) fs.renameSync(old,dest);
+    throw error;
+  } finally {
+    if (previous && !fs.existsSync(old)) fs.rmdirSync(previous);
+  }
+  if (previous) fs.rmSync(previous,{recursive:true,force:true});
+  return result;
+}
+
 export function keepRelease(folder,pin) {
   checkPin(pin);
+  checkRelease(folder,pin);
   const dest=cache(pin);
-  fs.mkdirSync(path.dirname(dest),{recursive:true});
-  if (!fs.existsSync(dest)) fs.renameSync(folder,dest);
-  return loadPublished(pin);
+  return replaceVerified(folder,dest,()=>loadPublished(pin));
 }
 
 export function sync(pin) {

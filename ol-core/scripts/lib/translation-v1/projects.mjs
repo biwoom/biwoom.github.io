@@ -3,9 +3,19 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {frontIdentity, jungtoWorkId} from '../library-works.mjs';
-import {checkPin,loadPublished,cache,sync,latestEdition,editionKeys} from './front-release.mjs';
+import {checkAbbreviationsLock,loadAbbreviations} from './abbreviations.mjs';
+import {checkPin,loadPublished,cache,sync,defaultEdition,latestEdition,editionKeys} from './front-release.mjs';
 
-const read=name=>JSON.parse(fs.readFileSync(new URL(name,import.meta.url),'utf8'));
+function read(name) {
+  const file=new URL(name,import.meta.url);
+  assert.ok(fs.lstatSync(file).isFile(),'등록 파일 형식 '+name);
+  return JSON.parse(fs.readFileSync(file,'utf8'));
+}
+const lockName=/^[a-z0-9-]+\.lock\.json$/;
+function inProject(id,fn) {
+  try { return fn(); }
+  catch (error) { throw new Error('역경프로젝트 '+id+': '+error.message,{cause:error}); }
+}
 export const projectFile=new URL('./projects.json',import.meta.url);
 export function registry(entries=read('projects.json')) {
   assert.ok(Array.isArray(entries) && entries.length,'프로젝트 등록 목록');
@@ -18,7 +28,7 @@ export function registry(entries=read('projects.json')) {
     assert.ok(Number.isSafeInteger(order) && order>=1 && order<=9999);
     assert.ok(!names.has(id) && !places.has(workId+':'+order),'중복 프로젝트 또는 자료 구분 순서 '+id);
     names.add(id); places.add(workId+':'+order);
-    if (typeof item.lock==='string') assert.match(item.lock,/^[a-z0-9-]+\.lock\.json$/);
+    if (typeof item.lock==='string') assert.match(item.lock,lockName);
     const pin=typeof item.lock==='string' ? read(item.lock) : item.lock;
     checkPin(pin);
     const key=pin.project.toLowerCase();
@@ -26,7 +36,14 @@ export function registry(entries=read('projects.json')) {
     repos.add(key);
     if(id==='jungto-front') assert.ok(workId===jungtoWorkId && pin.project==='biwoom/jungto-studies','권두 문헌 ID 보존');
     if(item.lock==='front.lock.json') assert.equal(id,'jungto-front');
-    return {id,workId,part,order,pin};
+    const abbreviationPin=inProject(id,()=>{
+      if (!Object.hasOwn(item,'abbreviationsLock')) return;
+      assert.match(item.abbreviationsLock,lockName,'약어 잠금 파일명');
+      const lock=read(item.abbreviationsLock);
+      checkAbbreviationsLock(lock,pin);
+      return lock;
+    });
+    return {id,workId,part,order,pin,abbreviationPin};
   });
 }
 export function identity(id,unit) {
@@ -35,12 +52,13 @@ export function identity(id,unit) {
   return {id:'text-'+token,url:'/text/read/'+token+'/'};
 }
 export function loadProjects(action='check') {
-  return registry().map(project=>{
+  return registry().map(project=>inProject(project.id,()=>{
     const {pin}=project;
     const library=action==='sync' || (action==='ensure' && !fs.existsSync(cache(pin)))
       ? sync(pin) : loadPublished(pin);
-    return {...project,library};
-  });
+    const abbreviations=loadAbbreviations(project.abbreviationPin,pin,library,action);
+    return {...project,library,abbreviations};
+  }));
 }
 /** @param {Array<{id:string,workId:string,part:string,order:number,pin:any,library:any}>} projects */
 export function projectDocuments(projects,claimed=new Set()) {
@@ -50,11 +68,11 @@ export function projectDocuments(projects,claimed=new Set()) {
       assert.ok(!claimed.has(id) && !claimed.has(url),'공개 문서 ID·주소 중복 '+url);
       claimed.add(id); claimed.add(url);
       const editions=editionKeys(library,unit);
-      const defaultEdition=latestEdition(library,unit);
-      const {manifest,metadata}=library.get(unit,defaultEdition);
+      const defaultKey=defaultEdition(library,unit);
+      const {manifest,metadata}=library.get(unit,defaultKey);
       const labels=[...new Set(editions.map(k=>k.split('/')[1]))].join('·');
       return {
-        projectId,workId,unit,id,url,editions,defaultEdition,part,
+        projectId,workId,unit,id,url,editions,defaultEdition:defaultKey,latestEdition:latestEdition(library,unit),part,
         partKey:String(order).padStart(4,'0')+'.'+part,
         title:metadata.title, date:manifest.date, rights:manifest.rights,
         source:pin.project+'/FRONT/'+unit,
@@ -86,4 +104,6 @@ export function changes(previous,next) {
   return added;
 }
 
-export {editionInfo, comparisonKeys, readerDocument, latestEdition, editionKeys} from './front-release.mjs';
+export {abbreviationsForUnit} from './abbreviations.mjs';
+export {editionSelection} from './editions.mjs';
+export {editionInfo, comparisonKeys, readerDocument, defaultEdition, latestEdition, editionKeys} from './front-release.mjs';

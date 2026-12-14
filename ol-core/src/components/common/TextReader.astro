@@ -24,7 +24,8 @@ import '../../styles/reader-modes.css';
 interface Props { edition?: string; entry: Entry; series: Library; part: TextPart; index: number; }
 const { entry, series, part: currentPart, index, edition } = Astro.props;
 const reading = entry.collection === 'published' ? await openReading(entry, edition) : undefined;
-const latest = reading?.editions.find(item => item.default);
+const latest = reading?.editions.find(item => item.latest);
+const preferred = reading?.editions.find(item => item.default);
 const citeUrl = reading ? editionUrl(entry.data.url, reading.primary.key) : entry.data.url;
 const rendered = reading || entry.data.format ? undefined : await render(entry as CollectionEntry<'text'>);
 const Content = rendered?.Content;
@@ -49,12 +50,14 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
       <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
       </div>
       <aside class="reader-version-grid hero-edition" aria-label="현재 역경 단계와 판본" data-pagefind-ignore>
-        {reading ? <div class="is-active" data-current-edition={reading.primary.key}>
+        {reading ? <div class="is-active" data-current-edition={reading.primary.key} data-default-edition={reading.defaultKey}>
           <div class="hero-edition-line">
             <span class="reader-kicker">CURRENT EDITION / 현재 판</span>
+            {preferred?.current && <span class="latest-mark">기본판</span>}
+            {preferred && !preferred.current && !preferred.latest && <a href={url(entry.data.url)} data-edition-link>기본판 {preferred.display}로 전환 →</a>}
             {latest && (latest.current
               ? <span class="latest-mark">최신 공개판</span>
-              : <a href={url(editionUrl(entry.data.url,latest.key))} data-edition-link data-latest-edition={latest.key}>최신판 {latest.display}로 전환 →</a>)}
+              : <a href={url(editionUrl(entry.data.url,latest.key))} data-edition-link data-latest-edition={latest.key}>{latest.default ? '기본판·최신판' : '최신판'} {latest.display}로 전환 →</a>)}
           </div>
           <strong>{reading.stage} · {reading.primary.label}</strong>
           <div class="hero-edition-line">

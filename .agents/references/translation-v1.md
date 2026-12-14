@@ -1,8 +1,14 @@
 # 비움 역경 데이터 규격과 개발 검사
 
-기술 안내 v1.2 · 데이터 규격 1.0.0 · 2026-12-13 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
+기술 안내 v1.3 · 데이터 규격 1.0.0 · 2026-12-14 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 새 프로젝트 연결과 공개판 갱신은 [비움 역경프로젝트 공통 연동 매뉴얼](biwoom-translation-integration-manual.md)을 먼저 읽고 진행한다. 이 문서에는 최초 권두 발행판을 재현하는 명령과 개발용 검사 방법을 정리했다.
+
+## 발행판과 선택 약어표의 관계
+
+`npm run translation -- check`는 등록한 번역판과 선택 약어표를 함께 검증한다. 아래 초기 수집기 단독 검사는 약어표를 검사하지 않는다. 약어 규격 `biwoom.abbreviations/v1`은 번역 계약과 독립적이다. 원본 바이트의 해시와 UTF-8, 고정한 Draft 7 스키마, 대상 잠금 여섯 값, 분류·항목 ID와 분류별 기호 중복, 적용 편과 공개 단계, 판별 `metadata.sigla`, 확인서에 등재된 근거 경로를 검사한다. 외부 스키마를 가져오지 않는다.
+
+일반 주소는 `defaultEdition()`, 명시한 판과 상태는 `editionSelection()`, 최신판 표시는 `latestEdition()`을 사용한다. `npm run translation:test`의 가상 판과 손상 사례는 임시 폴더 또는 메모리에서만 만든다.
 
 ## 최초 권두 5편 수집기의 개별 검사
 
@@ -45,6 +51,10 @@ const parallel = compareVersions(previous, revised);
 - `changes`는 이전 판과의 비교 자료다. D2에는 유지한 구절도 있다. `reviews`, `decisions`, `runs`는 D4에서 확인한다. R1에서 과거 처분을 볼 때 같은 주기의 D4를 별도로 연다. `uses`는 C01/D2 좌표다. D3 이후 원문자열의 위치에 재적용하지 않는다.
 
 ## 수정 변경사항
+
+### 2026-12-14 — 프로젝트 약어표와 기본 열람판
+
+번역판과 선택 약어표의 개별 검사 범위와 편별 판 선택 함수를 구분했다.
 
 ### 2026-12-13 — 운영 절차 분리
 

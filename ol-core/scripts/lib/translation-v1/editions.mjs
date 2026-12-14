@@ -24,6 +24,25 @@ export function latestEdition(library, unit) {
   return keys[keys.length-1];
 }
 
+// Only the publisher can promote a version to the unversioned address.
+/** @returns {string} */
+export function defaultEdition(library,unit) {
+  const record=library.catalog.units[unit];
+  assert.ok(typeof record?.default==='string' && Object.hasOwn(record.versions,record.default),'기본판 누락 '+unit);
+  return record.default;
+}
+
+export function editionSelection(library,unit,explicit) {
+  const keys=editionKeys(library,unit);
+  const defaultKey=defaultEdition(library,unit);
+  const latestKey=latestEdition(library,unit);
+  const selectedKey=explicit ?? defaultKey;
+  assert.ok(keys.includes(selectedKey),'문헌 또는 판 없음 '+unit+' '+selectedKey);
+  const editions=keys.map(key=>({...editionInfo(library,unit,key),
+    default:key===defaultKey,latest:key===latestKey,current:key===selectedKey}));
+  return {defaultKey,latestKey,selectedKey,editions};
+}
+
 // Never infer correspondence from display order, pagination or translated text.
 export function canCompare(left,right) {
   if (left.manifest.unit!==right.manifest.unit || left.manifest.source!==right.manifest.source ||

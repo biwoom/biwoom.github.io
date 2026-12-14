@@ -17,16 +17,16 @@ const { reading, href } = Astro.props;
       {reading.editions.map(item => <div data-version-card={item.stage} class:list={{'is-active':item.current}}>
         <h3>{item.display} · {item.label}</h3>
         <p>{stages.find(s => s.code === item.stage)?.short ?? '완료본 출판·공개 승인'}</p>
-        <p>{item.date} 공개 · 각주 {item.noteCount}개{item.default && ' · 최신 공개판'}</p>
-        {item.current ? <a href={url(editionUrl(href,item.key))} data-edition-link aria-current="true">현재 판 · 고정 주소 ↗</a>
+        <p>{item.date} 공개 · 각주 {item.noteCount}개{item.status && ' · '+item.status}</p>
+        {item.current ? <span aria-current="true">읽는 중</span>
           : <a href={url(editionUrl(href,item.key))} data-edition-link>{item.display} 판으로 읽기 →</a>}
       </div>)}
     </div>
   </> : <p>이 문서에는 단계별 공개판 기록이 연결되지 않았습니다. 아래는 비움의 공통 번역 과정입니다.</p>}
   <div id="stage-guide">
-    <h3>역경 단계 안내 · D0–D5 / R1</h3>
+    <h3>역경 단계 안내 · D0–D5 / R{Number(reading?.primary.key.split('/')[0].slice(1) ?? 1)}</h3>
     <p>D(Development)는 번역·감수 진행 단계입니다. R(Release)은 출판·공개 승인 상태이며 R1은 첫 완료본입니다.</p>
-    <StageTable current={reading?.stage} cycle={reading?.primary.key.split('/')[0]} />
+    <StageTable released={reading?.editions.filter(e=>e.cycle===reading.primary.key.split('/')[0]).map(e=>e.stage)} current={reading?.stage} cycle={reading?.primary.key.split('/')[0]} />
     <a href={translationGuide.href+'#stage-guide'}>역경 과정과 판 번호 자세히 보기 ↗</a>
   </div>
 </section>

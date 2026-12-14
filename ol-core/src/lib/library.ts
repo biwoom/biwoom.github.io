@@ -72,7 +72,8 @@ export type Library = Awaited<ReturnType<typeof getLibrary>>[number];
 export function getWorkEditions(work: Library) {
   const units = work.entries.filter(entry => entry.collection === 'published');
   const codes = [...new Set(units.flatMap(entry => entry.editions.map(key => key.split('/')[1])))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
-  const primary = units.map(u=>u.defaultEdition).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).at(-1)?.split('/')[1];
+  const defaults = new Set(units.map(u=>u.defaultEdition));
+  const primary = defaults.size > 1 ? 'mixed' : units[0]?.defaultEdition.split('/')[1];
   const scope = [...new Set(units.map(entry => entry.data.part))].join('·');
   return { units, codes, primary, scope };
 }

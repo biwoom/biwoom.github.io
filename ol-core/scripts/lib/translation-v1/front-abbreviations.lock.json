@@ -1,0 +1,17 @@
+{
+  "project": "biwoom/jungto-studies",
+  "release": "FRONT-C01-p001",
+  "commit": "592c294427eb2312faa6eaf096f5b38f1e49eef6",
+  "path": "abbreviations/FRONT-C01-p001.json",
+  "sha256": "6076488506479c951267de5d3adbe5aeac05b9c392d3569a044d1aa0384d7561",
+  "schema_path": "abbreviations/schema.v1.json",
+  "schema_sha256": "1d1b8f25ef76b9149903be67e535f300f98168ab2d1a3ebf90eb11f238afdb55",
+  "target": {
+    "project": "biwoom/jungto-studies",
+    "release": "FRONT-C01-p001",
+    "commit": "680f3a8f2e37daefb58dfdf65ae6c953fdb4a197",
+    "receipt_sha256": "60a45b2227fcd19ab6460fa30656c3c2bb9ddd1bde39c426ea6ec09b4d78dac9",
+    "package_sha256": "e827bb89a1157ecc777b4c776e77b54367297d303b967624b9cd469a5ecb4b3e",
+    "catalog_sha256": "f16832203d31a93a59b681a5e9e535f361a034c7e0796fb068f2aab7723055a0"
+  }
+}

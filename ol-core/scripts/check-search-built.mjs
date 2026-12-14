@@ -28,7 +28,12 @@ routes.set('/text/literature/', 'literature-directory');
 assert.ok(catalog.some(row => row.id === 'literature-directory' && row.title === '불전문학' && row.url === '/text/literature/'));
 assert.ok(catalog.some(row => row.id === 'translation-guide' && row.url === '/translation/' && row.title === '역경안내' && row.section === 'PAGES'));
 const publications=projectDocuments(loadProjects());
-for (const {url,id} of publications) routes.set(url,id);
+for (const {url,id,defaultEdition,editions} of publications) {
+  routes.set(url,id);
+  assert.deepEqual(catalog.filter(row=>row.id===id || row.url.startsWith(url)).map(row=>row.url),[url]);
+  assert.ok(page(url).includes('data-current-edition="'+defaultEdition+'"'));
+  for (const key of editions) assert.ok(!page(url+'editions/'+key+'/').includes('data-pagefind-body'));
+}
 const articles = new Set(readHomeArticles().filter(({ article }) => article.published).map(({ article }) => `/stories/${article.id}/`));
 const editions = readNewsEditions();
 const [latest, ...pastEditions] = editions;

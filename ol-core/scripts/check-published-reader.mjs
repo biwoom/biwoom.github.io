@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { parse } from 'parse5';
 import { projectPaths } from './lib/paths.mjs';
-import { loadProjects, identity, readerDocument, editionKeys, latestEdition, comparisonKeys } from './lib/translation-v1/projects.mjs';
+import { loadProjects, identity, readerDocument, editionKeys, defaultEdition, latestEdition, abbreviationsForUnit, comparisonKeys } from './lib/translation-v1/projects.mjs';
 
 const {dist} = projectPaths();
 const read = route => fs.readFileSync(path.join(dist, route, 'index.html'),'utf8');
@@ -14,9 +14,11 @@ const walk = el => [el,...(el.childNodes??[]).flatMap(walk)];
 const plain = el => el.nodeName==='#text' ? el.value : (el.childNodes??[]).map(plain).join('');
 const text = s=>s.replace(/\s+/g,' ').trim();
 let pages=0, markers=0;
-for (const {library,id:projectId} of loadProjects()) for (const unit of library.units) {
+for (const {library,id:projectId,pin,abbreviations} of loadProjects()) for (const unit of library.units) {
   const {url,id} = identity(projectId,unit);
   const keys=editionKeys(library,unit);
+  const preferred=defaultEdition(library,unit);
+  const groups=abbreviationsForUnit(abbreviations,library,unit);
   const latest=latestEdition(library,unit);
   const original=projectId==='jungto-front';
   const fixed = key=>url+'editions/'+key+'/';
@@ -28,7 +30,8 @@ for (const {library,id:projectId} of loadProjects()) for (const unit of library.
   for (const key of [undefined,...keys]) {
     const route = key ? fixed(key) : url;
     const html = read(route);
-    const primary = readerDocument(library,unit,key??latest,null);
+    const primary = readerDocument(library,unit,key,null);
+    assert.equal(primary.key,key??library.catalog.units[unit].default);
     const peers = comparisonKeys(library,unit,primary.key).map(k=>readerDocument(library,unit,k,null));
     const cycle=primary.key.split('/')[0];
     const released=new Set(keys.filter(k=>k.startsWith(cycle+'/')).map(k=>k.split('/')[1]));
@@ -40,6 +43,11 @@ for (const {library,id:projectId} of loadProjects()) for (const unit of library.
     assert.ok(text(plain(nodes[0])).includes(text(primary.warning)));
     const hero=nodes.filter(n=>attr(n,'data-current-edition'));
     assert.deepEqual(hero.map(n=>attr(n,'data-current-edition')),[primary.key],route);
+    assert.equal(attr(hero[0],'data-default-edition'),preferred);
+    const saved=JSON.parse(attr(nodes.find(n=>attr(n,'data-save-entry')),'data-save-entry'));
+    assert.equal(saved.edition,primary.key);
+    assert.equal(saved.href,fixed(primary.key));
+    assert.equal(attr(nodes.find(n=>attr(n,'data-copy-url')),'data-copy-url'),fixed(primary.key));
     const heroLinks=walk(hero[0]).filter(n=>n.tagName==='a');
     assert.ok(heroLinks.every(n=>attr(n,'href')!==route),'hero self-link '+route);
     const switchLinks=heroLinks.filter(n=>attr(n,'data-latest-edition'));
@@ -55,12 +63,30 @@ for (const {library,id:projectId} of loadProjects()) for (const unit of library.
       assert.ok(!ids.has(id),route+' duplicate '+id);
       ids.set(id,node);
     }
+    const help=walk(ids.get('ol-reader-help'));
+    assert.deepEqual(help.filter(n=>attr(n,'data-abbr-group')).map(n=>attr(n,'data-abbr-group')),groups.map(g=>g.id));
+    const entries=groups.flatMap(g=>g.entries);
+    const rendered=help.filter(n=>attr(n,'data-abbr-id'));
+    assert.deepEqual(rendered.map(n=>attr(n,'data-abbr-id')),entries.map(e=>e.id));
+    for (const [i,entry] of entries.entries()) {
+      const n=rendered[i];
+      assert.equal(attr(n,'id'),['abbr',projectId,pin.release,unit,entry.id].join(':'));
+      assert.equal(attr(n,'data-abbr-code'),entry.code);
+      for (const field of ['label','description','example']) assert.ok(text(plain(n)).includes(text(entry[field])),entry.id);
+      assert.equal(attr(walk(n).find(child=>child.tagName==='a'),'href'),'https://github.com/'+pin.project+'/blob/'+pin.commit+'/'+entry.source);
+    }
+    assert.equal(help.some(n=>n.tagName==='dt' && plain(n)==='판본 기호'),!abbreviations);
     const hasClass = (node, name) => attr(node,'class')?.split(' ').includes(name);
     const toolbar = walk(nodes.find(n => hasClass(n,'ol-reader-toolbar')));
     const menu = walk(toolbar.find(n => attr(n,'data-edition-choice') !== undefined));
     const choices = menu.filter(n=>attr(n,'data-edition-link')!==undefined);
     assert.deepEqual(choices.map(n=>attr(n,'href')),keys.map(fixed),route);
     assert.equal(attr(choices.find(n=>attr(n,'aria-current')==='true'),'href'),fixed(primary.key),route);
+    for (const [i,choice] of choices.entries()) {
+      assert.equal(plain(choice).includes('기본판'),keys[i]===preferred);
+      assert.equal(plain(choice).includes('최신판'),keys[i]===latest);
+      assert.equal(plain(choice).includes('읽는 중'),keys[i]===primary.key);
+    }
     const drawer=toolbar.filter(n=>hasClass(n,'reading-options'));
     assert.equal(drawer.length,1);
     const trigger=toolbar.filter(n=>attr(n,'data-reading-toggle')!==undefined);

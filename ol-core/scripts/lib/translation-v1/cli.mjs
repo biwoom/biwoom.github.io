@@ -4,12 +4,16 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {isMainModule,contentFile,projectPaths} from '../paths.mjs';
 import {readRegistry,normalize,isPublicSource} from '../content.mjs';
-import {checkCoordinates,extract,editionKeys,latestEdition,loadPublished,keepRelease,withRelease} from './front-release.mjs';
+import {loadAbbreviations,abbreviationsForUnit} from './abbreviations.mjs';
+import {checkCoordinates,extract,editionKeys,defaultEdition,latestEdition,loadPublished,keepRelease,withRelease} from './front-release.mjs';
 import {registry,projectFile,projectDocuments,loadProjects,changes} from './projects.mjs';
 
 const hash=buffer=>createHash('sha256').update(buffer).digest('hex');
 const git=(dir,...args)=>execFileSync('git',['--git-dir',dir,...args],{maxBuffer:16*1024*1024});
-const describe=lib=>lib.units.map(unit=>({unit,latest:latestEdition(lib,unit),editions:editionKeys(lib,unit)}));
+const describe=(lib,table)=>lib.units.map(unit=>({
+  unit,default:defaultEdition(lib,unit),latest:latestEdition(lib,unit),editions:editionKeys(lib,unit),
+  ...(table && {abbreviations:abbreviationsForUnit(table,lib,unit).flatMap(g=>g.entries).length}),
+}));
 
 // Inspection never puts unregistered data in the site cache.
 export function inspectCommit(dir,project,commit,folder,release,previous) {
@@ -49,7 +53,11 @@ function run([cmd,...args]) {
   if (['check','sync','ensure'].includes(cmd)) {
     const projects=loadProjects(cmd);
     checkWorks(projects);
-    return projects.map(({id,pin,library})=>({id,project:pin.project,release:pin.release,commit:pin.commit,units:describe(library)}));
+    return projects.map(({id,pin,library,abbreviationPin,abbreviations})=>({
+      id,project:pin.project,release:pin.release,commit:pin.commit,units:describe(library,abbreviations),
+      abbreviations:abbreviations && {commit:abbreviationPin.commit,groups:abbreviations.groups.length,
+        entries:abbreviations.groups.flatMap(g=>g.entries).length},
+    }));
   }
   if(cmd==='inspect') return inspect(...args.slice(0,3));
   if(cmd==='updates') {
@@ -66,17 +74,29 @@ function run([cmd,...args]) {
     const prior=registry(rows).find(p=>p.id===id);
     assert.equal(Boolean(prior),cmd==='upgrade','등록과 갱신을 구분하세요.');
     if(prior) assert.equal(prior.pin.project,repo);
-    assert.equal(args.length,prior ? 4 : 7,'프로젝트 입력 항목을 확인하세요.');
+    const count=prior ? 4 : 7;
+    assert.ok([count,count+1].includes(args.length),'프로젝트 입력 항목을 확인하세요.');
+    const abbreviationsLock=args[count];
     requireWork(prior?.workId ?? workId);
     const previous=prior && loadPublished(prior.pin);
     checkCoordinates(repo,release);
     const report=withRelease(repo,commit,(dir,sha,folder)=>{
       const result=inspectCommit(dir,repo,sha,folder,release,previous);
-      if(prior) rows.find(p=>p.id===id).lock=result.lock;
+      if (prior) {
+        assert.ok(prior.pin.commit===commit || prior.pin.receipt_sha256!==result.lock.receipt_sha256,
+          '발행 확인서가 같은 커밋은 번역판 갱신 대상이 아닙니다.');
+        rows.find(p=>p.id===id).lock=result.lock;
+      }
       else rows.push({id,workId,part,order:Number(order),lock:result.lock});
+      if (abbreviationsLock) rows.find(p=>p.id===id).abbreviationsLock=abbreviationsLock;
       const projects=registry(rows);
       const verified=keepRelease(folder,result.lock);
-      checkWorks(projects.map(p=>({...p,library:p.id===id ? verified : loadPublished(p.pin)})));
+      checkWorks(projects.map(p=>{
+        const library=p.id===id ? verified : loadPublished(p.pin);
+        try { loadAbbreviations(p.abbreviationPin,p.pin,library,'ensure'); }
+        catch(error) { throw new Error('역경프로젝트 '+p.id+': '+error.message,{cause:error}); }
+        return {...p,library};
+      }));
       return result;
     },projectPaths().astro);
     const temp=new URL('./projects.'+process.pid+'.tmp',projectFile);
@@ -87,6 +107,6 @@ function run([cmd,...args]) {
     } finally { if(fs.existsSync(temp)) fs.unlinkSync(temp); }
     return report;
   }
-  throw new Error('check | ensure | sync | inspect OWNER/REPO [RELEASE [COMMIT]] | updates [ID] | register ID OWNER/REPO RELEASE COMMIT WORK_ID ORDER PART | upgrade ID OWNER/REPO RELEASE COMMIT');
+  throw new Error('check | ensure | sync | inspect OWNER/REPO [RELEASE [COMMIT]] | updates [ID] | register ID OWNER/REPO RELEASE COMMIT WORK_ID ORDER PART [ABBR.lock.json] | upgrade ID OWNER/REPO RELEASE COMMIT [ABBR.lock.json]');
 }
 if (isMainModule(import.meta.url)) console.log(JSON.stringify(run(process.argv.slice(2)),null,2));
