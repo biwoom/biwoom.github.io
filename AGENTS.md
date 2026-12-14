@@ -20,6 +20,8 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 
 ## 작업 기준과 역경프로젝트 연동
 
+- D3는 ‘1차 전편 감수’, D5는 ‘2차 전편 감수’이며 작업 주체는 ‘인간 번역자’다. 담당자를 따로 표시하지 않을 때는 ‘D3 인간 1차 전편 감수’, ‘D5 인간 2차 전편 감수’로 쓴다. D4 AI 협업감수에서는 인간 번역자가 AI와 협의해 제안별로 결정한다. 업무와 이력에는 ‘감수자’, 일반 안내에는 ‘사람’ 또는 ‘번역자’를 쓴다. 분야별 전문가의 별도 자문과 검증은 구분해 기록한다.
+
 - 별도 요청이 없으면 이 저장소의 `main`에서 작업한다. 작업 전 브랜치, 미커밋 변경과 원격 상태를 확인하고 기존 작업을 보존한다. GitHub 전송은 사용자가 요청할 때 수행한다.
 - **새 역경프로젝트 연결, 기존 공개판 추가·갱신·복구 작업을 시작하기 전에 반드시 [비움 역경프로젝트 공통 연동 매뉴얼](.agents/references/biwoom-translation-integration-manual.md)을 읽고 따른다.** 해당 문서가 사이트 연동 절차의 기준이다. [데이터 규격과 개발 검사](.agents/references/translation-v1.md)는 기술 검증에 사용한다.
 - 공통 리더의 ‘읽기 설정’은 문헌 목차 옆 아이콘으로 여닫는다. 980px 이하에서는 접고, 더 넓은 화면에서는 펼쳐 시작한다. 이전 고정판에서만 최신판의 단계와 연결 주소를 표시한다. 공개판 미연계 문서는 하단 판별 카드와 단계표를 생략한다.
@@ -111,6 +113,10 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - Upload requests perform only the requested push. Do not automatically add work-log commits, wait for Pages, or inspect Actions unless explicitly requested.
 
 ## 수정 변경사항
+
+### 2026-12-15 — 인간 번역자의 전편 감수
+
+단계명과 담당자를 구분하고 단독 표시 기준을 정했다. 정토십요 권두의 약어표는 제2판을 사용한다.
 
 ### 2026-12-14 — 문헌 목록과 문헌정보의 공개 범위
 

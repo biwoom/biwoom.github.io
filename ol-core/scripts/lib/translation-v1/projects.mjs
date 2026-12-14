@@ -6,7 +6,7 @@ import {verifyReference} from './models.mjs';
 export {editionModels} from './models.mjs';
 import {frontIdentity, jungtoWorkId} from '../library-works.mjs';
 import {checkAbbreviationsLock,loadAbbreviations} from './abbreviations.mjs';
-import {checkPin,loadPublished,cache,sync,defaultEdition,latestEdition,editionKeys} from './front-release.mjs';
+import {displayWarning,checkPin,loadPublished,cache,sync,defaultEdition,latestEdition,editionKeys} from './front-release.mjs';
 
 function read(name) {
   const file=new URL(name,import.meta.url);
@@ -92,7 +92,7 @@ export function projectDocuments(projects,claimed=new Set()) {
         partKey:String(order).padStart(4,'0')+'.'+part,
         title:metadata.title, date:manifest.date, rights:manifest.rights,
         source:pin.project+'/'+(library.catalog.work??'FRONT')+'/'+unit,
-        description:[metadata.author,labels+' 공개',manifest.warning].filter(Boolean).join(' · '),
+        description:[metadata.author,labels+' 공개',displayWarning(manifest.warning)].filter(Boolean).join(' · '),
       };
     }));
 }

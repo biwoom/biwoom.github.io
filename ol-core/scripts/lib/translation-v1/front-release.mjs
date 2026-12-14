@@ -16,6 +16,12 @@ import {catalogEdition, editionKeys, latestEdition, comparisonKeys, editionInfo,
 export {editionKeys, latestEdition, comparisonKeys, editionInfo, defaultEdition};
 
 const project='biwoom/jungto-studies';
+
+// 최초 발행 명세는 그대로 검증하고, 해당 안내 문구만 현행 용어로 표시한다.
+export function displayWarning(warning) {
+  return warning?.replace('D1·D2는 전문가 전편 감수 이전의 자료입니다.',
+    'D1·D2는 번역자가 한 편 전체를 감수하기 전의 자료입니다.');
+}
 const release='FRONT-C01-p001';
 const original = pin=>pin.project===project && pin.release===release;
 const receiptName = pin=>'releases/'+pin.release+'.json';
@@ -113,7 +119,7 @@ export function readerDocument(library,unit,key=undefined,against=undefined) {
     ...d,review:reviews.get(d.id),heading:sections.find(p=>p.id===d.target).headings[d.heading_index],
   }));
   return {
-    unit,key,rule:v.manifest.rule,date:v.manifest.date,metadata:v.metadata,warning:v.manifest.warning,label:v.manifest.label,
+    unit,key,rule:v.manifest.rule,date:v.manifest.date,metadata:v.metadata,warning:displayWarning(v.manifest.warning),label:v.manifest.label,
     citation:v.manifest.citation,source:v.source,paragraphs,
     toc:toc.map(h=>({...h,address:body.get(h.segment).source.address})),headingReviews,
     glossary:v.glossary.filter(t=>ids.has(t.segment)), variants:v.variants,

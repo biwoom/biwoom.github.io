@@ -1,9 +1,9 @@
 {
   "project": "biwoom/jungto-studies",
   "release": "FRONT-C01-p001",
-  "commit": "592c294427eb2312faa6eaf096f5b38f1e49eef6",
+  "commit": "4d60b6b0c43f7e7c2544df6621178b66ddecfa1e",
   "path": "abbreviations/FRONT-C01-p001.json",
-  "sha256": "6076488506479c951267de5d3adbe5aeac05b9c392d3569a044d1aa0384d7561",
+  "sha256": "dfee343fe08971eed4a3b2445dd6c60b05d8ad8a2f1e459450abc77403bef222",
   "schema_path": "abbreviations/schema.v1.json",
   "schema_sha256": "1d1b8f25ef76b9149903be67e535f300f98168ab2d1a3ebf90eb11f238afdb55",
   "target": {

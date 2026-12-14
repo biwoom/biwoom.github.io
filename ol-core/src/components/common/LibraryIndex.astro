@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCategories, getLibrary, getWorkEditions, getRecentLibraryDocuments, type Category } from "../../lib/library";
 import { publicationDay } from "../../lib/home-archive";
-import { beforeExpertReview, stageName } from "../../lib/translation-stages";
+import { beforeHumanReview, stageName } from "../../lib/translation-stages";
 import { textIndex, translationGuide, literatureIndex } from "../../data/nav";
 import { url } from "../../lib/url";
 import { storyTagsPath } from "../../../scripts/lib/story-tags.mjs";
@@ -156,7 +156,7 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
                       </div>}
                       {editions.length ? editions.map(edition=><div data-edition={edition.code} hidden={primary !== edition.code}>
                         <span class="chip stage">{edition.code} · {stageName(edition.code)}</span>
-                        <span class="scope">{edition.scope} · {sharedCodes ?? edition.code} 공개{beforeExpertReview(edition.code) && <><br/>전문가 전편 감수 전</>}</span>
+                        <span class="scope">{edition.scope} · {sharedCodes ?? edition.code} 공개{beforeHumanReview(edition.code) && <><br/>인간 전편 감수 전</>}</span>
                       </div>) : <><span class="chip">단계 미연계</span><span class="scope">기존 기록 참조</span></>}
                     </td>
                     <td>{work.count}개<br/><time class="meta" datetime={date.toISOString()}>{displayDay(date)}</time></td>
@@ -186,7 +186,7 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
         <div class="kicker">HOW WE WORK / ACADEMIC EDITION</div>
         <h3>비움 번역과정 안내</h3>
         <p>원전의 한 구절이 한국어 문장이 되기까지, 어떤 판본을 읽고 어떤 표현을 골랐을까요?</p>
-        <p>원전의 글자를 확인하는 일부터 AI 초역과 전문가 감수, 판을 공개하고 인용하는 방법까지 살펴보세요.</p>
+        <p>원전의 글자를 확인하는 일부터 AI 초역과 번역자의 전편 감수, 판을 공개하고 인용하는 방법까지 살펴보세요.</p>
         <a class="button-link" href={translationGuide.href}>{translationGuide.label} →</a>
       </aside>
     </section>

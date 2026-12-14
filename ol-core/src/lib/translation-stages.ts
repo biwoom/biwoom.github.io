@@ -10,7 +10,7 @@ export const stages = [
   },
   {
     code: "D1",
-    beforeExpertReview: true,
+    beforeHumanReview: true,
     name: "AI 초역",
     short: "원문에서 시작한 첫 번역",
     actor: "AI",
@@ -20,40 +20,40 @@ export const stages = [
   },
   {
     code: "D2",
-    beforeExpertReview: true,
+    beforeHumanReview: true,
     name: "AI 학술감수",
     short: "같은 계열 AI의 원전·교학 검토",
     actor: "AI",
     heading: "빠지거나 달라진 뜻을 찾습니다",
     detail:
-      "초역을 맡은 AI와 같은 계열의 AI가 원문과 초역을 대조합니다. 빠진 말, 잘못 읽은 문장, 불교 용어의 쓰임을 살피고 수정한 이유를 남깁니다. 이 단계까지는 인간 전문가의 전편 감수가 시행되지 않은 상태입니다.",
+      "초역을 맡은 AI와 같은 계열의 AI가 원문과 초역을 대조합니다. 빠진 말, 잘못 읽은 문장, 불교 용어의 쓰임을 살피고 수정한 이유를 남깁니다. D1과 D2는 번역자가 한 편 전체를 감수하기 전의 판입니다.",
   },
   {
     code: "D3",
-    name: "전문가 1차감수",
+    name: "1차 전편 감수",
     short: "전편 독해와 수정",
-    actor: "전문가",
-    heading: "전문가가 처음부터 끝까지 읽습니다",
+    actor: "인간 번역자",
+    heading: "원문과 번역을 처음부터 끝까지 읽습니다",
     detail:
-      "인간 전문가가 감수 대상 한 편의 원문과 번역을 모두 읽습니다. 문맥과 불교 교리에 비추어 역문과 주석을 고치고, 판단을 유보한 곳에는 이유를 적습니다.",
+      "번역자가 한 편의 원문과 번역, 주석을 모두 대조합니다. 문맥과 불교 교리에 비추어 역문과 주석을 고치고, 판단을 유보한 곳에는 이유를 적습니다.",
   },
   {
     code: "D4",
     name: "AI 협업감수",
     short: "다른 계열 AI의 검토와 협의",
-    actor: "AI와 전문가",
+    actor: "AI와 인간 번역자",
     heading: "다른 해석의 근거를 비교합니다",
     detail:
-      "다른 계열의 AI가 원문과 역문을 독립적으로 대조한 뒤 앞선 판단의 근거를 살핍니다. 전문가는 서로 다른 의견을 검토하고 어떤 수정을 받아들일지 결정합니다.",
+      "다른 계열의 AI가 원문과 역문을 독립적으로 대조한 뒤 앞선 판단의 근거를 살핍니다. 번역자는 초역에 참여한 AI와 협의하고 제안마다 어떤 수정을 받아들일지 결정합니다.",
   },
   {
     code: "D5",
-    name: "전문가 2차감수",
-    short: "전편 재독과 출판 교정",
-    actor: "전문가",
-    heading: "고친 뒤에 한 편을 다시 읽습니다",
+    name: "2차 전편 감수",
+    short: "협의 반영본 전체 재검토",
+    actor: "인간 번역자",
+    heading: "협의를 마친 뒤 한 편을 다시 읽습니다",
     detail:
-      "인간 전문가가 수정한 원고 전체를 다시 읽으며 원문, 번역, 각주가 서로 맞는지 확인합니다. 끝내 의견이 갈리는 곳은 독자가 그 이유를 알 수 있도록 정리합니다.",
+      "번역자가 협의 결과를 반영한 원고 전체를 원문과 다시 대조합니다. 고치지 않은 대목까지 읽으며 번역과 각주가 서로 맞는지 확인합니다. 끝내 의견이 갈리는 곳은 독자가 그 이유를 알 수 있도록 정리합니다.",
   },
   {
     code: "R1",
@@ -62,12 +62,16 @@ export const stages = [
     actor: "책임 편집자",
     heading: "첫 완료본의 출판과 공개를 승인합니다",
     detail:
-      "인간 책임 편집자가 두 차례의 전편 감수와 협의 결과를 원고와 대조하고 남은 쟁점을 확인합니다. 첫 완료본을 승인한 뒤에도 개정은 이어질 수 있습니다. 새 주기에 전편을 다시 감수하고 승인하면 R2가 됩니다.",
+      "책임 편집자가 두 차례의 전편 감수와 협의 결과를 원고와 대조하고 남은 쟁점을 확인합니다. 첫 완료본을 승인한 뒤에도 개정은 이어질 수 있습니다. 새 주기에 전편을 다시 감수하고 승인하면 R2가 됩니다.",
   },
 ] as const;
 
-export const stageName = (code: string) =>
-  stages.find((stage) => stage.code === code)?.name ?? (/^R[1-9]\d*$/.test(code) ? '역경완료-'+code.slice(1)+'차본' : code);
+// 담당자를 함께 표시하지 않는 목록과 판 선택 메뉴에서 사용한다.
+export const stageName = (code: string) => {
+  const stage = stages.find(item => item.code === code);
+  if (stage) return stage.actor === '인간 번역자' ? '인간 ' + stage.name : stage.name;
+  return /^R[1-9]\d*$/.test(code) ? '역경완료-' + code.slice(1) + '차본' : code;
+};
 
-export const beforeExpertReview = (code: string) =>
-  stages.some(stage => stage.code === code && 'beforeExpertReview' in stage && stage.beforeExpertReview);
+export const beforeHumanReview = (code: string) =>
+  stages.some(stage => stage.code === code && 'beforeHumanReview' in stage && stage.beforeHumanReview);

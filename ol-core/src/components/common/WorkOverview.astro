@@ -5,13 +5,13 @@ import { literatureIndex, textIndex, translationGuide } from '../../data/nav';
 import { publicationDay } from '../../lib/home-archive';
 import { categoryUrl, getWorkEditions, type Library } from '../../lib/library';
 import { editionUrl, editionName, openReading } from '../../lib/translation';
-import { beforeExpertReview, stageName } from '../../lib/translation-stages';
+import { beforeHumanReview, stageName } from '../../lib/translation-stages';
 import { url } from '../../lib/url';
 
 interface Props { series: Library; hasIntro: boolean }
 const { series, hasIntro } = Astro.props;
 const { units, codes, publication } = getWorkEditions(series);
-const early = codes.filter(beforeExpertReview);
+const early = codes.filter(beforeHumanReview);
 const first = units.length ? units[0] : series.entries[0];
 const reading = first?.collection === 'published' && await openReading(first);
 const withOriginal = first && 'body' in first && hasOriginalBlocks(first.body ?? '');
@@ -87,7 +87,7 @@ const heading = series.literature ? literatureIndex : textIndex;
           </div>
         ))}
       </nav>
-      {publication ? <p class="note">{publication} · 제목을 누르면 해당 편의 기본판이 열립니다. {early.length > 0 && early.join('·')+' 단계는 전문가 전편 감수 전입니다.'}</p>
+      {publication ? <p class="note">{publication} · 제목을 누르면 해당 편의 기본판이 열립니다. {early.length > 0 && early.join('·')+' 단계는 인간 전편 감수 전입니다.'}</p>
         : <p class="note">기존 감수 기록을 D·R 단계에 연결하지 않은 문헌입니다. 자료 구분을 누르면 아래 목차에서 해당 구분이 펼쳐집니다.</p>}
     </section>
   </div>

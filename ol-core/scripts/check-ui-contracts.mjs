@@ -479,8 +479,8 @@ for (const section of ["text"]) {
   assert.match(guideSection, /연구논문 읽기\s*→\s*<\/a>\s*<a[^>]*href="\/pages\/translation-plan\/"[^>]*>\s*연구기획 읽기\s*→/);
   for (const [file, title, examples] of [
     ["philosophy", "비움의 불교역경과 AI 번역의 설계", ["국문초록", "FRONT-02-P30", "FRONT-01-010", "편집거리", "16/45", "26/45", "大呼其名", "전 경로 분석", "참고문헌", "Abstract", "audit.py", "notes.csv"]],
-    ["plan", "비움 불교문헌 역경기획 v0.3", ["전문가 1차감수", "AI 협업감수", "전문가 2차감수", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
-    ["guide", "비움 불교문헌 역경 안내", ["FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "전문가 전편 감수 전"]],
+    ["plan", "비움 불교문헌 역경기획 v0.3.1", ["D3 1차 전편 감수", "AI 협업감수", "D5 2차 전편 감수", "인간 번역자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
+    ["guide", "비움 불교문헌 역경 안내", ["FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
     assert.equal(researchUrl, `/pages/translation-${file}/`);
@@ -504,7 +504,7 @@ for (const section of ["text"]) {
     assert.ok(markdown.split("\n").includes("# " + title));
     if (file === "plan") {
       assert.equal((markdown.match(/^## 제[1-9]부\./gm) ?? []).length, 9);
-      assert.doesNotMatch(markdown, /D3 전문가 표본감수|D4 전문가 전수감수|R\/D3|AGENTS\.md|\bmermaid\b/);
+      assert.doesNotMatch(markdown, /전문가 [12]차(?: 전편 )?감수|전문가 전편 감수 전|D3 전문가 표본감수|D4 전문가 전수감수|R\/D3|AGENTS\.md|\bmermaid\b/);
     }
     assert.doesNotMatch(markdown, /\]\(\//);
     assert.ok(markdown.includes(SITE_URL + "/text/read/"));
@@ -516,6 +516,10 @@ for (const section of ["text"]) {
   assert.match(guide, /D · Development<\/dt>\s*<dd><strong>번역·감수 진행 단계/);
   assert.match(guide, /R · Release<\/dt>\s*<dd><strong>출판·공개 승인 상태/);
   assert.match(guide, /D1과 D2도 공개될 수 있나요/);
+  for (const [code, name, actor] of [['D3','1차 전편 감수','인간 번역자'],['D4','AI 협업감수','AI와 인간 번역자'],['D5','2차 전편 감수','인간 번역자']]) {
+    const row = guide.split('id="stage-'+code+'"')[1]?.split('</li>')[0];
+    assert.ok(row?.includes(name) && row.includes(actor), code+' 단계명과 작업 주체');
+  }
   assert.match(guide, /D1의 1은 작업 순서를, R1의 1은 승인된 완료본의 차수/);
   assert.match(guide, /href="https:\/\/github.com\/biwoom\/"/);
   for (const html of [index, categoryIndex, literature]) assert.match(html, /href="\/text\/literature\/"[^>]*>불전문학<\/a>/);
@@ -597,7 +601,7 @@ for (const section of ["text"]) {
       }
       assert.ok(decode(overview).includes(summary.publication),url);
       if (matched.some(d=>d.url===frontIdentity('01').url)) {
-        if (matched.every(d=>d.editions.every(k=>/\/D[12]\//.test(k)))) assert.match(overview, /전문가 전편 감수 전/);
+        if (matched.every(d=>d.editions.every(k=>/\/D[12]\//.test(k)))) assert.match(overview, /인간 전편 감수 전/);
         assert.equal(detail.match(/<h2\b[^>]*>(?:<span[^>]*>)?서지정보(?:<\/span>)?<\/h2>/g)?.length, 1, url);
         assert.ok(detail.includes('id="서지정보"'), url);
       }

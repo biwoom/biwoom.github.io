@@ -173,7 +173,14 @@ test('latest edition uses cycle, stage, correction in that order independently o
 
 test('published FRONT supplement: ordered groups, unit scope and released stages',()=>{
   const table=current.abbreviations;
-  if (current.abbreviationPin?.commit!=='592c294427eb2312faa6eaf096f5b38f1e49eef6') return;
+  assert.equal(current.abbreviationPin.commit,'4d60b6b0c43f7e7c2544df6621178b66ddecfa1e');
+  assert.equal(table.revision,2);
+  const stages=table.groups.find(g=>g.id==='stage').entries;
+  for (const [code,label] of [['D3','1차 전편 감수'],['D4','AI 협업감수'],['D5','2차 전편 감수']]) {
+    const stage=stages.find(e=>e.code===code);
+    assert.equal(stage.label,label);
+    assert.match(stage.description,/인간 번역자/);
+  }
   const all=table.groups.flatMap(g=>g.entries);
   assert.equal(table.groups.length,7);
   assert.equal(all.length,35);
