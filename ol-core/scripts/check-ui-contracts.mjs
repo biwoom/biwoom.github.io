@@ -588,11 +588,12 @@ for (const section of ["text"]) {
       }
       for (const doc of matched) {
         const record=projects.find(p=>p.id===doc.projectId).library.catalog.units[doc.unit];
-        assert.equal(doc.defaultEdition,record.default);
+        const policy=projects.find(p=>p.id===doc.projectId).readingPolicy;
+        assert.equal(doc.defaultEdition,policy==='latest' ? doc.latestEdition : record.default);
         for (const key of doc.editions) {
           const label=overview.split('href="'+doc.url+'editions/'+key+'/"')[1].split('</a>')[0];
-          assert.equal(label.includes('기본판'),key===record.default);
-          assert.equal(label.includes('최신판'),key===doc.latestEdition && key!==record.default);
+          assert.equal(label.includes('기본판'),key===doc.defaultEdition);
+          assert.equal(label.includes('최신판'),key===doc.latestEdition && key!==doc.defaultEdition);
         }
       }
       const first=matched[0];

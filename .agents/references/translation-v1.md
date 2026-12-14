@@ -1,6 +1,6 @@
 # 비움 역경 데이터 규격과 개발 검사
 
-기술 안내 v1.3 · 데이터 규격 1.0.0 · 2026-12-14 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
+기술 안내 v1.4 · 공개 규격 1.0.0 · 개발 시안 1.1.0 · 2026-12-14 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 새 프로젝트 연결과 공개판 갱신은 [비움 역경프로젝트 공통 연동 매뉴얼](biwoom-translation-integration-manual.md)을 먼저 읽고 진행한다. 이 문서에는 최초 권두 발행판을 재현하는 명령과 개발용 검사 방법을 정리했다.
 
@@ -9,6 +9,23 @@
 `npm run translation -- check`는 등록한 번역판과 선택 약어표를 함께 검증한다. 아래 초기 수집기 단독 검사는 약어표를 검사하지 않는다. 약어 규격 `biwoom.abbreviations/v1`은 번역 계약과 독립적이다. 원본 바이트의 해시와 UTF-8, 고정한 Draft 7 스키마, 대상 잠금 여섯 값, 분류·항목 ID와 분류별 기호 중복, 적용 편과 공개 단계, 판별 `metadata.sigla`, 확인서에 등재된 근거 경로를 검사한다. 외부 스키마를 가져오지 않는다.
 
 일반 주소는 `defaultEdition()`, 명시한 판과 상태는 `editionSelection()`, 최신판 표시는 `latestEdition()`을 사용한다. `npm run translation:test`의 가상 판과 손상 사례는 임시 폴더 또는 메모리에서만 만든다.
+
+## 편집 소제목 1.1.0 시안 검사
+
+사이트 루트에서 다음 명령을 실행한다. 번역 프로젝트의 경로는 실제 위치에 맞춘다. 외부 개발 자료는 이 검사에만 필요하다.
+
+~~~sh
+PUB="../biwoom-translation/정토종문헌번역및연구/publication"
+npm run translation -- ensure
+npm run translation -- check
+npm run translation:headings -- "$PUB"
+~~~
+
+[개발 검사](../../ol-core/scripts/check-translation-headings.mjs)는 [시안 판독기](../../ol-core/scripts/lib/translation-v1/v1.1/reader.mjs)와 [스키마](../../ol-core/scripts/lib/translation-v1/v1.1/bundle.schema.json)의 원본 일치를 확인한다. 승인된 권두 D1·D2 10판은 최초 판독기의 본문·각주·제목과 대조한다. 별도 입력 `development/headings-v1.1`은 `simulation`으로만 연다. 성시 중각서 모의 D1~R1의 30방향 대조, 각주 좌표, 판 전환과 수정 이력을 검사한다. 실제 Astro 구성요소를 임시 디렉터리에 렌더링하고 목차·각주 링크와 앵커를 검사한 뒤 삭제한다.
+
+- `readerDocument()`는 각 판의 `outline(view)`에서 제목·본문 조각을 구절 ID로 결합한다. `headings`가 없으면 전사판의 `title`, 있으면 배열 전체를 사용한다. 첫 제목은 2단계·위치 0이며 후속 제목은 2~3단계다. 위치는 각주와 제목을 제외한 역문 코드 포인트 수이다. 같은 위치에 있으면 배열 순서를 유지한다.
+- 목차의 `segment`로 원면과 구절을 찾고 `id`로 판 안에서 이동한다. 추가 제목의 `-h2`는 두 번째 제목을 뜻한다. 목차 깊이는 `level`이다. 대조판에는 판 접두어를 붙인다. 장기 인용과 판 전환은 구절 ID를 사용한다.
+- 같은 구절의 역문·주석과 `field="headings"` 변경을 모두 남긴다. D4 소제목 협의는 `target`과 0부터 세는 `heading_index`로 연결한다. D5와 R1 계승을 검증한다. 특별 발행은 발행일에 고정한 목록을 사용한다.
 
 ## 최초 권두 5편 수집기의 개별 검사
 
@@ -51,6 +68,10 @@ const parallel = compareVersions(previous, revised);
 - `changes`는 이전 판과의 비교 자료다. D2에는 유지한 구절도 있다. `reviews`, `decisions`, `runs`는 D4에서 확인한다. R1에서 과거 처분을 볼 때 같은 주기의 D4를 별도로 연다. `uses`는 C01/D2 좌표다. D3 이후 원문자열의 위치에 재적용하지 않는다.
 
 ## 수정 변경사항
+
+### 2026-12-14 — 판별 편집 소제목
+
+공개 1.0.0과 개발 1.1.0의 입력·검증 경로, 목차와 소제목 협의의 표시 규칙을 구분했다.
 
 ### 2026-12-14 — 프로젝트 약어표와 기본 열람판
 

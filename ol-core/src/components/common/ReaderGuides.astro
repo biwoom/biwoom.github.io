@@ -7,6 +7,7 @@ interface Props { reading?: Reading; href: string }
 const { reading, href } = Astro.props;
 const doc = reading?.primary;
 const changes = doc?.comparison.changes ?? [];
+const titles = changes.filter(c=>c.field==='headings').length;
 const sourceRoot = reading?.sourceRoot;
 const cycle = doc?.key.split('/')[0];
 const releaseCode = 'R'+Number(cycle?.slice(1));
@@ -49,7 +50,7 @@ const panels = reading ? ['history','help'] : ['help'];
           <p>{doc.warning}</p>
           {changes.length > 0 && <details open>
             <summary>{doc.comparison.from} → {doc.comparison.to} 변경 내역</summary>
-            <p>원서주를 포함한 대조 기록 {changes.length}건 중 {changes.filter(c => c.before !== c.after).length}건의 문구가 달라졌습니다. 학술·대조 모드에서 구절 아래 ‘수정 근거’를 펼쳐 보세요.</p>
+            <p>변경 기록 {changes.length}건 중 역문·주석 변경 {changes.filter(c => !c.field && JSON.stringify(c.before)!==JSON.stringify(c.after)).length}건{titles>0 && '과 편집 소제목 변경 '+titles+'건'}이 있습니다. 학술·대조 모드에서 구절 아래 ‘수정 근거’를 펼쳐 보세요.</p>
             <a href={data+doc.comparison.citation+'/changes.jsonl'}>해당 판의 변경표 ↗</a>
           </details>}
           <details>
@@ -90,6 +91,7 @@ const panels = reading ? ['history','help'] : ['help'];
               <dt>원문과 전사</dt><dd>원본의 글자를 옮겨 적은 텍스트가 전사입니다. {reading.transcription}은 이 글에 사용한 전사판 번호입니다.</dd>
               <dt>각주 번호</dt><dd>본문 위의 작은 숫자는 이 판에서의 각주 순서입니다. 각주 아래의 번호는 각주를 다시 찾기 위한 식별자입니다.</dd>
               {!reading.groups.length && <><dt>판본 기호</dt><dd>{Object.entries(doc.metadata.sigla).map(([siglum,label]) => <div>{siglum} · {label}{siglum === 'B' && ' (번역 저본)'}</div>)}</dd></>}
+              <dt>편집 소제목</dt><dd>번역을 읽기 쉽게 덧붙인 제목입니다. 원전의 표제와 구별하며 판마다 달라질 수 있습니다. 인용에는 판 번호와 구절 번호를 함께 남겨 주세요.</dd>
               <dt>구절 번호와 위치</dt><dd>첫 구절의 고유 번호는 {doc.paragraphs[0].id}입니다. 이 구절의 저본 위치는 {doc.paragraphs[0].address}입니다.</dd>
               <dt>원서주와 역주</dt><dd>원서주는 책에 실린 주석이고, 역주는 번역하면서 덧붙인 설명입니다. 각주 아래에서 출처와 확인 상태를 볼 수 있습니다.</dd>
               <dt>이문과 어의 후보</dt><dd>이문은 판본에 따라 다른 글자나 구절입니다. 어의 후보는 문맥상 가능한 낱말의 뜻입니다.</dd>

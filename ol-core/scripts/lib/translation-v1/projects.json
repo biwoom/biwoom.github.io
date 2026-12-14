@@ -4,6 +4,7 @@
     "workId": "text-6f14593ddc5b97",
     "part": "권두",
     "order": 1,
+    "readingPolicy": "latest",
     "lock": "front.lock.json",
     "abbreviationsLock": "front-abbreviations.lock.json"
   }

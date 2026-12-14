@@ -29,6 +29,7 @@ export function initDocumentReader() {
     const links = Array.from(drawer.querySelectorAll<HTMLAnchorElement>("[data-story-toc-list] a"));
     const headings = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
       .filter((heading): heading is HTMLElement => heading !== null);
+    const peerLinks = Array.from(drawer.querySelectorAll<HTMLAnchorElement>("[data-peer-toc] a"));
     const controller = createReaderDrawer(drawer, trigger, drawer.querySelector("[data-reader-toc-close]"));
     const closeDrawer = (destination?: HTMLElement) => controller.close(() => {
       if (destination) {
@@ -40,10 +41,14 @@ export function initDocumentReader() {
       if (drawer.open) closeDrawer();
       else controller.open();
     });
-    links.forEach((link) => link.addEventListener("click", (event) => {
+    [...links,...peerLinks].forEach((link) => link.addEventListener("click", (event) => {
       const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
       if (!heading) return;
       event.preventDefault();
+      const workspace = heading.closest<HTMLElement>('[data-text-workspace]');
+      if (heading.matches('[data-heading-segment]') && workspace?.dataset.lang==='zh' && workspace.dataset.mode!=='compare') {
+        workspace.querySelector<HTMLButtonElement>('[data-language="both"]')?.click();
+      }
       if (drawer.dataset.docked === "true") {
         history.replaceState(null, "", `#${encodeURIComponent(heading.id)}`);
         heading.scrollIntoView({ block: "start" });
@@ -51,7 +56,7 @@ export function initDocumentReader() {
     }));
     const syncActiveLinks = () => {
       const boundary = readerBoundary();
-      const active = headings.filter((heading) => heading.getBoundingClientRect().top <= boundary).at(-1) ?? headings[0];
+      const active = headings.filter((heading) => (!heading.hasAttribute('data-heading-segment') || heading.getClientRects().length) && heading.getBoundingClientRect().top <= boundary).at(-1) ?? headings[0];
       links.forEach((link) => {
         const selected = decodeURIComponent(link.hash.slice(1)) === active?.id;
         link.classList.toggle("active", selected);

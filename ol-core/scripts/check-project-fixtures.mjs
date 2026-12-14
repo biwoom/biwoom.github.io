@@ -112,6 +112,9 @@ test('registration requires a real public work, unique project, repository, orde
   assert.match(requireWork(workId),/^\/text\/library\//);
   assert.throws(()=>requireWork('text-00000000000000'),/index.md/);
   const row=make('jungto-front',1,pin), other=make('second',2,{...pin,project:fake});
+  assert.equal(registry([row])[0].readingPolicy,'catalog');
+  assert.equal(current.readingPolicy,'latest');
+  assert.throws(()=>registry([{...row,readingPolicy:'other'}]),/열람판 정책/);
   for (const change of [{id:row.id},{order:1},{lock:pin},{order:0},{id:'../second'},{lock:{...pin,project:'owner/../other'}}]) {
     assert.throws(()=>registry([row,{...other,...change}]));
   }
@@ -221,7 +224,7 @@ test('a failed cache installation preserves the previous verified copy',t=>{
 test('synthetic editions: publisher defaults, exact corrections and mixed units remain independent of recency',()=>{
   const versions={[draft]:{},[review]:{}};
   const record={versions,default:review};
-  const lib={...library,units:['01','02'],catalog:{...library.catalog,units:{'01':library.catalog.units['01'],'02':record}},
+  const lib={...library,readingPolicy:'catalog',units:['01','02'],catalog:{...library.catalog,units:{'01':library.catalog.units['01'],'02':record}},
     get(unit,key) {
       if (unit==='01') return library.get(unit,key);
       assert.ok(Object.hasOwn(versions,key));
@@ -232,6 +235,11 @@ test('synthetic editions: publisher defaults, exact corrections and mixed units 
   function verify(preferred,latest) {
     assert.equal(defaultEdition(lib,'02'),preferred);
     assert.equal(latestEdition(lib,'02'),latest);
+    const recent={...lib,readingPolicy:'latest'};
+    assert.equal(readerDocument(recent,'02',undefined,null).key,latest);
+    assert.equal(projectDocuments([{...current,library:recent}])[1].defaultEdition,latest);
+    assert.equal(editionSelection(recent,'02',preferred).selectedKey,preferred);
+    assert.equal(defaultEdition({...recent,catalog:{...recent.catalog,as_of:'2026-12-13'}},'02'),preferred);
     assert.equal(readerDocument(lib,'02',undefined,null).key,preferred);
     const docs=projectDocuments([{...current,library:lib}]);
     assert.deepEqual(docs.map(d=>d.defaultEdition),[review,preferred]);

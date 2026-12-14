@@ -1,0 +1,29 @@
+---
+import { editionAnchor, type Reading } from '../../lib/translation';
+interface Props {
+  headings: {slug:string; text:string; depth:number}[];
+  reading?: Reading;
+}
+const {headings,reading}=Astro.props;
+---
+<dialog data-reader-toc-empty={headings.length === 0 ? true : undefined} id="ol-reader-toc" class="ol-reader-toc" aria-labelledby="ol-reader-toc-title" data-pagefind-ignore>
+  <section class="ol-reader-toc-panel">
+    <header class="ol-reader-toc-head"><h2 id="ol-reader-toc-title" tabindex="-1">본문 목차</h2><button class="ol-text-tool-btn" type="button" aria-label="본문 목차 닫기" data-reader-toc-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button></header>
+    <nav aria-label="문서 내 제목">
+      <ul data-story-toc-list>{headings.map(heading => <li><a href={`#${heading.slug}`} data-level={heading.depth}>{heading.text}</a></li>)}</ul>
+        {reading && reading.peers.map((peer,i)=>{
+          // Identical outlines already share the same passage links.
+          if (peer.toc.length===reading.primary.toc.length && peer.toc.every((h,j)=>{
+            const match=reading.primary.toc[j];
+            return h.id===match.id && h.level===match.level && h.text===match.text && h.offset===match.offset;
+          })) return null;
+          const prefix=editionAnchor(peer.key)+'-';
+          return <details data-peer-toc data-other={peer.key} hidden={i>0}>
+            <summary>대조판 목차 · {peer.key}</summary>
+            <ul>{peer.toc.map(h=><li><a data-level={h.level} href={'#'+prefix+h.id+(h.id===h.segment?'-title':'')}>{h.text}</a></li>)}</ul>
+          </details>;
+        })}
+      </nav>
+    {!headings.length && <p class="ol-text-panel-empty">목차없음</p>}
+  </section>
+</dialog>

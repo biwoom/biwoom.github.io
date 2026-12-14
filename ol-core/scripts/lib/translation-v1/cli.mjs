@@ -11,7 +11,7 @@ import {registry,projectFile,projectDocuments,loadProjects,changes} from './proj
 const hash=buffer=>createHash('sha256').update(buffer).digest('hex');
 const git=(dir,...args)=>execFileSync('git',['--git-dir',dir,...args],{maxBuffer:16*1024*1024});
 const describe=(lib,table)=>lib.units.map(unit=>({
-  unit,default:defaultEdition(lib,unit),latest:latestEdition(lib,unit),editions:editionKeys(lib,unit),
+  unit,catalogDefault:lib.catalog.units[unit].default,default:defaultEdition(lib,unit),latest:latestEdition(lib,unit),editions:editionKeys(lib,unit),
   ...(table && {abbreviations:abbreviationsForUnit(table,lib,unit).flatMap(g=>g.entries).length}),
 }));
 
@@ -30,7 +30,7 @@ export function inspectCommit(dir,project,commit,folder,release,previous) {
   assert.equal(file,'releases/'+r.release+'.json');
   const lock={project,commit,release:r.release,receipt_sha256:hash(raw),catalog_sha256:catalogHash,package_sha256:r.package_sha256};
   const lib=extract(dir,lock,folder);
-  return {lock, added:changes(previous,lib), units:describe(lib)};
+  return {lock, added:changes(previous,lib), units:describe({...lib,readingPolicy:previous?.readingPolicy})};
 }
 function inspect(repo,release,commit='HEAD',previous) {
   checkCoordinates(repo,release??'auto');
@@ -78,7 +78,7 @@ function run([cmd,...args]) {
     assert.ok([count,count+1].includes(args.length),'프로젝트 입력 항목을 확인하세요.');
     const abbreviationsLock=args[count];
     requireWork(prior?.workId ?? workId);
-    const previous=prior && loadPublished(prior.pin);
+    const previous=prior && {...loadPublished(prior.pin),readingPolicy:prior.readingPolicy};
     checkCoordinates(repo,release);
     const report=withRelease(repo,commit,(dir,sha,folder)=>{
       const result=inspectCommit(dir,repo,sha,folder,release,previous);

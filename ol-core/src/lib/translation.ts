@@ -49,9 +49,18 @@ export interface Reference {
   id: string; kind: string; body: string; segment: string; status: string; source: string; responsibility?: string;
   points: {segment: string; end: number; order: number}[];
 }
+interface Title { level:2|3; offset:number; text:string }
+// Keep the original D1/D2 paragraph IDs for stored highlights.
+export const editionAnchor = (key:string) => /^C01\/D[1-5]\/p001$/.test(key) ? key.split('/')[1] : key.replaceAll('/','-');
+export interface Heading extends Title { id:string; segment:string }
+type PriorValue = string | null | {kind:string; body:string; points:{segment:string; end:number}[]};
+export type Revision = {id:string; reason?:string} & (
+  {field:'headings'; before:Title[]; after:Title[]} | {field?:undefined; before:PriorValue; after:PriorValue}
+);
 export interface Paragraph {
   id: string; role: 'main'|'inline'; original: string; address: string; title: string;
-  parts: ({text: string}|{noteId: string; at: number; order: number})[];
+  headings: Heading[];
+  parts: ({text: string}|{heading:Heading}|{noteId: string; at: number; order: number})[];
   notes: Reference[];
 }
 export interface Page {
@@ -59,19 +68,24 @@ export interface Page {
   metadata: {title: string; author: string; source: {catalog: string; title:string}; sigla: Record<string,string>; restriction: string};
   paragraphs: Paragraph[];
   source: {id: string; parent?: string; original: string; address: string; anchor?: string; offset?: number}[];
-  toc: {id: string; title: string; address: string}[];
+  toc: (Heading & {address:string})[];
+  headingReviews: {id:string; target:string; heading_index:number; heading:Heading;
+    review:{issue:string; alternative:string; basis:string}; decision:string; reason:string}[];
   variants: {segment: string; witness: string; cells: string[]}[];
   tokens: {surface: string; segment: string; status: string}[];
   uses: {segment: string; mode: string}[];
   usesVersion: string;
   glossary: {basis?: string; lemma: string; korean: string; segment: string; status: string}[];
   senses: {surface: string; segment: string; korean: string; status: string; alternatives?: string[]; reason: string}[];
-  comparison: {from?:string;to:string;citation:string; changes: {id: string; before: string; after: string; reason: string}[]};
+  comparison: {from?:string;to:string;citation:string; changes: Revision[]};
 }
 interface HelpGroup {
   id: string;
   label: string;
   entries: {id:string; code:string; label:string; description:string; example:string; source:string}[];
+}
+export function translationHeadings(page:Page) {
+  return page.toc.map(h=>({slug:h.id,text:h.text,depth:h.level}));
 }
 export async function openReading(entry:{projectId:string;unit:string}, key?:string) {
   const {api,projects}=verified();

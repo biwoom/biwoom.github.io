@@ -7,6 +7,7 @@
   },
   "scripts": {
     "translation": "node ol-core/scripts/lib/translation-v1/cli.mjs",
+    "translation:headings": "node ol-core/scripts/check-translation-headings.mjs",
     "translation:test": "node --test ol-core/scripts/check-project-fixtures.mjs",
     "predev": "npm run translation -- ensure",
     "prebuild:site": "npm run translation -- ensure",

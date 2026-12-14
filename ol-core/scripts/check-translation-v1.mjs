@@ -19,7 +19,7 @@ function checkDistantPairs() {
   let pairs=0,rows=0;
   for (const unit of library.units) {
     const versions=library.catalog.units[unit].versions;
-    const fallback={...library,catalog:{units:{[unit]:{default:'C01/D2/p001',versions}}}};
+    const fallback={...library,readingPolicy:'latest',catalog:{units:{[unit]:{default:'C01/D2/p001',versions}}}};
     assert.equal(readerDocument(fallback,unit).key,approved);
     const beforeRelease={...fallback,catalog:{units:{[unit]:{
       default:draft,versions:Object.fromEntries(Object.entries(versions).filter(([k])=>k!==approved).reverse())

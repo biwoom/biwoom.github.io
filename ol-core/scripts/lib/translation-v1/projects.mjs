@@ -21,7 +21,8 @@ export function registry(entries=read('projects.json')) {
   assert.ok(Array.isArray(entries) && entries.length,'프로젝트 등록 목록');
   const names=new Set(), places=new Set(), repos=new Set();
   return entries.map(item=>{
-    const {id,workId,part,order}=item;
+    const {id,workId,part,order,readingPolicy='catalog'}=item;
+    assert.ok(['catalog','latest'].includes(readingPolicy),'잘못된 일반 열람판 정책 '+id);
     assert.match(id,/^[a-z][a-z0-9-]{1,63}$/);
     assert.match(workId,/^(text|story)-[a-f0-9]{14}$/);
     assert.ok(typeof part==='string' && part.trim() && !/[\r\n/]/.test(part));
@@ -43,7 +44,7 @@ export function registry(entries=read('projects.json')) {
       checkAbbreviationsLock(lock,pin);
       return lock;
     });
-    return {id,workId,part,order,pin,abbreviationPin};
+    return {id,workId,part,order,pin,abbreviationPin,readingPolicy};
   });
 }
 export function identity(id,unit) {
@@ -56,6 +57,7 @@ export function loadProjects(action='check') {
     const {pin}=project;
     const library=action==='sync' || (action==='ensure' && !fs.existsSync(cache(pin)))
       ? sync(pin) : loadPublished(pin);
+    library.readingPolicy=project.readingPolicy;
     const abbreviations=loadAbbreviations(project.abbreviationPin,pin,library,action);
     return {...project,library,abbreviations};
   }));

@@ -145,6 +145,11 @@ export function initReaderModes() {
         address.searchParams.set(param,root.dataset[name]!);
       }
       address.searchParams.delete('panels');
+      // A heading number only identifies a location in one edition.
+      const destination = document.getElementById(location.hash.slice(1));
+      if (destination?.dataset?.headingSegment && !destination.getClientRects().length) {
+        address.hash=destination.dataset.headingSegment;
+      }
       if (against && root.dataset.mode==='compare' && root.dataset.pair==='versions') address.searchParams.set('against',against.dataset.against!);
       else address.searchParams.delete('against');
       if (current?.id) address.hash = current.id;
@@ -154,7 +159,7 @@ export function initReaderModes() {
     });
   }
   const hash = document.getElementById(location.hash.slice(1));
-  if (hash?.matches('.reading-address')) {
+  if (hash?.id?.startsWith('passage-') || hash?.matches('.reading-address')) {
     root.dataset.mode='study'; root.dataset.lang='both';
   } else if (translated && hash?.closest('[data-other]')) {
     const key=hash.closest<HTMLElement>('[data-other]')?.dataset.other;

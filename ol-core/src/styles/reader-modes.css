@@ -114,13 +114,26 @@
 .reading-address a {text-decoration:underline;text-underline-offset:.22em}
 .reading-translation [data-segment] {scroll-margin-top:calc(var(--ol-text-tools-height, 60px) + 1rem);padding:1.65rem 0;border-block-start:1px solid var(--ol-border)}
 .reading-translation [data-segment]:target {border-top:2px solid currentColor}
-.ol-text-reader .reading-translation h2.reading-address {font-size:.88rem;line-height:1.7;margin:0;display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:baseline;margin-bottom:.9rem}
+.ol-text-reader .reading-translation .reading-address {font-size:.88rem;line-height:1.7;margin:0;display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:baseline;margin-bottom:.9rem}
 .reading-address span:last-child {margin-inline-start:auto}
 .reading-translation :is(.reading-address, .reading-study, small) {font:500 .88rem/1.7 var(--sans,system-ui)}
 .reading-columns {display:grid;gap:1.15em;align-items:start;grid-template-columns:minmax(0,1fr)}
 .reading-translation .reading-columns p {margin:.18em 0;overflow-wrap:anywhere;text-indent:0}
 .reading-source {color:var(--ol-ink-2);line-break:strict}
 .reading-translation .reading-columns .source-note,[data-segment=inline] .reading-columns {font-size:.9em;border-inline-start:2px solid var(--ol-border-strong);padding-inline-start:1em}
+.ol-text-reader .reading-target .edition-heading {
+  margin:.55em 0 .65em; padding:0; border:0; font:inherit; font-weight:650;
+  font-size:1.08em; line-height:1.55; color:var(--ol-ink); overflow-wrap:anywhere;
+  scroll-margin-top:calc(var(--ol-text-tools-height, 60px) + 1rem);
+}
+.ol-text-reader .reading-target h3.edition-heading {font-size:1em; color:var(--ol-accent)}
+.edition-heading small {display:block; letter-spacing:.04em}
+.edition-heading.additional:target {text-decoration:underline; text-underline-offset:.26em}
+.reading-target .inline-title {font-size:.92em; color:var(--ol-ink-2)}
+.reading-target [data-translation-run] {white-space:pre-line}
+.reading-study .title-history {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr)); gap:1em}
+.reading-study .title-history [data-depth="3"] {padding-inline-start:1em}
+[data-peer-toc] summary {padding:1em; cursor:pointer; color:var(--ol-accent)}
 .reading-study {margin-top:1rem}
 .reading-translation .reading-study p {margin:.5em 0}
 [data-mode=read] :is(.reading-study,.reading-address,.reading-columns small:not(.source-note small)),

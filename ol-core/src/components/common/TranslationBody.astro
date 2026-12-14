@@ -1,6 +1,6 @@
 ---
 import ReaderNotes from './ReaderNotes.astro';
-import { editionUrl, type Reading, type Page } from '../../lib/translation';
+import { editionAnchor, editionUrl, type Reading, type Page, type Paragraph } from '../../lib/translation';
 import { url } from '../../lib/url';
 interface Props { reading: Reading; href: string }
 const {reading: {primary, peers}, href} = Astro.props;
@@ -10,56 +10,98 @@ const docs = [primary,...peers].map(doc => {
   const paragraphs = new Map(doc.paragraphs.map(p => [p.id,p]));
   const number = new Map(notes.map((note,i) => [note.id, i+1]));
   const label = Astro.props.reading.editions.find(e=>e.key===doc.key)!.display;
-  const anchor = /^C01\/D[1-5]\/p001$/.test(doc.key) ? doc.key.split('/')[1] : doc.key.replaceAll('/','-');
+  const anchor = editionAnchor(doc.key);
   const cite = url(editionUrl(href,doc.key));
   return {doc,paragraphs,notes,number,label,anchor,cite};
 });
 const noteKey = (doc: Page, id:string) => doc.key.replaceAll('/','-') + '-' + id;
+// Group runs without changing their text or their original footnote-return indices.
+function runs(p:Paragraph) {
+  type Piece = Exclude<Paragraph['parts'][number], {heading:unknown}>;
+  const result: {heading?:Paragraph['headings'][number]; pieces:{part:Piece; index:number}[]}[] = [{pieces:[]}];
+  p.parts.forEach((part,index)=>{
+    if ('heading' in part) result.push({heading:part.heading,pieces:[]});
+    else result[result.length-1].pieces.push({part,index});
+  });
+  return result;
+}
+const attached=new Map<string,string>();
+for (const p of primary.paragraphs) for (const note of p.notes) if (!attached.has(note.id)) attached.set(note.id,p.id);
 const rows = primary.paragraphs.map(p => {
   const sourceNotes = primary.source.filter(s => s.parent === p.id && !docs[0].paragraphs.has(s.id));
   const ids = new Set([p.id,...sourceNotes.map(s=>s.id)]);
-  return {p, sourceNotes, revisions:primary.comparison.changes.filter(c => ids.has(c.id)),
+  return {p, sourceNotes, revisions:primary.comparison.changes.filter(c =>
+      ids.has(c.id) || (!docs[0].paragraphs.has(c.id) && !primary.source.some(s=>s.id===c.id) && attached.get(c.id)===p.id)),
+    discussions:primary.headingReviews.filter(item=>item.target===p.id),
     variants:primary.variants.filter(v=>ids.has(v.segment)),
     glossary:primary.glossary.filter(g=>ids.has(g.segment)),
     senses:primary.senses.filter(s=>ids.has(s.segment))};
 });
 ---
 <div class="ol-prose ol-kr reading-translation" data-search-originals-body>
-  {rows.map(({p,sourceNotes,revisions,variants,glossary,senses}) => (
+  {rows.map(({p,sourceNotes,revisions,discussions,variants,glossary,senses}) => (
     <section id={p.id} data-segment={p.role} data-source-label={base} data-source-address={p.address} data-transcription={Astro.props.reading.transcription} data-issued={Astro.props.reading.date} aria-label={p.title}>
-      <h2 class="reading-address" id={'passage-'+p.id}>
-        <a href={'#'+p.id} data-pagefind-ignore>{p.id}</a><span>{p.title}</span><span data-pagefind-ignore>저본 {p.address}</span>
-      </h2>
+      <div class="reading-address" data-pagefind-ignore>
+        <a href={'#'+p.id} data-pagefind-ignore>{p.id}</a><span>저본 {p.address}</span>
+      </div>
       <div class="reading-columns">
         <div class="reading-source">
           <small data-pagefind-ignore>원문 · {base}</small>
           <p id={'han-'+p.id} lang="zh-Hant">{p.original}</p>
           {sourceNotes.map(s => <p class="source-note" id={s.id}><small data-pagefind-ignore>{s.id.split('-').at(-1)} · {s.address} · {s.anchor}　</small><span lang="zh-Hant">{s.original}</span></p>)}
         </div>
-        {docs.map(({doc,paragraphs,number,label,anchor,cite},i) => (
-          <div class="reading-target" lang="ko" data-other={i>0 ? doc.key : undefined} hidden={i>1} data-pagefind-ignore={i>0 || undefined} data-version-date={doc.date} data-version={doc.key} data-cite={cite}>
+        {docs.map(({doc,paragraphs,number,label,anchor,cite},i) => {
+          const row=paragraphs.get(p.id)!;
+          const prefix=i ? anchor+'-' : '';
+          const block=anchor+'-'+p.id;
+          // Pagefind and previous search links use a stable, unversioned passage anchor.
+          const titleId=i ? block+'-title' : 'passage-'+p.id;
+          const lines=runs(row);
+          const firstLine=lines.findIndex(line=>line.pieces.length>0);
+          return <div class="reading-target" lang="ko" data-other={i>0 ? doc.key : undefined} hidden={i>1} data-pagefind-ignore={i>0 || undefined} data-version-date={doc.date} data-version={doc.key} data-cite={cite}>
             <small data-pagefind-ignore>{label} · {doc.label}{i === 0 && <span class="reading-current">현재 판</span>}</small>
-            <p id={anchor+'-'+p.id}>{paragraphs.get(p.id)!.parts.map((part,j) => 'text' in part ? part.text : (
-              <sup data-pagefind-ignore><a id={'ref-'+noteKey(doc,part.noteId)+'-'+p.id+'-'+j}
-                href={'#fn-'+noteKey(doc,part.noteId)} data-footnote-ref data-note={part.noteId}
-                aria-label={label+' 각주 '+number.get(part.noteId)}>{number.get(part.noteId)}</a></sup>
-            ))}</p>
-          </div>
-        ))}
+            {row.role==='main'
+              ? <h2 class="edition-heading" id={titleId} data-heading-segment={p.id}><small data-pagefind-ignore>편집 소제목</small>{row.title}</h2>
+              : <div class="inline-title" id={titleId}>{row.title}</div>}
+            {lines.map(({heading,pieces},k)=>{
+              const Tag=heading?.level===2 ? 'h2' : 'h3';
+              return <>
+                {heading && <Tag class="edition-heading additional" id={prefix+heading.id} data-heading-segment={heading.segment}>{heading.text}</Tag>}
+                {pieces.length>0 && <p id={k===firstLine ? block : block+'-part-'+k} data-translation-run>{pieces.map(({part,index})=>'text' in part ? part.text :
+                  <sup data-pagefind-ignore><a id={'ref-'+noteKey(doc,part.noteId)+'-'+p.id+'-'+index}
+                    href={'#fn-'+noteKey(doc,part.noteId)} data-footnote-ref data-note={part.noteId}
+                    aria-label={label+' 각주 '+number.get(part.noteId)}>{number.get(part.noteId)}</a></sup>)}</p>}
+              </>;
+            })}
+          </div>;
+        })}
       </div>
-      {(variants.length || glossary.length || senses.length || revisions.length) && <details class="reading-study" data-pagefind-ignore>
-        <summary>{[revisions.length && '수정 근거',variants.length && '판본 차이 '+variants.length,glossary.length && '용어 '+glossary.length,senses.length && '어의 후보 '+senses.length].filter(Boolean).join(' · ')}</summary>
+      {(variants.length || glossary.length || senses.length || revisions.length || discussions.length) && <details class="reading-study" data-pagefind-ignore>
+        <summary>{[revisions.length && '수정 근거',discussions.length && '소제목 협의',variants.length && '판본 차이 '+variants.length,glossary.length && '용어 '+glossary.length,senses.length && '어의 후보 '+senses.length].filter(Boolean).join(' · ')}</summary>
         {revisions.length > 0 && <div class="study-block">
           <b>변경 근거 · {primary.comparison.from} → {primary.comparison.to}</b>
-          {revisions.map(c => <div class="revision-row" data-revision={c.id}>
-            {c.id !== p.id && <small>원서주 · {c.id}</small>}
-            <p>{c.reason}</p>
-            {c.before === c.after ? <small>두 판의 문구가 같습니다.</small> :
+          {revisions.map(c => <div class="revision-row" data-revision={c.id} data-field={c.field ?? (c.id===p.id ? 'translation' : 'note')}>
+            <strong>{c.field==='headings' ? '편집 소제목' : c.id===p.id ? '역문' : '주석 · '+c.id}</strong>
+            {c.reason && <p>{c.reason}</p>}
+            {c.field==='headings' ? <div class="title-history">
+              {[c.before,c.after].map((titles,side)=><div>
+                <b>{side ? '수정 후' : '수정 전'}</b>
+                {titles.map(h=><div data-depth={h.level}>{h.text} <small>{h.level}단계 · 위치 {h.offset}</small></div>)}
+              </div>)}
+            </div> : c.before === c.after ? <small>두 판의 문구가 같습니다.</small> :
               <details><summary>수정 전후 읽기</summary>
-                <p><b>수정 전</b>　{c.before}</p><p><b>수정 후</b>　{c.after}</p>
+                {[c.before,c.after].map((value,side)=><p><b>{side ? '수정 후' : '수정 전'}</b>　{typeof value==='string' ? value :
+                  value ? value.kind+' · '+value.body+' ('+value.points.map(pt=>pt.segment+' · '+pt.end).join(', ')+')' : '없음'}</p>)}
               </details>}
           </div>)}
         </div>}
+        {discussions.map(d=><div class="study-block" data-heading-review={d.id}>
+          <b>소제목 협의 · {d.heading_index+1}번째 「{d.heading.text}」</b>
+          <p>검토 의견 · {d.review.issue}</p>
+          <p>제안 · {d.review.alternative}</p>
+          <p>근거 · {d.review.basis}</p>
+          <p>{d.decision} · {d.reason}</p>
+        </div>)}
         {variants.length > 0 && <div class="study-block">
           <b>판본에 따라 달라지는 글자와 구절</b>
           {variants.map(({cells,witness,segment}) => <div class="variant-row" data-variant={segment}>

@@ -7,7 +7,9 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {projectPaths, isMainModule} from '../paths.mjs';
 import {openBundle, compareVersions, contract} from './reader.mjs';
-import {editionKeys, latestEdition, comparisonKeys, editionInfo, defaultEdition} from './editions.mjs';
+// Only the presentation function is shared. Published inputs still pass the locked 1.0 verifier.
+import {outline} from './v1.1/reader.mjs';
+import {catalogEdition, editionKeys, latestEdition, comparisonKeys, editionInfo, defaultEdition} from './editions.mjs';
 export {editionKeys, latestEdition, comparisonKeys, editionInfo, defaultEdition};
 
 const project='biwoom/jungto-studies';
@@ -96,16 +98,21 @@ export function readerDocument(library,unit,key=undefined,against=undefined) {
   const parent=cycle.findLast(k=>library.get(unit,k).manifest.stamp===log.manifest.parent);
   const usesVersion=cycle.findLast(k=>k.split('/')[1]===v.uses[0]?.stage) ?? key;
   const notes=new Map(v.notes.map(n=>[n.id,n]));
-  const paragraphs=v.body.map(r=>({
-    id:r.source.id, role:r.role, original:r.source.original, parent:r.source.parent,
-    address:r.source.address, title:r.source.title,
-    parts:r.translations.flatMap(t=>t.parts),
-    notes:r.translations.flatMap(t=>t.parts.filter(p=>p.noteId).map(p=>notes.get(p.noteId))),
+  const {paragraphs:sections,toc}=outline(v);
+  const body=new Map(v.body.map(r=>[r.source.id,r]));
+  const paragraphs=sections.map(section=>{
+    const {source,role}=body.get(section.id);
+    return {...section,role,original:source.original,parent:source.parent,address:source.address,
+      notes:section.parts.filter(p=>p.noteId).map(p=>notes.get(p.noteId))};
+  });
+  const reviews=new Map(v.reviews.map(review=>[review.id,review]));
+  const headingReviews=v.decisions.filter(d=>d.heading_index!==undefined).map(d=>({
+    ...d,review:reviews.get(d.id),heading:sections.find(p=>p.id===d.target).headings[d.heading_index],
   }));
   return {
     unit,key,date:v.manifest.date,metadata:v.metadata,warning:v.manifest.warning,label:v.manifest.label,
     citation:v.manifest.citation,source:v.source,paragraphs,
-    toc:paragraphs.filter(p=>p.role==='main').map(({id,title,address})=>({id,title,address})),
+    toc:toc.map(h=>({...h,address:body.get(h.segment).source.address})),headingReviews,
     glossary:v.glossary.filter(t=>ids.has(t.segment)), variants:v.variants,
     tokens:v.tokens,senses:v.senses,uses:v.uses,usesVersion,
     comparison:{other:other?.key,sideBySide,notes:other?.notes??[],changes:log.changes,
@@ -181,7 +188,7 @@ export function checkRelease(folder,pin) {
   const supplied=new Set();
   for (const unit of library.units) {
     const declared=typeof r.default==='string' ? r.default : r.default[unit];
-    assert.equal(declared,defaultEdition(library,unit),'확인서 기본판 '+unit);
+    assert.equal(declared,catalogEdition(library,unit),'확인서 기본판 '+unit);
     for (const key of editionKeys(library,unit)) {
       supplied.add(key);
       const view=library.get(unit,key);

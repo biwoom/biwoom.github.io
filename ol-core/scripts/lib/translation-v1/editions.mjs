@@ -24,12 +24,18 @@ export function latestEdition(library, unit) {
   return keys[keys.length-1];
 }
 
-// Only the publisher can promote a version to the unversioned address.
+// Validate the publisher's recorded key independently of the site's reading policy.
 /** @returns {string} */
-export function defaultEdition(library,unit) {
+export function catalogEdition(library,unit) {
   const record=library.catalog.units[unit];
   assert.ok(typeof record?.default==='string' && Object.hasOwn(record.versions,record.default),'기본판 누락 '+unit);
   return record.default;
+}
+
+// Dated special collections retain the keys in their historical manifest.
+export function defaultEdition(library,unit) {
+  const recorded=catalogEdition(library,unit);
+  return library.readingPolicy==='latest' && !library.catalog.as_of ? latestEdition(library,unit) : recorded;
 }
 
 export function editionSelection(library,unit,explicit) {

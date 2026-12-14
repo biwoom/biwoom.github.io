@@ -31,7 +31,7 @@ for (const {library,id:projectId,pin,abbreviations} of loadProjects()) for (cons
     const route = key ? fixed(key) : url;
     const html = read(route);
     const primary = readerDocument(library,unit,key,null);
-    assert.equal(primary.key,key??library.catalog.units[unit].default);
+    assert.equal(primary.key,key??preferred);
     const peers = comparisonKeys(library,unit,primary.key).map(k=>readerDocument(library,unit,k,null));
     const cycle=primary.key.split('/')[0];
     const released=new Set(keys.filter(k=>k.startsWith(cycle+'/')).map(k=>k.split('/')[1]));
@@ -120,7 +120,9 @@ for (const {library,id:projectId,pin,abbreviations} of loadProjects()) for (cons
       return key && editionKeys(library,id).includes(key) ? route+'editions/'+key+'/' : route;
     }));
     assert.equal(nodes.filter(n=>attr(n,'data-segment')!==undefined).length,primary.paragraphs.length);
-    assert.equal(nodes.filter(n=>attr(n,'data-level')!==undefined).length,primary.toc.length);
+    const links=walk(nodes.find(n=>attr(n,'data-story-toc-list')!==undefined)).filter(n=>n.tagName==='a');
+    assert.deepEqual(links.map(n=>[attr(n,'href'),plain(n),attr(n,'data-level')]),primary.toc.map(h=>['#'+h.id,h.text,String(h.level)]));
+    for (const h of primary.toc) assert.ok(ids.has(h.id) && ids.has(h.segment));
     for (const p of primary.paragraphs) {
       assert.ok(ids.has(p.id), p.id);
       assert.equal(text(plain(ids.get('han-'+p.id))),text(p.original),p.id);
@@ -133,11 +135,17 @@ for (const {library,id:projectId,pin,abbreviations} of loadProjects()) for (cons
       const baseline=original && ['C01/D1/p001','C01/D2/p001'].includes(doc.key);
       const stage = doc.key.split('/')[1];
       for (const p of doc.paragraphs) {
-        const row = ids.get(anchor+'-'+p.id);
-        assert.equal(attr(row.parentNode,'data-other'),index?doc.key:undefined);
-        assert.equal(attr(row.parentNode,'hidden')!==undefined,index>1);
-        const displayed = row.childNodes.map(el=>el.tagName==='sup' ? '['+attr(walk(el).find(n=>n.tagName==='a'),'data-note')+']' : plain(el)).join('');
-        const expected = p.parts.map(piece=>'text' in piece ? piece.text : '['+piece.noteId+']').join('');
+        const row = walk(ids.get(p.id)).find(n=>attr(n,'data-version')===doc.key);
+        if (p.role==='main') {
+          const titles=walk(row).filter(n=>attr(n,'data-heading-segment')===p.id);
+          assert.deepEqual(titles.map(n=>attr(n,'id')),p.headings.map((h,i)=>i ? (index?anchor+'-':'')+h.id : index ? anchor+'-'+p.id+'-title' : 'passage-'+p.id));
+          assert.deepEqual(titles.map(n=>n.tagName),p.headings.map(h=>'h'+h.level));
+          titles.forEach((n,i)=>assert.ok(plain(n).endsWith(p.headings[i].text)));
+        }
+        assert.equal(attr(row,'data-other'),index?doc.key:undefined);
+        assert.equal(attr(row,'hidden')!==undefined,index>1);
+        const displayed = walk(row).filter(n=>attr(n,'data-translation-run')!==undefined).flatMap(n=>n.childNodes).map(el=>el.tagName==='sup' ? '['+attr(walk(el).find(n=>n.tagName==='a'),'data-note')+']' : plain(el)).join('');
+        const expected = p.parts.filter(piece=>!piece.heading).map(piece=>'text' in piece ? piece.text : '['+piece.noteId+']').join('');
         assert.equal(text(displayed),text(expected),route+p.id+' '+stage);
         if (baseline && p.id === 'FRONT-02-038') {
           assert.equal(p.notes.length,6);
