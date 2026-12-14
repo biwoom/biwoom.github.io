@@ -3,6 +3,8 @@ import { textIndex, translationGuide } from "../../data/nav";
 import { BRAND } from "../../lib/site-config";
 import { site } from "../../lib/site";
 import { url } from "../../lib/url";
+import { getArchivePageLinks } from "../../lib/home-archive";
+const pages = await getArchivePageLinks();
 ---
 
 <footer class="site-footer" data-archive-frame data-pagefind-ignore>
@@ -34,13 +36,13 @@ import { url } from "../../lib/url";
       </div>
       <div>
         <b>비움</b>
-        <a href="/pages/brand/">비움 소개</a>
-        <a href="/pages/support/">운영 및 기여</a>
-        <a href="/pages/contact/">문의 및 제안</a>
+        {pages.brand && <a href={pages.brand}>비움 소개</a>}
+        {pages.support && <a href={pages.support}>운영 및 기여</a>}
+        {pages.contact && <a href={pages.contact}>문의 및 제안</a>}
       </div>
       <div>
         <b>공개 자료</b>
-        <a href="/pages/cc0/">CC0 안내</a>
+        {pages.cc0 && <a href={pages.cc0}>CC0 안내</a>}
         <a href={site.github}>저장소</a>
       </div>
     </div>

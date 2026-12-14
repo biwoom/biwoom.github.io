@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
           id: entry.id, kind: 'document', section,
           title: entry.data.title, url: entry.data.url,
           workId, work: work.label, context: entry.data.part,
-          searchText: entry.collection === 'published' ? [entry.data.description,work.label,entry.unit==='02'?'성시 중각서':''].join(' ') : undefined,
+          searchText: entry.collection === 'published' ? [entry.data.description,work.label].join(' ') : undefined,
         });
       }
   }

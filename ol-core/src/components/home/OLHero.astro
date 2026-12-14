@@ -1,5 +1,7 @@
 ---
 import HomeArrow from "./HomeArrow.astro";
+interface Props { brand?: string }
+const { brand } = Astro.props;
 ---
 
 <section class="hero">
@@ -19,10 +21,10 @@ import HomeArrow from "./HomeArrow.astro";
           문헌과 번역 과정
           <HomeArrow />
         </a>
-        <a class="text-link" href="/pages/brand/">
+        {brand && <a class="text-link" href={brand}>
           비움 소개
           <HomeArrow diagonal />
-        </a>
+        </a>}
       </div>
     </div>
     <div class="hero-aside">

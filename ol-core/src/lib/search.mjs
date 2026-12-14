@@ -58,6 +58,7 @@ export function bestPagefindPassage(passages, input) {
 export function findCatalogRecords(records, input, filter) {
   const query = searchKey(input).toLowerCase();
   if (!query) return [];
+  const words = query.split(' ');
   const tiers = /** @type {CatalogRecord[][]} */ ([[], [], [], []]);
   for (const record of records) {
     if (filter !== 'ALL' && record.section !== filter) continue;
@@ -66,8 +67,14 @@ export function findCatalogRecords(records, input, filter) {
     if (title === query) tiers[0].push(record);
     else if (aliases.includes(query)) tiers[1].push(record);
     else if (title.startsWith(query) || aliases.some(name => name.startsWith(query))) tiers[2].push(record);
-    else if (title.includes(query) || aliases.some(name => name.includes(query)) ||
-      (record.searchText && searchKey(record.searchText).toLowerCase().includes(query))) tiers[3].push(record);
+    else if (title.includes(query) || aliases.some(name => name.includes(query))) tiers[3].push(record);
+    else if (record.searchText) {
+      const text = searchKey(record.searchText).toLowerCase();
+      // A reader may search for an author and part of the title in the same query.
+      const byDocument = record.section === 'TEXT' && record.kind === 'document' && words.length > 1 &&
+        words.every(word => title.includes(word) || text.includes(word));
+      if (text.includes(query) || byDocument) tiers[3].push(record);
+    }
   }
   return tiers.flatMap(tier => tier.sort((a, b) =>
     Number(b.kind === 'work') - Number(a.kind === 'work') ||

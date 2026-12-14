@@ -2,8 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCategories, getLibrary, getWorkEditions, getRecentLibraryDocuments, type Category } from "../../lib/library";
 import { publicationDay } from "../../lib/home-archive";
-import { editionUrl, exampleUrl, seongsi } from "../../lib/translation";
-import { stageName, stages } from "../../lib/translation-stages";
+import { beforeExpertReview, stageName } from "../../lib/translation-stages";
 import { textIndex, translationGuide, literatureIndex } from "../../data/nav";
 import { url } from "../../lib/url";
 import { storyTagsPath } from "../../../scripts/lib/story-tags.mjs";
@@ -29,25 +28,16 @@ const description = category?.description || (literary ? '문헌을 선택하면
 const categoriesUrl = url('/text/categories/');
 const displayDay = (date:Date) => publicationDay.format(date).replaceAll('-','.');
 const cards = (literary || directory ? [] : works).map(work => {
-  const { units, codes, primary } = getWorkEditions(work);
-  const editions = codes.map(code => {
-    const links = units.flatMap(entry=>entry.editions.filter(key=>key.split('/')[1]===code).slice(-1).map(key=>({
-      url: editionUrl(entry.data.url,key), part:entry.data.part, unit:entry.unit, projectId:entry.projectId,key
-    })));
-    const scope = [...new Set(links.map(l=>l.part))].join('·') + ' ' + links.length + '편';
-    const sample = links.find(l=>l.projectId===seongsi.projectId && l.unit===seongsi.unit && ['C01/D1/p001','C01/D2/p001'].includes(l.key));
-    return {code, label:stageName(code), scope, sample:sample?.url};
-  });
+  const { units, codes, primary, editions, publication, sharedScope } = getWorkEditions(work);
   const date = work.meta?.data.date ?? work.entries[0].data.date;
   const search = [work.label,work.originalTitle,work.category,work.bibliography,work.description,
     work.literature ? '불전문학' : '경론', ...codes,...units.flatMap(e=>[e.data.title,e.data.description])].filter(Boolean).join(' ');
-  return {work,date,editions,search,filter:codes.join(' ') || 'legacy',primary};
+  const sharedCodes = sharedScope ? codes.join('·') : undefined;
+  return {work,date,editions,publication,sharedCodes,search,filter:codes.join(' ') || 'legacy',primary};
 });
-const choices = stages.filter(stage=>cards.some(c=>c.editions.some(e=>e.code===stage.code)))
-  .map(stage=>({value:stage.code as string,label:stage.code+' · '+stage.name}));
-for (const code of new Set(cards.flatMap(c=>c.editions.map(e=>e.code)))) {
-  if (!choices.some(item=>item.value===code)) choices.push({value:code,label:code+' · 역경완료'});
-}
+const choices = [...new Set(cards.flatMap(c=>c.editions.map(e=>e.code)))]
+  .sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
+  .map(value=>({value,label:value+' · '+stageName(value)}));
 if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',label:'단계 미연계'});
 ---
 <BaseLayout title={home ? '불교문헌 · TEXT' : title + ' · 불교문헌'} description={description} pagefindBody={false}>
@@ -149,7 +139,7 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
                 <th scope="col"><button type="button" data-sort="date">자료 / 등록일</button></th><th scope="col">열람</th>
               </tr></thead>
               <tbody>
-                {cards.map(({work,date,editions,primary,filter,search})=>(
+                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search})=>(
                   <tr data-library-item data-work-row data-category={work.category} data-stage={filter} data-default-stage={primary}
                     data-search={search} data-name={work.label} data-date={date.toISOString()}>
                     <td>
@@ -162,12 +152,11 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
                     <td>
                       {primary === 'mixed' && <div data-edition="mixed">
                         <span class="chip stage">편별 기본판</span>
-                        <span class="scope">{editions.map(e=>e.code).join('·')} 공개 · 문헌정보에서 편별 기본판 확인</span>
+                        <span class="scope">{publication} · 문헌정보에서 편별 기본판 확인</span>
                       </div>}
                       {editions.length ? editions.map(edition=><div data-edition={edition.code} hidden={primary !== edition.code}>
-                        <span class="chip stage">{edition.code} · {edition.label}</span>
-                        <span class="scope">{edition.scope} · {editions.map(e=>e.code).join('·')} 공개{['D1','D2'].includes(edition.code) && <><br/>전문가 전편 감수 전</>}</span>
-                        {edition.sample && <a class="small compare-link" href={url(exampleUrl(edition.sample, 'versions'))}>성시 중각서 대조 ↗</a>}
+                        <span class="chip stage">{edition.code} · {stageName(edition.code)}</span>
+                        <span class="scope">{edition.scope} · {sharedCodes ?? edition.code} 공개{beforeExpertReview(edition.code) && <><br/>전문가 전편 감수 전</>}</span>
                       </div>) : <><span class="chip">단계 미연계</span><span class="scope">기존 기록 참조</span></>}
                     </td>
                     <td>{work.count}개<br/><time class="meta" datetime={date.toISOString()}>{displayDay(date)}</time></td>
@@ -198,11 +187,11 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
         <h3>비움 번역과정 안내</h3>
         <p>원전의 한 구절이 한국어 문장이 되기까지, 어떤 판본을 읽고 어떤 표현을 골랐을까요?</p>
         <p>원전의 글자를 확인하는 일부터 AI 초역과 전문가 감수, 판을 공개하고 인용하는 방법까지 살펴보세요.</p>
-        <a class="button-link" href={translationGuide.href}>역경안내 →</a>
+        <a class="button-link" href={translationGuide.href}>{translationGuide.label} →</a>
       </aside>
     </section>
     <section class="section wrap" id="literature">
-      <div class="heading"><div><div class="kicker">03 / LITERATURE</div><h2>불전문학</h2></div>
+      <div class="heading"><div><div class="kicker">03 / LITERATURE</div><h2>{literatureIndex.label}</h2></div>
         <div class="row">
           <a class="button-link" href={literatureIndex.href}>불전문헌 전체 보기 ↗</a>
           <a class="button-link" href={url(storyTagsPath)}>인물 · 장소 · 주제로 찾기 ↗</a>

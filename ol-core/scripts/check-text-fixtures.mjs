@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import * as content from './lib/content.mjs';
+import { summarizeEditions } from './lib/library-works.mjs';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { markdownRemarkPlugins } from './lib/markdown.mjs';
 import rehypeReaderFootnotes from './rehype-reader-footnotes.mjs';
@@ -462,6 +463,21 @@ test('published reader restores shared settings and keeps the active segment, ed
   assert.equal(new URLSearchParams(saved).get('view'),'compare');
 });
 
+test('문헌의 단계별 공개 편수는 재발행을 중복 집계하지 않고 일부 공개와 편별 기본판을 구분한다', () => {
+  const unit = (part, ...editions) => ({data:{part}, editions, defaultEdition:editions[0]});
+  const d1='C01/D1/p001', d2='C01/D2/p001', d5='C01/D5/p001';
+  const full = summarizeEditions([unit('권두',d2,d1,'C01/D1/p002'), unit('권두',d2,d1)]);
+  assert.equal(full.publication, '권두 2편 D1·D2 공개');
+  assert.equal(full.primary, 'D2');
+  const partial = summarizeEditions([
+    unit('권두',d1,d2,d5), unit('권두',d2,d1), ...Array.from({length:3},()=>unit('본문',d1)),
+  ]);
+  assert.equal(partial.primary, 'mixed');
+  assert.deepEqual(partial.editions.map(e=>e.count), [5,2,1]);
+  assert.equal(partial.publication, 'D1 권두 2편 · 본문 3편 / D2 권두 2편 / D5 권두 1편 공개');
+  assert.equal(summarizeEditions([]).publication, undefined);
+});
+
 test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 초기화', () => {
   function panel(values) {
     const root=new El(), button=new El(), label=new El(), list=new El();
@@ -533,6 +549,10 @@ test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 �
   assert.ok(!current.hidden);
   query.fire('compositionend');
   assert.ok(!old.hidden && current.hidden);
+  current.dataset.search += ' 영봉 우익대사 선정 정토십요 중각서 성시(成時)';
+  query.value='성시 중각서';
+  query.fire('input');
+  assert.ok(old.hidden && !current.hidden);
   byDate.fire('click');
   assert.equal(body.children[0],current);
   assert.equal(th.attrs['aria-sort'],'descending');

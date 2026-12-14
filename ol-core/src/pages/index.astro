@@ -1,5 +1,5 @@
 ---
-import { getArchiveWorks, getArchivePosts } from '../lib/home-archive';
+import { getArchiveWorks, getArchivePosts, getArchivePageLinks } from '../lib/home-archive';
 import '../styles/pages/home-archive.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
@@ -21,7 +21,9 @@ async function getTodayStories() {
   const cards = readHomeHtmlCards(entries.map(entry => entry.data));
   return selectTodayArticles(articles, cards, { fallback: false }).map(story => ({ story, card: cards.get(story.id) }));
 }
-const [{ works, counts }, posts] = await Promise.all([getArchiveWorks(), getArchivePosts()]);
+const [{ works, counts, publishedStages }, posts, pages] = await Promise.all([
+  getArchiveWorks(), getArchivePosts(), getArchivePageLinks(),
+]);
 const searchSuggestions = [
   ...works.map(work => ({ title: work.title, url: work.url, context: [work.kind, work.category].filter(Boolean).join(" · ") })),
   ...posts.map(post => ({ title: post.title, url: post.url, context: ["블로그", post.category].filter(Boolean).join(" · ") })),
@@ -33,13 +35,13 @@ const latestIssue = sharedMenuVisibility.news ? readNewsEditions()[0] : undefine
 <BaseLayout {searchSuggestions} pagefindBody={false}>
   <div class="archive-home">
     <main>
-      <OLHero />
+      <OLHero brand={pages.brand} />
       <OLProductCards textCount={counts.text} workCount={counts.works} />
       <OLRecentLibraryDocuments {works} />
-      <OLTranslationSummary />
+      <OLTranslationSummary {publishedStages} />
       <div class="wrap bottom">
         <OLLatestUpdates {posts} />
-        <OLManifest />
+        <OLManifest {pages} />
       </div>
       {today.length > 0 &&
         <div class="ol-section ol-container">

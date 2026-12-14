@@ -6,7 +6,8 @@ interface Props { works: ArchiveWork[] }
 const { works } = Astro.props;
 const filters = [
   { value: "all", label: "전체", count: works.length },
-  ...["경론", "문학"].map(kind => ({ value: kind, label: kind, count: works.filter(work => work.kind === kind).length })),
+  ...[...new Set(works.map(work => work.kind))].sort((a,b) => a.localeCompare(b, "ko"))
+    .map(kind => ({ value: kind, label: kind, count: works.filter(work => work.kind === kind).length })),
 ];
 ---
 
@@ -19,7 +20,7 @@ const filters = [
     </div>
     <div class="filter-bar" role="group" aria-label="문헌 분류">
       {filters.map(({ value, label, count }) =>
-        <button type="button" data-filter={value} aria-controls="works" aria-pressed={value === "all"} disabled={!count}>{`${label} ${count}`}</button>
+        <button type="button" data-filter={value} aria-controls="works" aria-pressed={value === "all"}>{`${label} ${count}`}</button>
       )}
     </div>
   </div>

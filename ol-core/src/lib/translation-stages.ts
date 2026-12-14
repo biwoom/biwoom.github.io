@@ -10,6 +10,7 @@ export const stages = [
   },
   {
     code: "D1",
+    beforeExpertReview: true,
     name: "AI 초역",
     short: "원문에서 시작한 첫 번역",
     actor: "AI",
@@ -19,6 +20,7 @@ export const stages = [
   },
   {
     code: "D2",
+    beforeExpertReview: true,
     name: "AI 학술감수",
     short: "같은 계열 AI의 원전·교학 검토",
     actor: "AI",
@@ -66,3 +68,6 @@ export const stages = [
 
 export const stageName = (code: string) =>
   stages.find((stage) => stage.code === code)?.name ?? (/^R[1-9]\d*$/.test(code) ? '역경완료-'+code.slice(1)+'차본' : code);
+
+export const beforeExpertReview = (code: string) =>
+  stages.some(stage => stage.code === code && 'beforeExpertReview' in stage && stage.beforeExpertReview);

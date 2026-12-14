@@ -1,5 +1,8 @@
 ---
 import HomeArrow from "./HomeArrow.astro";
+import type { ArchivePageLinks } from "../../lib/home-archive";
+interface Props { pages: ArchivePageLinks }
+const { pages } = Astro.props;
 ---
 
 <section class="manifest">
@@ -24,17 +27,17 @@ import HomeArrow from "./HomeArrow.astro";
     </div>
   </div>
   <div class="aboutlinks">
-    <a href="/pages/brand/">
+    {pages.brand && <a href={pages.brand}>
       비움 소개
       <HomeArrow />
-    </a>
-    <a href="/pages/support/">
+    </a>}
+    {pages.support && <a href={pages.support}>
       운영 및 기여
       <HomeArrow />
-    </a>
-    <a href="/pages/cc0/">
+    </a>}
+    {pages.cc0 && <a href={pages.cc0}>
       공개 자료 이용 조건
       <HomeArrow />
-    </a>
+    </a>}
   </div>
 </section>

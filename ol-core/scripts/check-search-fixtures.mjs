@@ -26,6 +26,16 @@ test('the catalogue ranks name, alias, prefix, and substring before limiting by 
   assert.deepEqual(ids(' ', 'ALL'), []);
 });
 
+test('문헌 검색은 같은 문서의 저자와 제목을 함께 찾는다', () => {
+  const records = [
+    {title:'정토십요 중각서', searchText:'성시(成時) · D1 공개'},
+    {title:'정토십요 항주 중각서', searchText:'고곤(古崑) · D2 공개'},
+    {title:'다른 문헌', searchText:'성시(成時)'},
+  ].map((record,id)=>({...record,kind:'document',section:'TEXT',id:String(id),url:'/'+id+'/'}));
+  assert.deepEqual(findCatalogRecords(records, '성시 중각서', 'ALL'), [records[0]]);
+  assert.deepEqual(findCatalogRecords(records, '고곤 항주', 'TEXT'), [records[1]]);
+});
+
 test('original index takes visible text and rendered anchors from the public reader body', () => {
   const html = `
     <nav><p>外部</p></nav>

@@ -13,11 +13,15 @@ function verified() {
   return cached = {api, projects: api.loadProjects()};
 }
 export const editionUrl = (url: string, key: string) => url + 'editions/' + key + '/';
-export const seongsi = { projectId:'jungto-front', unit:'02', segment:'FRONT-02-038' };
-export function exampleUrl(edition: string, pair: 'source' | 'versions') {
-  const target = edition.includes('/D1/') ? 'D2' : 'D1';
-  const against = pair==='versions' ? '&against='+encodeURIComponent('C01/'+target+'/p001') : '';
-  return edition + '?view=compare' + against + '&compare=' + pair + '#' + seongsi.segment;
+function publicationLinks(pin: {project:string; commit:string; release:string}) {
+  const repository = 'https://github.com/' + pin.project;
+  const sourceRoot = repository + '/blob/' + pin.commit;
+  return {repository, sourceRoot, receiptUrl:sourceRoot+'/releases/'+pin.release+'.json'};
+}
+export function workSources(workId: string) {
+  return verified().projects.filter(project => project.workId === workId)
+    .sort((a,b) => a.order-b.order)
+    .map(({part,pin}) => ({part, ...publicationLinks(pin)}));
 }
 export function editionName(key:string, keys:string[]) {
   const stage = key.split('/')[1];
@@ -106,13 +110,10 @@ export async function openReading(entry:{projectId:string;unit:string}, key?:str
     ...item,display:editionName(item.key,keys),models:api.editionModels(project,unit,item.key),
     status:item.default && item.latest ? '기본판·최신판' : item.default ? '기본판' : item.latest ? '최신판' : '',
   }));
-  const repository='https://github.com/'+pin.project;
-  const sourceRoot=repository+'/blob/'+pin.commit;
   return {
     primary,peers,editions,defaultKey:selection.defaultKey,latestKey:selection.latestKey,
     groups, helpId:'abbr:'+project.id+':'+pin.release+':'+unit,
-    fixed:key!=null,stage:String(manifest.stage),repository,sourceRoot,
-    receiptUrl:sourceRoot+'/releases/'+pin.release+'.json',
+    fixed:key!=null,stage:String(manifest.stage),...publicationLinks(pin),
     date:String(manifest.date),commit:String(pin.commit),source,transcription,
     glossary:String(manifest.assets.glossary),metadata:String(manifest.assets.metadata),
     files:Object.keys(manifest.files),

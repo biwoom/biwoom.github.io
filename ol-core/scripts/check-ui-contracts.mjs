@@ -1,8 +1,7 @@
 import { projectPaths, contentFile } from './lib/paths.mjs';
-import { frontIdentity, jungtoWorkId, isLiterature } from './lib/library-works.mjs';
+import { frontIdentity, isLiterature, summarizeEditions } from './lib/library-works.mjs';
 import { loadProjects, projectDocuments, readerDocument } from './lib/translation-v1/projects.mjs';
 const projects=loadProjects(), publications=projectDocuments(projects);
-const jungto=projects.find(p=>p.id==='jungto-front');
 const { dist } = projectPaths();
 import fs from "node:fs";
 import path from "node:path";
@@ -441,6 +440,7 @@ const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const latestPublicWorks = new Map();
 const workRevisionDays = new Map();
 const workIntroductions = new Map();
+const workPublications = new Map();
 const documentCounts = new Map();
 const seoulDay = new Intl.DateTimeFormat("en-CA", { dateStyle: "short", timeZone: "Asia/Seoul" });
 // Menu roots list works and recent documents; category tabs list public categories.
@@ -454,6 +454,7 @@ for (const section of ["text"]) {
   for (const page of [index, categoryIndex, literature]) classes(page, ["layout-c", "hero", "hero-inner", "c-note"], "shared library masthead");
   assert.match(categoryIndex, /aria-label="분류별 문헌과 공개 편수"/);
   assert.match(index, /data-catalog-tools/);
+  assert.doesNotMatch(index, /성시 중각서 대조|compare-link|#FRONT-02-038/);
   const guide = fs.readFileSync(path.join(dist, "translation/index.html"), "utf8");
   classes(guide, ["layout-a", "hero-art", "work-grid", "guide-definitions"], "translation guide");
   for (const page of [index, categoryIndex, guide]) {
@@ -546,13 +547,9 @@ for (const section of ["text"]) {
       workIntroductions.set(sitePath(data.seriesUrl), data);
       const id = registry.files[source].id;
       if (isLiterature(id)) literaryWorks.add(sitePath(data.seriesUrl));
-      if (id === jungtoWorkId && jungto) {
-        const detail = fs.readFileSync(path.join(dist, data.seriesUrl, 'index.html'), 'utf8');
-        assert.ok(detail.includes('github.com/biwoom/jungto-studies/blob/'+jungto.pin.commit+'/releases/'+jungto.pin.release+'.json'));
-        assert.match(detail, /compare=source#FRONT-02-038/);
-        assert.match(detail, /compare=versions#FRONT-02-038/);
-      }
-      for (const {url,date} of publications.filter(item=>item.workId===id)) {
+      const units = publications.filter(item=>item.workId===id);
+      workPublications.set(sitePath(data.seriesUrl), summarizeEditions(units.map(unit=>({...unit,data:{part:unit.part}}))));
+      for (const {url,date} of units) {
         documents.set(sitePath(url), {...data,url,date:new Date(date)});
       }
     }
@@ -580,7 +577,25 @@ for (const section of ["text"]) {
     assert.ok(overview.includes(entries.length + "개 문서"), url);
     assert.doesNotMatch(overview, /시뮬레이션|발행 미확인|시범 단위/);
     const matched=publications.filter(item=>entries.some(doc=>doc.url===item.url));
+    assert.doesNotMatch(detail, /edition-example|성시 중각서의 한 구절|compare=(?:source|versions)#FRONT-02-038/);
+    const pins = projects.filter(p=>matched.some(doc=>doc.projectId===p.id)).map(p=>p.pin);
+    assert.equal((detail.match(/>발행 기록<\/a>/g) ?? []).length, pins.length);
+    for (const pin of pins) {
+      const repo = 'https://github.com/'+pin.project;
+      for (const href of [repo, repo+'/blob/'+pin.commit+'/data/catalog.json', repo+'/blob/'+pin.commit+'/releases/'+pin.release+'.json']) {
+        assert.ok(detail.includes('href="'+href+'"'),href);
+      }
+    }
     if (matched.length) {
+      const summary = workPublications.get(sitePath(url));
+      const row = [...index.matchAll(/<tr data-library-item[^>]*>[\s\S]*?<\/tr>/g)].map(m=>m[0])
+        .find(row=>row.includes('data-work-link href="'+sitePath(url)+'"'));
+      assert.ok(row?.includes('data-default-stage="'+summary.primary+'"'),url);
+      for (const {code,scope} of summary.editions) {
+        const stage = row.split('data-edition="'+code+'"')[1]?.split('</div>')[0];
+        assert.ok(stage && decode(stage).includes(scope), url+' '+code);
+      }
+      assert.ok(decode(overview).includes(summary.publication),url);
       if (matched.some(d=>d.url===frontIdentity('01').url)) {
         if (matched.every(d=>d.editions.every(k=>/\/D[12]\//.test(k)))) assert.match(overview, /전문가 전편 감수 전/);
         assert.equal(detail.match(/<h2\b[^>]*>(?:<span[^>]*>)?서지정보(?:<\/span>)?<\/h2>/g)?.length, 1, url);
@@ -630,6 +645,7 @@ for (const section of ["text"]) {
     assert.equal(index.includes(`data-value="${category.label}"`), listed, `${section}: incorrect category filter ${category.label}`);
     const html = fs.readFileSync(path.join(dist, category.url, "index.html"), "utf8");
     assert.match(html, /data-library-view="series"/);
+    assert.doesNotMatch(html, /성시 중각서 대조|compare-link|#FRONT-02-038/);
     assert.ok(html.includes('href="/text/literature/">불전문학</a>'));
     classes(html, ["layout-c", "hero", "hero-inner", "c-note", "stage-guide"], category.url);
     assert.ok(html.includes(category.label) && html.includes('href="/text/categories/"'),category.url);
@@ -781,7 +797,8 @@ assert.ok(channels[0][3].includes(`<b>${[...documentCounts.values()].reduce((a,b
 assert.deepEqual([...homeHtml.matchAll(/data-stage-code="(\w+)"/g)].map(m=>m[1]),["D0","D1","D2","D3","D4","D5","R1"]);
 assert.match(homeHtml, /02 \/ RECENT LIBRARY[\s\S]+03 \/ TRANSLATION PROCESS[\s\S]+04 \/ JOURNAL[\s\S]+05 \/ OUR PRINCIPLES/);
 assert.match(homeHtml, /href="\/translation\/#stage-guide"/);
-if (homeHtml.includes("정토십요") && jungto?.pin.release==='FRONT-C01-p001' && projects.filter(p=>p.workId===jungtoWorkId).length===1) assert.match(homeHtml, /권두 5편 D1·D2 공개/);
+const early = ['D1','D2'].filter(code=>publications.some(unit=>unit.editions.some(key=>key.split('/')[1]===code)));
+assert.equal(homeHtml.match(/별도 승인으로 공개된 ([^ ]+) 단계의 번역/)?.[1], early.join('·') || undefined);
 const recent = homeHtml.match(/<section[^>]*aria-labelledby="ol-home-recent-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.equal(Boolean(recent), latestPublicWorks.size > 0);
 if (recent) {
@@ -794,6 +811,7 @@ if (recent) {
     assert.equal(kind, literaryWorks.has(href) ? "문학" : "경론");
     assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map(([, url]) => url), [href, href]);
     const intro = workIntroductions.get(href);
+    assert.equal(decode(card.match(/<span class="published-scope">([^<]+)<\/span>/)?.[1] ?? ""), workPublications.get(href)?.publication ?? "", href);
     const original = card.match(/<span class="original"(?: lang="([^"]+)")?>([^<]*)<\/span>/);
     assert.equal(decode(original?.[2] ?? ""), intro?.originalTitle ?? "", href);
     assert.equal(original?.[1], intro?.originalTitle ? intro.originalTitleLang : undefined, href);
@@ -802,7 +820,9 @@ if (recent) {
     assert.ok(card.includes(`${documentCounts.get(href)}개 문서 · 등록 <time datetime="${seoulDay.format(data.date)}"`));
     assert.equal(card.match(/수정 <time datetime="([^"]+)"/)?.[1], workRevisionDays.get(href));
   }
-  for (const filter of ["all", "경론", "문학"]) {
+  const filters = ["all", ...new Set(cards.map(([,kind])=>kind))];
+  assert.equal((recent.match(/data-filter=/g) ?? []).length,filters.length);
+  for (const filter of filters) {
     const count = cards.filter(([, kind]) => filter === "all" || kind === filter).length;
     assert.match(recent, new RegExp(`data-filter="${filter}"[^>]*>${filter === "all" ? "전체" : filter} ${count}</button>`));
   }

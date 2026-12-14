@@ -133,13 +133,15 @@ export function initCatalog() {
   let direction = 1;
   function update() {
     const word = key(query.value);
+    const terms = query.value.trim().split(/\s+/).map(key);
     let count = 0;
     for (const row of rows) {
       const data = row.dataset;
+      const searchable = key(data.search ?? "");
       const match =
         (!category.value() || category.value() === data.category) &&
         (!stage.value() || data.stage?.split(" ").includes(stage.value())) &&
-        key(data.search ?? "").includes(word);
+        (searchable.includes(word) || terms.every(term => searchable.includes(term)));
       row.hidden = !match;
       if (match) count++;
       for (const badge of row.querySelectorAll<HTMLElement>("[data-edition]")) {

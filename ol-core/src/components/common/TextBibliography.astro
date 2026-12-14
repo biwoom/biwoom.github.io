@@ -1,13 +1,20 @@
 ---
-import { jungtoWorkId } from '../../../scripts/lib/library-works.mjs';
-import SeongsiExample from './SeongsiExample.astro';
+import { workSources } from '../../lib/translation';
 import type { Library } from '../../lib/library';
 interface Props { series: Library; hasLeadingHeading: boolean }
 const { series, hasLeadingHeading } = Astro.props;
+const sources = series.meta ? workSources(series.meta.id) : [];
 ---
 <aside class="ol-text-bibliography" id="text-intro" aria-labelledby="work-bibliography">
   <div class="kicker">04 / BIBLIOGRAPHY</div>
   <h2 id="work-bibliography"><span id={hasLeadingHeading ? '서지정보' : undefined}>서지정보</span></h2>
   <div class="ol-text-work-notes"><slot /></div>
-  {series.meta?.id === jungtoWorkId && <SeongsiExample {series} />}
+  {sources.map(({part, repository, sourceRoot, receiptUrl}) => (
+    <nav class="ol-text-work-notes" aria-label={part+' 공개 자료'}>
+      <div class="ol-prose">
+        <strong>{part} 공개 자료</strong>
+        <p><a href={repository}>원본 저장소</a> · <a href={sourceRoot+'/data/catalog.json'}>공개판 목록</a> · <a href={receiptUrl}>발행 기록</a></p>
+      </div>
+    </nav>
+  ))}
 </aside>

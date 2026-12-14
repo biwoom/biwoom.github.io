@@ -1,5 +1,5 @@
 import { publishedEntries } from "./translation";
-import { isLiterature } from "../../scripts/lib/library-works.mjs";
+import { isLiterature, summarizeEditions } from "../../scripts/lib/library-works.mjs";
 import { getCollection } from "astro:content";
 import { categoryFolders, compareNames } from "../../scripts/lib/content.mjs";
 export type Section = "text" | "story";
@@ -71,11 +71,7 @@ export type Library = Awaited<ReturnType<typeof getLibrary>>[number];
 // Only editions returned by the verified publication loader belong in a stage label.
 export function getWorkEditions(work: Library) {
   const units = work.entries.filter(entry => entry.collection === 'published');
-  const codes = [...new Set(units.flatMap(entry => entry.editions.map(key => key.split('/')[1])))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
-  const defaults = new Set(units.map(u=>u.defaultEdition));
-  const primary = defaults.size > 1 ? 'mixed' : units[0]?.defaultEdition.split('/')[1];
-  const scope = [...new Set(units.map(entry => entry.data.part))].join('·');
-  return { units, codes, primary, scope };
+  return { units, ...summarizeEditions(units) };
 }
 
 export function getRecentLibraryDocuments(library: Library[]) {

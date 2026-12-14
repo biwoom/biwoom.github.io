@@ -1,5 +1,18 @@
 import { getCollection } from "astro:content";
 import { getLibrary, getWorkEditions } from "./library";
+import { url } from "./url";
+
+export async function getArchivePageLinks() {
+  const pages = await getCollection("pages", entry => entry.data.published);
+  const links = new Map(pages.map(({data}) => [data.source, url(data.url)]));
+  return {
+    brand: links.get("pages/brand.md"),
+    support: links.get("pages/support.md"),
+    contact: links.get("pages/contact.md"),
+    cc0: links.get("pages/cc0.md"),
+  };
+}
+export type ArchivePageLinks = Awaited<ReturnType<typeof getArchivePageLinks>>;
 
 export const publicationDay = new Intl.DateTimeFormat("en-CA", {
   dateStyle: "short", timeZone: "Asia/Seoul",
@@ -8,6 +21,7 @@ export const publicationDay = new Intl.DateTimeFormat("en-CA", {
 export async function getArchiveWorks() {
   const text = await getLibrary("text");
   const counts = { text: 0, works: 0 };
+  const publishedStages = new Set<string>();
   const works = text.flatMap(work => {
     const documents = work.entries.filter(entry => entry.collection !== "materials" && entry.data.kind === "document");
     const latest = documents.reduce<typeof documents[number] | undefined>((newest, entry) =>
@@ -15,7 +29,8 @@ export async function getArchiveWorks() {
     if (!latest) return [];
     counts.text += documents.length;
     counts.works++;
-    const { units, codes, scope } = getWorkEditions(work);
+    const { codes, publication } = getWorkEditions(work);
+    for (const code of codes) publishedStages.add(code);
     let updated = work.meta?.data.updated;
     for (const entry of documents) {
       const revision = entry.data.updated;
@@ -24,13 +39,13 @@ export async function getArchiveWorks() {
     return [{
       key: work.key, url: work.url, title: work.label, category: work.category,
       kind: work.literature ? "문학" : "경론",
-      publication: units.length ? [scope, units.length+'편', codes.join('·'), '공개'].join(' ') : undefined,
+      publication,
       count: documents.length, date: latest.data.date, updated,
       originalTitle: work.originalTitle, originalTitleLang: work.originalTitleLang,
       bibliography: work.bibliography, description: work.description,
     }];
   }).sort((a, b) => b.date.getTime() - a.date.getTime() || a.key.localeCompare(b.key, "ko"));
-  return { works: works.slice(0, 9), counts };
+  return { works: works.slice(0, 9), counts, publishedStages };
 }
 
 export type ArchiveWork = Awaited<ReturnType<typeof getArchiveWorks>>["works"][number];
