@@ -85,8 +85,8 @@ const panels = reading ? ['history','help'] : ['help'];
             <p>지금 읽는 판은 <strong>{reading.stage} · {doc.label}</strong>입니다.</p>
             <dl>
               {!reading.groups.length && <>
-              <dt>D1 · AI 초역</dt><dd>AI가 원문을 한국어로 처음 옮긴 판입니다.</dd>
-              <dt>D2 · AI 학술감수본</dt><dd>같은 계열의 AI가 원문과 초역을 대조하고 문장과 불교 용어를 검토한 판입니다. D2는 번역자가 한 편 전체를 감수하기 전의 판입니다.</dd>
+              <dt>D1 · AI 초역</dt><dd>AI가 원문을 한국어로 처음 옮긴 판입니다. 아직 인간 감수자가 전편을 검토하기 전입니다.</dd>
+              <dt>D2 · AI 학술감수본</dt><dd>같은 계열의 AI가 원문과 초역을 대조하고 문장과 불교 용어를 검토한 판입니다. D2는 인간 감수자가 한 편 전체를 검토하기 전의 판입니다.</dd>
               {stages.filter(s=>!['D0','D1','D2','R1'].includes(s.code) && reading.editions.some(e=>e.stage===s.code))
                 .map(s=><><dt>{s.code} · {s.name}</dt><dd>{s.detail}</dd></>)}
               {reading.editions.some(e=>e.stage.startsWith('R')) && <><dt>R · 완료본</dt><dd>출판과 공개를 승인한 판입니다. 숫자는 완료본의 차수를 뜻합니다.</dd></>}

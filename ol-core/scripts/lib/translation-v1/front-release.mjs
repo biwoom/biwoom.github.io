@@ -20,7 +20,7 @@ const project='biwoom/jungto-studies';
 // 최초 발행 명세는 그대로 검증하고, 해당 안내 문구만 현행 용어로 표시한다.
 export function displayWarning(warning) {
   return warning?.replace('D1·D2는 전문가 전편 감수 이전의 자료입니다.',
-    'D1·D2는 번역자가 한 편 전체를 감수하기 전의 자료입니다.');
+    'D1·D2는 인간 감수자가 한 편 전체를 검토하기 전의 자료입니다.');
 }
 const release='FRONT-C01-p001';
 const original = pin=>pin.project===project && pin.release===release;

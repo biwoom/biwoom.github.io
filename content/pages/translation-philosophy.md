@@ -84,7 +84,7 @@ TEI의 교감 장치는 이문과 이를 전하는 증거를 관련짓는다. �
 
 ### 3. 감수 단계와 판정 권한
 
-기본기획서 v0.1은 연구 의제를 제시한 초안이다. 단계의 정의는 『정토십요』 기획안 v0.5를 따르고, 단계명과 작업 주체는 v0.6.1의 표기로 통일하였다.[^10] 비움의 공통 표기에서 D(Development)는 번역·감수의 진행 단계, R(Release)은 출판·공개 승인 상태를 나타낸다. 연구용 중간판도 범위를 정하여 발행할 수 있으므로 공개 사실만으로 완료본의 지위를 추론할 수 없다.
+기본기획서 v0.1은 연구 의제를 제시한 초안이다. 단계의 정의는 『정토십요』 기획안 v0.5를 따르고, 단계명과 작업 주체는 v0.6.2의 표기로 통일하였다.[^10] 비움의 공통 표기에서 D(Development)는 번역·감수의 진행 단계, R(Release)은 출판·공개 승인 상태를 나타낸다. 연구용 중간판도 범위를 정하여 발행할 수 있으므로 공개 사실만으로 완료본의 지위를 추론할 수 없다.
 
 **표 2. 감수 단계의 입력, 산출물 및 조사 대상에서의 상태**
 
@@ -93,16 +93,16 @@ TEI의 교감 장치는 이문과 이를 전하는 증거를 관련짓는다. �
 | D0 | 원전 담당자가 저본과 전사를 대조 | 저본 위치와 전사 단위 | 공통 전사 수록 |
 | D1 | AI가 원문과 문맥에서 초역 작성 | 참고역 대조 전의 역문 | 공개 |
 | D2 | 동일 계열 AI가 대조·수정 | 역문, 주석, 이문과 변경 사유 | 공개 |
-| D3 | 인간 번역자의 1차 전편 감수(원문·역문·주석) | 수정본과 미결 사항 | 후속 절차 |
-| D4 | 타 계열 AI 검토 후 인간 번역자가 주모델과 협의해 제안별 판정 | 독립 의견, 근거 검토, 협의 기록 | 후속 절차 |
-| D5 | 인간 번역자의 2차 전편 감수(협의 반영본) | 재검토 결과와 잔여 이견 | 후속 절차 |
+| D3 인간 1차 전편 감수 | 인간 감수자가 원문·역문·주석을 대조 | 수정본과 미결 사항 | 후속 절차 |
+| D4 | 타 계열 AI 검토 후 인간 감수자가 주모델과 협의해 제안별 판정 | 독립 의견, 근거 검토, 협의 기록 | 후속 절차 |
+| D5 인간 2차 전편 감수 | 인간 감수자가 협의 반영본을 전편 재검토 | 재검토 결과와 잔여 이견 | 후속 절차 |
 | R1 | 책임 편집자가 첫 완료본 승인 | 승인 대상과 범위 | 후속 절차 |
 
-표 2의 ‘공개’는 해당 산출물을 열람할 수 있음을 뜻한다. 실제 생성 당시의 모든 입력과 실행 순서를 발행 파일로 재구성할 수 있다는 의미까지 포함하지 않는다. 표 2의 D1과 D2의 작업 주체는 발행자가 밝힌 분류를 따른다. 동일 계열의 검토 모델은 초역 모델과 오류 원인을 공유할 가능성이 있다. 두 판이 일치한다는 사실을 독립된 두 역자의 일치로 환산해서는 안 된다.
+표 2의 ‘공개’는 해당 산출물을 열람할 수 있음을 뜻한다. 실제 생성 당시의 모든 입력과 실행 순서를 발행 파일로 재구성할 수 있다는 의미까지 포함하지 않는다. 표 2에서 D1과 D2의 작업 주체는 발행자가 밝힌 분류를 따른다. 두 판 모두 인간 감수자가 전편을 대조하기 전의 판이다. 동일 계열의 검토 모델은 초역 모델과 오류 원인을 공유할 가능성이 있다. 두 판이 일치한다는 사실을 독립된 두 역자의 일치로 환산해서는 안 된다.
 
-D4는 세 시점으로 구획한다. 먼저 원문과 D3 역문·주석을 제공하고, 앞선 변경 이유와 미결 목록을 보이기 전에 발견 사항을 고정한다. 다음으로 이문·용례·선행 판단을 제공하여 최초 지적의 유지·철회와 추가 발견을 구분한다. 끝으로 인간 번역자가 주모델과 협의한 뒤 각 제안에 대하여 전면수용·부분수용·불수용·판단보류 중 하나를 기록한다. 부분수용의 경우 원제안과 실제 반영문을 모두 남겨야 처분의 범위가 특정된다. 판단보류에는 판정을 재개할 자료나 조건을 명시한다.
+D4는 세 시점으로 구획한다. 먼저 원문과 D3 역문·주석을 제공하고, 앞선 변경 이유와 미결 목록을 보이기 전에 발견 사항을 고정한다. 다음으로 이문·용례·선행 판단을 제공하여 최초 지적의 유지·철회와 추가 발견을 구분한다. 끝으로 인간 감수자가 주모델과 협의한 뒤 각 제안에 대하여 전면수용·부분수용·불수용·판단보류 중 하나를 기록한다. 부분수용의 경우 원제안과 실제 반영문을 모두 남겨야 처분의 범위가 특정된다. 판단보류에는 판정을 재개할 자료나 조건을 명시한다.
 
-언어 모델을 평가자로 이용할 때 후보 제시 순서에 따른 편향이 관찰된 바 있다.[^11] 이 결과가 불전 번역에서도 같은 크기의 효과를 뜻하지는 않는다. 다만 복수의 제안을 평가하는 실험에서 제시 순서를 통제하고, 형식적으로 다른 모델의 일치와 독립된 문헌 증거의 일치를 구별할 이유가 된다. 같은 번역자가 두 차례 전편을 읽는 경우에도 독해 횟수와 감수자 수를 분리하여 보고해야 한다.
+언어 모델을 평가자로 이용할 때 후보 제시 순서에 따른 편향이 관찰된 바 있다.[^11] 이 결과가 불전 번역에서도 같은 크기의 효과를 뜻하지는 않는다. 다만 복수의 제안을 평가하는 실험에서 제시 순서를 통제하고, 형식적으로 다른 모델의 일치와 독립된 문헌 증거의 일치를 구별할 이유가 된다. 같은 감수자가 두 차례 전편을 읽는 경우에도 독해 횟수와 감수자 수를 분리하여 보고해야 한다.
 
 ### 4. 공개판에서 구현된 검증과 그 한계
 
@@ -334,7 +334,7 @@ This study examines what an editor must record to make an interpretation traceab
 [^7]: Markus Freitag et al., “[Experts, Errors, and Context](https://aclanthology.org/2021.tacl-1.87/),” Transactions of the Association for Computational Linguistics 9 (2021), 1460–1474, 초록 및 실험 개요.
 [^8]: A. J. Bernheim Brush and David Bargeron, [Robustly Anchoring Annotations Using Keywords](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2001-107.pdf) (2001), 초록 및 서론. Robert Sanderson, Paolo Ciccarese, and Benjamin Young, eds., [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/#text-quote-selector) (2017), §§4.2.4–4.2.5. 이문과 증거의 관계는 TEI Consortium, [Critical Apparatus](https://tei-c.org/release/doc/tei-p5-doc/en/html/TC.html), §13.1 참조.
 [^9]: 비움, [『정토십요』 학술역경·공개 연구데이터·AI 협업 역경시스템 기획안](https://github.com/biwoom/jungto-studies/blob/77358e9011d9f1e6941a2b7b300bfc35f235e816/docs/학술역경_기획안_v0.5.md) v0.5 (2026), §2.
-[^10]: 비움, [『정토십요』 기획안](https://github.com/biwoom/jungto-studies/blob/77358e9011d9f1e6941a2b7b300bfc35f235e816/docs/학술역경_기획안_v0.5.md) v0.5, §§1–4, 7–8. 제Ⅲ장의 절차와 표 2에서의 공개 범위를 구별하였다. 단계명과 담당자 표기는 [기획안 v0.6.1](https://github.com/biwoom/jungto-studies/blob/e3e7e4520df3b75d4e7001e35463fcfbe951c2eb/docs/학술역경_기획안_v0.6.1.md) §2를 따른다. D와 R의 영문 풀이는 비움의 [공통 표기](https://github.com/biwoom/biwoom.github.io/blob/f4db0b8950fb8a4477fe7b982918a9a85e3d93e7/content/pages/translation-plan.md#L745)에 따른다.
+[^10]: 비움, [『정토십요』 기획안](https://github.com/biwoom/jungto-studies/blob/77358e9011d9f1e6941a2b7b300bfc35f235e816/docs/학술역경_기획안_v0.5.md) v0.5, §§1–4, 7–8. 제Ⅲ장의 절차와 표 2에서의 공개 범위를 구별하였다. 단계명과 담당자 표기는 [기획안 v0.6.2](https://github.com/biwoom/jungto-studies/blob/951404ec6c1f6b9b70a562f26536d61d90af5977/docs/학술역경_기획안_v0.6.2.md) §2를 따른다. D와 R의 영문 풀이는 비움의 [공통 표기](https://github.com/biwoom/biwoom.github.io/blob/f4db0b8950fb8a4477fe7b982918a9a85e3d93e7/content/pages/translation-plan.md#L745)에 따른다.
 [^11]: Peiyi Wang et al., “[Large Language Models are not Fair Evaluators](https://aclanthology.org/2024.acl-long.511/),” Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics 1 (2024), 9440–9450, 초록.
 [^12]: 비움, [권두 02 D2의 공개 자료](https://github.com/biwoom/jungto-studies/tree/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001). translation.jsonl, notes.jsonl, alignments.jsonl. [같은 구절의 원문과 역문](/text/read/d1797f100a278f/editions/C01/D2/p001/?view=compare&compare=source#FRONT-02-038). [자료의 대응 단위](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/docs/guide.md#L15-L19) 및 [리더의 표시 방식](https://github.com/biwoom/biwoom.github.io/blob/f4db0b8950fb8a4477fe7b982918a9a85e3d93e7/ol-core/src/components/common/TranslationBody.astro#L20-L85) 참조.
 [^13]: 비움, [성시 중각서 D2 검사 기록](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/checks.json), missing 항목. 전체 10개 묶음의 파일 존재 여부와 행 수는 부속 코드에서 확인한다.
@@ -347,7 +347,9 @@ This study examines what an editor must record to make an interpretation traceab
 
 ## 수정 변경사항
 
-- 2026-12-15 · 논문 원고 v1.1.1 · 표 2와 제Ⅲ장에서 인간 번역자의 전편 감수와 협의 역할을 명시하였다. 분석 대상과 결과는 종전과 같다.
+- 2026-12-15 · 논문 원고 v1.1.2 · 표 2와 제Ⅲ장에서 D1·D2의 검토 범위와 인간 감수자의 역할을 명시하고 D3·D5의 명칭을 정정하였다. 분석 자료와 결과는 유지하였다.
+
+- 2026-12-15 · 논문 원고 v1.1.1 · 표 2와 제Ⅲ장에서 담당자의 전편 감수와 협의 역할을 명시하였다. 분석 대상과 결과는 종전과 같다.
 
 - 2026-12-14 · 논문 원고 v1.1 · 비움(BIWOOM) 불교문헌 역경 프로젝트 · [온라인판](https://biwoom.github.io/pages/translation-philosophy/). 민국기 합본의 소자와 선행 비유를 대조하고 최적 경로 전체에 대한 분석을 추가하였다. 발행 자료의 범위와 후속 실험의 조건을 명시하였다.
 - 2026-12-13 · 논문 원고 v1.0 · 비움(BIWOOM) 불교문헌 역경 프로젝트 · [온라인판](https://biwoom.github.io/pages/translation-philosophy/). 기존 해설은 [비움 불교문헌 역경 안내](/pages/translation-guide/)에 통합하였다.

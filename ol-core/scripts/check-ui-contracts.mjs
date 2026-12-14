@@ -479,7 +479,7 @@ for (const section of ["text"]) {
   assert.match(guideSection, /연구논문 읽기\s*→\s*<\/a>\s*<a[^>]*href="\/pages\/translation-plan\/"[^>]*>\s*연구기획 읽기\s*→/);
   for (const [file, title, examples] of [
     ["philosophy", "비움의 불교역경과 AI 번역의 설계", ["국문초록", "FRONT-02-P30", "FRONT-01-010", "편집거리", "16/45", "26/45", "大呼其名", "전 경로 분석", "참고문헌", "Abstract", "audit.py", "notes.csv"]],
-    ["plan", "비움 불교문헌 역경기획 v0.3.1", ["D3 1차 전편 감수", "AI 협업감수", "D5 2차 전편 감수", "인간 번역자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
+    ["plan", "비움 불교문헌 역경기획 v0.3.2", ["D3 인간 1차 전편 감수", "AI 협업감수", "D5 인간 2차 전편 감수", "인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
     ["guide", "비움 불교문헌 역경 안내", ["FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
@@ -516,9 +516,11 @@ for (const section of ["text"]) {
   assert.match(guide, /D · Development<\/dt>\s*<dd><strong>번역·감수 진행 단계/);
   assert.match(guide, /R · Release<\/dt>\s*<dd><strong>출판·공개 승인 상태/);
   assert.match(guide, /D1과 D2도 공개될 수 있나요/);
-  for (const [code, name, actor] of [['D3','1차 전편 감수','인간 번역자'],['D4','AI 협업감수','AI와 인간 번역자'],['D5','2차 전편 감수','인간 번역자']]) {
+  for (const [code, name, actor] of [['D1','AI 초역','AI'],['D2','AI 학술감수','AI'],['D3','인간 1차 전편 감수','인간 감수자'],['D4','AI 협업감수','AI와 인간 감수자'],['D5','인간 2차 전편 감수','인간 감수자']]) {
     const row = guide.split('id="stage-'+code+'"')[1]?.split('</li>')[0];
-    assert.ok(row?.includes(name) && row.includes(actor), code+' 단계명과 작업 주체');
+    assert.ok(row?.includes('>'+name+'</strong>') && row.includes('>'+actor+'</span>'), code+' 단계명과 작업 주체');
+    assert.match(row, /<p[^>]*>[^<]*인간 감수자/, code+' 감수 주체 설명');
+    assert.doesNotMatch(row, /번역자|인간 인간/);
   }
   assert.match(guide, /D1의 1은 작업 순서를, R1의 1은 승인된 완료본의 차수/);
   assert.match(guide, /href="https:\/\/github.com\/biwoom\/"/);
