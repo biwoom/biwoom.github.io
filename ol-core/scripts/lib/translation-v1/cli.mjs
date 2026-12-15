@@ -6,13 +6,13 @@ import {isMainModule,contentFile,projectPaths} from '../paths.mjs';
 import {readRegistry,normalize,isPublicSource} from '../content.mjs';
 import {loadAbbreviations,abbreviationsForUnit} from './abbreviations.mjs';
 import {verifyReference} from './models.mjs';
-import {checkCoordinates,extract,editionKeys,defaultEdition,latestEdition,loadPublished,keepRelease,withRelease} from './front-release.mjs';
+import {checkCoordinates,extract,editionKeys,latestEdition,loadPublished,keepRelease,withRelease} from './front-release.mjs';
 import {registry,projectFile,projectDocuments,loadProjects,changes} from './projects.mjs';
 
 const hash=buffer=>createHash('sha256').update(buffer).digest('hex');
 const git=(dir,...args)=>execFileSync('git',['--git-dir',dir,...args],{maxBuffer:16*1024*1024});
 const describe=(lib,table)=>lib.units.map(unit=>({
-  unit,catalogDefault:lib.catalog.units[unit].default,default:defaultEdition(lib,unit),latest:latestEdition(lib,unit),editions:editionKeys(lib,unit),
+  unit,latest:latestEdition(lib,unit),editions:editionKeys(lib,unit),
   ...(table && {abbreviations:abbreviationsForUnit(table,lib,unit).flatMap(g=>g.entries).length}),
 }));
 
@@ -31,7 +31,7 @@ export function inspectCommit(dir,project,commit,folder,release,previous) {
   assert.equal(file,'releases/'+r.release+'.json');
   const lock={project,commit,release:r.release,receipt_sha256:hash(raw),catalog_sha256:catalogHash,package_sha256:r.package_sha256};
   const lib=extract(dir,lock,folder);
-  return {lock, added:changes(previous,lib), units:describe({...lib,readingPolicy:previous?.readingPolicy})};
+  return {lock, added:changes(previous,lib), units:describe(lib)};
 }
 function inspect(repo,release,commit='HEAD',previous) {
   checkCoordinates(repo,release??'auto');
@@ -79,7 +79,7 @@ function run([cmd,...args]) {
     assert.ok([count,count+1].includes(args.length),'프로젝트 입력 항목을 확인하세요.');
     const abbreviationsLock=args[count];
     requireWork(prior?.workId ?? workId);
-    const previous=prior && {...loadPublished(prior.pin),readingPolicy:prior.readingPolicy};
+    const previous=prior && loadPublished(prior.pin);
     checkCoordinates(repo,release);
     const report=withRelease(repo,commit,(dir,sha,folder)=>{
       const result=inspectCommit(dir,repo,sha,folder,release,previous);

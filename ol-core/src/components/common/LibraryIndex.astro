@@ -126,7 +126,7 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
             </button>
             <label class="search"><span>문헌 검색</span><input id="query" type="search" aria-label="문헌 검색" placeholder="문헌명·원제·서지 검색" autocomplete="off" /></label>
             <FilterPanel id="category" label="분류" choices={categories.map(label=>({value:label,label}))}/>
-            <FilterPanel id="stage" label="공개판 단계" choices={choices}/>
+            <FilterPanel id="stage" label="연구본 단계" choices={choices}/>
             <button type="reset">초기화</button>
           </form>
           <div class="resultsbar"><span id="result-count" role="status" aria-live="polite">문헌 {works.length}종</span><span>표 제목을 눌러 문헌명과 등록일로 정렬하세요.</span></div>
@@ -135,12 +135,12 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
               <colgroup><col style="width:35%"/><col style="width:22%"/><col style="width:23%"/><col style="width:13%"/><col style="width:7%"/></colgroup>
               <thead><tr>
                 <th scope="col"><button type="button" data-sort="name">문헌 / 원제</button></th>
-                <th scope="col">서지</th><th scope="col">공개판 단계 / 범위</th>
+                <th scope="col">서지</th><th scope="col">연구본 단계 / 범위</th>
                 <th scope="col"><button type="button" data-sort="date">자료 / 등록일</button></th><th scope="col">열람</th>
               </tr></thead>
               <tbody>
                 {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search})=>(
-                  <tr data-library-item data-work-row data-category={work.category} data-stage={filter} data-default-stage={primary}
+                  <tr data-library-item data-work-row data-category={work.category} data-stage={filter} data-latest-stage={primary}
                     data-search={search} data-name={work.label} data-date={date.toISOString()}>
                     <td>
                       <div class="meta"><span class="dot"></span> {work.category}</div>
@@ -151,11 +151,11 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
                     <td>{work.bibliography || '—'}</td>
                     <td>
                       {primary === 'mixed' && <div data-edition="mixed">
-                        <span class="chip stage">편별 기본판</span>
-                        <span class="scope">{publication} · 문헌정보에서 편별 기본판 확인</span>
+                        <span class="chip stage">편별 최신연구본</span>
+                        <span class="scope">{publication} · 문헌정보에서 편별 최신연구본 확인</span>
                       </div>}
                       {editions.length ? editions.map(edition=><div data-edition={edition.code} hidden={primary !== edition.code}>
-                        <span class="chip stage">{edition.code} · {stageName(edition.code)}</span>
+                        <span class="chip stage">{primary === edition.code ? '최신연구본' : '연구본'} · {edition.code} · {stageName(edition.code)}</span>
                         <span class="scope">{edition.scope} · {sharedCodes ?? edition.code} 공개{beforeHumanReview(edition.code) && <><br/>인간 전편 감수 전</>}</span>
                       </div>) : <><span class="chip">단계 미연계</span><span class="scope">기존 기록 참조</span></>}
                     </td>
@@ -166,7 +166,7 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
               </tbody>
             </table>
           </div>
-          <p id="empty" class="empty" hidden>선택한 조건에 해당하는 문헌이 없습니다. 분류나 공개판 단계를 바꿔 보세요.</p>
+          <p id="empty" class="empty" hidden>선택한 조건에 해당하는 문헌이 없습니다. 분류나 연구본 단계를 바꿔 보세요.</p>
           <p class="catalog-note">단계 표시는 해당 판의 공개 범위에만 적용합니다. 기존 문헌의 감수 기록은 각 문헌의 서지정보에서 확인하세요.</p>
         </> : <p class="empty">이 카테고리의 문헌은 준비 중입니다. <a href={categoriesUrl}>공개 문헌이 있는 분류 보기 →</a></p>}
       </section>

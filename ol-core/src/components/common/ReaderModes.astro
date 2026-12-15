@@ -13,7 +13,7 @@ const { reading, href } = Astro.props;
       <span>판 선택</span><strong>{reading.stage} · {stageName(reading.stage)}</strong><ReaderIcon name="down" />
     </summary>
     <div class="edition-menu">
-      <strong>이 문서의 공개판</strong>
+      <strong>이 문서의 연구본</strong>
       {reading.editions.map(item => <a href={url(editionUrl(href, item.key))} data-edition-link aria-current={item.current ? 'true' : undefined}>
         <span>{item.display} · {item.label}</span>
         <small>{item.date} 공개{item.status && ' · '+item.status}{item.current && ' · 읽는 중'}</small>
@@ -53,7 +53,7 @@ const { reading, href } = Astro.props;
     </>}
   </div>
   <div class="reader-aids">
-    {reading && <button type="button" data-aid-trigger="history" aria-expanded="false" aria-controls="ol-reader-history" title="공개판별 감수이력과 근거 자료"><ReaderIcon name="history" />감수이력</button>}
+    {reading && <button type="button" data-aid-trigger="history" aria-expanded="false" aria-controls="ol-reader-history" title="연구본별 감수이력과 근거 자료"><ReaderIcon name="history" />감수이력</button>}
     <button type="button" data-aid-trigger="help" aria-expanded="false" aria-controls="ol-reader-help" title="약어와 읽기 도구 안내"><ReaderIcon name="help" />{reading ? '약어·도움말' : '도움말'}</button>
   </div>
 </div>

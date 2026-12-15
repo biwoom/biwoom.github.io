@@ -7,54 +7,89 @@ import os from 'node:os';
 import {parse} from 'parse5';
 import {PROJECT_ROOT} from './lib/paths.mjs';
 import {createHash} from 'node:crypto';
-import {loadProjects,readerDocument,editionKeys,editionSelection,comparisonKeys} from './lib/translation-v1/projects.mjs';
+import {loadProjects,projectDocuments,readerDocument,editionKeys,editionSelection,comparisonKeys} from './lib/translation-v1/projects.mjs';
 import {openBundle as legacy} from './lib/translation-v1/reader.mjs';
 import * as headings from './lib/translation-v1/v1.1/reader.mjs';
 import * as rules from './lib/translation-v1/v1.2/reader.mjs';
+import * as research from './lib/translation-v1/v1.3/reader.mjs';
 import {editionModels} from './lib/translation-v1/models.mjs';
-import {cache} from './lib/translation-v1/front-release.mjs';
+import * as reviewPolicy from './lib/translation-v1/v1.4/reader.mjs';
+import {cache,checkRelease} from './lib/translation-v1/front-release.mjs';
 
 if (!process.argv[2]) throw new Error('번역 프로젝트의 publication 폴더를 지정하세요.');
 const root=path.resolve(process.argv[2]);
 const next=Boolean(process.argv[3]);
-const version=next?'v1.2':'v1.1';
-const {openBundle,contract,outline}=next?rules:headings;
+const current=next && process.argv[4]==='v1.3';
+const compatibility=next && process.argv[4]==='v1.4';
+if (process.argv[4]) assert.ok(compatibility || current || process.argv[4]==='v1.2','지원하지 않는 모의 시험 규격');
+const version=compatibility?'v1.4':current?'v1.3':next?'v1.2':'v1.1';
+const {openBundle,contract,outline}=compatibility?reviewPolicy:current?research:next?rules:headings;
 const sample=next?path.resolve(process.argv[3]):path.join(root,'development/headings-v1.1');
 const digest=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 for(const file of ['bundle.schema.json','reader.mjs']) {
   assert.equal(digest(path.join(root,'contract',version,file)),
     digest(new URL('./lib/translation-v1/'+version+'/'+file,import.meta.url)),file+' 시안 불일치');
 }
-assert.equal(contract.version,next?'1.2.0-rc.1':'1.1.0');
-const {pin,library:published,readingPolicy}=loadProjects().find(p=>p.id==='jungto-front');
+assert.equal(contract.version,compatibility?'1.4.0-rc.1':current?'1.3.0-rc.1':next?'1.2.0-rc.1':'1.1.0');
 const key=stage=>'C01/'+stage+'/p001';
 const id='FRONT-02-002';
-const prior=openBundle(path.join(cache(pin),'data'),{mode:'candidate',catalogHash:pin.catalog_sha256});
-let restored=0;
-for(const unit of published.units) for(const stage of ['D1','D2']) {
-  const v=published.get(unit,key(stage));
-  const doc=readerDocument(published,unit,v.key,null);
-  assert.deepEqual(outline(prior.get(unit,v.key)),outline(v));
-  assert.deepEqual(doc.toc.map(h=>h.text),v.body.filter(r=>r.role==='main').map(r=>r.source.title));
-  for(const [i,row] of v.body.entries()) {
-    assert.deepEqual(doc.paragraphs[i].parts,row.translations.flatMap(t=>t.parts));
-    assert.equal(doc.paragraphs[i].title,row.source.title);
+function restoredPublication() {
+  const {pin,library:published}=loadProjects().find(p=>p.id==='jungto-front');
+  const prior=openBundle(path.join(cache(pin),'data'),{mode:'candidate',catalogHash:pin.catalog_sha256});
+  let restored=0;
+  for(const unit of published.units) for(const stage of ['D1','D2']) {
+    const v=published.get(unit,key(stage));
+    const doc=readerDocument(published,unit,v.key,null);
+    assert.deepEqual(outline(prior.get(unit,v.key)),outline(v));
+    assert.deepEqual(doc.toc.map(h=>h.text),v.body.filter(r=>r.role==='main').map(r=>r.source.title));
+    for(const [i,row] of v.body.entries()) {
+      assert.deepEqual(doc.paragraphs[i].parts,row.translations.flatMap(t=>t.parts));
+      assert.equal(doc.paragraphs[i].title,row.source.title);
+    }
+    restored++;
   }
-  restored++;
+  console.log('잠금 검증을 통과한 공개 D1·D2 복원',restored,'판');
+  return pin;
 }
-console.log('잠금 검증을 통과한 공개 D1·D2 복원',restored,'판');
+// The v1.4 test needs no production cache, Git object or remote registration.
+const pin=compatibility?{project:'fixture/offline'}:restoredPublication();
 
 assert.throws(()=>legacy(sample,{mode:'simulation'}));
 if (next) assert.throws(()=>headings.openBundle(sample,{mode:'simulation'}));
 assert.throws(()=>openBundle(sample,{mode:'candidate'}));
-const library={...openBundle(sample,{mode:'simulation'}),readingPolicy};
+const library=openBundle(sample,{mode:'simulation'});
 const keys=editionKeys(library,'02');
 assert.deepEqual(keys,['D1','D2','D3','D4','D5','R1'].map(key));
 const docs=new Map(keys.map(k=>[k,readerDocument(library,'02',k,null)]));
 if (next) {
-  assert.deepEqual(keys.map(k=>docs.get(k).rule),['0.5','0.5','0.6','0.6','0.6','0.6']);
+  const rule=compatibility?docs.get(key('D3')).rule:current?'0.7':'0.6';
+  if (compatibility) assert.ok(['0.8','0.9'].includes(rule));
+  assert.deepEqual(keys.map(k=>docs.get(k).rule),['0.5','0.5',rule,rule,rule,rule]);
   for (const k of keys) assert.deepEqual(editionModels({pin,library},'02',k),[]);
   console.log(contract.version,'구판·신판 운영 규칙 구별 및 모의 모델 차단');
+}
+if (compatibility) {
+  assert.ok(process.argv[5],'C02까지 포함한 격리 모의 자료 경로가 필요합니다.');
+  const second=path.resolve(process.argv[5]);
+  for (const folder of [sample,second]) {
+    assert.throws(()=>research.openBundle(folder,{mode:'simulation'}),/manifest[./]rule.*allowed values/);
+  }
+  const revised=openBundle(second,{mode:'simulation'});
+  const [description]=projectDocuments([{id:'offline',workId:'fixture',part:'시험',order:1,pin,library:revised}]);
+  assert.equal(description.latestEdition,'C02/D3/p001');
+  assert.equal(description.editions.length,9);
+  assert.ok(description.description.includes('최신연구본 C02/D3/p001'));
+  assert.equal(readerDocument(revised,'02').key,description.latestEdition);
+  assert.equal(editionSelection(revised,'02').editions.filter(e=>e.latest).length,1);
+  for (const k of description.editions) {
+    const fixed=readerDocument(revised,'02',k,null);
+    assert.deepEqual(editionModels({pin,library:revised},'02',k),[]);
+    assert.equal(fixed.key,k);
+    if (k.includes('/D2/')) assert.equal(fixed.label,'동일 계열 AI 재검토본');
+    if (k.startsWith('C01/')) assert.deepEqual(fixed,docs.get(k));
+    else assert.equal(fixed.rule,docs.get(key('D3')).rule);
+  }
+  console.log('C02까지 모의 9판 · 최신연구본·목록 설명·고정 주소 입력·이전 주기 동일성 확인');
 }
 const target=s=>docs.get(key(s)).paragraphs.find(p=>p.id===id);
 for (const stage of ['D1','D2']) {
@@ -106,6 +141,16 @@ console.log('개발 전용 모의 6판 · 02 소제목, 변경·협의, 각주',
 // Render real components outside the site, including peer columns, with no public routes.
 const tmp=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'biwoom-heading-test-')));
 try {
+  if (compatibility) {
+    // Even a receipt claiming approval must not unlock an unadopted draft.
+    const release='offline-simulation';
+    const receipt=path.join(tmp,'releases',release+'.json');
+    fs.mkdirSync(path.dirname(receipt));
+    fs.writeFileSync(receipt,JSON.stringify({project:pin.project,release,status:'approved',contract:contract.version}));
+    const zero='0'.repeat(64);
+    assert.throws(()=>checkRelease(tmp,{project:pin.project,release,receipt_sha256:digest(receipt),
+      commit:'0'.repeat(40),catalog_sha256:zero,package_sha256:zero}),/지원하지 않는 공개 규격/);
+  }
   fs.symlinkSync(path.join(PROJECT_ROOT,'node_modules'),path.join(tmp,'node_modules'),'dir');
   const src=path.join(PROJECT_ROOT,'ol-core/src');
   const pages=path.join(tmp,'src/pages');
@@ -113,7 +158,8 @@ try {
   fs.writeFileSync(path.join(tmp,'package.json'),'{"type":"module"}');
   fs.writeFileSync(path.join(tmp,'sample.json'),JSON.stringify(keys.map(k=>({
     primary:docs.get(k),peers:comparisonKeys(library,'02',k).map(other=>docs.get(other)),
-    editions:editionSelection(library,'02',k).editions.map(e=>({...e,display:e.stage})),
+    editions:editionSelection(library,'02',k).editions.map(e=>({...e,display:e.stage,
+      status:e.latest?'최신연구본':'연구본',summary:[e.latest?'최신연구본':'연구본',e.label].join(' · ')})),
     transcription:'B-001/p001',date:docs.get(k).date,stage:k.split('/')[1],
   }))));
   fs.writeFileSync(path.join(pages,'[stage].astro'),`---
@@ -146,6 +192,10 @@ const href='/simulation/';
     const stage=key.split('/')[1];
     const html=fs.readFileSync(path.join(tmp,'dist',stage,'index.html'),'utf8');
     assert.ok(!html.includes('[object Object]'));
+    if (compatibility) {
+      assert.ok(html.includes('동일 계열 AI 재검토본') && html.includes('최신연구본'));
+      assert.doesNotMatch(html,/approval_id|question_id|response_id|confirmed_at|translation\/(?:execution|runs|independent)\//);
+    }
     const nodes=walk(parse(html));
     const ids=new Map();
     for(const n of nodes) {

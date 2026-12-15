@@ -4,13 +4,13 @@ export function isLiterature(id) { return literature.has(id); }
 export const jungtoWorkId = 'text-6f14593ddc5b97';
 
 /** Count each document once per stage, even when it has several cycles or printings.
- * @param {{data:{part:string}, editions:string[], defaultEdition:string}[]} units
+ * @param {{data:{part:string}, editions:string[], latestEdition:string}[]} units
  */
 export function summarizeEditions(units) {
   const codes = [...new Set(units.flatMap(unit => unit.editions.map(key => key.split('/')[1])))]
     .sort((a,b) => a.localeCompare(b, 'en', {numeric:true}));
-  const defaults = new Set(units.map(unit => unit.defaultEdition));
-  const primary = defaults.size > 1 ? 'mixed' : units[0]?.defaultEdition.split('/')[1];
+  const latest = new Set(units.map(unit => unit.latestEdition));
+  const primary = latest.size > 1 ? 'mixed' : units[0]?.latestEdition.split('/')[1];
   const editions = codes.map(code => {
     const parts = new Map();
     let count = 0;

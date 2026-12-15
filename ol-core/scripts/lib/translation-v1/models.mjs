@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 
 const planPath='docs/학술역경_기획안_v0.6.md';
 const planTitle='기획안 v0.6 §2.3';
-const roles={D1:'초역',D2:'학술감수',A:'A 독립 검토',B:'B 근거 검토',D4:'C 협의 주모델'};
+const roles={D1:'초역',D2:'재검토',A:'A 독립 검토',B:'B 근거 검토',D4:'C 협의 주모델'};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const validLabel=s=>typeof s==='string' && s.trim()===s && s.length>0 && s.length<=160 &&
   !/[\x00-\x1f<>@]|https?:|file:|\/Users\/|\/private\/|\/home\/|sk-[\w-]{10,}|TEST01|모의|미발행/i.test(s);

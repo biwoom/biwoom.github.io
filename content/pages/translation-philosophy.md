@@ -8,7 +8,7 @@ description: AI가 초역과 감수에 참여할 때 번역 판단의 근거를 
 
 ## 국문초록
 
-본고는 인공지능(AI)을 이용한 불교문헌 번역에서 원서주의 소속과 해석 근거를 개정 후에도 추적할 조건을 검토한다. 도안이 구별한 결락의 보정과 이설의 병존을 출발점으로 삼아 전사·독법·역문·편집 판정의 기록을 구분하였다. 민국기 『원본정토십요』 합본의 네 서문과 총목에 대하여 발행 명세상 AI 초역인 D1과 동일 계열 AI 검토판인 D2를 대조하였다. 실행 기록은 공개 자료에서 복원할 수 없다. 전사 단위 203개 중 189개에서 한국어 문자열이 바뀌었다. 공통 원서주 45건 중 44건은 「성시 중각서」에 속한다. 이전 판의 양 끝점이 모두 유지된 예는 없었다. 유일 문자열 검색은 6건, 두 최소 편집거리 정렬 규칙은 각각 16건과 26건에서 발행 구간을 복원하였다. 추가 분석에서 모든 최소비용 경로가 발행 구간과 일치한 것은 15건이었다. 專稱의 번역이 목적어 양쪽으로 나뉜 사례에서는 세 주석의 위치를 동시에 복원하는 순서 보존 대응이 성립하지 않는다. 專稱 곁의 大呼와 인접한 다섯 소자는 앞 문단의 비유와 대응한다. 따라서 모구절, 선행문의 참조 대상, 한국어 풀이의 범위와 화면 표지 위치를 구별하여 기록할 것을 제안한다. 위치의 일치 여부는 번역의 적절성이나 AI의 효과를 측정하지 않는다.
+본고는 인공지능(AI)을 이용한 불교문헌 번역에서 원서주의 소속과 해석 근거를 개정 후에도 추적할 조건을 검토한다. 도안이 구별한 결락의 보정과 이설의 병존을 출발점으로 삼아 전사·독법·역문·편집 판정의 기록을 구분하였다. 민국기 『원본정토십요』 합본의 네 서문과 총목에 대하여 발행 명세상 AI 초역인 D1과 동일 계열 AI 재검토본인 D2를 대조하였다. 실행 기록은 공개 자료에서 복원할 수 없다. 전사 단위 203개 중 189개에서 한국어 문자열이 바뀌었다. 공통 원서주 45건 중 44건은 「성시 중각서」에 속한다. 이전 판의 양 끝점이 모두 유지된 예는 없었다. 유일 문자열 검색은 6건, 두 최소 편집거리 정렬 규칙은 각각 16건과 26건에서 발행 구간을 복원하였다. 추가 분석에서 모든 최소비용 경로가 발행 구간과 일치한 것은 15건이었다. 專稱의 번역이 목적어 양쪽으로 나뉜 사례에서는 세 주석의 위치를 동시에 복원하는 순서 보존 대응이 성립하지 않는다. 專稱 곁의 大呼와 인접한 다섯 소자는 앞 문단의 비유와 대응한다. 따라서 모구절, 선행문의 참조 대상, 한국어 풀이의 범위와 화면 표지 위치를 구별하여 기록할 것을 제안한다. 위치의 일치 여부는 번역의 적절성이나 AI의 효과를 측정하지 않는다.
 
 **주제어** 불교문헌 번역, 역경, 정토십요, 대규모 언어 모델, 원서주, 판본 대조
 
@@ -84,7 +84,9 @@ TEI의 교감 장치는 이문과 이를 전하는 증거를 관련짓는다. �
 
 ### 3. 감수 단계와 판정 권한
 
-기본기획서 v0.1은 연구 의제를 제시한 초안이다. 단계의 정의는 『정토십요』 기획안 v0.5를 따르고, 단계명과 작업 주체는 v0.6.2의 표기로 통일하였다.[^10] 비움의 공통 표기에서 D(Development)는 번역·감수의 진행 단계, R(Release)은 출판·공개 승인 상태를 나타낸다. 연구용 중간판도 범위를 정하여 발행할 수 있으므로 공개 사실만으로 완료본의 지위를 추론할 수 없다.
+기본기획서 v0.1은 연구 의제를 제시한 초안이다. 단계의 정의는 『정토십요』 기획안 v0.5를 따르고, 작업 주체는 v0.6.2의 구분을 따르고 D2는 현행 명칭인 동일 계열 AI 재검토본으로 표기하였다.[^10] 비움의 공통 표기에서 D(Development)는 번역·감수의 진행 단계, R(Release)은 출판·공개 승인 상태를 나타낸다. 연구용 중간판도 범위를 정하여 발행할 수 있으므로 공개 사실만으로 완료본의 지위를 추론할 수 없다.
+
+비움은 D1부터 R까지 모든 판을 연구본으로 보존한다. 공개한 각 편에서 주기·단계·공개 번호 순으로 가장 앞선 한 판을 최신연구본으로 표시하고 나머지는 연구본으로 표시한다. 현재는 편마다 D3 인간 1차 전편 감수와 공개 승인을 마친 뒤 D1·D2·D3를 함께 공개한다. 표 2의 권두부는 이 원칙을 정하기 전인 2026년 12월 13일의 발행 상태다. 공동 공개 시점과 각 판의 감수 범위는 별개다.
 
 **표 2. 감수 단계의 입력, 산출물 및 조사 대상에서의 상태**
 
@@ -334,7 +336,7 @@ This study examines what an editor must record to make an interpretation traceab
 [^7]: Markus Freitag et al., “[Experts, Errors, and Context](https://aclanthology.org/2021.tacl-1.87/),” Transactions of the Association for Computational Linguistics 9 (2021), 1460–1474, 초록 및 실험 개요.
 [^8]: A. J. Bernheim Brush and David Bargeron, [Robustly Anchoring Annotations Using Keywords](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2001-107.pdf) (2001), 초록 및 서론. Robert Sanderson, Paolo Ciccarese, and Benjamin Young, eds., [Web Annotation Data Model](https://www.w3.org/TR/annotation-model/#text-quote-selector) (2017), §§4.2.4–4.2.5. 이문과 증거의 관계는 TEI Consortium, [Critical Apparatus](https://tei-c.org/release/doc/tei-p5-doc/en/html/TC.html), §13.1 참조.
 [^9]: 비움, [『정토십요』 학술역경·공개 연구데이터·AI 협업 역경시스템 기획안](https://github.com/biwoom/jungto-studies/blob/77358e9011d9f1e6941a2b7b300bfc35f235e816/docs/학술역경_기획안_v0.5.md) v0.5 (2026), §2.
-[^10]: 비움, [『정토십요』 기획안](https://github.com/biwoom/jungto-studies/blob/77358e9011d9f1e6941a2b7b300bfc35f235e816/docs/학술역경_기획안_v0.5.md) v0.5, §§1–4, 7–8. 제Ⅲ장의 절차와 표 2에서의 공개 범위를 구별하였다. 단계명과 담당자 표기는 [기획안 v0.6.2](https://github.com/biwoom/jungto-studies/blob/951404ec6c1f6b9b70a562f26536d61d90af5977/docs/학술역경_기획안_v0.6.2.md) §2를 따른다. D와 R의 영문 풀이는 비움의 [공통 표기](https://github.com/biwoom/biwoom.github.io/blob/f4db0b8950fb8a4477fe7b982918a9a85e3d93e7/content/pages/translation-plan.md#L745)에 따른다.
+[^10]: 비움, [『정토십요』 기획안](https://github.com/biwoom/jungto-studies/blob/77358e9011d9f1e6941a2b7b300bfc35f235e816/docs/학술역경_기획안_v0.5.md) v0.5, §§1–4, 7–8. 제Ⅲ장의 절차와 표 2에서의 공개 범위를 구별하였다. 당시 단계명과 담당자 표기는 [기획안 v0.6.2](https://github.com/biwoom/jungto-studies/blob/951404ec6c1f6b9b70a562f26536d61d90af5977/docs/학술역경_기획안_v0.6.2.md) §2를 따른다. D와 R의 영문 풀이는 비움의 [공통 표기](https://github.com/biwoom/biwoom.github.io/blob/f4db0b8950fb8a4477fe7b982918a9a85e3d93e7/content/pages/translation-plan.md#L745)에 따른다.
 [^11]: Peiyi Wang et al., “[Large Language Models are not Fair Evaluators](https://aclanthology.org/2024.acl-long.511/),” Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics 1 (2024), 9440–9450, 초록.
 [^12]: 비움, [권두 02 D2의 공개 자료](https://github.com/biwoom/jungto-studies/tree/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001). translation.jsonl, notes.jsonl, alignments.jsonl. [같은 구절의 원문과 역문](/text/read/d1797f100a278f/editions/C01/D2/p001/?view=compare&compare=source#FRONT-02-038). [자료의 대응 단위](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/docs/guide.md#L15-L19) 및 [리더의 표시 방식](https://github.com/biwoom/biwoom.github.io/blob/f4db0b8950fb8a4477fe7b982918a9a85e3d93e7/ol-core/src/components/common/TranslationBody.astro#L20-L85) 참조.
 [^13]: 비움, [성시 중각서 D2 검사 기록](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/02/cycles/C01/D2/p001/checks.json), missing 항목. 전체 10개 묶음의 파일 존재 여부와 행 수는 부속 코드에서 확인한다.
@@ -346,6 +348,8 @@ This study examines what an editor must record to make an interpretation traceab
 [^19]: 비움, [총목 14면 5열](/text/read/fbd4201efbfab5/editions/C01/D2/p001/#FRONT-05-005), FRONT-05-005 및 [D2 역주](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data/FRONT/05/cycles/C01/D2/p001/notes.jsonl) FRONT-05-N002. 佛說을 포함한 표제는 [X61, no. 1164, 643a06](https://cbetaonline.dila.edu.tw/zh/X61n1164_p0643a06)과 [T37, no. 1762, 363c17](https://cbetaonline.dila.edu.tw/zh/T37n1762_p0363c17)을 대조하였다.
 
 ## 수정 변경사항
+
+- 2026-12-15 · 논문 원고 v1.1.3 · 현행 연구본의 명칭과 첫 공개 절차를 조사 당시의 발행 상태와 구별하였다. 분석 대상과 수치는 유지하였다.
 
 - 2026-12-15 · 논문 원고 v1.1.2 · 표 2와 제Ⅲ장에서 D1·D2의 검토 범위와 인간 감수자의 역할을 명시하고 D3·D5의 명칭을 정정하였다. 분석 자료와 결과는 유지하였다.
 

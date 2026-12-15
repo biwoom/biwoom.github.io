@@ -14,9 +14,9 @@ const rows=projectDocuments([{id:'preview-'+library.catalog.work.toLowerCase(),w
   pin:{project:'preview/test'},library}]);
 const samples=[];
 let expected=0;
-for(const {unit,defaultEdition,latestEdition,source} of rows){
+for(const {unit,latestEdition,source} of rows){
   assert.ok(source.startsWith('preview/test/'+library.catalog.work+'/'));
-  assert.equal(defaultEdition,latestEdition);
+  assert.equal(editionSelection(library,unit).selectedKey,latestEdition);
   const keys=editionKeys(library,unit);
   for(const key of keys){
     const selection=editionSelection(library,unit,key);

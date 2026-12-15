@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {projectPaths} from '../paths.mjs';
 import {checkPin,withRelease,replaceVerified} from './front-release.mjs';
-import {editionKeys} from './editions.mjs';
+import {editionKeys,reviewLabel} from './editions.mjs';
 
 const format='biwoom.abbreviations/v1';
 const Ajv=createRequire(import.meta.url)('ajv');
@@ -81,8 +81,9 @@ export function abbreviationsForUnit(table,library,unit) {
   if (!table) return [];
   const stages=stageCodes(library,unit);
   return table.groups.map(group=>({...group,entries:group.entries.filter(entry=>
-    entry.units.includes(unit) && (group.id!=='stage' || stages.has(entry.code)))
-  })).filter(group=>group.entries.length);
+    entry.units.includes(unit) && (group.id!=='stage' || stages.has(entry.code))
+  ).map(entry=>group.id==='stage' && entry.code==='D2' ?
+    {...entry,label:reviewLabel,example:'D2 '+reviewLabel} : entry)})).filter(group=>group.entries.length);
 }
 
 export const abbreviationsCache=lock=>path.join(projectPaths().astro,'translation-abbreviations',

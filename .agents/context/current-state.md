@@ -1,10 +1,14 @@
 # Current State
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
+
+## 2026-12-15 — 연구본 표시와 첫 공개
+
+D1부터 R까지 모두 연구본으로 표시한다. 일반 주소와 검색은 편별 최신연구본을 연다. D2는 동일 계열 AI 재검토본이며 D1과 함께 인간 전편 감수 전 표시를 유지한다. 새로운 편·주기는 D3 인간 1차 전편 감수와 공개 승인 뒤 D1·D2·D3를 함께 공개한다. 정토십요 권두 5편의 C01 D1·D2 p001은 기존 10판의 명세·주소를 보존한다. 규칙 0.7의 수신 검증에는 1.3.0-rc.1 시안을 사용한다. 현행 잠금은 그대로다.
 
 ## 2026-12-14 — 정토십요 사용 모델과 공개 근거
 
-로컬 리더기의 ‘감수이력’과 ‘어느 판을 읽고 있는가?’에 권두 5편의 D1·D2 사용 모델을 표시한다. 기획안 v0.6 §2.3의 사후 확인 자료만 해당 10판에 연결했다. 1.0.0 발행판과 약어 잠금, 편별 최신 공개판 정책은 유지한다. 후속 운영 규칙 0.6에 대한 1.2.0-rc.1 판독 검사는 [기술 안내](../references/translation-v1.md)를 따른다.
+로컬 리더기의 ‘감수이력’과 ‘어느 판을 읽고 있는가?’에 권두 5편의 D1·D2 사용 모델을 표시한다. 기획안 v0.6 §2.3의 사후 확인 자료만 해당 10판에 연결했다. 1.0.0 발행판과 약어 잠금, 편별 최신연구본 정책은 유지한다. 후속 운영 규칙 0.6에 대한 1.2.0-rc.1 판독 검사는 [기술 안내](../references/translation-v1.md)를 따른다.
 
 ## 2026-12-14 — 다언어·다문헌 공통 발행
 
@@ -14,7 +18,7 @@ Last updated: 2026-12-14
 
 - 불교문헌 [보관함](../../ol-core/src/pages/saved.astro)은 문헌·문서 북마크와 발췌를 관리한다. 이야기카드는 `/articles/saved/`에서 관리한다. 리더기 첫 방문 안내는 중앙 모달로 열고 북마크 옆에서 다시 연다.
 
-- 역경안내 04는 [비움의 불교역경과 AI 번역의 설계](../../content/pages/translation-philosophy.md), [역경기획 v0.2](../../content/pages/translation-plan.md), [통합 안내서](../../content/pages/translation-guide.md)를 연결한다. 논문·기획 버튼은 같은 줄에 배치한다. 기획서 주소는 /pages/translation-plan/이고 내려받기는 /translation/plan.md이다. 연구 부록은 ol-core/public/research/front-c01-p001의 audit.py와 notes.csv이다. 불교문헌 검색은 700px 이하에서 돋보기로 펼치고 초기화로 접는다.
+- 역경안내 04는 [비움의 불교역경과 AI 번역의 설계 v1.1.3](../../content/pages/translation-philosophy.md), [역경기획 v0.3.3](../../content/pages/translation-plan.md), [통합 안내서 v1.7](../../content/pages/translation-guide.md)를 연결한다. 논문·기획 버튼은 같은 줄에 배치한다. 기획서 주소는 /pages/translation-plan/이고 내려받기는 /translation/plan.md이다. 연구 부록은 ol-core/public/research/front-c01-p001의 audit.py와 notes.csv이다. 불교문헌 검색은 700px 이하에서 돋보기로 펼치고 초기화로 접는다.
 
 - 기본 작업 브랜치는 `main`이다. [통합 전 검증 기록](academic-v11-local.md)은 학술모드 개발 사본의 이력이다. 문헌 5종 690편, 독서·학술·대조와 권두 5편 D1·D2를 연결했다. 모바일에서 설정 도구는 기본으로 닫힌다.
 - 프로젝트 연결·등록판 갱신 전에 [정식 연동 매뉴얼](../references/biwoom-translation-integration-manual.md)을 읽는다. `npm run translation -- ensure`는 등록된 커밋에 한해 없는 캐시를 준비한다. 신규 공개판 등록과 갱신은 명시적으로 진행한다.
@@ -28,7 +32,7 @@ Last updated: 2026-12-14
 - Existing brand symbols remain under `ol-core/public/brand/`. Use `npm run brand:assets` to regenerate icons and the social sharing image.
 - 공개 자료의 이용 조건은 `content/pages/cc0.md`의 ‘CC0 안내’에서 관리한다. 푸터와 홈의 이용 조건 링크는 `/pages/cc0/`으로 바로 연결하며, 비움 소개의 기존 절 주소에서도 안내를 찾을 수 있다.
 - 학술모드의 공통 메뉴는 불교문헌과 역경안내다. 블로그는 하단에서 연다. 문학 원고도 content/text에서 관리하며 이전 주소는 호환 경로로 유지한다.
-- 홈에서 불교문헌과 역경안내를 소개한다. 최근 공개 문헌 아래에 불교문헌과 공유하는 D0–D5·R1 단계표를 두고 운영일지와 운영 원칙을 이어서 표시한다. 문헌정보 상단과 홈 카드, 원제 검색은 각 문헌의 `index.md`에서 서지를 읽는다. 두 푸터는 공통 메뉴의 불교문헌과 역경안내를 차례로 표시한다. 불교문헌의 C형 표에서는 분류와 공개판 단계를 함께 선택할 수 있다. 단계 안내는 항상 표시한다. A형 역경안내에서 공통 원칙, D·R의 의미와 일곱 단계, 원본 저장소를 확인한다. 홈과 문헌 목록, 문헌정보는 단계별 공개 편수를 같은 기준으로 집계한다. 문헌정보의 출처는 등록된 역경프로젝트별 공개 기록에 연결한다. 성시 중각서 대조 사례는 연구자 안내서에 둔다. `/text/literature/`에서 문헌별 연두색 카드 두 개를 표시하며 개별 문서 목록은 각 문헌정보에 둔다. 카드·뉴스 영역과 블로그 시리즈 탐색은 숨긴다. 이전 포스트는 `content/blog/_drafts/`, 개편 전 안내 문서는 `content/pages/_drafts/2026-12-11/`에 보관한다.
+- 홈에서 불교문헌과 역경안내를 소개한다. 최근 공개 문헌 아래에 불교문헌과 공유하는 D0–D5·R1 단계표를 두고 운영일지와 운영 원칙을 이어서 표시한다. 문헌정보 상단과 홈 카드, 원제 검색은 각 문헌의 `index.md`에서 서지를 읽는다. 두 푸터는 공통 메뉴의 불교문헌과 역경안내를 차례로 표시한다. 불교문헌의 C형 표에서는 분류와 연구본 단계를 함께 선택할 수 있다. 단계 안내는 항상 표시한다. A형 역경안내에서 공통 원칙, D·R의 의미와 일곱 단계, 원본 저장소를 확인한다. 홈과 문헌 목록, 문헌정보는 단계별 공개 편수를 같은 기준으로 집계한다. 문헌정보의 출처는 등록된 역경프로젝트별 공개 기록에 연결한다. 성시 중각서 대조 사례는 연구자 안내서에 둔다. `/text/literature/`에서 문헌별 연두색 카드 두 개를 표시하며 개별 문서 목록은 각 문헌정보에 둔다. 카드·뉴스 영역과 블로그 시리즈 탐색은 숨긴다. 이전 포스트는 `content/blog/_drafts/`, 개편 전 안내 문서는 `content/pages/_drafts/2026-12-11/`에 보관한다.
 - Article sources live in `content/article/`. Publish referenced illustrations from `content/illustration/`. The article and document library readers share font and copy controls. Article titles, descriptions, prose and sources use Noto Serif KR.
 - `content/pages/`의 상설 문서와 ‘기여 및 협력’ 페이지는 홈과 같은 헤더와 푸터를 사용한다. 상설 문서 본문은 Pretendard Variable을 사용한다. 푸터의 ‘문의 및 제안’과 ‘운영 및 기여’는 각각 `/pages/contact/`와 `/pages/support/`에 연결한다.
 - 세계불교뉴스는 기존 주소에서 열 수 있다. `content/news/json/`의 승인 JSON을 읽어 이번 호 카드, 지난 호 목록, 호별 펼침 열람과 뉴스 검색을 정적으로 생성한다. 첫 입력은 2026-W48 개정 2의 공개용 110건이다. 홈의 뉴스 소개와 주요 뉴스 영역은 숨긴다.

@@ -13,9 +13,10 @@ const citations: CitationIndex = {};
 for (const entry of await getDocuments('text')) {
   if (entry.collection !== 'published') continue;
   for (const key of entry.editions) {
-    const { primary, transcription } = await openReading(entry, key);
+    const { primary, transcription, editions } = await openReading(entry, key);
     citations[url(editionUrl(entry.data.url, key))] = {
       edition: primary.key,
+      research: editions.find(item=>item.current)!.summary,
       label: primary.metadata.sigla.B || primary.metadata.source.title,
       transcription,
       issued: primary.date,

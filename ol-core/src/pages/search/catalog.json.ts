@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { readNewsEditions, newsIssuePath } from '../../../scripts/lib/news.mjs';
 import { storyTagPath } from '../../../scripts/lib/story-tags.mjs';
 import { getHomeArticles } from '../../lib/home-articles';
+import { researchSummary } from '../../lib/translation-stages';
 import { getLibrary } from '../../lib/library';
 import { type CatalogRecord, searchUrl } from '../../lib/search.mjs';
 import { getStoryTags, storyTagTypeLabels } from '../../lib/story-tags';
@@ -39,7 +40,9 @@ export const GET: APIRoute = async () => {
         records.push({
           id: entry.id, kind: 'document', section,
           title: entry.data.title, url: entry.data.url,
-          workId, work: work.label, context: entry.data.part,
+          workId, work: work.label, context: entry.collection === 'published'
+            ? [entry.data.part,entry.latestEdition,researchSummary(entry.latestEdition,entry.latestEdition)].join(' · ')
+            : entry.data.part,
           searchText: entry.collection === 'published' ? [entry.data.description,work.label].join(' ') : undefined,
         });
       }

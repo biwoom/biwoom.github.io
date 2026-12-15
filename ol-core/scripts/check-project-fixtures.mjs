@@ -7,12 +7,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { editionModels, verifyReference } from './lib/translation-v1/models.mjs';
+import { contract as research } from './lib/translation-v1/v1.3/reader.mjs';
 import { contract as rules } from './lib/translation-v1/v1.2/reader.mjs';
 import { inspectCommit,requireWork } from './lib/translation-v1/cli.mjs';
-import { cache, checkRelease, replaceVerified, readerDocument } from './lib/translation-v1/front-release.mjs';
+import { cache, checkRelease, replaceVerified, verifyFirstPublication, readerDocument } from './lib/translation-v1/front-release.mjs';
 import { abbreviationsCache, abbreviationsForUnit, checkAbbreviationsLock, loadAbbreviations, validateTable } from './lib/translation-v1/abbreviations.mjs';
-import { canCompare, defaultEdition, editionSelection } from './lib/translation-v1/editions.mjs';
-import { changes, registry, loadProjects, identity, projectDocuments, latestEdition, editionKeys } from './lib/translation-v1/projects.mjs';
+import { canCompare, readingEdition, editionSelection } from './lib/translation-v1/editions.mjs';
+import { changes, registry, loadProjects, identity, projectDocuments, latestEdition } from './lib/translation-v1/projects.mjs';
 
 const current=loadProjects().find(p=>p.id==='jungto-front');
 const {pin,library,workId}=current;
@@ -81,15 +82,63 @@ test('an independent Git release can be inspected, validated and indexed without
     return run(['commit-tree',run(['write-tree']),'-m','Local offline reader test']);
   };
   const inspect=(commit,folder,previous)=>inspectCommit(dir,fake,commit,path.join(root,folder),release,previous);
+  const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+  const packageHash=files=>digest('{'+Object.keys(files).sort().map(k=>JSON.stringify(k)+': '+JSON.stringify(files[k])).join(', ')+'}');
+  // Only the scratch repository receives these synthetic receipts. Both draft readers
+  // must recognize the locked historical publications, but only for the genuine project.
+  for (const [version,spec] of [['v1.2',rules],['v1.3',research]]) {
+    const schema='schema/'+version+'/bundle.schema.json';
+    const files={...record.files,[schema]:spec.schemaHash};
+    delete files['schema/v1/bundle.schema.json'];
+    const mixed={files,project:pin.project,contract:spec.version,package_sha256:packageHash(files)};
+    const inspectMixed=(fields,where)=>inspectCommit(dir,pin.project,snapshot(fields),path.join(root,where+version),release);
+    assert.throws(()=>inspectMixed(mixed,'no-schema'),/스키마/);
+    add(schema,fs.readFileSync(new URL('./lib/translation-v1/'+version+'/bundle.schema.json',import.meta.url)));
+    const accepted=inspectMixed(mixed,'compatible');
+    assert.equal(checkRelease(path.join(root,'compatible'+version),accepted.lock).contractVersion,spec.version);
+    assert.throws(()=>inspectMixed({...mixed,contract:spec.version.split('-')[0]},'unknown'),/지원하지 않는/);
+    assert.throws(()=>inspect(snapshot({...mixed,project:fake}),'wrong-repo'+version),/저장소 확인/);
+  }
+  // A copy under another project cannot inherit the first ten manifests' exception.
+  assert.throws(()=>inspect(snapshot({}),'pair-only'),/D3 완료/);
+  // Synthetic D3 with unchanged text tests the receipt and date gate only.
+  const catalog=structuredClone(library.catalog);
+  const addData=(name,bytes)=>{
+    add('data/'+name,bytes);
+    record.files['data/'+name]=digest(bytes);
+    catalog.files[name]={sha256:digest(bytes),bytes:bytes.length};
+  };
+  const human='C01/D3/p001';
+  for(const unit of library.units) {
+    const source=library.get(unit,review).manifest;
+    const citation=source.citation.replace('/D2/','/D3/');
+    const manifest={...source,stage:'D3',label:'인간 1차 전편 감수',parent:source.stamp,
+      stamp:digest('fixture:'+unit),citation,files:{}};
+    for(const filename of Object.keys(source.files)) {
+      const bytes=filename==='changes.jsonl' ? Buffer.alloc(0)
+        : fs.readFileSync(path.join(cache(pin),'data',source.citation,filename));
+      addData(citation+'/'+filename,bytes);
+      manifest.files[filename]=digest(bytes);
+    }
+    addData(citation+'/manifest.json',Buffer.from(JSON.stringify(manifest)));
+    catalog.units[unit].versions[human]=citation;
+    catalog.units[unit].default=human;
+  }
+  const data=Buffer.from(JSON.stringify(catalog));
+  add('data/catalog.json',data);
+  record.files['data/catalog.json']=record.catalog_sha256=digest(data);
+  record.versions=[draft,review,human];
+  record.default=human;
+  record.package_sha256=packageHash(record.files);
   const commit=snapshot({});
   run(['update-ref','refs/heads/main',commit]);
   run(['symbolic-ref','HEAD','refs/heads/main']);
   registrationTest(root,dir,commit,release,env);
   const report=inspect(commit,'verified');
   assert.equal(report.lock.commit,commit);
-  assert.equal(report.added.length,library.units.reduce((n,u)=>n+editionKeys(library,u).length,0));
+  assert.equal(report.added.length,library.units.length*3);
   const second=checkRelease(path.join(root,'verified'),report.lock);
-  assert.deepEqual(inspect(commit,'upgrade',library).added,[]);
+  assert.deepEqual(inspect(commit,'upgrade',library).added,library.units.map(unit=>({unit,key:human})));
   const [a,b]=registry([make('second',2,report.lock),make('jungto-front',1,pin)]);
   const docs=projectDocuments([{...a,library:second},{...b,library}]);
   const ordered=[...library.units].sort((a,b)=>Number(a)-Number(b));
@@ -98,24 +147,10 @@ test('an independent Git release can be inspected, validated and indexed without
   assert.equal(new Set(docs.map(x=>x.url)).size,docs.length);
   assert.deepEqual(identity('jungto-front','02'),{id:'text-d1797f100a278f',url:'/text/read/d1797f100a278f/'});
   assert.equal(docs.find(x=>x.projectId==='second' && x.unit==='02').id,identity('second','02').id);
-  // Only the scratch repository receives this synthetic receipt, never the site registry.
-  const schema='schema/v1.2/bundle.schema.json';
-  const files={...record.files,[schema]:rules.schemaHash};
-  delete files['schema/v1/bundle.schema.json'];
-  const fields=Object.keys(files).sort().map(k=>JSON.stringify(k)+': '+JSON.stringify(files[k]));
-  const mixed={files,project:pin.project,contract:rules.version,
-    package_sha256:createHash('sha256').update('{'+fields.join(', ')+'}').digest('hex')};
-  const inspectMixed=(fields,where)=>inspectCommit(dir,pin.project,snapshot(fields),path.join(root,where),release);
-  assert.throws(()=>inspectMixed(mixed,'no-schema'),/스키마/);
-  add(schema,fs.readFileSync(new URL('./lib/translation-v1/v1.2/bundle.schema.json',import.meta.url)));
-  const accepted=inspectMixed(mixed,'compatible');
-  assert.equal(checkRelease(path.join(root,'compatible'),accepted.lock).contractVersion,rules.version);
-  assert.throws(()=>inspectMixed({...mixed,contract:'1.2.0'},'unknown'),/지원하지 않는/);
-  assert.throws(()=>inspect(snapshot({...mixed,project:fake}),'wrong-repo'),/저장소 확인/);
-  const perUnit=Object.fromEntries(library.units.map(u=>[u,library.catalog.units[u].default]));
+  const perUnit=Object.fromEntries(library.units.map(u=>[u,human]));
   inspect(snapshot({default:perUnit}),'unit-defaults');
   for (const [name,value] of Object.entries({missing:null,wrong:draft,partial:{'01':review},mismatch:{...perUnit,'01':draft}})) {
-    assert.throws(()=>inspect(snapshot({default:value}),name),/기본판/);
+    assert.throws(()=>inspect(snapshot({default:value}),name),/호환 키/);
   }
   assert.throws(()=>inspect(snapshot({status:'candidate'}),'unsigned'),/승인 확인서/);
   assert.throws(()=>inspect(snapshot({rehearsal:true}),'mock'),/승인 확인서/);
@@ -129,9 +164,8 @@ test('registration requires a real public work, unique project, repository, orde
   assert.match(requireWork(workId),/^\/text\/library\//);
   assert.throws(()=>requireWork('text-00000000000000'),/index.md/);
   const row=make('jungto-front',1,pin), other=make('second',2,{...pin,project:fake});
-  assert.equal(registry([row])[0].readingPolicy,'catalog');
-  assert.equal(current.readingPolicy,'latest');
-  assert.throws(()=>registry([{...row,readingPolicy:'other'}]),/열람판 정책/);
+  assert.ok(!Object.hasOwn(current,'readingPolicy'));
+  assert.throws(()=>registry([{...row,readingPolicy:'catalog'}]),/열람판 정책/);
   for (const change of [{id:row.id},{order:1},{lock:pin},{order:0},{id:'../second'},{lock:{...pin,project:'owner/../other'}}]) {
     assert.throws(()=>registry([row,{...other,...change}]));
   }
@@ -155,6 +189,26 @@ test('upgrades preserve all fixed editions and comparison refuses different sour
   assert.throws(()=>changes(library,{...library,catalog}),/고정판 변경/);
   delete catalog.units['02'].versions[draft];
   assert.throws(()=>changes(library,{...library,catalog}),/판 누락/);
+});
+
+test('first publication requires D1–D3 for each unit and cycle on one date',()=>{
+  const record=structuredClone(library.catalog.units['02']);
+  const lib={catalog:{...library.catalog,units:{'02':record}},get:(_unit,key)=>({
+    manifest:{date:key.includes('/D3/')?'2026-12-15':'2026-12-13'},
+  })};
+  const verify=()=>verifyFirstPublication(lib,pin.project,'02');
+  verify();
+  record.versions['C01/D2/p002']='correction';
+  assert.throws(verify,/D3 완료/);
+  record.versions['C01/D3/p001']='later human review';
+  verify();
+  record.versions['C02/D1/p001']='second cycle';
+  record.versions['C02/D2/p001']='second cycle';
+  assert.throws(verify,/D3 완료/);
+  record.versions['C02/D3/p001']='second cycle';
+  assert.throws(verify,/D3 완료/);
+  lib.get=()=>({manifest:{date:'2026-12-15'}});
+  verify();
 });
 
 test('latest edition uses cycle, stage, correction in that order independently of the catalog default',()=>{
@@ -187,6 +241,8 @@ test('published FRONT supplement: ordered groups, unit scope and released stages
   assert.deepEqual(library.units.map(u=>all.filter(e=>e.units.includes(u)).length),[25,32,29,30,31]);
   for (const [i,u] of library.units.entries()) {
     const groups=abbreviationsForUnit(table,library,u);
+    assert.equal(groups.find(g=>g.id==='stage').entries.find(e=>e.code==='D2').label,'동일 계열 AI 재검토본');
+    assert.equal(readerDocument(library,u,review,null).label,'동일 계열 AI 재검토본');
     const codes=groups.flatMap(g=>g.entries.map(e=>e.code));
     assert.equal(codes.length,[21,28,25,26,27][i]);
     assert.deepEqual(groups.find(g=>g.id==='stage').entries.map(e=>e.code),['D0','D1','D2']);
@@ -245,10 +301,10 @@ test('a failed cache installation preserves the previous verified copy',t=>{
   assert.equal(fs.readFileSync(path.join(old,'id'),'utf8'),old);
 });
 
-test('synthetic editions: publisher defaults, exact corrections and mixed units remain independent of recency',()=>{
+test('fixed links and historical collections stay separate from the latest research edition',()=>{
   const versions={[draft]:{},[review]:{}};
   const record={versions,default:review};
-  const lib={...library,readingPolicy:'catalog',units:['01','02'],catalog:{...library.catalog,units:{'01':library.catalog.units['01'],'02':record}},
+  const lib={...library,units:['01','02'],catalog:{...library.catalog,units:{'01':library.catalog.units['01'],'02':record}},
     get(unit,key) {
       if (unit==='01') return library.get(unit,key);
       assert.ok(Object.hasOwn(versions,key));
@@ -257,23 +313,20 @@ test('synthetic editions: publisher defaults, exact corrections and mixed units 
       return {...base,key,manifest:{...base.manifest,cycle,stage,number,stamp:key,date:key}};
     }};
   function verify(preferred,latest) {
-    assert.equal(defaultEdition(lib,'02'),preferred);
+    assert.equal(readingEdition(lib,'02'),latest);
     assert.equal(latestEdition(lib,'02'),latest);
-    const recent={...lib,readingPolicy:'latest'};
-    assert.equal(readerDocument(recent,'02',undefined,null).key,latest);
-    assert.equal(projectDocuments([{...current,library:recent}])[1].defaultEdition,latest);
-    assert.equal(editionSelection(recent,'02',preferred).selectedKey,preferred);
-    assert.equal(defaultEdition({...recent,catalog:{...recent.catalog,as_of:'2026-12-13'}},'02'),preferred);
-    assert.equal(readerDocument(lib,'02',undefined,null).key,preferred);
+    assert.equal(readerDocument(lib,'02',undefined,null).key,latest);
+    assert.equal(editionSelection(lib,'02',preferred).selectedKey,preferred);
+    assert.equal(readingEdition({...lib,catalog:{...lib.catalog,as_of:'2026-12-13'}},'02'),preferred);
     const docs=projectDocuments([{...current,library:lib}]);
-    assert.deepEqual(docs.map(d=>d.defaultEdition),[review,preferred]);
-    assert.equal(docs[1].latestEdition,latest);
-    assert.equal(docs[1].date,preferred);
+    assert.deepEqual(docs.map(d=>d.latestEdition),[review,latest]);
+    assert.ok(docs.every(d=>!Object.hasOwn(d,'defaultEdition')));
+    assert.equal(docs[1].date,latest);
     for (const explicit of [undefined,...Object.keys(versions)]) {
       const {selectedKey,editions}=editionSelection(lib,'02',explicit);
-      assert.equal(selectedKey,explicit??preferred);
+      assert.equal(selectedKey,explicit??latest);
       assert.equal(readerDocument(lib,'02',explicit,null).key,selectedKey);
-      for(const [flag,k] of Object.entries({default:preferred,latest,current:selectedKey})) {
+      for(const [flag,k] of Object.entries({latest,current:selectedKey})) {
         assert.deepEqual(editions.filter(e=>e[flag]).map(e=>e.key),[k]);
       }
     }
@@ -299,7 +352,7 @@ test('synthetic editions: publisher defaults, exact corrections and mixed units 
   assert.throws(()=>editionSelection(lib,'02','C01/D5/p099'),/판 없음/);
   for (const value of [undefined,'C02/R2/p099']) {
     record.default=value;
-    assert.throws(()=>editionSelection(lib,'02'),/기본판/);
+    assert.throws(()=>editionSelection(lib,'02'),/호환 키/);
   }
 });
 
@@ -309,7 +362,7 @@ test('retrospective disclosures match exactly ten original manifests and the cit
   for (const unit of ['01','02','03','04','05']) for (const key of [draft,review]) {
     const [info]=editionModels(current,unit,key);
     assert.equal(info.origin,'plan');
-    assert.equal(info.role,key===draft?'초역':'학술감수');
+    assert.equal(info.role,key===draft?'초역':'재검토');
     assert.equal(info.model,unit==='01'?'GPT-6.2 Astra Extra High':'GPT-6.3 Astra Extra High');
     assert.equal(info.detail,'작업일 2026-12-'+(unit==='01'?'11':'12')+' · 연구책임자 사후 확인 2026-12-14');
     assert.equal(info.href,'https://github.com/biwoom/jungto-studies/blob/'+ref.commit+'/docs/학술역경_기획안_v0.6.md#model-history');

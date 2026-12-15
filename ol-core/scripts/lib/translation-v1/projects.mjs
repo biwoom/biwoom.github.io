@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
+import {displayLabel} from './editions.mjs';
 import {verifyReference} from './models.mjs';
 export {editionModels} from './models.mjs';
 import {frontIdentity, jungtoWorkId} from '../library-works.mjs';
 import {checkAbbreviationsLock,loadAbbreviations} from './abbreviations.mjs';
-import {displayWarning,checkPin,loadPublished,cache,sync,defaultEdition,latestEdition,editionKeys} from './front-release.mjs';
+import {displayWarning,checkPin,loadPublished,cache,sync,readingEdition,editionKeys} from './front-release.mjs';
 
 function read(name) {
   const file=new URL(name,import.meta.url);
@@ -23,8 +24,8 @@ export function registry(entries=read('projects.json')) {
   assert.ok(Array.isArray(entries) && entries.length,'프로젝트 등록 목록');
   const names=new Set(), places=new Set(), repos=new Set();
   return entries.map(item=>{
-    const {id,workId,part,order,readingPolicy='catalog'}=item;
-    assert.ok(['catalog','latest'].includes(readingPolicy),'잘못된 일반 열람판 정책 '+id);
+    const {id,workId,part,order}=item;
+    assert.ok(!Object.hasOwn(item,'readingPolicy'),'열람판 정책 설정은 폐지되었습니다. '+id);
     assert.match(id,/^[a-z][a-z0-9-]{1,63}$/);
     assert.match(workId,/^(text|story)-[a-f0-9]{14}$/);
     assert.ok(typeof part==='string' && part.trim() && !/[\r\n/]/.test(part));
@@ -57,7 +58,7 @@ export function registry(entries=read('projects.json')) {
       assert.equal(createHash('sha256').update(raw).digest('hex'),sha256,'모델 근거 해시');
       return JSON.parse(raw.toString('utf8'));
     });
-    return {id,workId,part,order,pin,abbreviationPin,readingPolicy,modelReference};
+    return {id,workId,part,order,pin,abbreviationPin,modelReference};
   });
 }
 export function identity(id,unit) {
@@ -70,7 +71,6 @@ export function loadProjects(action='check') {
     const {pin}=project;
     const library=action==='sync' || (action==='ensure' && !fs.existsSync(cache(pin)))
       ? sync(pin) : loadPublished(pin);
-    library.readingPolicy=project.readingPolicy;
     verifyReference(pin,library,project.modelReference);
     const abbreviations=loadAbbreviations(project.abbreviationPin,pin,library,action);
     return {...project,library,abbreviations};
@@ -84,15 +84,15 @@ export function projectDocuments(projects,claimed=new Set()) {
       assert.ok(!claimed.has(id) && !claimed.has(url),'공개 문서 ID·주소 중복 '+url);
       claimed.add(id); claimed.add(url);
       const editions=editionKeys(library,unit);
-      const defaultKey=defaultEdition(library,unit);
-      const {manifest,metadata}=library.get(unit,defaultKey);
+      const latestKey=readingEdition(library,unit);
+      const {manifest,metadata}=library.get(unit,latestKey);
       const labels=[...new Set(editions.map(k=>k.split('/')[1]))].join('·');
       return {
-        projectId,workId,unit,id,url,editions,defaultEdition:defaultKey,latestEdition:latestEdition(library,unit),part,
+        projectId,workId,unit,id,url,editions,latestEdition:latestKey,part,
         partKey:String(order).padStart(4,'0')+'.'+part,
         title:metadata.title, date:manifest.date, rights:manifest.rights,
         source:pin.project+'/'+(library.catalog.work??'FRONT')+'/'+unit,
-        description:[metadata.author,labels+' 공개',displayWarning(manifest.warning)].filter(Boolean).join(' · '),
+        description:[metadata.author,labels+' 연구본 공개','최신연구본 '+latestKey,displayLabel(manifest),displayWarning(manifest.warning)].filter(Boolean).join(' · '),
       };
     }));
 }
@@ -126,4 +126,4 @@ export function changes(previous,next) {
 
 export {abbreviationsForUnit} from './abbreviations.mjs';
 export {editionSelection} from './editions.mjs';
-export {editionInfo, comparisonKeys, readerDocument, defaultEdition, latestEdition, editionKeys} from './front-release.mjs';
+export {editionInfo, comparisonKeys, readerDocument, readingEdition, latestEdition, editionKeys} from './front-release.mjs';

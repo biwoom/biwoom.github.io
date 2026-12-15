@@ -463,8 +463,8 @@ test('published reader restores shared settings and keeps the active segment, ed
   assert.equal(new URLSearchParams(saved).get('view'),'compare');
 });
 
-test('문헌의 단계별 공개 편수는 재발행을 중복 집계하지 않고 일부 공개와 편별 기본판을 구분한다', () => {
-  const unit = (part, ...editions) => ({data:{part}, editions, defaultEdition:editions[0]});
+test('문헌의 단계별 공개 편수는 재발행을 중복 집계하지 않고 일부 공개와 편별 최신연구본을 구분한다', () => {
+  const unit = (part, ...editions) => ({data:{part}, editions, latestEdition:editions[0]});
   const d1='C01/D1/p001', d2='C01/D2/p001', d5='C01/D5/p001';
   const full = summarizeEditions([unit('권두',d2,d1,'C01/D1/p002'), unit('권두',d2,d1)]);
   assert.equal(full.publication, '권두 2편 D1·D2 공개');
@@ -498,7 +498,7 @@ test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 �
   const document=new El(), form=new El(), body=new El(), query=new El(), status=new El(), empty=new El();
   const makeRow=(name,category,stage,date)=>{
     const el=new El();
-    el.dataset={name,category,stage,date,defaultStage:'D2',search:name};
+    el.dataset={name,category,stage,date,latestStage:'D2',search:name};
     return el;
   };
   const old=makeRow('삼론현의','중관부','legacy','2025'), current=makeRow('정토십요','정토부','D1 D2','2026');

@@ -1,18 +1,18 @@
 # 비움 역경 데이터 규격과 개발 검사
 
-기술 안내 v1.6 · 공개 규격 1.0.0 및 2.0.0 · 개발 시안 1.1.0 및 1.2.0-rc.1 · 2026-12-14 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
+기술 안내 v1.7 · 공개 규격 1.0.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-15 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 새 프로젝트 연결과 공개판 갱신은 [비움 역경프로젝트 공통 연동 매뉴얼](biwoom-translation-integration-manual.md)을 먼저 읽고 진행한다. 이 문서에는 최초 권두 발행판을 재현하는 명령과 개발용 검사 방법을 정리했다.
 
 ## 다언어 공개 규격 2.0.0
 
-[공통 연동 매뉴얼](biwoom-translation-integration-manual.md)에 따라 발행 확인서로 규격을 선택한다. 데이터 목록과 판 명세, 서지의 work 및 language를 일치시키고 편별 기본판, 판의 부모와 변경 전후, D1·D2 공동 발행, D5와 R의 일치 및 파일별 해시를 검증한다. [공통 규격 파일](../../ol-core/scripts/lib/translation-v1/v2/bundle.schema.json)과 판독기를 변경할 때는 발행자 측의 동일 파일과 대조한다. 검토용 렌더링은 [격리 검사](../../ol-core/scripts/check-translation-common.mjs)에서 실행한다. 사이트 운영 등록에는 항상 승인된 Git 커밋과 확인서가 필요하다.
+[공통 연동 매뉴얼](biwoom-translation-integration-manual.md)에 따라 발행 확인서로 규격을 선택한다. 데이터 목록과 판 명세, 서지의 work 및 language를 일치시키고 편별 최신연구본 호환 키, 판의 부모와 변경 전후, 첫 D1·D2·D3 동시 공개, D5와 R의 일치 및 파일별 해시를 검증한다. [공통 규격 파일](../../ol-core/scripts/lib/translation-v1/v2/bundle.schema.json)과 판독기를 변경할 때는 발행자 측의 동일 파일과 대조한다. 검토용 렌더링은 [격리 검사](../../ol-core/scripts/check-translation-common.mjs)에서 실행한다. 사이트 운영 등록에는 항상 승인된 Git 커밋과 확인서가 필요하다.
 
 ## 발행판과 선택 약어표의 관계
 
 `npm run translation -- check`는 등록한 번역판과 선택 약어표를 함께 검증한다. 아래 초기 수집기 단독 검사는 약어표를 검사하지 않는다. 약어 규격 `biwoom.abbreviations/v1`은 번역 계약과 독립적이다. 원본 바이트의 해시와 UTF-8, 고정한 Draft 7 스키마, 대상 잠금 여섯 값, 분류·항목 ID와 분류별 기호 중복, 적용 편과 공개 단계, 판별 `metadata.sigla`, 확인서에 등재된 근거 경로를 검사한다. 외부 스키마를 가져오지 않는다.
 
-일반 주소는 `defaultEdition()`, 명시한 판과 상태는 `editionSelection()`, 최신판 표시는 `latestEdition()`을 사용한다. `npm run translation:test`의 가상 판과 손상 사례는 임시 폴더 또는 메모리에서만 만든다.
+D1~R을 모두 연구본으로 관리하고 D2는 ‘동일 계열 AI 재검토본’으로 표시한다. 일반 주소와 검색은 `readingEdition()`으로 편별 최신연구본을 연다. 판과 상태는 `editionSelection()`, 최신연구본 계산은 `latestEdition()`을 사용한다. 고정 주소와 날짜별 특별 발행의 구성은 보존한다. 기존 규격의 `default`는 발행 확인서와 목록의 일치 검사에 사용한다. `npm run translation:test`의 가상 판과 손상 사례는 임시 폴더 또는 메모리에서만 만든다.
 
 ## 판별 사용 모델과 운영 규칙
 
@@ -34,6 +34,16 @@ npm run check:built
 ~~~sh
 PUB="$REPO/publication"
 npm run translation:headings -- "$PUB" "$PUB/development/headings-v1.2"
+~~~
+
+## D3 동시 공개와 운영 규칙 0.7 시안 검사
+
+신규 편·주기는 D3 인간 1차 전편 감수 완료와 공개 승인 이후 D1·D2·D3의 p001을 같은 묶음에 같은 날 처음 공개한다. 이미 공개한 정토십요 권두 5편 C01 D1·D2 p001은 명세 해시를 대조해 보존한다. 원자료의 구명칭은 검증 후 표시 단계에서만 바꾼다. 1.3.0-rc.1의 [판독기](../../ol-core/scripts/lib/translation-v1/v1.3/reader.mjs)와 [스키마](../../ol-core/scripts/lib/translation-v1/v1.3/bundle.schema.json)는 발행자 측 시안과 바이트 단위로 대조한다. 정식 배포와 잠금 갱신은 별도 절차다.
+
+생산자 측 `translation/tools/check_headings.py --fixture`로 만든 0.7 모의판을 아래처럼 검사한다. 0.6 모의판은 앞 절의 1.2 경로를 유지한다.
+
+~~~sh
+npm run translation:headings -- "$PUB" "$PUB/development/headings-v1.3" v1.3
 ~~~
 
 ## 편집 소제목 1.1.0 시안 검사
@@ -95,6 +105,10 @@ const parallel = compareVersions(previous, revised);
 
 ## 수정 변경사항
 
+### 2026-12-15 — 최신연구본과 규칙 0.7
+
+연구본 표시와 동시 공개의 검증 범위, 계약 1.3.0-rc.1 격리 검사 방법을 추가했다.
+
 ### 2026-12-14 — 기획안의 사후 확인 정보
 
 기획안 인용 검사, 실행 정보 우선순위와 1.2.0-rc.1 규칙 혼합 시험을 추가했다.
@@ -107,7 +121,7 @@ const parallel = compareVersions(previous, revised);
 
 공개 1.0.0과 개발 1.1.0의 입력·검증 경로, 목차와 소제목 협의의 표시 규칙을 구분했다.
 
-### 2026-12-14 — 프로젝트 약어표와 기본 열람판
+### 2026-12-14 — 프로젝트 약어표와 열람판 선택
 
 번역판과 선택 약어표의 개별 검사 범위와 편별 판 선택 함수를 구분했다.
 
@@ -115,7 +129,7 @@ const parallel = compareVersions(previous, revised);
 
 저장소 연결과 갱신 절차를 공통 연동 매뉴얼로 옮겼다.
 
-- 2026-12-13 · 프로젝트 등록·갱신, 승인 확인서와 고정판 보호, 기본판 결정 및 두 판 대조를 문서화했다.
+- 2026-12-13 · 프로젝트 등록·갱신, 승인 확인서와 고정판 보호, 당시의 판 선택 및 두 판 대조를 문서화했다.
 
 - 2026-12-13　실제 발행·재수집 결과와 [사이트 개편 인계문서](jungto-reader-handoff.md)를 연결하고 판별 주석 경로를 명시했다.
 

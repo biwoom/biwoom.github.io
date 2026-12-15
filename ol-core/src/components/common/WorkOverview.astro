@@ -46,7 +46,7 @@ const heading = series.literature ? literatureIndex : textIndex;
             <span class="chip stage">{code} · {stageName(code)}</span>
           ) : <span class="chip">단계 미연계</span>}
         </dd>
-        {reading && <><dt>첫 편 기본판</dt><dd>{reading.primary.key} · {reading.date} 발행</dd></>}
+        {reading && <><dt>첫 편 최신연구본</dt><dd>{reading.primary.key} · {reading.date} 발행</dd></>}
       </dl>
       {first && <div class="row reading-links" role="group" aria-label="첫 자료 열람">
         <a class="button-link primary" href={url(first.data.url)+'?view=read&language=ko'}>한국어 읽기 →</a>
@@ -75,8 +75,8 @@ const heading = series.literature ? literatureIndex : textIndex;
             </a>
             <div class="edition-links">
               {entry.editions.map(key => <a class="chip stage" href={url(editionUrl(entry.data.url,key))}
-                aria-label={entry.data.title+' '+key+' 읽기'}>{editionName(key,entry.editions)}
-                {key === entry.defaultEdition && ' · 기본판'}{key === entry.latestEdition && key !== entry.defaultEdition && ' · 최신판'}</a>)}
+                aria-label={entry.data.title+' '+key+(key === entry.latestEdition ? ' 최신연구본' : ' 연구본')+' 읽기'}>{editionName(key,entry.editions)}
+                {key === entry.latestEdition ? ' · 최신연구본' : ' · 연구본'}</a>)}
             </div>
           </div>
         ))}
@@ -87,7 +87,7 @@ const heading = series.literature ? literatureIndex : textIndex;
           </div>
         ))}
       </nav>
-      {publication ? <p class="note">{publication} · 제목을 누르면 해당 편의 기본판이 열립니다. {early.length > 0 && early.join('·')+' 단계는 인간 전편 감수 전입니다.'}</p>
+      {publication ? <p class="note">{publication} · 제목을 누르면 해당 편의 최신연구본이 열립니다. {early.length > 0 && early.join('·')+' 단계는 인간 전편 감수 전입니다.'}</p>
         : <p class="note">기존 감수 기록을 D·R 단계에 연결하지 않은 문헌입니다. 자료 구분을 누르면 아래 목차에서 해당 구분이 펼쳐집니다.</p>}
     </section>
   </div>

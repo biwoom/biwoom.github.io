@@ -4,6 +4,7 @@ interface SelectionCitation {
   quote: string;
   title: string;
   edition?: string;
+  research?: string;
   passage?: string;
   label?: string;
   address?: string;
@@ -14,9 +15,9 @@ interface SelectionCitation {
 
 /** The clipboard and the reading notebook use the same plain-text citation. */
 export function selectionCitation(cite: SelectionCitation) {
-  const { quote, title, edition, passage, label, address, transcription, issued, link } = cite;
+  const { quote, title, edition, research, passage, label, address, transcription, issued, link } = cite;
   const location = address ? (label || '저본') + ' ' + address : '';
-  const source = [title, edition, passage, location, transcription, issued].filter(Boolean).join(' · ');
+  const source = [title, edition, research, passage, location, transcription, issued].filter(Boolean).join(' · ');
   return quote + '\n\n' + source + ' — ' + BRAND.name + ' · TEXT\n' + link.href;
 }
 
@@ -71,7 +72,7 @@ export function initReaderCopy(root: Document | HTMLElement, readerBoundary?: ()
           }
           const source = root.querySelector<HTMLElement>('.ol-prose');
           const notes = root.querySelector<HTMLElement>('.ol-reader-footnotes-content .footnotes');
-          value = normalizeMarkdown([`# ${title}`, source?.innerText, notes?.innerText].filter(Boolean).join('\n\n'));
+          value = normalizeMarkdown([`# ${title}`, root.querySelector<HTMLElement>('.reading-notice')?.innerText, source?.innerText, notes?.innerText].filter(Boolean).join('\n\n'));
           break;
         }
         case 'section': {
@@ -94,6 +95,11 @@ export function initReaderCopy(root: Document | HTMLElement, readerBoundary?: ()
           const translated = root.querySelector('.reading-translation');
           const segment = translated && selection.anchorNode.parentElement.closest<HTMLElement>('[data-segment]');
           const version = translated && selection.anchorNode.parentElement.closest<HTMLElement>('[data-cite]');
+          if (translated && (version !== selection.focusNode?.parentElement?.closest('[data-cite]') ||
+              segment !== selection.focusNode?.parentElement?.closest('[data-segment]'))) {
+            tellReader(feedback, '한 연구본의 같은 구절 안에서 인용할 문장을 선택해 주세요.');
+            return;
+          }
           const link = new URL(version?.dataset.cite ?? address.href, window.location.origin);
           if (segment) link.hash = segment.id;
           const edition = version?.dataset.version;
@@ -101,6 +107,7 @@ export function initReaderCopy(root: Document | HTMLElement, readerBoundary?: ()
             quote: selected,
             title: edition ? title.replace(/ · C\d+\/[DR]\d+\/p\d+$/, '') : title,
             edition,
+            research: version?.dataset.research ?? segment?.querySelector<HTMLElement>('[data-research]')?.dataset.research,
             passage: segment?.id,
             label: segment?.dataset.sourceLabel,
             address: segment?.dataset.sourceAddress,

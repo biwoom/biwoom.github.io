@@ -10,10 +10,11 @@ const docs = [primary,...peers].map(doc => {
   const notes = [...new Map(doc.paragraphs.flatMap(p => p.notes).map(note => [note.id,note])).values()];
   const paragraphs = new Map(doc.paragraphs.map(p => [p.id,p]));
   const number = new Map(notes.map((note,i) => [note.id, i+1]));
-  const label = Astro.props.reading.editions.find(e=>e.key===doc.key)!.display;
+  const item = Astro.props.reading.editions.find(e=>e.key===doc.key)!;
+  const label = [item.display,item.status].filter(Boolean).join(' · ');
   const anchor = editionAnchor(doc.key);
   const cite = url(editionUrl(href,doc.key));
-  return {doc,paragraphs,notes,number,label,anchor,cite};
+  return {doc,paragraphs,notes,number,label,anchor,cite,summary:item.summary};
 });
 const noteKey = (doc: Page, id:string) => doc.key.replaceAll('/','-') + '-' + id;
 // Group runs without changing their text or their original footnote-return indices.
@@ -51,7 +52,7 @@ const rows = primary.paragraphs.map(p => {
           <p id={'han-'+p.id} lang={sourceLanguage}>{p.original}</p>
           {sourceNotes.map(s => <p class="source-note" id={s.id}><small data-pagefind-ignore>{s.id.split('-').at(-1)} · {s.address} · {s.anchor}　</small><span lang={sourceLanguage}>{s.original}</span></p>)}
         </div>
-        {docs.map(({doc,paragraphs,number,label,anchor,cite},i) => {
+        {docs.map(({doc,paragraphs,number,label,anchor,cite,summary},i) => {
           const row=paragraphs.get(p.id)!;
           const prefix=i ? anchor+'-' : '';
           const block=anchor+'-'+p.id;
@@ -59,7 +60,7 @@ const rows = primary.paragraphs.map(p => {
           const titleId=i ? block+'-title' : 'passage-'+p.id;
           const lines=runs(row);
           const firstLine=lines.findIndex(line=>line.pieces.length>0);
-          return <div class="reading-target" lang="ko" data-other={i>0 ? doc.key : undefined} hidden={i>1} data-pagefind-ignore={i>0 || undefined} data-version-date={doc.date} data-version={doc.key} data-cite={cite}>
+          return <div class="reading-target" lang="ko" data-other={i>0 ? doc.key : undefined} hidden={i>1} data-pagefind-ignore={i>0 || undefined} data-research={summary} data-version-date={doc.date} data-version={doc.key} data-cite={cite}>
             <small data-pagefind-ignore>{label} · {doc.label}{i === 0 && <span class="reading-current">현재 판</span>}</small>
             {row.role==='main'
               ? <h2 class="edition-heading" id={titleId} data-heading-segment={p.id}><small data-pagefind-ignore>편집 소제목</small>{row.title}</h2>

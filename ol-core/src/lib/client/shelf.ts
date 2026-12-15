@@ -103,6 +103,7 @@ export function excerptFilename(lines: Line[], now = new Date()) {
 
 export type CitationIndex = Record<string, {
   edition: string;
+  research: string;
   label: string;
   transcription: string;
   issued: string;
@@ -129,6 +130,7 @@ function citationBlock(line: Line, origin: string, index: CitationIndex) {
     quote: line.quote,
     title: line.title,
     edition: line.edition,
+    research: edition?.research,
     passage: line.passage,
     label: edition?.label,
     address: line.passage ? edition?.addresses[line.passage] : undefined,

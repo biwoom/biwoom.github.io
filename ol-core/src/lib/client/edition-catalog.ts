@@ -146,7 +146,7 @@ export function initCatalog() {
       if (match) count++;
       for (const badge of row.querySelectorAll<HTMLElement>("[data-edition]")) {
         badge.hidden =
-          badge.dataset.edition !== (stage.value() || data.defaultStage);
+          badge.dataset.edition !== (stage.value() || data.latestStage);
       }
     }
     status.textContent = "문헌 " + count + "종";

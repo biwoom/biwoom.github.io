@@ -27,7 +27,8 @@ interface Props { edition?: string; entry: Entry; series: Library; part: TextPar
 const { entry, series, part: currentPart, index, edition } = Astro.props;
 const reading = entry.collection === 'published' ? await openReading(entry, edition) : undefined;
 const latest = reading?.editions.find(item => item.latest);
-const preferred = reading?.editions.find(item => item.default);
+const active = reading?.editions.find(item => item.current);
+const editionSummary = reading && [reading.primary.key,active?.summary].join(' · ');
 const citeUrl = reading ? editionUrl(entry.data.url, reading.primary.key) : entry.data.url;
 const rendered = reading || entry.data.format ? undefined : await render(entry as CollectionEntry<'text'>);
 const Content = rendered?.Content;
@@ -41,8 +42,8 @@ const siblingUrl = (item: Entry) => url(edition && item.collection === 'publishe
   ? editionUrl(item.data.url, edition) : item.data.url);
 const materialUrl = url(series.url) + '#text-material-' + entry.id;
 ---
-<BaseLayout pagefindBody={!edition} title={`${entry.data.title}${reading ? ' · ' + reading.stage + ' ' + reading.primary.label : ''} — ${series.label} · TEXT`} description={entry.data.description} lang={entry.data.lang} academic
-  pagefindMeta={{ id: entry.id, title: entry.data.title, section: 'TEXT', sectionLabel: 'TEXT', category: entry.data.category, series: series.label, part: entry.data.part, breadcrumb: ['TEXT', entry.data.category, series.label, entry.data.part].filter(Boolean).join(' · ') }}>
+<BaseLayout pagefindBody={!edition} title={`${entry.data.title}${reading ? ' · ' + editionSummary : ''} — ${series.label} · TEXT`} description={reading ? [editionSummary,reading.primary.metadata.author,reading.primary.warning].join(' · ') : entry.data.description} lang={entry.data.lang} academic
+  pagefindMeta={{ id: entry.id, title: entry.data.title, section: 'TEXT', sectionLabel: 'TEXT', category: entry.data.category, series: series.label, part: entry.data.part, breadcrumb: ['TEXT', entry.data.category, series.label, entry.data.part, editionSummary].filter(Boolean).join(' · ') }}>
   <main class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode={series.literature ? 'read' : 'study'} data-text-left-hidden={series.literature || undefined} data-text-right-hidden={series.literature || undefined} data-work={series.meta?.id ?? series.key} data-lang="both" data-pair="source" data-text-workspace>
     <header class="ol-story-doc-hero ol-text-document-head">
       <div>
@@ -50,14 +51,12 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
       <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
       </div>
       <aside class="reader-version-grid hero-edition" aria-label="현재 역경 단계와 판본" data-pagefind-ignore>
-        {reading ? <div class="is-active" data-current-edition={reading.primary.key} data-default-edition={reading.defaultKey}>
+        {reading ? <div class="is-active" data-current-edition={reading.primary.key} data-latest-key={reading.latestKey}>
           <div class="hero-edition-line">
             <span class="reader-kicker">CURRENT EDITION / 현재 판</span>
-            {preferred?.current && <span class="latest-mark">기본판</span>}
-            {preferred && !preferred.current && !preferred.latest && <a href={url(entry.data.url)} data-edition-link>기본판 {preferred.display}로 전환 →</a>}
-            {latest && (latest.current
-              ? <span class="latest-mark">최신 공개판</span>
-              : <a href={url(editionUrl(entry.data.url,latest.key))} data-edition-link data-latest-edition={latest.key}>{latest.default ? '기본판·최신판' : '최신판'} {latest.display}로 전환 →</a>)}
+            <span class="latest-mark">{active?.status}</span>
+            {latest && !latest.current &&
+              <a href={url(editionUrl(entry.data.url,latest.key))} data-edition-link data-latest-edition={latest.key}>최신연구본 {latest.display}로 전환 →</a>}
           </div>
           <strong>{reading.stage} · {reading.primary.label}</strong>
           <div class="hero-edition-line">
@@ -118,7 +117,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           <ReaderShelf itemId={entry.id} title={entry.data.title} work={series.label} edition={reading?.primary.key} href={url(citeUrl)} />
           <header class="ol-story-part-content-head"><div><span class="ol-text-eyebrow">{entry.data.part} · 자료 {String(index + 1).padStart(2, '0')}</span><h1>{entry.data.title}</h1><DocumentTags tags={entry.data.tags} storyTags={entry.data.storyTags} /></div></header>
           {reading && <div class="reading-notice" data-pagefind-ignore>
-            <strong>{reading.stage} · {reading.primary.label}</strong>
+            <strong>{editionSummary}</strong>
             <div>{reading.primary.metadata.author}</div>
             <p>{reading.primary.warning}</p>
           </div>}

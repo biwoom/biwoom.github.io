@@ -10,10 +10,11 @@ import {openBundle, compareVersions, contract} from './reader.mjs';
 import * as multilingual from './v2/reader.mjs';
 // The signed receipt chooses exactly one contract. No retry on failure.
 import * as rules from './v1.2/reader.mjs';
+import * as research from './v1.3/reader.mjs';
 import {validateRuns} from './models.mjs';
 const {outline}=rules;
-import {catalogEdition, editionKeys, latestEdition, comparisonKeys, editionInfo, defaultEdition} from './editions.mjs';
-export {editionKeys, latestEdition, comparisonKeys, editionInfo, defaultEdition};
+import {displayLabel, catalogEdition, editionKeys, latestEdition, comparisonKeys, editionInfo, readingEdition} from './editions.mjs';
+export {editionKeys, latestEdition, comparisonKeys, editionInfo, readingEdition};
 
 const project='biwoom/jungto-studies';
 
@@ -90,7 +91,7 @@ function validate(input,hash) {
  * @param {string|null} [against] Pass null to project a single text.
  */
 export function readerDocument(library,unit,key=undefined,against=undefined) {
-  key ??= defaultEdition(library,unit);
+  key ??= readingEdition(library,unit);
   const v=library.get(unit,key);
   const ids=new Set(v.source.map(s=>s.id));
   const peers=against===null ? [] : comparisonKeys(library,unit,key);
@@ -119,7 +120,7 @@ export function readerDocument(library,unit,key=undefined,against=undefined) {
     ...d,review:reviews.get(d.id),heading:sections.find(p=>p.id===d.target).headings[d.heading_index],
   }));
   return {
-    unit,key,rule:v.manifest.rule,date:v.manifest.date,metadata:v.metadata,warning:displayWarning(v.manifest.warning),label:v.manifest.label,
+    unit,key,rule:v.manifest.rule,date:v.manifest.date,metadata:v.metadata,warning:displayWarning(v.manifest.warning),label:displayLabel(v.manifest),
     citation:v.manifest.citation,source:v.source,paragraphs,
     toc:toc.map(h=>({...h,address:body.get(h.segment).source.address})),headingReviews,
     glossary:v.glossary.filter(t=>ids.has(t.segment)), variants:v.variants,
@@ -156,6 +157,26 @@ export function summary(library) {
   return stats;
 }
 
+// The ten manifests are the only grandfathered first publications.
+// A project/release name by itself never grants an exemption.
+const originalEntries=readJson(new URL('./front-models.lock.json',import.meta.url)).entries;
+export function verifyFirstPublication(library,repo,unit) {
+  const keys=editionKeys(library,unit);
+  for (const cycle of new Set(keys.map(key=>key.split('/')[0]))) {
+    const first=['D1','D2','D3'].map(stage=>cycle+'/'+stage+'/p001');
+    const legacy=repo===project && cycle==='C01' && first.slice(0,2).every(key=>{
+      const entry=originalEntries.find(row=>row.unit===unit && row.key===key);
+      const dir=library.catalog.units[unit].versions[key];
+      return entry && library.catalog.files[dir+'/manifest.json']?.sha256===entry.manifest;
+    });
+    if (legacy && (keys.includes(first[2]) || keys.filter(k=>k.startsWith(cycle+'/')).length===2)) continue;
+    const issue='D3 완료 후 D1·D2·D3 동시 공개 필요 '+unit+' '+cycle;
+    assert.ok(first.every(k=>keys.includes(k)),issue);
+    const dates=first.map(k=>library.get(unit,k).manifest.date);
+    assert.equal(new Set(dates).size,1,issue);
+  }
+}
+
 export function checkRelease(folder,pin) {
   checkPin(pin);
   const receipt=receiptName(pin);
@@ -169,10 +190,11 @@ export function checkRelease(folder,pin) {
   assert.equal(r.status,'approved');
   const common=r.contract===multilingual.contract.version;
   const mixed=r.contract===rules.contract.version;
-  const spec=common ? multilingual.contract : mixed ? rules.contract : contract;
-  if(mixed) assert.equal(pin.project,project,'권두 운영 규칙의 저장소 확인');
+  const current=r.contract===research.contract.version;
+  const spec=common ? multilingual.contract : current ? research.contract : mixed ? rules.contract : contract;
+  if(mixed||current) assert.equal(pin.project,project,'권두 운영 규칙의 저장소 확인');
   assert.equal(r.contract,spec.version,'지원하지 않는 공개 규격');
-  if (original(pin)) assert.ok(!common && !mixed,'최초 권두판의 공개 규격 고정');
+  if (original(pin)) assert.ok(!common && !mixed && !current,'최초 권두판의 공개 규격 고정');
   assert.equal(r.catalog,'data/catalog.json');
   assert.equal(r.catalog_sha256,pin.catalog_sha256);
   assert.equal(r.package_sha256,pin.package_sha256);
@@ -184,7 +206,7 @@ export function checkRelease(folder,pin) {
   assert.equal(digest('{'+fields.join(', ')+'}'),pin.package_sha256,'발행 묶음 해시');
   const input=path.join(folder,'data');
   const library=original(pin) ? validate(input,pin.catalog_sha256)
-    : (common ? multilingual.openBundle : mixed ? rules.openBundle : openBundle)(input,{mode:'candidate',catalogHash:pin.catalog_sha256});
+    : (common ? multilingual.openBundle : current ? research.openBundle : mixed ? rules.openBundle : openBundle)(input,{mode:'candidate',catalogHash:pin.catalog_sha256});
   if(common){
     assert.deepEqual(Object.keys(r).sort(),
       'project release date contract work language catalog catalog_sha256 package_sha256 units versions default terms files status'.split(' ').sort(),
@@ -205,13 +227,15 @@ export function checkRelease(folder,pin) {
   assert.ok(r.terms.trim() && !/미발행|모의|내부|검토 전|배포 금지/.test(r.terms),'공개 이용 조건');
   assert.deepEqual([...r.units].sort(),[...library.units].sort(),'발행 편 범위');
   if (typeof r.default!=='string') {
-    assert.ok(r.default && typeof r.default==='object' && !Array.isArray(r.default),'확인서 기본판 누락');
-    assert.deepEqual(Object.keys(r.default).sort(),[...library.units].sort(),'확인서 편별 기본판 범위');
+    assert.ok(r.default && typeof r.default==='object' && !Array.isArray(r.default),'확인서 호환 키 누락');
+    assert.deepEqual(Object.keys(r.default).sort(),[...library.units].sort(),'확인서 편별 호환 키 범위');
   }
   const supplied=new Set();
   for (const unit of library.units) {
     const declared=typeof r.default==='string' ? r.default : r.default[unit];
-    assert.equal(declared,catalogEdition(library,unit),'확인서 기본판 '+unit);
+    assert.equal(declared,catalogEdition(library,unit),'확인서 호환 키 '+unit);
+    assert.equal(declared,latestEdition(library,unit),'최신연구본과 발행 목록 불일치 '+unit);
+    verifyFirstPublication(library,pin.project,unit);
     for (const key of editionKeys(library,unit)) {
       supplied.add(key);
       const view=library.get(unit,key);
@@ -222,8 +246,8 @@ export function checkRelease(folder,pin) {
       }
       assert.ok(view.manifest.date<=r.date,'발행일 이후의 판 '+key);
       assert.ok(!/모의|미발행|배포 금지/.test(view.manifest.warning),'공개용 경고문 확인');
-      assert.ok(view.body.length && view.segments.every(s=>s.alignment.source.length===1 && s.translations.length===1),
-        '공통 리더는 일대일 구절 대응을 지원합니다.');
+      assert.ok(view.body.length && view.segments.every(s=>s.alignment.source.length===1 && s.translations.length===1 && s.translations[0].id===s.source.id),
+        '같은 ID의 원문과 번역을 일대일로 연결해야 합니다.');
       const ids=new Set(view.body.flatMap(s=>s.translations.flatMap(t=>t.parts.map(p=>p.noteId).filter(Boolean))));
       assert.deepEqual(ids,new Set(view.notes.map(n=>n.id)),'각주 도달 범위');
     }
@@ -231,7 +255,7 @@ export function checkRelease(folder,pin) {
   assert.deepEqual([...r.versions].sort(),[...supplied].sort(),'발행판 범위');
   assert.equal(r.terms,library.catalog.rights);
   assert.equal(r.files[r.catalog],pin.catalog_sha256);
-  const schemaPath='schema/'+(common?'v2':mixed?'v1.2':'v1')+'/bundle.schema.json';
+  const schemaPath='schema/'+(common?'v2':current?'v1.3':mixed?'v1.2':'v1')+'/bundle.schema.json';
   assert.equal(r.files[schemaPath],spec.schemaHash,'발행 확인서의 규격 해시');
   for (const [k,v] of Object.entries(library.catalog.files)) assert.equal(r.files['data/'+k],v.sha256,k);
   assert.equal(Object.keys(r.files).filter(k=>k.startsWith('data/')).length,Object.keys(library.catalog.files).length+1);
@@ -267,12 +291,13 @@ export function extract(gitDir,pin,folder) {
   }
   assert.equal(start,bytes.length);
   const library=checkRelease(folder,pin);
-  if (library.catalog.schema==='v2' || library.contractVersion===rules.contract.version) {
+  if (library.catalog.schema==='v2' || [rules.contract.version,research.contract.version].includes(library.contractVersion)) {
     const common=library.catalog.schema==='v2';
-    const file=common?'schema/v2/bundle.schema.json':'schema/v1.2/bundle.schema.json';
+    const current=library.contractVersion===research.contract.version;
+    const file='schema/'+(common?'v2':current?'v1.3':'v1.2')+'/bundle.schema.json';
     const entry=git('ls-tree','-z',pin.commit,'--',file).toString();
     assert.ok(/^100644 blob [0-9a-f]{40}\t/.test(entry) && entry.split('\t')[1]===file+'\0','공통 스키마 파일');
-    assert.equal(digest(git('cat-file','blob',pin.commit+':'+file)),(common?multilingual:rules).contract.schemaHash,'Git 규격 해시');
+    assert.equal(digest(git('cat-file','blob',pin.commit+':'+file)),(common?multilingual:current?research:rules).contract.schemaHash,'Git 규격 해시');
   }
   return library;
 }

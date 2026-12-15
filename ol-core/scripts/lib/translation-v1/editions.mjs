@@ -12,7 +12,7 @@ function rank(key) {
 }
 export function editionKeys(library, unit) {
   const keys = Object.keys(library.catalog.units[unit].versions);
-  assert.ok(keys.length, '공개판 누락 '+unit);
+  assert.ok(keys.length, '연구본 누락 '+unit);
   const ranks = new Map(keys.map(key=>[key,rank(key)]));
   return keys.sort((a,b)=>{
     const x=ranks.get(a), y=ranks.get(b);
@@ -24,29 +24,31 @@ export function latestEdition(library, unit) {
   return keys[keys.length-1];
 }
 
-// Validate the publisher's recorded key independently of the site's reading policy.
+// The legacy wire field is checked against the receipt. It is never a reading preference.
 /** @returns {string} */
 export function catalogEdition(library,unit) {
   const record=library.catalog.units[unit];
-  assert.ok(typeof record?.default==='string' && Object.hasOwn(record.versions,record.default),'기본판 누락 '+unit);
+  assert.ok(typeof record?.default==='string' && Object.hasOwn(record.versions,record.default),'발행 목록의 호환 키 누락 '+unit);
   return record.default;
 }
 
-// Dated special collections retain the keys in their historical manifest.
-export function defaultEdition(library,unit) {
+// Only a designated historical collection may pin its contemporary selection.
+export function readingEdition(library,unit) {
   const recorded=catalogEdition(library,unit);
-  return library.readingPolicy==='latest' && !library.catalog.as_of ? latestEdition(library,unit) : recorded;
+  return library.catalog.as_of ? recorded : latestEdition(library,unit);
 }
+
+export const reviewLabel='동일 계열 AI 재검토본';
+export const displayLabel = m => m.stage==='D2' ? reviewLabel : m.label;
 
 export function editionSelection(library,unit,explicit) {
   const keys=editionKeys(library,unit);
-  const defaultKey=defaultEdition(library,unit);
   const latestKey=latestEdition(library,unit);
-  const selectedKey=explicit ?? defaultKey;
+  const selectedKey=explicit ?? readingEdition(library,unit);
   assert.ok(keys.includes(selectedKey),'문헌 또는 판 없음 '+unit+' '+selectedKey);
   const editions=keys.map(key=>({...editionInfo(library,unit,key),
-    default:key===defaultKey,latest:key===latestKey,current:key===selectedKey}));
-  return {defaultKey,latestKey,selectedKey,editions};
+    latest:key===latestKey,current:key===selectedKey}));
+  return {latestKey,selectedKey,editions};
 }
 
 // Never infer correspondence from display order, pagination or translated text.
@@ -67,5 +69,5 @@ export function editionInfo(library,unit,key) {
   const record=library.get(unit,key);
   const {manifest:m}=record;
   return {key, stage:String(m.stage), cycle:String(m.cycle), number:String(m.number),
-    date:String(m.date), label:String(m.label), noteCount:record.notes.length};
+    date:String(m.date), label:String(displayLabel(m)), noteCount:record.notes.length};
 }

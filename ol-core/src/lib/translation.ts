@@ -1,3 +1,4 @@
+import { researchSummary } from './translation-stages';
 import type { CollectionEntry } from 'astro:content';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -34,9 +35,9 @@ export async function publishedEntries(entries: CollectionEntry<'text'>[]) {
   return api.projectDocuments(projects,claimed).map(row=>{
     const intro = entries.find(e=>e.id===row.workId && e.data.published && e.data.kind==='series');
     if (!intro) throw new Error('공개 문헌 소개가 없습니다. '+row.projectId+' / '+row.workId);
-    const {id,projectId,unit,defaultEdition,latestEdition,editions,url,source,part,partKey,title,description}=row;
+    const {id,projectId,unit,latestEdition,editions,url,source,part,partKey,title,description}=row;
     return {
-      id:String(id), projectId:String(projectId),unit:String(unit),defaultEdition,latestEdition,editions,collection:'published' as const,
+      id:String(id), projectId:String(projectId),unit:String(unit),latestEdition,editions,collection:'published' as const,
       data: {
         ...intro.data, kind:'document' as const,url,source,part:String(part),partKey,
         order:Number(unit),title:String(title),description,
@@ -108,10 +109,11 @@ export async function openReading(entry:{projectId:string;unit:string}, key?:str
   const transcription=source.split('/').slice(-3,-1).join('/');
   const editions=selection.editions.map(item=>({
     ...item,display:editionName(item.key,keys),models:api.editionModels(project,unit,item.key),
-    status:item.default && item.latest ? '기본판·최신판' : item.default ? '기본판' : item.latest ? '최신판' : '',
+    status:item.latest ? '최신연구본' : '연구본',
+    summary:researchSummary(item.key,selection.latestKey,item.label),
   }));
   return {
-    primary,peers,editions,defaultKey:selection.defaultKey,latestKey:selection.latestKey,
+    primary,peers,editions,latestKey:selection.latestKey,
     groups, helpId:'abbr:'+project.id+':'+pin.release+':'+unit,
     fixed:key!=null,stage:String(manifest.stage),...publicationLinks(pin),
     date:String(manifest.date),commit:String(pin.commit),source,transcription,

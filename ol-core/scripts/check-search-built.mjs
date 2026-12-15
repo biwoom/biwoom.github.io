@@ -28,12 +28,13 @@ routes.set('/text/literature/', 'literature-directory');
 assert.ok(catalog.some(row => row.id === 'literature-directory' && row.title === '불전문학' && row.url === '/text/literature/'));
 assert.ok(catalog.some(row => row.id === 'translation-guide' && row.url === '/translation/' && row.title === '역경안내' && row.section === 'PAGES'));
 const publications=projectDocuments(loadProjects());
-for (const {url,id,defaultEdition,editions,description} of publications) {
+for (const {url,id,latestEdition,editions,description} of publications) {
   routes.set(url,id);
   assert.deepEqual(catalog.filter(row=>row.id===id || row.url.startsWith(url)).map(row=>row.url),[url]);
   const row = catalog.find(row=>row.id===id);
+  assert.ok(row.context.includes(latestEdition) && row.context.includes('최신연구본'));
   assert.equal(row.searchText, [description,row.work].join(' '));
-  assert.ok(page(url).includes('data-current-edition="'+defaultEdition+'"'));
+  assert.ok(page(url).includes('data-current-edition="'+latestEdition+'"'));
   for (const key of editions) assert.ok(!page(url+'editions/'+key+'/').includes('data-pagefind-body'));
 }
 const articles = new Set(readHomeArticles().filter(({ article }) => article.published).map(({ article }) => `/stories/${article.id}/`));
@@ -157,7 +158,7 @@ try {
   assert.ok(matchingPosts.every(result => result.meta.section === 'BLOG'));
   assert.ok(matchingPosts.some(result => result.url === samplePost.url));
   const published = frontIdentity('02').url;
-  if (publications.find(item=>item.url===published)?.defaultEdition==='C01/D2/p001') {
+  if (publications.find(item=>item.url===published)?.latestEdition==='C01/D2/p001') {
     assert.ok(findCatalogRecords(catalog,'성시 중각서','TEXT').some(row=>row.url===published));
     const phrase = '업식의 마음으로';
     const matched = await engine.search(phrase, {filters:{section:'TEXT'}});

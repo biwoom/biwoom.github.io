@@ -21,7 +21,7 @@ export const stages = [
   {
     code: "D2",
     beforeHumanReview: true,
-    name: "AI 학술감수",
+    name: "동일 계열 AI 재검토본",
     short: "같은 계열 AI의 원전·교학 검토",
     actor: "AI",
     heading: "빠지거나 달라진 뜻을 찾습니다",
@@ -74,3 +74,9 @@ export const stageName = (code: string) => {
 
 export const beforeHumanReview = (code: string) =>
   stages.some(stage => stage.code === code && 'beforeHumanReview' in stage && stage.beforeHumanReview);
+
+export function researchSummary(key: string, latest: string, label?: string) {
+  const stage = key.split('/')[1];
+  return [key===latest ? '최신연구본' : '연구본', label ?? stageName(stage),
+    beforeHumanReview(stage) && '인간 전편 감수 전'].filter(Boolean).join(' · ');
+}

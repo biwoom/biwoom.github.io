@@ -184,7 +184,7 @@ export function initReaderModes() {
       address.hash = segment?.id ?? '';
       if (against && root.dataset.mode==='compare' && root.dataset.pair==='versions') {
         const peer = against.dataset.against!;
-        const target = address.pathname.split('/editions/')[1]?.replace(/\/$/,'') ?? edition?.defaultEdition;
+        const target = address.pathname.split('/editions/')[1]?.replace(/\/$/,'') ?? edition?.latestKey;
         address.searchParams.set('against',target===peer && primary ? primary : peer);
       } else address.searchParams.delete('against');
       const menu = root.querySelector<HTMLDetailsElement>('[data-edition-choice]');
