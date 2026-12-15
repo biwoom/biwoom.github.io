@@ -1,6 +1,6 @@
 # 비움 역경프로젝트 공통 연동 매뉴얼
 
-문서 버전 v1.9 · 정토십요 1.0.0, 1.5.0 · 다언어 발행 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-15 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
+문서 버전 v1.10 · 총서 3.1.0 · 정토십요 1.0.0, 1.5.0 · 다언어 발행 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-16 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 ## 적용 범위
 
@@ -19,6 +19,21 @@
 1. 비움 사이트의 `main`에서 현재 변경사항과 원격 상태를 확인한다. 사이트에 등록하기 전에 문헌 ID, 공개 저장소, 발행명과 커밋, 추가되는 편·판 및 기존 고정판 검증 결과를 확인한다.
 2. 기존 수집기와 규격 검사를 재사용한다. 다른 데이터 형식, 내부 감수 자료 또는 미승인 자료를 우회 등록하지 않는다.
 3. 등록 후 최신연구본·고정판·대조·각주·검색과 공개 범위를 검사한다. 작업 결과에는 변경한 등록 정보와 검증 결과를 남긴다. `main` 푸시는 자동 배포를 시작하므로 사용자가 요청한 범위에서만 전송한다.
+
+## 삼론학 총서 3.1.0
+
+- 삼론학 총서는 `biwoom/samnom-studies` 한 곳에서 문헌 코드별로 등록한다. 별도 승인된 삼론현의 SL13 첫 편 001의 C01/D2/p001만 파일 지문을 고정해 ‘시범판 · 인간 전편 감수 전’으로 공개한다. 정토십요의 기존 예외와 구별한다. 이후에는 승인된 D4·R만 등록한다. CBETA 저본은 위치와 제공처 링크로 안내한다.
+- [총서](https://github.com/biwoom/samnom-studies)는 문헌마다 `works/문헌코드/catalog.json`, `releases/`, `data/`를 둔다. [사이트 등록 목록](../../ol-core/scripts/lib/translation-v1/projects.json)은 문헌별로 한 행을 둔다. 하나의 커밋에 두 문헌이 있어도 각 문헌의 갱신 시점은 독립적이다. 목록에 없는 문헌은 자동으로 싣지 않는다.
+- 삼론현의는 `samnon-sl13` · `SL13` · `text-2232d4ff6b88a8` · 2 · 신역이다. 기존 번역 19편은 보존한다. 대승현론은 실제 발행한 뒤 `samnon-sl02` · `SL02` · `text-cf06bceeef0f8e`로 별도 등록한다. 두 문헌 모두 기존 소개를 사용한다.
+- GitHub의 승인된 40자리 커밋을 확인하고 아래 명령 중 해당 작업만 실행한다. 새 문헌은 `register-work`로 한 번 등록한다. 이미 등록한 문헌은 `upgrade-work`로 갱신한다. 같은 저장소의 다른 문헌만 바뀌었으면 해당 문헌의 등록을 유지한다.
+
+~~~sh
+npm run translation -- inspect-work biwoom/samnom-studies SL13 text-2232d4ff6b88a8 "$COMMIT"
+npm run translation -- register-work samnon-sl13 biwoom/samnom-studies SL13 "$COMMIT" text-2232d4ff6b88a8 2 신역
+npm run translation -- upgrade-work samnon-sl13 biwoom/samnom-studies SL13 "$COMMIT"
+~~~
+
+`npm run translation -- ensure`로 필요한 판을 받고 `npm run translation -- check`와 `npm run translation:test`로 지문·판 보존·문헌 분리를 확인한다. 빌드 뒤 소개 페이지와 일반·고정 주소, 각주, 검색 한 건과 저본 링크를 확인한다. 등록 변경을 되돌릴 때에는 이전 행을 복원한 뒤 같은 검사를 거친다. 정토십요는 아래 기존 절차를 유지한다.
 
 ## 다언어 문헌을 추가할 때
 
@@ -55,7 +70,7 @@ npm run translation -- inspect biwoom/jungto-studies FRONT-C01-p001 680f3a8f2e37
 
 `content/text/분류/문헌/index.md`에 전체 문헌의 서지와 소개를 작성한다. 기존 문헌은 해당 소개를 재사용한다. `npm run prepare:content` 후 `content-registry.json`에서 해당 공개 문헌 소개의 ID를 찾는다. 판별 역문을 원고 폴더에 복제하지 않는다.
 
-아래 명령의 대문자 변수는 실제 값으로 채운다. `ID`는 영문 소문자로 시작하는 영구 프로젝트명, `REPO`는 `소유자/저장소`, `RELEASE`와 `COMMIT`은 확인한 발행명과 40자리 커밋이다. `WORK_ID`는 소개 ID, `ORDER`는 문헌 내 1~9999 사이의 자료 순서, `PART`는 ‘권두’ 같은 자료 구분명이다. 저장소와 프로젝트 ID, 한 문헌의 구분 순서는 중복할 수 없다.
+아래 명령의 대문자 변수는 실제 값으로 채운다. `ID`는 영문 소문자로 시작하는 영구 프로젝트명, `REPO`는 `소유자/저장소`, `RELEASE`와 `COMMIT`은 확인한 발행명과 40자리 커밋이다. `WORK_ID`는 소개 ID, `ORDER`는 문헌 내 1~9999 사이의 자료 순서, `PART`는 ‘권두’ 같은 자료 구분명이다. 단일 문헌 규격의 저장소와 프로젝트 ID, 한 문헌의 구분 순서는 중복할 수 없다.
 
 ~~~sh
 npm run translation -- inspect "$REPO"
@@ -127,6 +142,10 @@ npm run check:built
 5. 1.2.0-rc.1과 [1.3.0-rc.1](../../ol-core/scripts/lib/translation-v1/v1.3/reader.mjs) 호환 시안 검증 경로는 정토십요 저장소의 새 승인 확인서가 해당 규격을 직접 지정할 때만 적용된다. 정식 인계 시 해당 규격 채택과 스키마 해시를 발행자와 다시 대조한다. 현행 1.0.0 판과 약어표의 잠금은 유지한다.
 
 ## 수정 변경사항
+
+### 2026-12-16 — 삼론학 문헌별 공개판
+
+총서 문헌을 등록하고 따로 갱신하는 절차와 삼론현의 시범판의 허용 범위를 추가했다.
 
 ### 2026-12-15 — 권두 감수이력 검수와 신규 발행 검증
 

@@ -57,7 +57,9 @@ const rows = primary.paragraphs.map(p => {
       <div class="reading-columns">
         <div class="reading-source">
           <small data-pagefind-ignore>원문 · {base}</small>
-          <p id={'han-'+p.id} lang={sourceLanguage}>{p.original}</p>
+          {Astro.props.reading.multiWork
+            ? <p data-pagefind-ignore><a id={'han-'+p.id} href={primary.metadata.source.catalog}>CBETA에서 원문 보기 ↗</a><br />{p.address}</p>
+            : <p id={'han-'+p.id} lang={sourceLanguage}>{p.original}</p>}
           {sourceNotes.map(s => <p class="source-note" id={s.id}><small data-pagefind-ignore>{s.id.split('-').at(-1)} · {s.address} · {s.anchor}　</small><span lang={sourceLanguage}>{s.original}</span></p>)}
         </div>
         {docs.map(({doc,paragraphs,number,label,anchor,cite,summary},i) => {

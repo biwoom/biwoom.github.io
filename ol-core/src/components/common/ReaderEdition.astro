@@ -21,7 +21,8 @@ const completed=current.steps?.filter(step=>step.stage.endsWith('-C')).map(step=
     {reading.editions.map(item => <div data-version-card={item.stage} class:list={{'is-active':item.current}}>
       <h3>{item.display} · {item.label}</h3>
       <p>{item.pilot ? pilotNotice : stagesForRule(item.rule).find(s => s.code === item.stage)?.short ?? '역경완료본'}</p>
-      {item.rule==='0.10' && item.stage==='D4' && <p>인간 감수와 협의 완료 · 한국어 윤문 전</p>}
+      {reading.multiWork && item.stage==='D2' && <small>시범판 · 인간 전편 감수 전</small>}
+        {item.rule==='0.10' && item.stage==='D4' && <p>인간 감수와 협의 완료 · 한국어 윤문 전</p>}
       <p>{item.date} 공개 · 각주 {item.noteCount}개{item.status && ' · '+item.status}</p>
       <EditionModels edition={item} compact />
       {item.current ? <span aria-current="true">읽는 중</span>
@@ -31,7 +32,9 @@ const completed=current.steps?.filter(step=>step.stage.endsWith('-C')).map(step=
   <div id="stage-guide">
     {current.pilot ? <ReaderPilotProcedure {reading} /> : <>
       <h3>역경 단계 안내 · D0–D5 / R{Number(current.key.split('/')[0].slice(1))}</h3>
-      <p>{current.rule==='0.10'
+      <p>{reading.multiWork && reading.stage==='D2'
+        ? '삼론현의 첫 편만 D2 시범판으로 공개합니다. 다른 계열 AI의 교차감수와 인간의 전편 감수는 아직 거치지 않았습니다.'
+        : current.rule==='0.10'
         ? '이 판에서는 타 계열 AI가 D3에서 검토하고, 인간 감수자가 D4와 D5에서 각각 주모델과 협의한 뒤 결정합니다. 공개하는 번역 단계는 D4와 R이며, R만 발행할 수도 있습니다.'
         : '아래는 이 판을 발행할 때 적용한 절차입니다. 판별 검토 범위는 감수이력에서 확인할 수 있습니다.'}</p>
       <StageTable rule={current.rule} released={procedure.map(e=>e.stage)} {completed} current={reading.stage} cycle={current.key.split('/')[0]} />

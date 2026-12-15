@@ -17,6 +17,7 @@ const { reading, href } = Astro.props;
         <span>{item.display} · {item.label}</span>
         <small>{item.date} 공개{item.status && ' · '+item.status}{item.current && ' · 읽는 중'}</small>
         {item.pilot && <small>시범본 · 예외 공개 · 인간 전편 감수 전</small>}
+        {reading.multiWork && item.stage==='D2' && <small>시범판 · 인간 전편 감수 전</small>}
         {item.rule==='0.10' && item.stage==='D4' && <small>협의 완료 · 한국어 윤문 전</small>}
       </a>)}
       <p>판을 바꾸면 같은 구절로 이동합니다. 대조는 전사와 구절 구성이 일치하는 판끼리 가능합니다.</p>

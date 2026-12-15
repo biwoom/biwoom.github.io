@@ -7,5 +7,22 @@
     "lock": "front.lock.json",
     "abbreviationsLock": "front-abbreviations.lock.json",
     "modelReference": {"file": "front-models.lock.json", "sha256": "43ded4546f99bb4f4714ff7f426f4bce0d30440b96e90af87e1fca97640ff8cf"}
+  },
+  {
+    "id": "samnon-sl13",
+    "workId": "text-2232d4ff6b88a8",
+    "part": "신역",
+    "order": 2,
+    "lock": {
+      "contract": "3.1.0",
+      "project": "biwoom/samnom-studies",
+      "work": "SL13",
+      "commit": "ba6cfc098e15aadf613b27465ff91c59932b4938",
+      "release": "SL13-001-C01-D2-p001",
+      "collection_sha256": "8af1a071509d3b0c427aab02563a47b6e4a291e54be0710091c260d8d8286989",
+      "receipt_sha256": "7d571d4b91bd5e46fabd13f2e6049eaa7b8376bbe3c75871247464fa16cec666",
+      "catalog_sha256": "fe5fc9bf5531fa7bea8a521665c93367c7c50669e4c630adf6cca8d8113f7976",
+      "package_sha256": "42d2d416c74b5245e11cae4af3f497c008af7aceca6f79d2203f2a23bcbc9274"
+    }
   }
 ]

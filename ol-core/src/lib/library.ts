@@ -78,7 +78,7 @@ export function getWorkEditions(work: Library) {
       .filter(key => key.split('/')[1] === group.code)
       .map(key => unit.editionMeta[key]));
     const rules = [...new Set(meta.map(item => item.rule))];
-    return { ...group, rules, pilot: meta.every(item => item.pilot), hasPilot: meta.some(item => item.pilot) };
+    return { ...group, rules, collectionPilot:meta.some(item=>item.collectionPilot), pilot: meta.every(item => item.pilot), hasPilot: meta.some(item => item.pilot) };
   });
   return { units, ...summary, editions, hasPilot: editions.some(item => item.hasPilot) };
 }

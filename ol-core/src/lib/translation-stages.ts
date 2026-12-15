@@ -147,9 +147,9 @@ export const stageName = (code: string, rule?: string) => {
 export const beforeHumanReview = (code: string, rule?: string) =>
   stagesForRule(rule).some(stage => stage.code === code && 'beforeHumanReview' in stage && stage.beforeHumanReview);
 
-export function researchSummary(key: string, latest: string, label?: string, rule?: string, pilot = false) {
+export function researchSummary(key: string, latest: string, label?: string, rule?: string, pilot = false, collectionPilot = false) {
   const stage = key.split('/')[1];
   return [key===latest ? '최신연구본' : '연구본', label ?? stageName(stage,rule),
-    pilot && '시범본 · 예외 공개', beforeHumanReview(stage,rule) && '인간 전편 감수 전',
+    pilot && '시범본 · 예외 공개', collectionPilot && '시범판', beforeHumanReview(stage,rule) && '인간 전편 감수 전',
     stage==='D4' && rule==='0.10' && '한국어 윤문 전'].filter(Boolean).join(' · ');
 }

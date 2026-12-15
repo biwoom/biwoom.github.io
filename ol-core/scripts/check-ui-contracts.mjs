@@ -593,7 +593,9 @@ for (const section of ["text"]) {
     assert.equal((detail.match(/>발행 기록<\/a>/g) ?? []).length, pins.length);
     for (const pin of pins) {
       const repo = 'https://github.com/'+pin.project;
-      for (const href of [repo, repo+'/blob/'+pin.commit+'/data/catalog.json', repo+'/blob/'+pin.commit+'/releases/'+pin.release+'.json']) {
+      const base=repo+'/blob/'+pin.commit+(pin.work ? '/works/'+pin.work : '');
+      const catalogHref=base+(pin.work ? '/catalog.json' : '/data/catalog.json');
+      for (const href of [repo,catalogHref,base+'/releases/'+pin.release+'.json']) {
         assert.ok(detail.includes('href="'+href+'"'),href);
       }
     }
@@ -866,10 +868,11 @@ for (const {projectId,unit,url,editions,latestEdition} of publications) {
     assert.deepEqual(citationIndex[route], {
       research:[key===latestEdition?'최신연구본':'연구본',page.label,
         page.pilot && '시범본 · 예외 공개',
+        library.contractVersion==='3.1.0' && manifest.stage==='D2' && '시범판',
         ['D1','D2'].includes(manifest.stage) && '인간 전편 감수 전',
         manifest.rule==='0.10' && manifest.stage==='D4' && '한국어 윤문 전'].filter(Boolean).join(' · '),
       edition:key, label:page.metadata.sigla.B || page.metadata.source.title,
-      transcription:manifest.assets.source.split('/').slice(-3,-1).join('/'),
+      transcription:library.contractVersion==='3.1.0' ? page.metadata.source.title : manifest.assets.source.split('/').slice(-3,-1).join('/'),
       issued:page.date, addresses:Object.fromEntries(page.paragraphs.map(p=>[p.id,p.address])),
     },route+' only exports public citation fields');
   }

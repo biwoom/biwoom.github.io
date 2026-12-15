@@ -41,7 +41,7 @@ export const GET: APIRoute = async () => {
           id: entry.id, kind: 'document', section,
           title: entry.data.title, url: entry.data.url,
           workId, work: work.label, context: entry.collection === 'published'
-            ? [entry.data.part,entry.latestEdition,researchSummary(entry.latestEdition,entry.latestEdition,undefined,entry.rule,entry.pilot)].join(' · ')
+            ? [entry.data.part,entry.latestEdition,researchSummary(entry.latestEdition,entry.latestEdition,undefined,entry.rule,entry.pilot,entry.editionMeta[entry.latestEdition].collectionPilot)].join(' · ')
             : entry.data.part,
           searchText: entry.collection === 'published' ? [entry.data.description,work.label].join(' ') : undefined,
         });

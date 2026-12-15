@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {displayLabel,isPilot} from './editions.mjs';
+import {checkWork,loadWork,syncWorks} from './collection.mjs';
 import {verifyReference} from './models.mjs';
 export {editionModels} from './models.mjs';
 import {frontIdentity, jungtoWorkId} from '../library-works.mjs';
@@ -22,7 +23,7 @@ function inProject(id,fn) {
 export const projectFile=new URL('./projects.json',import.meta.url);
 export function registry(entries=read('projects.json')) {
   assert.ok(Array.isArray(entries) && entries.length,'프로젝트 등록 목록');
-  const names=new Set(), places=new Set(), repos=new Set();
+  const names=new Set(), places=new Set(), repos=new Map();
   return entries.map(item=>{
     const {id,workId,part,order}=item;
     assert.ok(!Object.hasOwn(item,'readingPolicy'),'열람판 정책 설정은 폐지되었습니다. '+id);
@@ -36,8 +37,19 @@ export function registry(entries=read('projects.json')) {
     const pin=typeof item.lock==='string' ? read(item.lock) : item.lock;
     checkPin(pin);
     const key=pin.project.toLowerCase();
-    assert.ok(!repos.has(key),'중복 발행 묶음 '+key);
-    repos.add(key);
+    const works=repos.get(key)??new Set();
+    if(Object.hasOwn(pin,'work')) {
+      checkWork(pin.work);
+      assert.equal(pin.contract,'3.1.0');
+      assert.ok(pin.release.startsWith(pin.work+'-') && key!=='biwoom/jungto-studies');
+      assert.match(pin.collection_sha256,/^[a-f0-9]{64}$/);
+      assert.ok(!works.has('*') && !works.has(pin.work) && !works.has(workId),'중복 발행 묶음 '+key);
+      works.add(pin.work); works.add(workId);
+    } else {
+      assert.ok(!works.size && !pin.contract,'중복 발행 묶음 '+key);
+      works.add('*');
+    }
+    repos.set(key,works);
     if(id==='jungto-front') assert.ok(workId===jungtoWorkId && pin.project==='biwoom/jungto-studies','권두 문헌 ID 보존');
     if(item.lock==='front.lock.json') assert.equal(id,'jungto-front');
     const abbreviationPin=inProject(id,()=>{
@@ -67,9 +79,11 @@ export function identity(id,unit) {
   return {id:'text-'+token,url:'/text/read/'+token+'/'};
 }
 export function loadProjects(action='check') {
-  return registry().map(project=>inProject(project.id,()=>{
+  const rows=registry();
+  syncWorks(rows,action);
+  return rows.map(project=>inProject(project.id,()=>{
     const {pin}=project;
-    const library=action==='sync' || (action==='ensure' && !fs.existsSync(cache(pin)))
+    const library=pin.work ? loadWork(pin,project.workId) : action==='sync' || (action==='ensure' && !fs.existsSync(cache(pin)))
       ? sync(pin) : loadPublished(pin);
     verifyReference(pin,library,project.modelReference);
     const abbreviations=loadAbbreviations(project.abbreviationPin,pin,library,action);
@@ -86,9 +100,10 @@ export function projectDocuments(projects,claimed=new Set()) {
       const editions=editionKeys(library,unit);
       const latestKey=readingEdition(library,unit);
       const {manifest,metadata}=library.get(unit,latestKey);
-      /** @type {Record<string,{rule:string,pilot:boolean}>} */
+      /** @type {Record<string,{rule:string,pilot:boolean,collectionPilot?:boolean}>} */
       const editionMeta=Object.fromEntries(editions.map(key=>[key,{
         rule:String(library.get(unit,key).manifest.rule),pilot:isPilot(library,unit,key),
+        ...(pin.work && key.includes('/D2/') ? {collectionPilot:true} : {}),
       }]));
       const {rule,pilot}=editionMeta[latestKey];
       const labels=[...new Set(editions.map(k=>k.split('/')[1]))].join('·');

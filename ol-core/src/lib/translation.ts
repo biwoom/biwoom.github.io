@@ -15,10 +15,12 @@ function verified() {
   return cached = {api, projects: api.loadProjects()};
 }
 export const editionUrl = (url: string, key: string) => url + 'editions/' + key + '/';
-function publicationLinks(pin: {project:string; commit:string; release:string}) {
+function publicationLinks(pin: {project:string; commit:string; release:string; work?:string}) {
   const repository = 'https://github.com/' + pin.project;
   const sourceRoot = repository + '/blob/' + pin.commit;
-  return {repository, sourceRoot, receiptUrl:sourceRoot+'/releases/'+pin.release+'.json'};
+  const base = pin.work ? sourceRoot+'/works/'+pin.work : sourceRoot;
+  const catalogUrl = pin.work ? base+'/catalog.json' : base+'/data/catalog.json';
+  return {repository, sourceRoot, catalogUrl, multiWork:!!pin.work, receiptUrl:base+'/releases/'+pin.release+'.json'};
 }
 export function workSources(workId: string) {
   return verified().projects.filter(project => project.workId === workId)
@@ -40,7 +42,7 @@ export async function publishedEntries(entries: CollectionEntry<'text'>[]) {
     return {
       id:String(id), projectId:String(projectId),unit:String(unit),latestEdition,editions,collection:'published' as const,
       rule:String(row.rule), pilot:!!row.pilot,
-      editionMeta:row.editionMeta as Record<string,{rule:string;pilot:boolean}>,
+      editionMeta:row.editionMeta as Record<string,{rule:string;pilot:boolean;collectionPilot?:boolean}>,
       data: {
         ...intro.data, kind:'document' as const,url,source,part:String(part),partKey,
         order:Number(unit),title:String(title),description,
@@ -120,11 +122,11 @@ export function projectReading(api:API, project:ReturnType<API['loadProjects']>[
   const peers:Page[]=api.comparisonKeys(library,unit,selected).map(k=>api.readerDocument(library,unit,k,null));
   const {manifest}=library.get(unit,selected);
   const source=String(manifest.assets.source);
-  const transcription=source.split('/').slice(-3,-1).join('/');
+  const transcription=pin.work ? primary.metadata.source.title : source.split('/').slice(-3,-1).join('/');
   const editions=selection.editions.map(item=>({
     ...item,display:editionName(item.key,keys),models:api.editionModels(project,unit,item.key),
     status:item.latest ? '최신연구본' : '연구본',
-    summary:researchSummary(item.key,selection.latestKey,item.label,item.rule,item.pilot),
+    summary:researchSummary(item.key,selection.latestKey,item.label,item.rule,item.pilot,!!pin.work && item.stage==='D2'),
   }));
   return {
     primary,peers,editions,latestKey:selection.latestKey,

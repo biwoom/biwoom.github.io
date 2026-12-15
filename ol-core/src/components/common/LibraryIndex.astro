@@ -160,7 +160,7 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
                       </div>}
                       {editions.length ? editions.map(edition=><div data-edition={edition.code} hidden={primary !== edition.code}>
                         <span class="chip stage">{primary === edition.code ? '최신연구본' : '연구본'} · {edition.code} · {[...new Set(edition.rules.map(rule=>stageName(edition.code,rule)))].join(" / ")}</span>
-                        <span class="scope">{edition.scope} · {sharedCodes ?? edition.code} 공개{edition.hasPilot && <><br/>{edition.pilot ? '시범본' : '권두 시범본'} · 예외 공개</>}{edition.rules.every(rule=>beforeHumanReview(edition.code,rule)) && <> · 인간 전편 감수 전</>}{edition.code==='D4' && edition.rules.includes('0.10') && <> · 한국어 윤문 전</>}</span>
+                        <span class="scope">{edition.scope} · {sharedCodes ?? edition.code} 공개{edition.hasPilot && <><br/>{edition.pilot ? '시범본' : '권두 시범본'} · 예외 공개</>}{edition.rules.every(rule=>beforeHumanReview(edition.code,rule)) && <> · 인간 전편 감수 전</>}{edition.collectionPilot && <> · 시범판</>}{edition.code==='D4' && edition.rules.includes('0.10') && <> · 한국어 윤문 전</>}</span>
                       </div>) : <><span class="chip">단계 미연계</span><span class="scope">기존 기록 참조</span></>}
                     </td>
                     <td>{work.count}개<br/><time class="meta" datetime={date.toISOString()}>{displayDay(date)}</time></td>

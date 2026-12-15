@@ -99,7 +99,11 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
       for (const field of ['label','description','example']) assert.ok(text(plain(n)).includes(text(entry[field])),entry.id);
       assert.equal(attr(walk(n).find(child=>child.tagName==='a'),'href'),'https://github.com/'+pin.project+'/blob/'+pin.commit+'/'+entry.source);
     }
-    assert.equal(help.some(n=>n.tagName==='dt' && plain(n)==='판본 기호'),!abbreviations);
+    assert.equal(help.some(n=>n.tagName==='dt' && plain(n)==='판본 기호'),!abbreviations && !pin.work);
+    if(pin.work) {
+      assert.ok(help.some(n=>n.tagName==='dt' && plain(n)==='저본 위치'));
+      assert.ok(help.some(n=>attr(n,'href')===primary.metadata.source.catalog));
+    }
     const hasClass = (node, name) => attr(node,'class')?.split(' ').includes(name);
     const toolbar = walk(nodes.find(n => hasClass(n,'ol-reader-toolbar')));
     const menu = walk(toolbar.find(n => attr(n,'data-edition-choice') !== undefined));
@@ -108,6 +112,11 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
     assert.equal(attr(choices.find(n=>attr(n,'aria-current')==='true'),'href'),fixed(primary.key),route);
     const notice='시범본 · 예외 공개 · 인간 전편 감수 전';
     assert.equal(plain(hero[0]).includes(notice),primary.pilot,route+' 시범본 안내');
+    if(pin.work && primary.key.includes('/D2/')) {
+      assert.ok(plain(hero[0]).includes('시범판 · 인간 전편 감수 전'));
+      assert.ok(plain(ids.get('ol-reader-history')).includes(primary.warning));
+      assert.doesNotMatch(plain(hero[0]),/감수·협의 완료/);
+    }
     if(primary.pilot) assert.ok(plain(ids.get('ol-reader-history')).includes(notice));
     for (const [i,choice] of choices.entries()) {
       assert.equal(plain(choice).includes(notice),readerDocument(library,unit,keys[i],null).pilot);
@@ -214,7 +223,13 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
     for (const h of primary.toc) assert.ok(ids.has(h.id) && ids.has(h.segment));
     for (const p of primary.paragraphs) {
       assert.ok(ids.has(p.id), p.id);
-      assert.equal(text(plain(ids.get('han-'+p.id))),text(p.original),p.id);
+      if (pin.work) {
+        assert.equal(p.original,'');
+        assert.equal(attr(ids.get('han-'+p.id),'href'),primary.metadata.source.catalog);
+        assert.ok(plain(ids.get(p.id)).includes(p.address));
+        assert.ok(html.includes('/blob/'+pin.commit+'/'+primary.citation+'/edition.json'));
+        assert.ok(html.includes('/works/'+pin.work+'/releases/'+pin.release+'.json'));
+      } else assert.equal(text(plain(ids.get('han-'+p.id))),text(p.original),p.id);
     }
     for (const s of primary.source) {
       if (s.parent && !ids.has('han-'+s.id)) assert.ok(plain(ids.get(s.id)).includes(s.original),s.id);

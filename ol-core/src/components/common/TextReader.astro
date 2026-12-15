@@ -60,7 +60,9 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           </div>
           <strong>{reading.stage} · {reading.primary.label}</strong>
           {active?.pilot && <small>시범본 · 예외 공개 · 인간 전편 감수 전</small>}
-          {reading.primary.rule==='0.10' && <small>{reading.stage==='D4' ? '인간 1차 전편 감수·협의 완료 · 한국어 윤문 전' : '인간 2차 전편 감수·협의 완료'}</small>}
+          {reading.multiWork && reading.stage==='D2' && <small>시범판 · 인간 전편 감수 전</small>}
+          {reading.primary.rule==='0.10' && reading.stage==='D4' && <small>인간 1차 전편 감수·협의 완료 · 한국어 윤문 전</small>}
+          {reading.primary.rule==='0.10' && reading.stage.startsWith('R') && <small>인간 2차 전편 감수·협의 완료</small>}
           <div class="hero-edition-line">
             <span><time datetime={reading.date}>{reading.date}</time> 공개</span>
             {edition ? <span>{reading.primary.key}</span>
