@@ -16,13 +16,16 @@ const moduleUrl=text=>'data:text/javascript;base64,'+Buffer.from(transpile(text)
 async function components() {
   const stages=moduleUrl(source('lib/translation-stages.ts'));
   const lib=moduleUrl(source('lib/translation.ts').replace("'./translation-stages'",JSON.stringify(stages)));
+  const url=moduleUrl('export {sitePath as url} from '+JSON.stringify(new URL('../../../site-config.mjs',import.meta.url).href));
   const imports=new Map([
     ['../../lib/translation-stages',stages],
     ['../../lib/translation',lib],
-    ['../../lib/url',moduleUrl('export {sitePath as url} from '+JSON.stringify(new URL('../../../site-config.mjs',import.meta.url).href))],
+    ['../../lib/url',url],
+    ['../../data/nav',moduleUrl(source('data/nav.ts').replace('"../lib/url"',JSON.stringify(url)))],
   ]);
   const container=await AstroContainer.create();
-  for (const name of ['ReaderIcon','ReaderNotes','EditionModels','ReaderModes','ReaderGuides','TranslationBody']) {
+  for (const name of ['ReaderIcon','ReaderNotes','EditionModels','ReaderModes','StageTable',
+    'ReaderPilotProcedure','ReaderGuides','ReaderEdition','TranslationBody']) {
     const filename=name+'.astro';
     const {code}=await transform(source('components/common/'+filename),{
       filename,resolvePath:async path=>path,internalURL:import.meta.resolve('astro/runtime/server/index.js'),
@@ -107,13 +110,29 @@ export async function checkComparison(project) {
   const pilot=read('01','C01/D2/p001'), modern=read('01'), both=read('08');
   const oldGuide=await render('ReaderGuides',pilot);
   assert.match(oldGuide,/시범본 · 예외 공개 · 인간 전편 감수 전/);
-  assert.match(oldGuide,/D3 · 인간/);
+  const timeline=oldGuide.match(/<ol [^>]*\breview-timeline\b[^>]*>([\s\S]*?)<\/ol>/)?.[1] ?? '';
+  assert.equal((timeline.match(/data-released="true"/g)??[]).length,2);
+  assert.doesNotMatch(timeline,/D3|D4|D5|R1/);
+  assert.ok(oldGuide.indexOf('해당 판의 변경표')>=0 &&
+    oldGuide.indexOf('해당 판의 변경표')<oldGuide.indexOf('현재 『정토십요』 역경 절차'));
+  for (const panel of [oldGuide,await render('ReaderEdition',pilot)]) {
+    assert.match(panel,/v0\.10[\s\S]*D3에서 다른 계열[\s\S]*D4에서 원문[\s\S]*D5에서 일상 한국어/);
+    assert.match(panel,/href="\/translation\/#stage-guide"/);
+    assert.match(panel,/<details(?![^>]*\bopen\b)[^>]*>\s*<summary[^>]*>[^<]*시범본 발행 당시 절차[\s\S]*?AI 협업감수/);
+  }
+  assert.doesNotMatch(oldGuide,/전편 감수는 D3에서 시작한다/);
   assert.doesNotMatch(oldGuide,/D3-A/);
   const guide=await render('ReaderGuides',modern);
   assert.match(guide,/D3-A/);
   assert.match(guide,/D5-C/);
+  assert.doesNotMatch(oldGuide,/현재 발행 묶음 공개 승인일/);
+  assert.ok(guide.includes('현재 발행 묶음 공개 승인일 · '+modern.primary.packageApprovedOn));
+  assert.ok(guide.includes('마감일 · '+modern.primary.closed) && guide.includes('발행일 · '+modern.primary.date));
+  assert.ok(guide.includes(modern.primary.steps.at(-1).date));
   assert.match(guide,/검토 모델 가/);
   assert.doesNotMatch(guide,/D3 · 인간/);
+  assert.doesNotMatch(guide,/시범본 발행 당시 절차|AI 협업감수/);
+  assert.doesNotMatch(await render('ReaderEdition',modern),/시범본 발행 당시 절차|AI 협업감수/);
   const modes=await render('ReaderModes',modern);
   assert.match(modes,/시범본 · 예외 공개 · 인간 전편 감수 전/);
   assert.match(modes,/data-pair-file="[^"]*reader-data\/[0-9a-f]{64}\.json"/);
@@ -123,6 +142,8 @@ export async function checkComparison(project) {
   }
   const body=await render('TranslationBody',both);
   assert.match(body,/인간 감수자 판정 · 부분수용/);
+  assert.match(body,/수용 범위[\s\S]*제외 범위[\s\S]*미결 범위/);
+  assert.ok(body.includes(both.primary.history.find(h=>h.decision==='부분수용').unresolved));
   assert.match(body,/인간 감수자 판정 · 제3안 채택/);
   assert.match(body,/동일 구절의 다른 독법/);
   assert.match(body,/공개판 사이의 차이/);

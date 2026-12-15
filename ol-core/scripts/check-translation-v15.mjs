@@ -15,7 +15,7 @@ const published=loadProjects().find(p=>p.id==='jungto-front');
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const encode=value=>JSON.stringify(value)+'\n';
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
-const day='2026-12-15';
+const reviewed='2026-12-13', closed='2026-12-14', approved='2026-12-15', day='2026-12-16';
 const d2='C01/D2/p001', d4='C01/D4/p001', r1='C01/R1/p001', r2='C02/R2/p001';
 const steps=['D3-A','D3-B','D3-C','D4-A','D4-B','D4-C','D5-A','D5-B','D5-C'];
 const release='local-v15-fixture';
@@ -62,7 +62,7 @@ function fixture(t) {
     const history=pilot ? [] : [{
       id:'issue-1',segment:id,stage:'D4',note,heading_index:0,summary:'문맥과 수식 범위 확인',
       basis:'1.01',proposer:'주모델',decision:'부분수용',reason:'동사의 범위를 보존한다.',
-      accepted:'대상',excluded:'정도',alternative:'마음을 거두다',reference:'동일 구절의 다른 독법'
+      accepted:'대상',excluded:'정도',unresolved:'없음',alternative:'마음을 거두다',reference:'동일 구절의 다른 독법'
     }];
     if (!pilot && !early) history.push({id:'issue-2',segment:id,stage:'D5',summary:'어미를 다듬음',
       basis:'1.01',decision:'제3안 채택',reason:'읽기 쉬운 서술형',applied:ko});
@@ -93,11 +93,11 @@ function fixture(t) {
     }
     const review={
       work,procedure:'D3-D4-D5',previous:prior??null,basis:early?'D4-C':'D5-C',
-      steps:steps.slice(0,early?6:9).map(stage=>({stage,date:day,sha256:sha(unit+cycle+stage)})),
+      steps:steps.slice(0,early?6:9).map(stage=>({stage,date:reviewed,sha256:sha(unit+cycle+stage)})),
       complete:true,human_confirmed:true,critical:0,unread:0,
       content:{translation:files['translation.jsonl'],notes:files['notes.jsonl'],source:catalog.files[assets.source].sha256}
     };
-    const manifest={...base.manifest,unit,stage,cycle,number,rule:'0.10',mode:'candidate',date:day,closed:day,
+    const manifest={...base.manifest,unit,stage,cycle,number,rule:'0.10',mode:'candidate',date:day,closed:early?reviewed:closed,
       label:early?'인간 1차 전편 감수':'역경완료-'+stage.slice(1)+'차본',
       stamp:sha(unit+cycle+stage),parent:parent?.stamp??null,warning:early?'한국어 윤문 전':'두 차례 전편 감수와 협의 완료',
       citation,review,assets,files};
@@ -118,7 +118,7 @@ function fixture(t) {
     const files=Object.fromEntries(Object.entries(catalog.files).map(([k,v])=>['data/'+k,v.sha256]));
     files['data/catalog.json']=sha(raw);
     files['schema/v1.5/bundle.schema.json']=contract.schemaHash;
-    const receipt={project:published.pin.project,release,date:day,contract:contract.version,status:'approved',
+    const receipt={project:published.pin.project,release,date:day,approved_on:approved,contract:contract.version,status:'approved',
       catalog:'data/catalog.json',catalog_sha256:sha(raw),units:Object.keys(catalog.units),
       versions:[...new Set(Object.values(catalog.units).flatMap(u=>Object.keys(u.versions)))],
       default:Object.fromEntries(Object.entries(catalog.units).map(([k,v])=>[k,v.default])),terms:catalog.rights,files};
@@ -173,8 +173,14 @@ test('1.5.0 preserves historical citations and selects D4, D4 then R, R only and
   assert.deepEqual(comparisonKeys(library,'08',r1),[d4]);
   const page=readerDocument(library,'08',r1,null);
   assert.equal(page.basis,'D5-C');
+  assert.equal(page.packageApprovedOn,approved);
+  assert.equal(page.date,day);
+  assert.equal(readerDocument(library,'01',d2,null).packageApprovedOn,undefined);
   assert.equal(page.steps.length,9);
+  assert.equal(page.steps.at(-1).date,reviewed);
+  assert.equal(library.get('08',r1).manifest.closed,closed);
   assert.equal(page.history[0].decision,'부분수용');
+  assert.equal(page.history[0].unresolved,'없음');
   assert.equal(page.history[1].decision,'제3안 채택');
   assert.equal(page.paragraphs[0].notes[0].id,page.history[0].note);
   assert.equal(page.comparison.changes[0].after,page.history[1].applied);
@@ -192,6 +198,14 @@ test('1.5.0 rejects invalid evidence even when all file and receipt hashes are r
   assert.throws(()=>check(r=>r.contract='1.0.0'),/BIWOOM/);
   assert.throws(()=>check(r=>r.project='other/repo'),/저장소/);
   assert.throws(()=>check(r=>r.files['private/extra.json']=sha('extra')),/공개 파일 범위/);
+  assert.throws(()=>check(r=>delete r.approved_on),/공개 승인일/);
+  for (const invalid of [reviewed,'2026-02-30','2026-12-17','2026-12-16T00:00:00Z']) {
+    assert.throws(()=>check(r=>r.approved_on=invalid),/공개 승인일/);
+  }
+  reject('06',d4,m=>m.closed=closed,/마감일/);
+  reject('07',r1,m=>m.closed='2026-12-12',/마감일/);
+  reject('07',r1,m=>m.closed=day,/공개 승인일/);
+  reject('07',r1,m=>m.closed='2026-12-17',/마감일/);
   reject('06',d4,m=>m.review.steps.pop(),/증빙|단계|manifest/);
   reject('08',r1,m=>m.review.content.notes=sha('changed'),/각주/);
   reject('08',r1,m=>m.review.critical=1,/manifest/);
@@ -202,9 +216,12 @@ test('1.5.0 rejects invalid evidence even when all file and receipt hashes are r
   reject('07',r1,x=>x.history[0].segment='missing',/이력 대상/,'checks.json');
   reject('07',r1,x=>x.history[0].summary='서명 원본',/비공개/,'checks.json');
   reject('07',r1,x=>x.history[0].decision='제3안 채택',/제3안/,'checks.json');
+  reject('07',r1,x=>delete x.history[0].unresolved,/부분수용/,'checks.json');
+  reject('07',r1,x=>x.history[0].unresolved='대 상',/부분수용/,'checks.json');
+  reject('07',r1,x=>x.history[1].unresolved='없음',/부분수용/,'checks.json');
   reject('07',r1,x=>delete x.history[0].note,/이설의 각주 ID 누락/,'checks.json');
   reject('07',r1,x=>{
-    for (const field of ['decision','reason','accepted','excluded']) delete x.history[0][field];
+    for (const field of ['decision','reason','accepted','excluded','unresolved']) delete x.history[0][field];
   },/이설의 인간 판정 누락/,'checks.json');
   reject('07',r1,x=>x.headings[0].text='변경',/소제목/,'translation.jsonl');
 });

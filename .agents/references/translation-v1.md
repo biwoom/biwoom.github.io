@@ -1,6 +1,6 @@
 # 비움 역경 데이터 규격과 개발 검사
 
-기술 안내 v1.8 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-15 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
+기술 안내 v1.9 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-15 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 새 프로젝트 연결과 공개판 갱신은 [비움 역경프로젝트 공통 연동 매뉴얼](biwoom-translation-integration-manual.md)을 먼저 읽고 진행한다. 이 문서에는 최초 권두 발행판을 재현하는 명령과 개발용 검사 방법을 정리했다.
 
@@ -8,8 +8,10 @@
 
 현재 권두 5편의 최초 10판은 규격 1.0.0으로 고정한 예외 공개 시범본이다. 저장소와 최초 판 명세 해시까지 일치해야 해당 표시가 붙는다. 규칙 0.10을 적용한 신규 열람판은 D4-C 뒤 별도 승인된 D4와 D5-C를 마친 뒤 승인된 R로 제한한다. D4를 먼저 발행하지 않아도 된다. D1·D2·D3·D5의 내부 기록은 열람판이 아니다.
 
-- 승인 확인서의 계약으로 [판독기](../../ol-core/scripts/lib/translation-v1/v1.5/reader.mjs)를 선택한다. [스키마](../../ol-core/scripts/lib/translation-v1/v1.5/bundle.schema.json)와 판독기는 [발행자 사본](https://github.com/biwoom/jungto-studies/tree/9f1268fb0213a14f3cb8e32f891a34ecab9f26ef/schema/v1.5)과 대조한다. 옛 판을 포함해도 판별 단계 설명은 해당 판의 규칙을 따른다.
+- 승인 확인서의 계약으로 [판독기](../../ol-core/scripts/lib/translation-v1/v1.5/reader.mjs)를 선택한다. [스키마](../../ol-core/scripts/lib/translation-v1/v1.5/bundle.schema.json)와 판독기는 [발행자 사본](https://github.com/biwoom/jungto-studies/tree/6d2ef651c4d640873e16e9fc0f3a43ee11b77983/schema/v1.5)과 대조한다. 옛 판을 포함해도 판별 단계 설명은 해당 판의 규칙을 따른다.
 - 편별 기본판, 고정 주소, 전사와 구절, 주석 부착점, 직전 발행판과의 관계, D3~D5 감수·협의의 공개 요약과 모델 근거를 검사한다. 이설이 있는 항목은 인간의 판정과 연결 각주가 모두 필요하다. 비공개 토론이나 내부 경로를 노출하지 않는다.
+- 1.5.0에서는 해당 판의 D4-C 또는 D5-C 완료일과 명세의 `closed`, 확인서의 `approved_on`과 `date`를 구분한다. 협의 완료일 ≤ 마감일 ≤ 현재 묶음 공개 승인일 ≤ 묶음 발행일이어야 한다. 이전 판에는 최초 발행일을 유지한다. 구판 시범본에 새 묶음 승인일을 소급하지 않는다.
+- 부분수용은 `accepted`, `excluded`, `unresolved`에 수용·기각·미결 범위를 각각 적고, 미결이 없다면 ‘없음’으로 표시한다. 이설은 사람의 판정과 근거, 해당 구절에 붙은 역주 또는 교감주를 대조한다.
 - `npm run translation:test`의 [1.5.0 검사](../../ol-core/scripts/check-translation-v15.mjs)는 임시 저장소에서 기존 10판과 D4·R1·R2의 공존, 최신판, 자료 변조와 부적합한 발행의 거절을 확인한다. 합성 자료는 운영 등록이나 잠금 갱신에 사용하지 않는다.
 
 ## 다언어 공개 규격 2.0.0
@@ -112,6 +114,10 @@ const parallel = compareVersions(previous, revised);
 - `changes`는 이전 판과의 비교 자료다. D2에는 유지한 구절도 있다. `reviews`, `decisions`, `runs`는 D4에서 확인한다. R1에서 과거 처분을 볼 때 같은 주기의 D4를 별도로 연다. `uses`는 C01/D2 좌표다. D3 이후 원문자열의 위치에 재적용하지 않는다.
 
 ## 수정 변경사항
+
+### 2026-12-15 — 권두 감수이력과 1.5.0 승인일
+
+감수이력의 시범본·현행 기준 구분, 발행 관련 날짜와 부분수용 세 범위의 검증 및 표시 기준을 추가했다.
 
 ### 2026-12-15 — 정토십요 v0.10과 권두 시범본
 

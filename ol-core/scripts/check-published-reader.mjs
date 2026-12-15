@@ -129,12 +129,44 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
     assert.deepEqual(toolbar.filter(n=>attr(n,'data-aid-trigger')).map(n=>attr(n,'data-aid-trigger')),['history','help']);
     for(const panel of ['history','help','toc',...([primary,...peers].some(d=>d.paragraphs.some(p=>p.notes.length))?['footnotes']:[])]) assert.ok(ids.has('ol-reader-'+panel),route);
     assert.equal(nodes.filter(n=>attr(n,'data-close-aid')!==undefined).length,1);
-    const stages = nodes.filter(n=>attr(n,'data-stage-code'));
+    const history=ids.get('ol-reader-history'),bottom=ids.get('stage-guide');
+    const stages = walk(bottom).filter(n=>attr(n,'data-stage-code'));
     assert.deepEqual(stages.map(n=>attr(n,'data-stage-code')),['D0','D1','D2','D3','D4','D5','R'+Number(cycle.slice(1))]);
     assert.equal(attr(stages.find(n=>attr(n,'aria-current')==='step'),'data-stage-code'),primary.key.split('/')[1]);
-    const timeline = walk(ids.get('ol-reader-history')).filter(n=>attr(n,'data-released')!==undefined);
-    assert.equal(timeline.length,7);
-    assert.deepEqual(timeline.filter(n=>attr(n,'data-released')==='true').map(n=>plain(n).trim().split(' ')[0]),[...released]);
+    const timeline = walk(history).filter(n=>attr(n,'data-released')!==undefined);
+    if (primary.pilot) {
+      assert.equal(timeline.length,2,route+' 시범본은 D1·D2의 실제 발행만 이력에 표시');
+      const unchanged=primary.comparison.changes.filter(c=>c.before===c.after).length;
+      const scope=primary.source.some(s=>s.layer==='소자')?'표제와 소자':'표제';
+      assert.ok(plain(history).includes(scope+'를 포함한 '+primary.source.length+'개 구절 중 '+
+        (primary.source.length-unchanged)+'곳에서 문구가 달라졌습니다.'),route+' 대조 구절과 실제 변경 구절 구분');
+      if (unchanged) assert.ok(plain(history).includes('나머지 '+unchanged+'곳은 그대로입니다.'));
+      for (const panel of [history, bottom]) {
+        const reference=walk(panel).find(n=>hasClass(n,'pilot-procedure'));
+        assert.ok(reference,route+' 시범본과 현행 절차 구별');
+        const earlier=walk(reference).find(n=>n.tagName==='details');
+        assert.ok(earlier && attr(earlier,'open')===undefined,route+' 발행 당시 절차는 접어 두기');
+        assert.ok(plain(earlier).includes(primary.date+' 시범본 발행 당시 절차 · 규칙 '+primary.rule));
+        assert.match(plain(earlier),/D3인간 1차 전편 감수[\s\S]*D4AI 협업감수/);
+        assert.equal((plain(earlier).match(/공개 기록 없음/g)??[]).length,4);
+        const current=text(plain(reference).split(plain(earlier))[0]);
+        assert.match(current,/v0\.10.*D3에서 다른 계열.*D4에서 원문.*D5에서 일상 한국어.*주모델과 협의.*사람이 최종 결정/);
+        assert.doesNotMatch(current,/AI 협업감수/);
+      }
+      for (const panel of [history,bottom,ids.get('ol-reader-help')]) {
+        assert.ok(walk(panel).some(n=>attr(n,'href')==='/translation/#stage-guide'),route+' 현행 절차 연결');
+      }
+      const helpText=plain(ids.get('ol-reader-help'));
+      assert.ok(helpText.includes(notice) && helpText.includes('D4에서 인간 전편 감수를 시작합니다.'));
+      assert.doesNotMatch(helpText,/전편 감수는 D3에서 시작한다/);
+      if (abbreviations) assert.match(helpText,/당시 첫 인간 전편 감수 단계는 D3였다. 현행 절차\(v0.10\)에서는 D4다/);
+      assert.deepEqual(timeline.map(n=>plain(n).trim().split(' ')[0]),['D1','D2']);
+    } else {
+      assert.equal(timeline.length,7);
+      assert.ok(!nodes.some(n=>hasClass(n,'pilot-procedure')));
+    }
+    assert.deepEqual(timeline.filter(n=>attr(n,'data-released')==='true').map(n=>plain(n).trim().split(' ')[0]),
+      primary.pilot?['D1','D2']:[...released]);
     const cards=nodes.filter(n=>attr(n,'data-version-card'));
     assert.equal(cards.length,choices.length);
     const verifyModels=(container,k,compact)=>{
@@ -162,7 +194,8 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
     };
     for(const step of timeline) {
       const code=plain(step).trim().split(' ')[0];
-      const matches=keys.filter(k=>sameRule(k) && k.startsWith(cycle+'/'+code+'/'));
+      const matches=keys.filter(k=>sameRule(k) && k.startsWith(cycle+'/'+code+'/') &&
+        (!primary.pilot || readerDocument(library,unit,k,null).pilot));
       verifyModels(step,matches.includes(primary.key)?primary.key:matches.at(-1),false);
     }
     cards.forEach((card,i)=>verifyModels(card,keys[i],true));

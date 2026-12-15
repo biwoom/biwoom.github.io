@@ -1,12 +1,12 @@
 ---
 import { stagesForRule } from '../../lib/translation-stages';
-interface Props { current?: string; cycle?:string; released?:string[];rule?:string;completed?:string[] }
-const { current,cycle,released,rule,completed } = Astro.props;
+interface Props { current?: string; cycle?:string; released?:string[];rule?:string;completed?:string[];compact?:boolean }
+const { current,cycle,released,rule,completed,compact = false } = Astro.props;
 const stages=stagesForRule(rule);
 const release = cycle ? Number(cycle.slice(1)) : 1;
-const displayStages = stages.map(s=>s.code==='R1' && release>1 ? {...s,code:'R'+release,name:'역경완료-'+release+'차본',short:'완료본 출판·공개 승인'} : s);
+const displayStages = stages.map(s=>s.code==='R1' && release>1 ? {...s,code:'R'+release,name:'역경완료-'+release+'차본'} : s);
 ---
-<ol class="stage-list" aria-label="역경 단계">
+<ol class:list={['stage-list',{compact}]} aria-label="역경 단계">
   {displayStages.map(stage => <li data-stage-code={stage.code} aria-current={current === stage.code ? "step" : undefined}>
     <b>{stage.code}{current === stage.code && <em>현재 판</em>}</b><strong>{stage.name}</strong><small>{stage.short}</small>
     {released && stage.code!=='D0' && stage.code!==current && <small>{released.includes(stage.code) ? '공개' : completed?.includes(stage.code) ? '완료 · 별도 발행 없음' : '공개 기록 없음'}</small>}
@@ -25,4 +25,8 @@ const displayStages = stages.map(s=>s.code==='R1' && release>1 ? {...s,code:'R'+
   em {font:600 11px var(--ol-font-ui);margin-left:6px;white-space:nowrap}
   @media(max-width:1050px){.stage-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
   @media(max-width:700px){.stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .stage-list.compact {grid-template-columns:minmax(0,1fr)}
+  .compact li {display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}
+  .compact b {font-size:15px}
+  .compact strong,.compact small {grid-column:2;line-height:1.5;margin-block-start:0}
 </style>

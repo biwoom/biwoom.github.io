@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {projectPaths} from '../paths.mjs';
 import {checkPin,withRelease,replaceVerified} from './front-release.mjs';
-import {editionKeys,reviewLabel} from './editions.mjs';
+import {editionKeys,isPilot,reviewLabel} from './editions.mjs';
 
 const format='biwoom.abbreviations/v1';
 const Ajv=createRequire(import.meta.url)('ajv');
@@ -83,10 +83,14 @@ export function validateTable(table,schema,pin,library) {
 export function abbreviationsForUnit(table,library,unit,selectedKey=undefined) {
   if (!table) return [];
   const stages=stageCodes(library,unit,selectedKey);
+  const pilot=selectedKey && isPilot(library,unit,selectedKey);
   return table.groups.map(group=>({...group,entries:group.entries.filter(entry=>
     entry.units.includes(unit) && (group.id!=='stage' || stages.has(entry.code))
   ).map(entry=>group.id==='stage' && entry.code==='D2' ?
-    {...entry,label:reviewLabel,example:'D2 '+reviewLabel} : entry)})).filter(group=>group.entries.length);
+    {...entry,label:reviewLabel,example:'D2 '+reviewLabel,
+      description:pilot ? entry.description.replace('인간 감수자의 전편 감수는 D3에서 시작한다.',
+        '이 시범본을 발행할 당시 첫 인간 전편 감수 단계는 D3였다. 현행 절차(v0.10)에서는 D4다.') : entry.description}
+    : entry)})).filter(group=>group.entries.length);
 }
 
 export const abbreviationsCache=lock=>path.join(projectPaths().astro,'translation-abbreviations',

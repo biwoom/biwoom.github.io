@@ -74,13 +74,14 @@ export interface Paragraph {
 export interface HistoryItem {
   id:string; segment:string; stage:string; summary:string; basis:string;
   before?:string; after?:string; note?:string; heading_index?:number; decision?:string; reason?:string;
-  alternative?:string; reference?:string; proposer?:string; reopen?:string; accepted?:string; excluded?:string; applied?:string;
+  alternative?:string; reference?:string; proposer?:string; reopen?:string;
+  accepted?:string; excluded?:string; unresolved?:string; applied?:string;
 }
 export interface Page {
   key: string; rule:string; date:string; label: string; warning: string; citation: string;
   history?:HistoryItem[];
   steps?:{stage:string;date:string;sha256:string}[];
-  pilot?:boolean; closed?:string; previous?:string|null; basis?:string|null;
+  pilot?:boolean; closed?:string; packageApprovedOn?:string; previous?:string|null; basis?:string|null;
   metadata: {language?:string; work?:string; title: string; author: string; source: {catalog: string; title:string}; sigla: Record<string,string>; restriction: string};
   paragraphs: Paragraph[];
   source: {id: string; parent?: string; original: string; address: string; anchor?: string; offset?: number}[];

@@ -96,6 +96,10 @@ test('an independent Git release can be inspected, validated and indexed without
     }
     const mixed={files,project:pin.project,contract:spec.version,package_sha256:packageHash(files)};
     const inspectMixed=(fields,where)=>inspectCommit(dir,pin.project,snapshot(fields),path.join(root,where+version),release);
+    if (version==='v1.5') {
+      assert.throws(()=>inspectMixed(mixed,'no-approval-date'),/공개 승인일/);
+      mixed.approved_on=record.date;
+    }
     assert.throws(()=>inspectMixed(mixed,'no-schema'),/스키마/);
     add(schema,fs.readFileSync(new URL('./lib/translation-v1/'+version+'/bundle.schema.json',import.meta.url)));
     const accepted=inspectMixed(mixed,'compatible');

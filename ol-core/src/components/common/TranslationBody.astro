@@ -99,6 +99,7 @@ const rows = primary.paragraphs.map(p => {
           {item.decision && <p><b>인간 감수자 판정 · {item.decision}</b>　{item.reason}</p>}
           {item.accepted && <p><b>수용 범위</b>　{item.accepted}</p>}
           {item.excluded && <p><b>제외 범위</b>　{item.excluded}</p>}
+          {item.unresolved && <p><b>미결 범위</b>　{item.unresolved}</p>}
           {item.reopen && <p><b>재검토 조건</b>　{item.reopen}</p>}
           {item.applied && <p><b>채택 문안</b>　{item.applied}</p>}
           {item.alternative && <aside>

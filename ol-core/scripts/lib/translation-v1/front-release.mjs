@@ -135,6 +135,7 @@ export function readerDocument(library,unit,key=undefined,against=undefined) {
   return {
     unit,key,rule:v.manifest.rule,date:v.manifest.date,metadata:v.metadata,warning:displayWarning(v.manifest.warning),label:displayLabel(v.manifest),
     pilot:isPilot(library,unit,key),closed:String(v.manifest.closed),
+    ...(proof && library.approvedOn ? {packageApprovedOn:library.approvedOn} : {}),
     previous:logKey===key ? parent??null : null, basis:proof?.basis??null,
     steps:proof?.steps??[],history:proof ? v.checks.history : [],
     citation:v.manifest.citation,source:v.source,paragraphs,
@@ -234,6 +235,12 @@ export function checkRelease(folder,pin) {
     : adapter.openBundle(input,{mode:'candidate',catalogHash:pin.catalog_sha256});
   if(common || joint){
     const expected='project release date contract catalog catalog_sha256 package_sha256 units versions default terms files status'.split(' ');
+    if(joint){
+      expected.push('approved_on');
+      assert.match(r.approved_on??'',/^(?!0000)\d{4}-\d{2}-\d{2}$/,'공개 승인일');
+      assert.ok(!Number.isNaN(Date.parse(r.approved_on)) && new Date(r.approved_on).toISOString().slice(0,10)===r.approved_on &&
+        r.approved_on<=r.date,'공개 승인일이 유효하고 발행일 이하여야 합니다.');
+    }
     if(common){
       expected.push('work','language');
       assert.equal(r.work,library.catalog.work,'발행 문헌');
@@ -268,12 +275,7 @@ export function checkRelease(folder,pin) {
       const view=library.get(unit,key);
       validateRuns(view);
       if (joint && view.manifest.rule==='0.10') {
-        // The contract checks the links when present. Published alternatives require both.
-        for (const item of view.checks.history) {
-          if (!Object.hasOwn(item,'alternative')) continue;
-          assert.ok(Object.hasOwn(item,'decision'),'이설의 인간 판정 누락 '+item.id);
-          assert.ok(Object.hasOwn(item,'note'),'이설의 각주 ID 누락 '+item.id);
-        }
+        assert.ok(view.manifest.closed<=r.approved_on,'마감일보다 이른 공개 승인일 '+key);
       }
       if (mixed) {
         const initial=units.includes(unit) && ['D1','D2'].includes(view.manifest.stage) && view.manifest.cycle==='C01';
@@ -293,7 +295,8 @@ export function checkRelease(folder,pin) {
   assert.equal(r.files[schemaPath],spec.schemaHash,'발행 확인서의 규격 해시');
   for (const [k,v] of Object.entries(library.catalog.files)) assert.equal(r.files['data/'+k],v.sha256,k);
   assert.equal(Object.keys(r.files).filter(k=>k.startsWith('data/')).length,Object.keys(library.catalog.files).length+1);
-  return {...library,publisher:pin.project,contractVersion:spec.version,receiptFiles:new Set(Object.keys(r.files))};
+  return {...library,publisher:pin.project,contractVersion:spec.version,
+    ...(joint ? {approvedOn:r.approved_on} : {}),receiptFiles:new Set(Object.keys(r.files))};
 }
 
 // Read Git blobs by object ID, without checkout, links, remote scripts or a writable working tree.

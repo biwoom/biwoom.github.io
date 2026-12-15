@@ -5,6 +5,7 @@ import { stagesForRule } from '../../lib/translation-stages';
 import { translationGuide } from '../../data/nav';
 import { url } from '../../lib/url';
 import StageTable from './StageTable.astro';
+import ReaderPilotProcedure from './ReaderPilotProcedure.astro';
 import EditionModels from './EditionModels.astro';
 interface Props { reading: Reading; href: string }
 const { reading, href } = Astro.props;
@@ -28,12 +29,13 @@ const completed=current.steps?.filter(step=>step.stage.endsWith('-C')).map(step=
     </div>)}
   </div>
   <div id="stage-guide">
-    <h3>역경 단계 안내 · D0–D5 / R{Number(reading?.primary.key.split('/')[0].slice(1) ?? 1)}</h3>
-    <p>{current.rule==='0.10'
-      ? '이 판에서는 타 계열 AI가 D3에서 검토하고, 인간 감수자가 D4와 D5에서 각각 주모델과 협의한 뒤 결정합니다. 공개하는 번역 단계는 D4와 R이며, R만 발행할 수도 있습니다.'
-      : current.pilot ? '아래는 권두 시범본에 적용한 종전 절차입니다. 당시에는 D3에서 인간이 1차 전편 감수를 맡았습니다. 공개 기록이 없는 단계는 이 판의 감수 실적에 포함하지 않습니다.'
-      : '아래는 이 판을 발행할 때 적용한 절차입니다. 판별 검토 범위는 감수이력에서 확인할 수 있습니다.'}</p>
-    <StageTable rule={current.rule} released={procedure.map(e=>e.stage)} {completed} current={reading.stage} cycle={current.key.split('/')[0]} />
-    <a href={translationGuide.href+'#stage-guide'}>역경 과정과 판 번호 자세히 보기 ↗</a>
+    {current.pilot ? <ReaderPilotProcedure {reading} /> : <>
+      <h3>역경 단계 안내 · D0–D5 / R{Number(current.key.split('/')[0].slice(1))}</h3>
+      <p>{current.rule==='0.10'
+        ? '이 판에서는 타 계열 AI가 D3에서 검토하고, 인간 감수자가 D4와 D5에서 각각 주모델과 협의한 뒤 결정합니다. 공개하는 번역 단계는 D4와 R이며, R만 발행할 수도 있습니다.'
+        : '아래는 이 판을 발행할 때 적용한 절차입니다. 판별 검토 범위는 감수이력에서 확인할 수 있습니다.'}</p>
+      <StageTable rule={current.rule} released={procedure.map(e=>e.stage)} {completed} current={reading.stage} cycle={current.key.split('/')[0]} />
+      <a href={translationGuide.href+'#stage-guide'}>역경 과정과 판 번호 자세히 보기 ↗</a>
+    </>}
   </div>
 </section>
