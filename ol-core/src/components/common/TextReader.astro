@@ -59,6 +59,8 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
               <a href={url(editionUrl(entry.data.url,latest.key))} data-edition-link data-latest-edition={latest.key}>최신연구본 {latest.display}로 전환 →</a>}
           </div>
           <strong>{reading.stage} · {reading.primary.label}</strong>
+          {active?.pilot && <small>시범본 · 예외 공개 · 인간 전편 감수 전</small>}
+          {reading.primary.rule==='0.10' && <small>{reading.stage==='D4' ? '인간 1차 전편 감수·협의 완료 · 한국어 윤문 전' : '인간 2차 전편 감수·협의 완료'}</small>}
           <div class="hero-edition-line">
             <span><time datetime={reading.date}>{reading.date}</time> 공개</span>
             {edition ? <span>{reading.primary.key}</span>
@@ -146,7 +148,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
     {reading && <ReaderEdition {reading} href={entry.data.url} />}
     <ReaderGuides {reading} href={entry.data.url} />
     <ReaderListDialog id="text-list-dialog" titleId={series.literature ? 'story-list-dialog-title' : undefined} />
-    <TextReaderToc {headings} {reading} />
+    <TextReaderToc {headings} {reading} href={entry.data.url} />
   </main>
 </BaseLayout>
 <script>
@@ -154,6 +156,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
   import { initTextWorkspace } from '../../lib/client/text-workspace';
   initDocumentReader();
   import { initReaderModes } from '../../lib/client/reader-modes';
+  import { initReaderComparison } from '../../lib/client/reader-comparison';
   initTextWorkspace();
-  initReaderModes();
+  initReaderModes(initReaderComparison());
 </script>

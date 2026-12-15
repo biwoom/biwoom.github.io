@@ -4,7 +4,7 @@ export function isLiterature(id) { return literature.has(id); }
 export const jungtoWorkId = 'text-6f14593ddc5b97';
 
 /** Count each document once per stage, even when it has several cycles or printings.
- * @param {{data:{part:string}, editions:string[], latestEdition:string}[]} units
+ * @param {{data:{part:string}, editions:string[], latestEdition:string, editionMeta?:Record<string,{pilot:boolean}>}[]} units
  */
 export function summarizeEditions(units) {
   const codes = [...new Set(units.flatMap(unit => unit.editions.map(key => key.split('/')[1])))]
@@ -25,9 +25,12 @@ export function summarizeEditions(units) {
   });
   // A single scope for all stages is accurate only if every unit has every stage.
   const sharedScope = editions.every(e => e.count === units.length);
+  const keys = units.flatMap(unit => unit.editions.map(key => unit.editionMeta?.[key]?.pilot));
+  const suffix = keys.every(Boolean) ? ' 시범본 예외 공개'
+    : keys.some(Boolean) ? ' 공개 · 권두 최초 D1·D2만 시범본' : ' 공개';
   const publication = !editions.length ? undefined : sharedScope
-    ? editions[0].scope+' '+codes.join('·')+' 공개'
-    : editions.map(e => e.code+' '+e.scope).join(' / ')+' 공개';
+    ? editions[0].scope+' '+codes.join('·')+suffix
+    : editions.map(e => e.code+' '+e.scope).join(' / ')+suffix;
   return {codes, primary, editions, publication, sharedScope};
 }
 

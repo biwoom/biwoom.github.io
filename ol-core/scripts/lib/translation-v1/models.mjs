@@ -5,6 +5,12 @@ import { createHash } from 'node:crypto';
 const planPath='docs/학술역경_기획안_v0.6.md';
 const planTitle='기획안 v0.6 §2.3';
 const roles={D1:'초역',D2:'재검토',A:'A 독립 검토',B:'B 근거 검토',D4:'C 협의 주모델'};
+const reviewRoles={
+  D1:'D1 초역',D2:'D2 재검토',
+  'D3-A':'D3-A 타 계열 AI 독립 검토','D3-B':'D3-B 타 계열 AI 근거 재검토','D3-C':'D3-C 토론 주모델',
+  'D4-B':'D4-B 정합성 재검증 주모델','D4-C':'D4-C 협의 주모델',
+  'D5-B':'D5-B 의미 재검증 주모델','D5-C':'D5-C 협의 주모델',
+};
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const validLabel=s=>typeof s==='string' && s.trim()===s && s.length>0 && s.length<=160 &&
   !/[\x00-\x1f<>@]|https?:|file:|\/Users\/|\/private\/|\/home\/|sk-[\w-]{10,}|TEST01|모의|미발행/i.test(s);
@@ -61,6 +67,13 @@ export function verifyReference(pin,library,ref) {
 
 export function validateRuns(view) {
   const {stage}=view.manifest;
+  if (view.manifest.rule==='0.10') {
+    assert.equal(view.runs.length,0,'새 절차의 원 실행 기록은 비공개입니다.');
+    for (const row of view.checks.models??[]) {
+      assert.ok(Object.hasOwn(reviewRoles,row.role) && validLabel(row.model) && validLabel(row.version),
+        '공개 모델의 단계·표시값 확인');
+    }
+  }
   for (const r of view.runs) {
     assert.ok(stage==='D4' ? ['A','B','D4'].includes(r.stage) :
       ['D1','D2','D3','D5'].includes(stage) && r.stage===stage,'실행 정보의 단계 불일치');
@@ -76,6 +89,12 @@ export function editionModels(project,unit,key) {
   if (m.mode!=='candidate' || library.mode!=='candidate') return [];
   validateRuns(view);
   const base='https://github.com/'+pin.project+'/blob/';
+  if (m.rule==='0.10') {
+    return (view.checks.models??[]).filter(r=>known(r.model)).map(r=>({
+      origin:'checks',role:reviewRoles[r.role],model:r.model,detail:known(r.version)?'버전 '+r.version:'',
+      source:'공개 감수 기록',href:base+pin.commit+'/data/'+m.citation+'/checks.json'
+    }));
+  }
   if (view.runs.length) {
     return view.runs.filter(r=>known(r.model)).map(r=>({
       origin:'runs',role:roles[r.stage]??'AI 보조',model:r.model,

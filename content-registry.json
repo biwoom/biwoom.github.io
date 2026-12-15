@@ -26,7 +26,7 @@
       "id": "pages-53dfbb7cee6fb5",
       "url": "/pages/brand/",
       "date": "2026-10-30",
-      "hash": "9c56b401ef4e3b93e71cb0ee4b44909e90994e9e3a976b7731f8fbb58275595b",
+      "hash": "20aa40be96d74118aa7b84d36e61af376dbf7d0cff54ce602a51d25095df57f8",
       "seriesKey": "pages/standalone"
     },
     "text/980.참고자료/001.불교 참고 노트/001.자료/연기.md": {
@@ -2768,21 +2768,21 @@
       "url": "/pages/support/",
       "date": "2026-11-08",
       "seriesKey": "pages/standalone",
-      "hash": "04ae94867531237993980dd6d3f069c132266f22b86730349f4cb816ba29fa61"
+      "hash": "44c300d2cc8c3e1ecd6b41bad44a2d45eeb8373f4acdf2554f89da745f91a77c"
     },
     "pages/cc0.md": {
       "id": "pages-a439d4fc8acf85",
       "url": "/pages/cc0/",
       "date": "2026-11-28",
       "seriesKey": "pages/standalone",
-      "hash": "5e7cf23f7a28f9d8a81e06a4f7a1e44555f65644478606d1ffbb6bb59d1dcbee"
+      "hash": "367c353dcae4c19460be3d9451d0030ee2982b5899cb28b2b0e5ccb55b0a6faf"
     },
     "pages/contact.md": {
       "id": "pages-1b5c06233b44b9",
       "url": "/pages/contact/",
       "date": "2026-11-28",
       "seriesKey": "pages/standalone",
-      "hash": "ba6a61bd4676d11549f55048e384211b36f7479bec4f7e86d9a1e351b15ee7f3"
+      "hash": "868642cdc9c3b78e4c18da57ac6c5d14aac8f6ac8e4b0cccc036c113a7a05415"
     },
     "blog/005.비움제작일지/006.일지/비움의 안내 페이지를 새롭게 정리했습니다.md": {
       "id": "blog-68b92d3826ef76",
@@ -2798,7 +2798,7 @@
       "date": "2026-12-11",
       "seriesKey": "blog/005.비움제작일지",
       "categoryKey": "blog/005.비움제작일지/005.비움",
-      "hash": "b9bffa34408c47339e48fa179be85bbdd9c01957bce211cd75d4b204edc1a49e"
+      "hash": "b50b4d2b823661ff78d5d84e2c9d0308c070bd1304f777e733a14fb0de9102d3"
     },
     "text/011.붓다전기/001.마하붓다왐사/01.서문/01-01-예경과 저술의 서원.md": {
       "id": "story-dcd8b46b83cb40",
@@ -7161,29 +7161,29 @@
       "url": "/text/library/f921223a9d8139/",
       "date": "2026-12-13",
       "seriesKey": "text/003.정토부/001.정토십요",
-      "hash": "c224fba607dc59361b4d5655ebb6cb896a21ccbd5219d7e4a53f7c4b9926aaef",
-      "updated": "2026-12-14"
+      "hash": "81f971beb132f2df5c79e38c3b0ea9fe6d9b2888b180c4095085b58cd4fbec1a",
+      "updated": "2026-12-15"
     },
     "pages/translation-guide.md": {
       "id": "pages-972dc7ed90f717",
       "url": "/pages/translation-guide/",
       "date": "2026-12-13",
       "seriesKey": "pages/standalone",
-      "hash": "df1a0b2d486ce69a58ad92ba85586506283ce180b6a614a83916ab6133d614df"
+      "hash": "3fbc9494f713e153071e63b701c33df3bb147654947547ae88d2e9b69d379eb2"
     },
     "pages/translation-philosophy.md": {
       "id": "pages-40f63d44827456",
       "url": "/pages/translation-philosophy/",
       "date": "2026-12-13",
       "seriesKey": "pages/standalone",
-      "hash": "c3e21ae020af2e5ceaa033e4cabe936df75d77e8be8e45a27abb0cb79be2b80a"
+      "hash": "b7fcc6354e4d5e230c17134edb5c8c20c60e481998cb15149997dbc97c82b57d"
     },
     "pages/translation-plan.md": {
       "id": "pages-9e09d0f51c35ae",
       "url": "/pages/translation-plan/",
       "date": "2026-12-14",
       "seriesKey": "pages/standalone",
-      "hash": "d25e0cab38a4efce45aef8eca11da9364660fc921dfc9055070fd360d5e44756"
+      "hash": "fa622ac49b1126757c6f59fc953d61bb9f8372c777e255438a761d6ea299003c"
     }
   },
   "folders": {

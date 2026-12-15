@@ -6,7 +6,8 @@ interface Props { reading: Reading; href: string }
 const {reading: {primary, peers}, href} = Astro.props;
 const sourceLanguage = primary.metadata.language ?? 'zh-Hant';
 const base = primary.metadata.work ? primary.metadata.source.title : primary.metadata.sigla.B || primary.metadata.source.title;
-const docs = [primary,...peers].map(doc => {
+const deferred=!!Astro.props.reading.peerFiles?.size;
+const docs = [primary,...(deferred ? [] : peers)].map(doc => {
   const notes = [...new Map(doc.paragraphs.flatMap(p => p.notes).map(note => [note.id,note])).values()];
   const paragraphs = new Map(doc.paragraphs.map(p => [p.id,p]));
   const number = new Map(notes.map((note,i) => [note.id, i+1]));
@@ -32,16 +33,23 @@ for (const p of primary.paragraphs) for (const note of p.notes) if (!attached.ha
 const rows = primary.paragraphs.map(p => {
   const sourceNotes = primary.source.filter(s => s.parent === p.id && !docs[0].paragraphs.has(s.id));
   const ids = new Set([p.id,...sourceNotes.map(s=>s.id)]);
-  return {p, sourceNotes, revisions:primary.comparison.changes.filter(c =>
-      ids.has(c.id) || (!docs[0].paragraphs.has(c.id) && !primary.source.some(s=>s.id===c.id) && attached.get(c.id)===p.id)),
+  return {p, sourceNotes, history:primary.history?.filter(item=>ids.has(item.segment)) ?? [],
+    revisions:primary.comparison.changes.filter(c =>
+      ids.has(c.id) || (!docs[0].paragraphs.has(c.id) && !primary.source.some(s=>s.id===c.id) &&
+       (attached.get(c.id) ?? (!c.field && c.before && typeof c.before==='object' ? c.before.points[0]?.segment : undefined))===p.id)),
     discussions:primary.headingReviews.filter(item=>item.target===p.id),
     variants:primary.variants.filter(v=>ids.has(v.segment)),
     glossary:primary.glossary.filter(g=>ids.has(g.segment)),
     senses:primary.senses.filter(s=>ids.has(s.segment))};
 });
 ---
+{deferred && <div data-peer-message hidden data-pagefind-ignore>
+  <span role="status" aria-live="polite"></span>
+  <button type="button" hidden>다시 불러오기</button>
+  <a hidden>대조판 고정 주소로 열기 ↗</a>
+</div>}
 <div class="ol-prose ol-kr reading-translation" data-search-originals-body>
-  {rows.map(({p,sourceNotes,revisions,discussions,variants,glossary,senses}) => (
+  {rows.map(({p,sourceNotes,revisions,discussions,variants,glossary,senses,history}) => (
     <section id={p.id} data-segment={p.role} data-source-label={base} data-source-address={p.address} data-transcription={Astro.props.reading.transcription} data-issued={Astro.props.reading.date} aria-label={p.title}>
       <div class="reading-address" data-pagefind-ignore>
         <a href={'#'+p.id} data-pagefind-ignore>{p.id}</a><span>저본 {p.address}</span>
@@ -78,10 +86,31 @@ const rows = primary.paragraphs.map(p => {
           </div>;
         })}
       </div>
+      {history.length>0 && <details class="reading-study review-history" data-pagefind-ignore>
+        <summary>감수이력 {history.length}건 · 수정 근거{history.some(r=>r.alternative) && ' · 다른 해석'}</summary>
+        {history.map(item=><article class="study-block" data-history-id={item.id}>
+          <strong>{item.stage}{/^D[12](?:-|$)/.test(item.stage) && ' · 인간 전편 감수 전'}{item.proposer && ' · '+item.proposer}
+            {item.heading_index!==undefined && ' · '+(item.heading_index+1)+'번째 소제목'}
+            {item.note && ' · '+item.note}</strong>
+          <p>{item.summary}</p>
+          {item.before && <p><b>수정 전</b>　{item.before}</p>}
+          {item.after && <p><b>수정 후</b>　{item.after}</p>}
+          <p><b>근거</b>　{item.basis}</p>
+          {item.decision && <p><b>인간 감수자 판정 · {item.decision}</b>　{item.reason}</p>}
+          {item.accepted && <p><b>수용 범위</b>　{item.accepted}</p>}
+          {item.excluded && <p><b>제외 범위</b>　{item.excluded}</p>}
+          {item.reopen && <p><b>재검토 조건</b>　{item.reopen}</p>}
+          {item.applied && <p><b>채택 문안</b>　{item.applied}</p>}
+          {item.alternative && <aside>
+            <p><b>다른 해석</b>　{item.alternative}</p>
+            <p><b>출전</b>　{item.reference}</p>
+          </aside>}
+        </article>)}
+      </details>}
       {(variants.length || glossary.length || senses.length || revisions.length || discussions.length) && <details class="reading-study" data-pagefind-ignore>
-        <summary>{[revisions.length && '수정 근거',discussions.length && '소제목 협의',variants.length && '판본 차이 '+variants.length,glossary.length && '용어 '+glossary.length,senses.length && '어의 후보 '+senses.length].filter(Boolean).join(' · ')}</summary>
+        <summary>{[revisions.length && (primary.rule==='0.10' ? '공개판 사이의 차이' : '수정 근거'),discussions.length && '소제목 협의',variants.length && '판본 차이 '+variants.length,glossary.length && '용어 '+glossary.length,senses.length && '어의 후보 '+senses.length].filter(Boolean).join(' · ')}</summary>
         {revisions.length > 0 && <div class="study-block">
-          <b>변경 근거 · {primary.comparison.from} → {primary.comparison.to}</b>
+          <b>{primary.rule==='0.10' ? '공개판 대조' : '변경 근거'} · {primary.comparison.from} → {primary.comparison.to}</b>
           {revisions.map(c => <div class="revision-row" data-revision={c.id} data-field={c.field ?? (c.id===p.id ? 'translation' : 'note')}>
             <strong>{c.field==='headings' ? '편집 소제목' : c.id===p.id ? '역문' : '주석 · '+c.id}</strong>
             {c.reason && <p>{c.reason}</p>}
@@ -125,7 +154,7 @@ const rows = primary.paragraphs.map(p => {
     </section>
   ))}
 </div>
-{docs.some(d=>d.notes.length) && <ReaderNotes>
+{(docs.some(d=>d.notes.length) || (deferred && peers.some(peer=>peer.paragraphs.some(p=>p.notes.length)))) && <ReaderNotes>
   {docs.map(({doc,label,notes},i) => <section class="footnotes edition-notes" data-footnotes data-other={i>0 ? doc.key : undefined} hidden={i>1}>
     <strong>{label} · {doc.label} · 각주 {notes.length}개</strong>
     {notes.length === 0 ? <p>이 판에는 각주가 없습니다.</p> : <p class="note-hint">주석을 누르면 본문으로 돌아갑니다.</p>}
@@ -149,3 +178,10 @@ const rows = primary.paragraphs.map(p => {
     })}</ol>
   </section>)}
 </ReaderNotes>}
+<style>
+  .review-history article {overflow-wrap:anywhere;white-space:pre-line}
+  .review-history aside {border-inline-start:2px solid var(--ol-accent);padding-inline-start:1em}
+  [data-peer-message]:not([hidden]) {display:flex;gap:.7em;align-items:center;flex-wrap:wrap;
+    background:var(--ol-surface);padding:.75em 1em;border:1px solid var(--ol-border);font-size:.94rem}
+  [data-peer-message] :is(button,a) {color:var(--ol-accent);cursor:pointer;text-decoration:underline}
+</style>

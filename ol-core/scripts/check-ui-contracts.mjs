@@ -473,29 +473,26 @@ for (const section of ["text"]) {
   assert.deepEqual([...filters.matchAll(/data-value="(legacy|[DR]\d+)"/g)].map(m=>m[1]), ["legacy", ...new Set(publications.flatMap(x=>x.editions.map(k=>k.split("/")[1])).sort((a,b)=>a.localeCompare(b,"en",{numeric:true})))]);
   assert.match(index, /비움 번역과정 안내[\s\S]+?href="\/translation\/">역경안내/);
   classes(guide, ["stage-history", "stage-timeline", "edition-key"], "edition history");
-  assert.doesNotMatch(guide, /정토십요|성시 중각서|FRONT-02|jungto-studies/);
+  assert.match(guide, /권두 5편의 D1·D2는 시범본으로 예외 공개/);
+  assert.match(guide, /D4와 역경완료본 R을 공개하거나 R만 공개/);
+  assert.doesNotMatch(guide, /연구논문|translation-philosophy|philosophy\.md/);
+  for (const asset of ['pages/translation-philosophy/index.html','translation/philosophy.md']) {
+    assert.ok(!fs.existsSync(path.join(dist,asset)), '숨김 논문 경로 제외 '+asset);
+  }
   const guideSection = guide.match(/<section[^>]+id="research-guide"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.ok(guide.includes('href="#research-guide"') && guideSection.includes("04 / RESEARCH GUIDE"));
-  assert.match(guideSection, /연구논문 읽기\s*→\s*<\/a>\s*<a[^>]*href="\/pages\/translation-plan\/"[^>]*>\s*연구기획 읽기\s*→/);
+  assert.deepEqual([...guideSection.matchAll(/href="(\/pages\/translation-[^"]+\/)"[^>]*>/g)].map(m=>m[1]),
+    ['/pages/translation-plan/','/pages/translation-guide/']);
   for (const [file, title, examples] of [
-    ["philosophy", "비움의 불교역경과 AI 번역의 설계", ["v1.1.3", "국문초록", "FRONT-02-P30", "FRONT-01-010", "편집거리", "16/45", "26/45", "大呼其名", "전 경로 분석", "참고문헌", "Abstract", "audit.py", "notes.csv"]],
-    ["plan", "비움 불교문헌 역경기획 v0.3.3", ["D3 인간 1차 전편 감수", "AI 협업감수", "D5 인간 2차 전편 감수", "인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
-    ["guide", "비움 불교문헌 역경 안내", ["v1.7", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
+    ["plan", "비움 불교문헌 역경기획 v0.4", ["D3 타 계열 AI 교차감수와 토론", "D4 인간 1차 전편 감수", "D5 인간 2차 전편 감수", "인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
+    ["guide", "비움 불교문헌 역경 안내", ["v1.8", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
     assert.equal(researchUrl, `/pages/translation-${file}/`);
     assert.ok(guideSection.includes(title) && guideSection.includes(`href="${researchUrl}"`));
     const research = fs.readFileSync(path.join(dist, researchUrl, "index.html"), "utf8");
-    if (file === "philosophy") {
-      const notes = [...research.matchAll(/\sdata-footnote-ref=/g)];
-      assert.ok(notes.length === 19 && notes.length === (research.match(/\sdata-footnote-backref=/g) ?? []).length);
-      for (const asset of ["audit.py", "notes.csv", "paths.py", "projection.csv", "counts.json"]) {
-        const href = "/research/front-c01-p001/" + asset;
-        assert.ok(research.includes(`href="${href}"`) && fs.statSync(path.join(dist, href)).size > 0);
-      }
-    }
-    const toc = research.match(/<nav[^>]+aria-label="(?:연구자 안내서|연구논문|연구기획) 목차"[\s\S]*?<\/nav>/)?.[0] ?? "";
-    assert.ok(toc.includes(({ philosophy: "연구논문 목차", plan: "연구기획 목차", guide: "연구자 안내서 목차" })[file]));
+    const toc = research.match(/<nav[^>]+aria-label="(?:연구자 안내서|연구기획) 목차"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    assert.ok(toc.includes(({ plan: "연구기획 목차", guide: "연구자 안내서 목차" })[file]));
     const download = `/translation/${file}.md`;
     assert.ok(toc.includes(`href="${download}"`) && toc.includes(`download="biwoom-translation-${file}.md"`));
     const anchors = [...toc.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
@@ -510,20 +507,27 @@ for (const section of ["text"]) {
     assert.ok(markdown.includes(SITE_URL + "/text/read/"));
     for (const guideText of [research, markdown]) {
       assert.ok(guideText.includes('동일 계열 AI 재검토본') && guideText.includes('최신연구본'), file);
-      for (const example of examples) assert.ok(guideText.includes(example), `${file}: ${example}`);
+      for (const example of [...examples,'시범본 · 예외 공개 · 인간 전편 감수 전','D3 타 계열 AI 교차감수와 토론','D4 인간 1차 전편 감수','D5 인간 2차 전편 감수','1.5.0','0.10']) assert.ok(guideText.includes(example), `${file}: ${example}`);
       assert.doesNotMatch(guideText, /\/Users\/|\/staging\/|\/development\//);
     }
   }
   assert.match(guide, /D · Development<\/dt>\s*<dd><strong>번역·감수 진행 단계/);
-  assert.match(guide, /R · Release<\/dt>\s*<dd><strong>출판·공개 승인 상태/);
-  assert.match(guide, /D3 인간 1차 전편 감수를 마친 뒤 승인을 받아 D1·D2·D3를 함께 공개/);
-  for (const [code, name, actor] of [['D1','AI 초역','AI'],['D2','동일 계열 AI 재검토본','AI'],['D3','인간 1차 전편 감수','인간 감수자'],['D4','AI 협업감수','AI와 인간 감수자'],['D5','인간 2차 전편 감수','인간 감수자']]) {
+  assert.match(guide, /R · Release<\/dt>\s*<dd><strong>역경완료 차수/);
+  const stageLabels = ['원자료','AI 초역','동일 계열 AI 재검토본','타 계열 AI 교차감수와 토론',
+    '인간 1차 전편 감수','인간 2차 전편 감수','역경완료-1차본'];
+  const stageCodes = ['D0','D1','D2','D3','D4','D5','R1'];
+  assert.equal((guide.match(/<details class="stage-fold"/g) ?? []).length,stageCodes.length);
+  for (const [i,code] of stageCodes.entries()) {
     const row = guide.split('id="stage-'+code+'"')[1]?.split('</li>')[0];
-    assert.ok(row?.includes('>'+name+'</strong>') && row.includes('>'+actor+'</span>'), code+' 단계명과 작업 주체');
-    assert.match(row, /<p[^>]*>[^<]*인간 감수자/, code+' 감수 주체 설명');
-    assert.doesNotMatch(row, /번역자|인간 인간/);
+    assert.ok(row?.includes('>'+stageLabels[i]+'</strong>'), code+' 단계명');
+    assert.ok(row.includes('aria-controls="steps-'+code+'"') && row.includes('id="steps-'+code+'"'));
+    assert.match(row, /<details [^>]*>\s*<summary[^>]*>[\s\S]*?<\/summary>[\s\S]*?<\/details>/);
+    assert.equal(row.match(/<dt>/g)?.length,3,code+' 세부 단계');
+    if (['D3','D4','D5'].includes(code)) for (const part of 'ABC') assert.ok(row.includes(code+'-'+part));
+    if (['D4','D5'].includes(code)) assert.match(row,/인간 감수자와 주모델/);
+    assert.doesNotMatch(row, /인간 인간/);
   }
-  assert.match(guide, /D1의 1은 작업 순서를, R1의 1은 승인된 완료본의 차수/);
+  assert.match(guide, /D1의 1은 작업 순서를, R1의 1은 완료본의 차수/);
   assert.match(guide, /href="https:\/\/github.com\/biwoom\/"/);
   for (const html of [index, categoryIndex, literature]) assert.match(html, /href="\/text\/literature\/"[^>]*>불전문학<\/a>/);
   assert.match(literature, /href="\/text\/literature\/" aria-current="page">불전문학/);
@@ -604,6 +608,9 @@ for (const section of ["text"]) {
       }
       assert.ok(decode(overview).includes(summary.publication),url);
       if (matched.some(d=>d.url===frontIdentity('01').url)) {
+        if (matched.some(d=>Object.values(d.editionMeta).some(meta=>meta.pilot))) {
+          assert.ok(row.includes('시범본') && row.includes('예외 공개') && overview.includes('권두의 시범본은 모두 인간 전편 감수 전입니다.'));
+        }
         if (matched.every(d=>d.editions.every(k=>/\/D[12]\//.test(k)))) assert.match(overview, /인간 전편 감수 전/);
         assert.equal(detail.match(/<h2\b[^>]*>(?:<span[^>]*>)?서지정보(?:<\/span>)?<\/h2>/g)?.length, 1, url);
         assert.ok(detail.includes('id="서지정보"'), url);
@@ -802,8 +809,9 @@ assert.ok(channels[0][3].includes(`<b>${[...documentCounts.values()].reduce((a,b
 assert.deepEqual([...homeHtml.matchAll(/data-stage-code="(\w+)"/g)].map(m=>m[1]),["D0","D1","D2","D3","D4","D5","R1"]);
 assert.match(homeHtml, /02 \/ RECENT LIBRARY[\s\S]+03 \/ TRANSLATION PROCESS[\s\S]+04 \/ JOURNAL[\s\S]+05 \/ OUR PRINCIPLES/);
 assert.match(homeHtml, /href="\/translation\/#stage-guide"/);
-const early = ['D1','D2'].filter(code=>publications.some(unit=>unit.editions.some(key=>key.split('/')[1]===code)));
-assert.equal(homeHtml.match(/별도 승인으로 공개된 ([^ ]+) 단계의 번역/)?.[1], early.join('·') || undefined);
+if (publications.some(unit=>Object.values(unit.editionMeta).some(meta=>meta.pilot))) {
+  assert.ok(homeHtml.includes('인간 전편 감수 전의 시범본으로 예외 공개'));
+}
 const recent = homeHtml.match(/<section[^>]*aria-labelledby="ol-home-recent-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.equal(Boolean(recent), latestPublicWorks.size > 0);
 if (recent) {
@@ -817,6 +825,9 @@ if (recent) {
     assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map(([, url]) => url), [href, href]);
     const intro = workIntroductions.get(href);
     assert.equal(decode(card.match(/<span class="published-scope">([^<]+)<\/span>/)?.[1] ?? ""), workPublications.get(href)?.publication ?? "", href);
+    if (workPublications.get(href)?.publication?.includes('시범본')) {
+      assert.ok(card.includes('시범본') && !card.includes('공개 · 권두 D1·D2 시범본 예외 공개'));
+    }
     const original = card.match(/<span class="original"(?: lang="([^"]+)")?>([^<]*)<\/span>/);
     assert.equal(decode(original?.[2] ?? ""), intro?.originalTitle ?? "", href);
     assert.equal(original?.[1], intro?.originalTitle ? intro.originalTitleLang : undefined, href);
@@ -854,7 +865,9 @@ for (const {projectId,unit,url,editions,latestEdition} of publications) {
     const {manifest} = library.get(unit,key);
     assert.deepEqual(citationIndex[route], {
       research:[key===latestEdition?'최신연구본':'연구본',page.label,
-        ['D1','D2'].includes(manifest.stage) && '인간 전편 감수 전'].filter(Boolean).join(' · '),
+        page.pilot && '시범본 · 예외 공개',
+        ['D1','D2'].includes(manifest.stage) && '인간 전편 감수 전',
+        manifest.rule==='0.10' && manifest.stage==='D4' && '한국어 윤문 전'].filter(Boolean).join(' · '),
       edition:key, label:page.metadata.sigla.B || page.metadata.source.title,
       transcription:manifest.assets.source.split('/').slice(-3,-1).join('/'),
       issued:page.date, addresses:Object.fromEntries(page.paragraphs.map(p=>[p.id,p.address])),

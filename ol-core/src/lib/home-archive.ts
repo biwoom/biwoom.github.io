@@ -22,6 +22,7 @@ export async function getArchiveWorks() {
   const text = await getLibrary("text");
   const counts = { text: 0, works: 0 };
   const publishedStages = new Set<string>();
+  let hasPilot = false;
   const works = text.flatMap(work => {
     const documents = work.entries.filter(entry => entry.collection !== "materials" && entry.data.kind === "document");
     const latest = documents.reduce<typeof documents[number] | undefined>((newest, entry) =>
@@ -29,7 +30,8 @@ export async function getArchiveWorks() {
     if (!latest) return [];
     counts.text += documents.length;
     counts.works++;
-    const { codes, publication } = getWorkEditions(work);
+    const { codes, publication, hasPilot: includesPilot } = getWorkEditions(work);
+    hasPilot ||= includesPilot;
     for (const code of codes) publishedStages.add(code);
     let updated = work.meta?.data.updated;
     for (const entry of documents) {
@@ -45,7 +47,7 @@ export async function getArchiveWorks() {
       bibliography: work.bibliography, description: work.description,
     }];
   }).sort((a, b) => b.date.getTime() - a.date.getTime() || a.key.localeCompare(b.key, "ko"));
-  return { works: works.slice(0, 9), counts, publishedStages };
+  return { works: works.slice(0, 9), counts, publishedStages, hasPilot };
 }
 
 export type ArchiveWork = Awaited<ReturnType<typeof getArchiveWorks>>["works"][number];

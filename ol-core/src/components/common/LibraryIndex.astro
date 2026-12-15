@@ -31,13 +31,17 @@ const cards = (literary || directory ? [] : works).map(work => {
   const { units, codes, primary, editions, publication, sharedScope } = getWorkEditions(work);
   const date = work.meta?.data.date ?? work.entries[0].data.date;
   const search = [work.label,work.originalTitle,work.category,work.bibliography,work.description,
-    work.literature ? '불전문학' : '경론', ...codes,...units.flatMap(e=>[e.data.title,e.data.description])].filter(Boolean).join(' ');
+    work.literature ? '불전문학' : '경론', ...codes, ...editions.flatMap(e=>[...e.rules.map(rule=>stageName(e.code,rule)),e.hasPilot && '시범본 예외 공개']),...units.flatMap(e=>[e.data.title,e.data.description])].filter(Boolean).join(' ');
   const sharedCodes = sharedScope ? codes.join('·') : undefined;
   return {work,date,editions,publication,sharedCodes,search,filter:codes.join(' ') || 'legacy',primary};
 });
 const choices = [...new Set(cards.flatMap(c=>c.editions.map(e=>e.code)))]
   .sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
-  .map(value=>({value,label:value+' · '+stageName(value)}));
+  .map(value=>{
+    const names = cards.flatMap(card => card.editions.filter(item=>item.code===value)
+      .flatMap(item=>item.rules.map(rule=>stageName(value,rule))));
+    return {value, label:value+' · '+[...new Set(names)].join(' / ')};
+  });
 if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',label:'단계 미연계'});
 ---
 <BaseLayout title={home ? '불교문헌 · TEXT' : title + ' · 불교문헌'} description={description} pagefindBody={false}>
@@ -155,8 +159,8 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
                         <span class="scope">{publication} · 문헌정보에서 편별 최신연구본 확인</span>
                       </div>}
                       {editions.length ? editions.map(edition=><div data-edition={edition.code} hidden={primary !== edition.code}>
-                        <span class="chip stage">{primary === edition.code ? '최신연구본' : '연구본'} · {edition.code} · {stageName(edition.code)}</span>
-                        <span class="scope">{edition.scope} · {sharedCodes ?? edition.code} 공개{beforeHumanReview(edition.code) && <><br/>인간 전편 감수 전</>}</span>
+                        <span class="chip stage">{primary === edition.code ? '최신연구본' : '연구본'} · {edition.code} · {[...new Set(edition.rules.map(rule=>stageName(edition.code,rule)))].join(" / ")}</span>
+                        <span class="scope">{edition.scope} · {sharedCodes ?? edition.code} 공개{edition.hasPilot && <><br/>{edition.pilot ? '시범본' : '권두 시범본'} · 예외 공개</>}{edition.rules.every(rule=>beforeHumanReview(edition.code,rule)) && <> · 인간 전편 감수 전</>}{edition.code==='D4' && edition.rules.includes('0.10') && <> · 한국어 윤문 전</>}</span>
                       </div>) : <><span class="chip">단계 미연계</span><span class="scope">기존 기록 참조</span></>}
                     </td>
                     <td>{work.count}개<br/><time class="meta" datetime={date.toISOString()}>{displayDay(date)}</time></td>

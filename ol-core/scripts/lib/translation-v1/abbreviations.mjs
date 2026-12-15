@@ -29,8 +29,10 @@ export function checkAbbreviationsLock(lock,pin) {
   matchTarget(lock.target,pin);
 }
 
-function stageCodes(library,unit) {
-  return new Set(['D0',...editionKeys(library,unit).map(k=>k.split('/')[1].replace(/^R\d+$/,'R'))]);
+function stageCodes(library,unit,selectedKey=undefined) {
+  const joint=key=>library.get(unit,key).manifest.rule==='0.10';
+  const keys=editionKeys(library,unit).filter(k=>!selectedKey || joint(k)===joint(selectedKey));
+  return new Set(['D0',...keys.map(k=>k.split('/')[1].replace(/^R\d+$/,'R'))]);
 }
 
 export function validateTable(table,schema,pin,library) {
@@ -77,9 +79,10 @@ export function validateTable(table,schema,pin,library) {
   return table;
 }
 
-export function abbreviationsForUnit(table,library,unit) {
+/** @param {string} [selectedKey] Restrict stage terms to the selected procedure when reading. */
+export function abbreviationsForUnit(table,library,unit,selectedKey=undefined) {
   if (!table) return [];
-  const stages=stageCodes(library,unit);
+  const stages=stageCodes(library,unit,selectedKey);
   return table.groups.map(group=>({...group,entries:group.entries.filter(entry=>
     entry.units.includes(unit) && (group.id!=='stage' || stages.has(entry.code))
   ).map(entry=>group.id==='stage' && entry.code==='D2' ?

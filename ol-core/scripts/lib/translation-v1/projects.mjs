@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
-import {displayLabel} from './editions.mjs';
+import {displayLabel,isPilot} from './editions.mjs';
 import {verifyReference} from './models.mjs';
 export {editionModels} from './models.mjs';
 import {frontIdentity, jungtoWorkId} from '../library-works.mjs';
@@ -86,13 +86,19 @@ export function projectDocuments(projects,claimed=new Set()) {
       const editions=editionKeys(library,unit);
       const latestKey=readingEdition(library,unit);
       const {manifest,metadata}=library.get(unit,latestKey);
+      /** @type {Record<string,{rule:string,pilot:boolean}>} */
+      const editionMeta=Object.fromEntries(editions.map(key=>[key,{
+        rule:String(library.get(unit,key).manifest.rule),pilot:isPilot(library,unit,key),
+      }]));
+      const {rule,pilot}=editionMeta[latestKey];
       const labels=[...new Set(editions.map(k=>k.split('/')[1]))].join('·');
       return {
-        projectId,workId,unit,id,url,editions,latestEdition:latestKey,part,
+        projectId,workId,unit,id,url,editions,editionMeta,rule,pilot,latestEdition:latestKey,part,
         partKey:String(order).padStart(4,'0')+'.'+part,
         title:metadata.title, date:manifest.date, rights:manifest.rights,
-        source:pin.project+'/'+(library.catalog.work??'FRONT')+'/'+unit,
-        description:[metadata.author,labels+' 연구본 공개','최신연구본 '+latestKey,displayLabel(manifest),displayWarning(manifest.warning)].filter(Boolean).join(' · '),
+        source:pin.project+'/'+(library.catalog.work??manifest.review?.work??'FRONT')+'/'+unit,
+        description:[metadata.author,labels+' 연구본 공개','최신연구본 '+latestKey,displayLabel(manifest),
+          pilot ? '시범본 · 예외 공개 · 인간 전편 감수 전' : displayWarning(manifest.warning)].filter(Boolean).join(' · '),
       };
     }));
 }

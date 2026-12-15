@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import { parse } from 'parse5';
 import { projectPaths } from './lib/paths.mjs';
 import { editionModels, loadProjects, identity, readerDocument, editionKeys, latestEdition, abbreviationsForUnit, comparisonKeys } from './lib/translation-v1/projects.mjs';
@@ -19,7 +20,7 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
   const {library,id:projectId,pin,abbreviations}=project;
   const {url,id} = identity(projectId,unit);
   const keys=editionKeys(library,unit);
-  const groups=abbreviationsForUnit(abbreviations,library,unit);
+  const lazy=library.contractVersion==='1.5.0';
   const latest=latestEdition(library,unit);
   const original=projectId==='jungto-front';
   const fixed = key=>url+'editions/'+key+'/';
@@ -32,10 +33,12 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
     const route = key ? fixed(key) : url;
     const html = read(route);
     const primary = readerDocument(library,unit,key,null);
+    const groups=abbreviationsForUnit(abbreviations,library,unit,primary.key);
     assert.equal(primary.key,key??latest);
     const peers = comparisonKeys(library,unit,primary.key).map(k=>readerDocument(library,unit,k,null));
     const cycle=primary.key.split('/')[0];
-    const released=new Set(keys.filter(k=>k.startsWith(cycle+'/')).map(k=>k.split('/')[1]));
+    const sameRule=k=>(library.get(unit,k).manifest.rule==='0.10')===(primary.rule==='0.10');
+    const released=new Set(keys.filter(k=>sameRule(k) && k.startsWith(cycle+'/')).map(k=>k.split('/')[1]));
     assert.equal(html.includes('data-pagefind-body'),!key,route);
     for(const other of peers) assert.ok(html.includes('href="'+fixed(other.key)+'"'),route);
     assert.ok(html.includes(primary.key));
@@ -58,7 +61,25 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
     if(primary.key!==latest) assert.ok(plain(switchLinks[0]).includes(latest.split('/')[1]));
     else assert.ok(plain(hero[0]).includes('최신연구본'));
     assert.ok(plain(hero[0]).includes(primary.label) && plain(hero[0]).includes(primary.date));
-    assert.deepEqual(nodes.filter(n=>attr(n,'data-against')).map(n=>attr(n,'data-against')),peers.map(p=>p.key));
+    const peerButtons=nodes.filter(n=>attr(n,'data-against'));
+    assert.deepEqual(peerButtons.map(n=>attr(n,'data-against')),peers.map(p=>p.key));
+    assert.deepEqual(nodes.filter(n=>attr(n,'data-history-id')).map(n=>attr(n,'data-history-id')).sort(),
+      (primary.history??[]).map(item=>item.id).sort(),route+' 구절별 감수이력');
+    if(lazy) {
+      assert.equal(nodes.filter(n=>attr(n,'data-version')).length,primary.paragraphs.length,route+' 대조판 사전 삽입 금지');
+      for (const [index,peer] of peers.entries()) {
+        const button=peerButtons[index];
+        const file=attr(button,'data-pair-file');
+        assert.match(file,/^\/reader-data\/[0-9a-f]{64}\.json$/);
+        const bytes=fs.readFileSync(path.join(dist,file));
+        assert.equal(createHash('sha256').update(bytes).digest('hex'),path.basename(file,'.json'));
+        const data=JSON.parse(bytes);
+        assert.equal(data.key,peer.key);
+        assert.equal(attr(button,'data-peer-cite'),fixed(peer.key));
+        assert.deepEqual(data.paragraphs,peer.paragraphs.map(({id,title,role,parts})=>({id,title,role,parts})));
+        assert.deepEqual(data.notes,[...new Map(peer.paragraphs.flatMap(p=>p.notes).map(n=>[n.id,n])).values()]);
+      }
+    }
     const ids=new Map();
     for (const node of nodes) {
       const id=attr(node,'id');
@@ -85,7 +106,11 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
     const choices = menu.filter(n=>attr(n,'data-edition-link')!==undefined);
     assert.deepEqual(choices.map(n=>attr(n,'href')),keys.map(fixed),route);
     assert.equal(attr(choices.find(n=>attr(n,'aria-current')==='true'),'href'),fixed(primary.key),route);
+    const notice='시범본 · 예외 공개 · 인간 전편 감수 전';
+    assert.equal(plain(hero[0]).includes(notice),primary.pilot,route+' 시범본 안내');
+    if(primary.pilot) assert.ok(plain(ids.get('ol-reader-history')).includes(notice));
     for (const [i,choice] of choices.entries()) {
+      assert.equal(plain(choice).includes(notice),readerDocument(library,unit,keys[i],null).pilot);
       assert.ok(plain(choice).includes(keys[i]===latest ? ' · 최신연구본' : ' · 연구본'));
       assert.equal(plain(choice).includes('최신연구본'),keys[i]===latest);
       assert.equal(plain(choice).includes('읽는 중'),keys[i]===primary.key);
@@ -137,7 +162,7 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
     };
     for(const step of timeline) {
       const code=plain(step).trim().split(' ')[0];
-      const matches=keys.filter(k=>k.startsWith(cycle+'/'+code+'/'));
+      const matches=keys.filter(k=>sameRule(k) && k.startsWith(cycle+'/'+code+'/'));
       verifyModels(step,matches.includes(primary.key)?primary.key:matches.at(-1),false);
     }
     cards.forEach((card,i)=>verifyModels(card,keys[i],true));
@@ -161,7 +186,7 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
     for (const s of primary.source) {
       if (s.parent && !ids.has('han-'+s.id)) assert.ok(plain(ids.get(s.id)).includes(s.original),s.id);
     }
-    for (const [index,doc] of [primary,...peers].entries()) {
+    for (const [index,doc] of [primary,...(lazy ? [] : peers)].entries()) {
       const anchor=/^C01\/D[1-5]\/p001$/.test(doc.key) ? doc.key.split('/')[1] : doc.key.replaceAll('/','-');
       const baseline=original && ['C01/D1/p001','C01/D2/p001'].includes(doc.key);
       const stage = doc.key.split('/')[1];

@@ -69,7 +69,10 @@ export function initReaderTools() {
       catch { return null; }
     };
     trigger.addEventListener("click", () => drawer.open ? controller.close() : open(trigger));
-    reader.querySelectorAll<HTMLAnchorElement>("a[data-footnote-ref]").forEach(link => {
+    const boundRefs = new WeakSet<HTMLAnchorElement>();
+    const bindRefs = () => reader.querySelectorAll<HTMLAnchorElement>("a[data-footnote-ref]").forEach(link => {
+      if (boundRefs.has(link)) return;
+      boundRefs.add(link);
       link.addEventListener("click", event => {
         const note = hashTarget(link.hash);
         if (!note || !drawer.contains(note)) return;
@@ -93,7 +96,9 @@ export function initReaderTools() {
         if (selection && !selection.isCollapsed && selection.containsNode(note, true)) return;
       }
 
-      const reference = lastReferences.get(note.id) ?? hashTarget(note.dataset.footnoteReturn ?? "");
+      const prior = lastReferences.get(note.id);
+      const reference = prior?.isConnected === false ? hashTarget(note.dataset.footnoteReturn ?? "")
+        : prior ?? hashTarget(note.dataset.footnoteReturn ?? "");
       if (!reference) return;
       event.preventDefault();
       // A reader may open the notes drawer while only the original is visible.
@@ -123,6 +128,11 @@ export function initReaderTools() {
       if (note && drawer.contains(note) && note.closest(".footnotes li")) open(trigger, note);
     };
     window.addEventListener("hashchange", followHash);
+    bindRefs();
+    if (reader.querySelector('[data-peer-message]')) reader.addEventListener('reader:comparison-ready', () => {
+      bindRefs();
+      followHash();
+    });
     followHash();
   }
 

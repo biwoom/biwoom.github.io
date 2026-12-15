@@ -71,7 +71,16 @@ export type Library = Awaited<ReturnType<typeof getLibrary>>[number];
 // Only editions returned by the verified publication loader belong in a stage label.
 export function getWorkEditions(work: Library) {
   const units = work.entries.filter(entry => entry.collection === 'published');
-  return { units, ...summarizeEditions(units) };
+  const summary = summarizeEditions(units);
+  // A work can contain historical and current editions at the same time.
+  const editions = summary.editions.map(group => {
+    const meta = units.flatMap(unit => unit.editions
+      .filter(key => key.split('/')[1] === group.code)
+      .map(key => unit.editionMeta[key]));
+    const rules = [...new Set(meta.map(item => item.rule))];
+    return { ...group, rules, pilot: meta.every(item => item.pilot), hasPilot: meta.some(item => item.pilot) };
+  });
+  return { units, ...summary, editions, hasPilot: editions.some(item => item.hasPilot) };
 }
 
 export function getRecentLibraryDocuments(library: Library[]) {

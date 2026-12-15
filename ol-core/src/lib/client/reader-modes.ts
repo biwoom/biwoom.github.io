@@ -43,7 +43,7 @@ function initReadingDrawer(root: HTMLElement, options: HTMLElement) {
   });
 }
 
-export function initReaderModes() {
+export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:()=>HTMLElement|undefined)=>void) {
   const root = document.querySelector<HTMLElement>('[data-text-workspace]');
   if (!root) return;
   const options = root.querySelector<HTMLElement>('.reading-options')!;
@@ -100,6 +100,7 @@ export function initReaderModes() {
       element.hidden = element.dataset.other !== against.dataset.against;
     }
     peerMenu.querySelector<HTMLElement>('[data-peer-label]')!.textContent=against.dataset.code!;
+    loadPeer?.(root.dataset.mode==='compare' && root.dataset.pair==='versions' ? against : undefined,position);
   };
   for (const button of peers) button.addEventListener('click',()=>{
     const current=position();
@@ -159,7 +160,16 @@ export function initReaderModes() {
     });
   }
   const hash = document.getElementById(location.hash.slice(1));
-  if (hash?.id?.startsWith('passage-') || hash?.matches('.reading-address')) {
+  const deferredHash=!hash && loadPeer && peers.find(button=>{
+    const key=button.dataset.against!;
+    const full=key.replaceAll('/','-');
+    const prefix=/^C01\/D[1-5]\/p001$/.test(key) ? key.split('/')[1] : full;
+    return [prefix+'-', 'fn-'+full+'-', 'ref-'+full+'-'].some(start=>location.hash.startsWith('#'+start));
+  });
+  if (deferredHash) {
+    against=deferredHash;
+    root.dataset.mode='compare'; root.dataset.pair='versions';
+  } else if (hash?.id?.startsWith('passage-') || hash?.matches('.reading-address')) {
     root.dataset.mode='study'; root.dataset.lang='both';
   } else if (translated && hash?.closest('[data-other]')) {
     const key=hash.closest<HTMLElement>('[data-other]')?.dataset.other;

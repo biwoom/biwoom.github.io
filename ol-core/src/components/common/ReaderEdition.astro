@@ -1,22 +1,26 @@
 ---
 import type { Reading } from '../../lib/translation';
-import { editionUrl } from '../../lib/translation';
-import { stages } from '../../lib/translation-stages';
+import { editionUrl, sameProcedure, pilotNotice } from '../../lib/translation';
+import { stagesForRule } from '../../lib/translation-stages';
 import { translationGuide } from '../../data/nav';
 import { url } from '../../lib/url';
 import StageTable from './StageTable.astro';
 import EditionModels from './EditionModels.astro';
 interface Props { reading: Reading; href: string }
 const { reading, href } = Astro.props;
+const current=reading.primary;
+const procedure=sameProcedure(reading);
+const completed=current.steps?.filter(step=>step.stage.endsWith('-C')).map(step=>step.stage.slice(0,2));
 ---
 <section class="reader-edition" aria-labelledby="reader-edition-heading" data-pagefind-ignore>
   <span class="reader-kicker">EDITION DESIGN / 단계별 표시</span>
   <h2 id="reader-edition-heading">어느 판을 읽고 있는가?</h2>
-  <p>이 글의 연구본은 {reading.editions.length}개입니다. {reading.primary.warning}</p>
+  <p>이 글에 공개된 연구본은 {reading.editions.length}개입니다. 일반 주소에서는 최신연구본을 엽니다. 인용할 때는 해당 판의 고정 주소를 사용해 주세요.</p>
   <div class="reader-version-grid">
     {reading.editions.map(item => <div data-version-card={item.stage} class:list={{'is-active':item.current}}>
       <h3>{item.display} · {item.label}</h3>
-      <p>{stages.find(s => s.code === item.stage)?.short ?? '완료본 출판·공개 승인'}</p>
+      <p>{item.pilot ? pilotNotice : stagesForRule(item.rule).find(s => s.code === item.stage)?.short ?? '역경완료본'}</p>
+      {item.rule==='0.10' && item.stage==='D4' && <p>인간 감수와 협의 완료 · 한국어 윤문 전</p>}
       <p>{item.date} 공개 · 각주 {item.noteCount}개{item.status && ' · '+item.status}</p>
       <EditionModels edition={item} compact />
       {item.current ? <span aria-current="true">읽는 중</span>
@@ -25,8 +29,11 @@ const { reading, href } = Astro.props;
   </div>
   <div id="stage-guide">
     <h3>역경 단계 안내 · D0–D5 / R{Number(reading?.primary.key.split('/')[0].slice(1) ?? 1)}</h3>
-    <p>D1부터 R까지 모두 연구본이며, 편마다 가장 최근 단계의 판을 최신연구본으로 표시합니다. D(Development)는 번역·감수 진행 단계입니다. R(Release)은 출판·공개 승인 상태이며 R1은 첫 완료본입니다.</p>
-    <StageTable released={reading.editions.filter(e=>e.cycle===reading.primary.key.split('/')[0]).map(e=>e.stage)} current={reading.stage} cycle={reading.primary.key.split('/')[0]} />
+    <p>{current.rule==='0.10'
+      ? '이 판에서는 타 계열 AI가 D3에서 검토하고, 인간 감수자가 D4와 D5에서 각각 주모델과 협의한 뒤 결정합니다. 공개하는 번역 단계는 D4와 R이며, R만 발행할 수도 있습니다.'
+      : current.pilot ? '아래는 권두 시범본에 적용한 종전 절차입니다. 당시에는 D3에서 인간이 1차 전편 감수를 맡았습니다. 공개 기록이 없는 단계는 이 판의 감수 실적에 포함하지 않습니다.'
+      : '아래는 이 판을 발행할 때 적용한 절차입니다. 판별 검토 범위는 감수이력에서 확인할 수 있습니다.'}</p>
+    <StageTable rule={current.rule} released={procedure.map(e=>e.stage)} {completed} current={reading.stage} cycle={current.key.split('/')[0]} />
     <a href={translationGuide.href+'#stage-guide'}>역경 과정과 판 번호 자세히 보기 ↗</a>
   </div>
 </section>

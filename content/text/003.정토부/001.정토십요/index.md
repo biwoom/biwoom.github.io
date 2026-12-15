@@ -28,6 +28,8 @@ description: 아미타불을 염하고 정토에 왕생하기를 바라는 이�
 
 ### 비움 공개 범위
 
+**시범본 · 예외 공개 · 인간 전편 감수 전**　권두 다섯 편의 D1은 AI 초역이고 D2는 동일 계열 AI 재검토본입니다. 두 판을 대조할 수 있도록 첫 발행 당시의 문안과 인용 주소를 보존했습니다. [새 역경 절차](/translation/#stage-guide)에서는 D4의 인간 감수와 협의를 마친 판과 역경완료본, 또는 역경완료본만 공개합니다.
+
 2026년 12월 13일에 공개한 부분은 제1책 권두의 서문 네 편과 총목입니다(합본 3–14면). 총목에서 다섯 책의 수록 문헌과 부록을 확인할 수 있습니다. 본편 제1–10요와 별책은 이번 공개 범위에 포함되지 않습니다.
 
 [번역 저본 영인본](https://commons.wikimedia.org/wiki/File:NLC416-07jh007012-96333_%E5%8E%9F%E6%9C%AC%E6%B7%A8%E5%9C%9F%E5%8D%81%E8%A6%81.pdf) · [공개판 출처와 판독상의 유의점](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/docs/sources.md) · [이용 범위](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/RIGHTS.md)

@@ -8,6 +8,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { editionModels, verifyReference } from './lib/translation-v1/models.mjs';
 import { contract as research } from './lib/translation-v1/v1.3/reader.mjs';
+import { contract as collaborative } from './lib/translation-v1/v1.5/reader.mjs';
 import { contract as rules } from './lib/translation-v1/v1.2/reader.mjs';
 import { inspectCommit,requireWork } from './lib/translation-v1/cli.mjs';
 import { cache, checkRelease, replaceVerified, verifyFirstPublication, readerDocument } from './lib/translation-v1/front-release.mjs';
@@ -84,19 +85,23 @@ test('an independent Git release can be inspected, validated and indexed without
   const inspect=(commit,folder,previous)=>inspectCommit(dir,fake,commit,path.join(root,folder),release,previous);
   const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
   const packageHash=files=>digest('{'+Object.keys(files).sort().map(k=>JSON.stringify(k)+': '+JSON.stringify(files[k])).join(', ')+'}');
-  // Only the scratch repository receives these synthetic receipts. Both draft readers
+  // Only the scratch repository receives these synthetic receipts. All three readers
   // must recognize the locked historical publications, but only for the genuine project.
-  for (const [version,spec] of [['v1.2',rules],['v1.3',research]]) {
+  for (const [version,spec] of [['v1.2',rules],['v1.3',research],['v1.5',collaborative]]) {
     const schema='schema/'+version+'/bundle.schema.json';
     const files={...record.files,[schema]:spec.schemaHash};
     delete files['schema/v1/bundle.schema.json'];
+    if (version==='v1.5') {
+      for (const name of Object.keys(files)) if (!name.startsWith('data/') && name!==schema) delete files[name];
+    }
     const mixed={files,project:pin.project,contract:spec.version,package_sha256:packageHash(files)};
     const inspectMixed=(fields,where)=>inspectCommit(dir,pin.project,snapshot(fields),path.join(root,where+version),release);
     assert.throws(()=>inspectMixed(mixed,'no-schema'),/스키마/);
     add(schema,fs.readFileSync(new URL('./lib/translation-v1/'+version+'/bundle.schema.json',import.meta.url)));
     const accepted=inspectMixed(mixed,'compatible');
     assert.equal(checkRelease(path.join(root,'compatible'+version),accepted.lock).contractVersion,spec.version);
-    assert.throws(()=>inspectMixed({...mixed,contract:spec.version.split('-')[0]},'unknown'),/지원하지 않는/);
+    const unknown=version==='v1.5'?'1.5.0-rc.1':spec.version.split('-')[0];
+    assert.throws(()=>inspectMixed({...mixed,contract:unknown},'unknown'),/지원하지 않는/);
     assert.throws(()=>inspect(snapshot({...mixed,project:fake}),'wrong-repo'+version),/저장소 확인/);
   }
   // A copy under another project cannot inherit the first ten manifests' exception.
@@ -141,6 +146,8 @@ test('an independent Git release can be inspected, validated and indexed without
   assert.deepEqual(inspect(commit,'upgrade',library).added,library.units.map(unit=>({unit,key:human})));
   const [a,b]=registry([make('second',2,report.lock),make('jungto-front',1,pin)]);
   const docs=projectDocuments([{...a,library:second},{...b,library}]);
+  assert.ok(docs.filter(d=>d.projectId==='second').every(d=>Object.values(d.editionMeta).every(m=>!m.pilot)));
+  assert.ok(docs.filter(d=>d.projectId==='jungto-front').every(d=>d.pilot && d.rule==='0.5'));
   const ordered=[...library.units].sort((a,b)=>Number(a)-Number(b));
   assert.deepEqual(docs.map(x=>x.unit),[...ordered,...ordered]);
   assert.equal(docs[0].projectId,'jungto-front');

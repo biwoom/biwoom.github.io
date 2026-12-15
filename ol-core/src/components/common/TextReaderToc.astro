@@ -1,10 +1,12 @@
 ---
-import { editionAnchor, type Reading } from '../../lib/translation';
+import { editionAnchor, editionUrl, type Reading } from '../../lib/translation';
+import { url } from '../../lib/url';
 interface Props {
   headings: {slug:string; text:string; depth:number}[];
   reading?: Reading;
+  href:string;
 }
-const {headings,reading}=Astro.props;
+const {headings,reading,href}=Astro.props;
 ---
 <dialog data-reader-toc-empty={headings.length === 0 ? true : undefined} id="ol-reader-toc" class="ol-reader-toc" aria-labelledby="ol-reader-toc-title" data-pagefind-ignore>
   <section class="ol-reader-toc-panel">
@@ -18,9 +20,14 @@ const {headings,reading}=Astro.props;
             return h.id===match.id && h.level===match.level && h.text===match.text && h.offset===match.offset;
           })) return null;
           const prefix=editionAnchor(peer.key)+'-';
+          const lazy=reading.peerFiles?.has(peer.key);
           return <details data-peer-toc data-other={peer.key} hidden={i>0}>
             <summary>대조판 목차 · {peer.key}</summary>
-            <ul>{peer.toc.map(h=><li><a data-level={h.level} href={'#'+prefix+h.id+(h.id===h.segment?'-title':'')}>{h.text}</a></li>)}</ul>
+            <ul>{peer.toc.map(h=>{
+              const target='#'+prefix+h.id+(h.id===h.segment?'-title':'');
+              return <li><a data-level={h.level} data-peer-fragment={lazy ? target : undefined}
+                href={lazy ? url(editionUrl(href,peer.key))+'#'+h.id : target}>{h.text}</a></li>;
+            })}</ul>
           </details>;
         })}
       </nav>

@@ -1,4 +1,4 @@
-export const stages = [
+const legacyStages = [
   {
     code: "D0",
     name: "원자료",
@@ -26,7 +26,7 @@ export const stages = [
     actor: "AI",
     heading: "빠지거나 달라진 뜻을 찾습니다",
     detail:
-      "초역을 맡은 AI와 같은 계열의 AI가 원문과 초역을 대조합니다. 빠진 말, 잘못 읽은 문장, 불교 용어의 쓰임을 살피고 수정한 이유를 남깁니다. 인간 감수자가 전편을 처음 대조하는 단계는 D3입니다.",
+      "초역을 맡은 AI와 같은 계열의 AI가 원문과 초역을 대조합니다. 빠진 말, 잘못 읽은 문장, 불교 용어의 쓰임을 살피고 수정한 이유를 남깁니다. 당시 절차에서는 D3에서 인간 감수자가 처음 전편을 대조합니다.",
   },
   {
     code: "D3",
@@ -66,17 +66,90 @@ export const stages = [
   },
 ] as const;
 
-export const stageName = (code: string) => {
-  const stage = stages.find(item => item.code === code);
+// 정토십요 운영 규칙 0.10. 판별 설명은 발행 당시 규칙으로 읽는다.
+export const stages = [
+  {...legacyStages[0], heading:"번역할 판본을 정하고 원문을 확인합니다"},
+  {...legacyStages[1], heading:"원문에서 첫 한국어 문장을 만듭니다"},
+  {
+    code:"D2", name:"동일 계열 AI 재검토본", actor:"AI", beforeHumanReview:true,
+    short:"원문 선독과 초역 대조", heading:"초역을 가리고 한문부터 읽습니다",
+    detail:"초역을 맡은 AI와 같은 계열의 AI가 별도 환경에서 원문을 먼저 읽습니다. 두 독법이 일치하는 대목도 전거를 확인합니다. 여기까지는 인간 전편 감수 전입니다.",
+  },
+  {
+    code:"D3", name:"타 계열 AI 교차감수와 토론", actor:"타 계열 AI와 주모델", beforeHumanReview:true,
+    short:"독립 검토와 쟁점별 토론", heading:"서로 다른 해석의 근거를 비교합니다",
+    detail:"초역에 참여한 AI를 주모델이라고 합니다. 다른 계열의 AI가 독립적으로 원문과 번역을 비교한 뒤 주모델과 쟁점을 검토합니다. 두 모델의 의견이 같아도 본문을 자동으로 고치지 않습니다.",
+  },
+  {
+    code:"D4", name:"인간 1차 전편 감수", actor:"인간 감수자와 주모델",
+    short:"원문 정합성 검토와 협의", heading:"원문과 번역이 같은 뜻인지 확인합니다",
+    detail:"인간 감수자가 앞선 번역과 검토 기록을 바탕으로 한 편의 원문과 역문, 주석을 끝까지 대조합니다. 문장의 주체와 조건, 논증의 흐름, 교학 용어와 인용의 경계를 살핍니다.",
+  },
+  {
+    code:"D5", name:"인간 2차 전편 감수", actor:"인간 감수자와 주모델",
+    short:"일상 한국어 윤문과 의미 재검증", heading:"오늘 쓰는 말로 다듬고 뜻을 다시 살핍니다",
+    detail:"인간 감수자가 고치지 않은 문장까지 전편을 다시 읽습니다. 예를 들어 ‘염불하면’을 ‘염불하기만 하면’으로 바꾸면 다른 수행 조건을 배제하는 뜻이 생길 수 있어 원문을 다시 확인합니다.",
+  },
+  {
+    code:"R1", name:"역경완료-1차본", actor:"책임 편집자",
+    short:"최종 문안과 검토 범위 확인", heading:"두 차례 감수와 협의의 결과를 확인합니다",
+    detail:"첫 역경 주기를 마친 판이 R1입니다. 책임 편집자가 인간 감수자의 두 차례 판정과 남은 쟁점을 확인합니다. 완료일과 실제 발행일은 다를 수 있습니다.",
+  },
+] as const;
+
+export const stageSteps = {
+  D0: [
+    ["저본 선정", "번역의 바탕이 되는 책과 대조할 이본을 정하고 소장처와 이용 조건을 확인합니다."],
+    ["판독과 전사", "원서의 지면과 옮겨 적은 글자를 대조하고, 표제와 작은 글씨로 쓴 주석을 구별합니다."],
+    ["구절 연결", "구절마다 번호와 원전의 위치를 붙입니다. 다른 판본의 글자와 판독이 어려운 곳을 기록합니다."],
+  ],
+  D1: [
+    ["문맥 확인", "문헌의 장르와 앞뒤 논지를 읽고 화자와 인용한 사람을 가립니다."],
+    ["초역 작성", "부정, 수량, 조건과 반복을 살려 본문과 원서주를 옮깁니다."],
+    ["근거 기록", "다르게 읽을 수 있는 어휘와 구문, 결정을 미룬 이유를 남기고 첫 번역을 보존합니다."],
+  ],
+  D2: [
+    ["독립독해", "D1과 이전 판단을 보지 않고 표제와 주석까지 읽어 독법과 의문을 먼저 기록합니다."],
+    ["초역과 근거 대조", "D1을 열어 차이를 살피고 사전·이본·관련 문헌의 용례와 대조합니다."],
+    ["통독과 인계", "한국어 본문을 통독하고 각주와 함께 다시 읽습니다. 수정한 이유와 남은 쟁점을 기록하고 D2를 고정합니다."],
+  ],
+  D3: [
+    ["D3-A · 독립 대조", "다른 계열 AI가 한문을 먼저 읽고 D2와 대조합니다. D1과 앞선 판단을 가린 채 누락과 오독, 주석의 위치를 살핍니다."],
+    ["D3-B · 근거 재검토", "첫 의견을 보존한 뒤 추가 전거와 주모델의 반론을 살핍니다. 유지·변경·철회한 의견과 새 지적을 구분합니다."],
+    ["D3-C · 쟁점별 토론", "두 모델의 주장과 반증, 남은 질문을 구절별로 모읍니다. 인간 감수자에게 D1과 D2의 문안, D3의 검토 기록을 함께 넘깁니다."],
+  ],
+  D4: [
+    ["D4-A · 전편 대조", "인간 감수자는 난해한 구절을 먼저 직접 읽고, 앞선 토론과 원문 근거를 대조해 수정안을 작성합니다."],
+    ["D4-B · 주모델 재검증", "주모델은 감수자의 수정안과 원문을 다시 비교해 빠진 근거나 다른 독법을 제시합니다."],
+    ["D4-C · 협의와 판정", "인간 감수자가 협의 후 최종 결정합니다. 먼저 공개할 필요가 있으면 이 판을 ‘한국어 윤문 전’으로 밝혀 별도 승인 후 발행합니다."],
+  ],
+  D5: [
+    ["D5-A · 한국어 윤문", "D4에서 확정한 글을 한국어로 읽으며 어순, 문장의 호흡, 주어와 지시어를 다듬고 원문과 각주를 재대조합니다."],
+    ["D5-B · 의미 재검증", "주모델이 달라진 문구를 원문에 비춰 확인합니다. 뜻이 달라지면 D4의 해당 판단을 다시 검토하고 관련 구절까지 D5에서 재확인합니다."],
+    ["D5-C · 협의와 확정", "인간 감수자가 다시 주모델과 협의한 뒤 문안과 주석을 확정합니다. 이견과 선택 이유를 기록하고, 문헌 근거가 있는 다른 해석은 각주나 해설에 남깁니다."],
+  ],
+  R1: [
+    ["마감 검사", "중대한 미결이 해소됐는지, 두 차례 전편 감수와 각각의 협의를 마쳤는지 확인합니다."],
+    ["완료본 확정", "D5-C의 문장·소제목·각주와 전사판을 그대로 이어받습니다. D5의 판단과 변경 이유는 감수이력에 남깁니다."],
+    ["발행과 개정", "자료별 공개 범위와 이용 조건을 검토하고 별도 승인 후 발행합니다. 다음 주기의 감수와 협의를 거쳐 R2를 내더라도 이전 판의 인용 주소는 보존합니다."],
+  ],
+} as const;
+
+export const stagesForRule = (rule?: string) =>
+  rule && rule !== '0.10' ? legacyStages : stages;
+
+export const stageName = (code: string, rule?: string) => {
+  const stage = stagesForRule(rule).find(item => item.code === code);
   if (stage) return stage.name;
   return /^R[1-9]\d*$/.test(code) ? '역경완료-' + code.slice(1) + '차본' : code;
 };
 
-export const beforeHumanReview = (code: string) =>
-  stages.some(stage => stage.code === code && 'beforeHumanReview' in stage && stage.beforeHumanReview);
+export const beforeHumanReview = (code: string, rule?: string) =>
+  stagesForRule(rule).some(stage => stage.code === code && 'beforeHumanReview' in stage && stage.beforeHumanReview);
 
-export function researchSummary(key: string, latest: string, label?: string) {
+export function researchSummary(key: string, latest: string, label?: string, rule?: string, pilot = false) {
   const stage = key.split('/')[1];
-  return [key===latest ? '최신연구본' : '연구본', label ?? stageName(stage),
-    beforeHumanReview(stage) && '인간 전편 감수 전'].filter(Boolean).join(' · ');
+  return [key===latest ? '최신연구본' : '연구본', label ?? stageName(stage,rule),
+    pilot && '시범본 · 예외 공개', beforeHumanReview(stage,rule) && '인간 전편 감수 전',
+    stage==='D4' && rule==='0.10' && '한국어 윤문 전'].filter(Boolean).join(' · ');
 }

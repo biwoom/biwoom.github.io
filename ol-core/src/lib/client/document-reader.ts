@@ -42,7 +42,8 @@ export function initDocumentReader() {
       else controller.open();
     });
     [...links,...peerLinks].forEach((link) => link.addEventListener("click", (event) => {
-      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      const fragment = link.dataset.peerFragment ?? link.hash;
+      const heading = document.getElementById(decodeURIComponent(fragment.slice(1)));
       if (!heading) return;
       event.preventDefault();
       const workspace = heading.closest<HTMLElement>('[data-text-workspace]');

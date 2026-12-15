@@ -13,11 +13,6 @@ const guides = researchGuides.flatMap(({ source, file, link }) => {
   const page = pages.find(({ data }) => data.source === source);
   return page ? [{ ...page.data, file, link }] : [];
 });
-// The study and its plan share a row of actions, even when the cards stack.
-const guideGroups = [
-  guides.filter(item => item.file !== 'guide'),
-  guides.filter(item => item.file === 'guide'),
-].filter(group => group.length);
 const description = '역경은 전해 오는 불교문헌을 깊이 읽고 오늘의 말로 옮기는 일입니다. 비움은 누구나 원문을 짚어 가며 번역의 뜻을 살피고, 스스로 사유하고 실천할 수 있도록 번역의 근거와 남은 물음을 함께 나눕니다.';
 const principles = [
   {
@@ -50,6 +45,7 @@ const terms = [
 ];
 const resources = [
   ['불교문헌과 연구본', '문헌의 목차에서 읽을 글을 고르고, 판 정보가 있는 글은 출전과 감수 단계를 확인하세요.', textIndex.href],
+  ['정토십요 감수와 발행 기준', '새 절차의 운영 규칙과 기발행 시범본의 범위를 확인합니다.', 'https://github.com/biwoom/jungto-studies/blob/main/docs/README.md'],
   ['비움 공개 저장소', '프로젝트별 원문과 번역, 주석과 발행 기록을 공개한 저장소를 찾을 수 있습니다.', new URL('.', REPOSITORY_URL).href],
   ['비움 사이트 저장소', '공개 자료를 문헌 목록과 리더기에 연결하는 코드를 살펴볼 수 있습니다.', REPOSITORY_URL],
   ['자료별 이용 조건', '비움이 직접 만들고 권리를 가진 번역과 주석에 적용하는 CC0와 외부 자료의 이용 조건을 안내합니다.', url('/pages/cc0/')],
@@ -100,21 +96,16 @@ const resources = [
           <div class="heading">
             <div>
               <div class="kicker">04 / RESEARCH GUIDE</div>
-              <h2 id="research-title">연구논문과 역경기획, 실용 안내서</h2>
+              <h2 id="research-title">역경기획과 연구자 안내서</h2>
             </div>
           </div>
           <div class="research-books">
-            {guideGroups.map(group => (
+            {guides.map(item => (
               <article>
-                <h3>{group[0].title}</h3>
-                <p>{group[0].description}</p>
-                {group.slice(1).map(item => <h3 class="related-title">{item.title}</h3>)}
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
                 <div class="research-links">
-                  {group.map((item, index) => (
-                    <a class:list={["button-link", { primary: index === 0 }]} href={url(item.url)} title={item.title}>
-                      {item.link} →
-                    </a>
-                  ))}
+                  <a class="button-link primary" href={url(item.url)} title={item.title}>{item.link} →</a>
                 </div>
               </article>
             ))}

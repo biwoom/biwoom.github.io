@@ -21,7 +21,7 @@ async function getTodayStories() {
   const cards = readHomeHtmlCards(entries.map(entry => entry.data));
   return selectTodayArticles(articles, cards, { fallback: false }).map(story => ({ story, card: cards.get(story.id) }));
 }
-const [{ works, counts, publishedStages }, posts, pages] = await Promise.all([
+const [{ works, counts, publishedStages, hasPilot }, posts, pages] = await Promise.all([
   getArchiveWorks(), getArchivePosts(), getArchivePageLinks(),
 ]);
 const searchSuggestions = [
@@ -38,7 +38,7 @@ const latestIssue = sharedMenuVisibility.news ? readNewsEditions()[0] : undefine
       <OLHero brand={pages.brand} />
       <OLProductCards textCount={counts.text} workCount={counts.works} />
       <OLRecentLibraryDocuments {works} />
-      <OLTranslationSummary {publishedStages} />
+      <OLTranslationSummary {publishedStages} {hasPilot} />
       <div class="wrap bottom">
         <OLLatestUpdates {posts} />
         <OLManifest {pages} />

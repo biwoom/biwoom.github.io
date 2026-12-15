@@ -27,12 +27,14 @@ routes.set('/translation/', 'translation-guide');
 routes.set('/text/literature/', 'literature-directory');
 assert.ok(catalog.some(row => row.id === 'literature-directory' && row.title === '불전문학' && row.url === '/text/literature/'));
 assert.ok(catalog.some(row => row.id === 'translation-guide' && row.url === '/translation/' && row.title === '역경안내' && row.section === 'PAGES'));
+assert.ok(!catalog.some(row=>/translation-philosophy|philosophy\.md|비움의 불교역경과 AI 번역의 설계/.test(JSON.stringify(row))));
 const publications=projectDocuments(loadProjects());
-for (const {url,id,latestEdition,editions,description} of publications) {
+for (const {url,id,latestEdition,editions,description,pilot} of publications) {
   routes.set(url,id);
   assert.deepEqual(catalog.filter(row=>row.id===id || row.url.startsWith(url)).map(row=>row.url),[url]);
   const row = catalog.find(row=>row.id===id);
   assert.ok(row.context.includes(latestEdition) && row.context.includes('최신연구본'));
+  assert.equal(row.context.includes('시범본 · 예외 공개 · 인간 전편 감수 전'),pilot);
   assert.equal(row.searchText, [description,row.work].join(' '));
   assert.ok(page(url).includes('data-current-edition="'+latestEdition+'"'));
   for (const key of editions) assert.ok(!page(url+'editions/'+key+'/').includes('data-pagefind-body'));

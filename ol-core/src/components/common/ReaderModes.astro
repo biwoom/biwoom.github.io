@@ -1,7 +1,6 @@
 ---
 import type { Reading } from '../../lib/translation';
 import { editionUrl } from '../../lib/translation';
-import { stageName } from '../../lib/translation-stages';
 import { url } from '../../lib/url';
 import ReaderIcon from './ReaderIcon.astro';
 interface Props { reading?: Reading; href: string }
@@ -10,15 +9,18 @@ const { reading, href } = Astro.props;
 <div id="ol-reading-options" class="reading-options" role="group" aria-label="읽기 설정" data-pagefind-ignore>
   {reading && <details class="edition-choice" data-edition-choice>
     <summary title="단계별 판본 선택">
-      <span>판 선택</span><strong>{reading.stage} · {stageName(reading.stage)}</strong><ReaderIcon name="down" />
+      <span>판 선택</span><strong>{reading.stage} · {reading.primary.label}</strong><ReaderIcon name="down" />
     </summary>
     <div class="edition-menu">
       <strong>이 문서의 연구본</strong>
       {reading.editions.map(item => <a href={url(editionUrl(href, item.key))} data-edition-link aria-current={item.current ? 'true' : undefined}>
         <span>{item.display} · {item.label}</span>
         <small>{item.date} 공개{item.status && ' · '+item.status}{item.current && ' · 읽는 중'}</small>
+        {item.pilot && <small>시범본 · 예외 공개 · 인간 전편 감수 전</small>}
+        {item.rule==='0.10' && item.stage==='D4' && <small>협의 완료 · 한국어 윤문 전</small>}
       </a>)}
-      <p>판을 바꾸면 같은 구절로 이동합니다.</p>
+      <p>판을 바꾸면 같은 구절로 이동합니다. 대조는 전사와 구절 구성이 일치하는 판끼리 가능합니다.</p>
+      {reading.peers.length < reading.editions.length-1 && <p>전사나 구절 구성이 다른 판은 위의 고정 주소에서 따로 읽을 수 있습니다.</p>}
     </div>
   </details>}
   <div class="reader-switches">
@@ -43,8 +45,13 @@ const { reading, href } = Astro.props;
           <strong>현재 판과 대조할 번역판</strong>
           {reading.peers.map(peer => {
             const edition=reading.editions.find(e=>e.key===peer.key)!;
-            return <button type="button" data-against={peer.key} data-code={edition.display}>
+            const hash=reading.peerFiles?.get(peer.key);
+            return <button type="button" data-against={peer.key} data-code={edition.display}
+              data-pair-file={hash ? url('/reader-data/'+hash+'.json') : undefined}
+              data-peer-cite={hash ? url(editionUrl(href,peer.key)) : undefined}
+              data-peer-research={hash ? edition.summary : undefined} data-peer-status={hash ? edition.status : undefined}>
               {edition.display} · {edition.label}<small>{edition.date} 공개</small>
+              {edition.pilot && <small>시범본 · 예외 공개 · 인간 전편 감수 전</small>}
             </button>;
           })}
           {reading.peers.length < reading.editions.length-1 && <p>전사와 구절 구성이 같은 판만 대조할 수 있습니다.</p>}

@@ -2,6 +2,7 @@ import { researchSummary } from './translation-stages';
 import type { CollectionEntry } from 'astro:content';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 // The verifier and schema are server-only. Pass small references through Astro route props.
 type API = typeof import('../../scripts/lib/translation-v1/projects.mjs');
@@ -38,6 +39,8 @@ export async function publishedEntries(entries: CollectionEntry<'text'>[]) {
     const {id,projectId,unit,latestEdition,editions,url,source,part,partKey,title,description}=row;
     return {
       id:String(id), projectId:String(projectId),unit:String(unit),latestEdition,editions,collection:'published' as const,
+      rule:String(row.rule), pilot:!!row.pilot,
+      editionMeta:row.editionMeta as Record<string,{rule:string;pilot:boolean}>,
       data: {
         ...intro.data, kind:'document' as const,url,source,part:String(part),partKey,
         order:Number(unit),title:String(title),description,
@@ -68,8 +71,16 @@ export interface Paragraph {
   parts: ({text: string}|{heading:Heading}|{noteId: string; at: number; order: number})[];
   notes: Reference[];
 }
+export interface HistoryItem {
+  id:string; segment:string; stage:string; summary:string; basis:string;
+  before?:string; after?:string; note?:string; heading_index?:number; decision?:string; reason?:string;
+  alternative?:string; reference?:string; proposer?:string; reopen?:string; accepted?:string; excluded?:string; applied?:string;
+}
 export interface Page {
   key: string; rule:string; date:string; label: string; warning: string; citation: string;
+  history?:HistoryItem[];
+  steps?:{stage:string;date:string;sha256:string}[];
+  pilot?:boolean; closed?:string; previous?:string|null; basis?:string|null;
   metadata: {language?:string; work?:string; title: string; author: string; source: {catalog: string; title:string}; sigla: Record<string,string>; restriction: string};
   paragraphs: Paragraph[];
   source: {id: string; parent?: string; original: string; address: string; anchor?: string; offset?: number}[];
@@ -96,12 +107,14 @@ export async function openReading(entry:{projectId:string;unit:string}, key?:str
   const {api,projects}=verified();
   const project=projects.find(p=>p.id===entry.projectId);
   if (!project) throw new Error('등록되지 않은 역경프로젝트 '+entry.projectId);
+  return projectReading(api,project,entry.unit,key);
+}
+export function projectReading(api:API, project:ReturnType<API['loadProjects']>[number], unit:string, key?:string) {
   const {library,pin}=project;
-  const {unit}=entry;
   const selection=api.editionSelection(library,unit,key);
   const selected=selection.selectedKey;
   const keys=selection.editions.map(item=>item.key);
-  const groups:HelpGroup[]=api.abbreviationsForUnit(project.abbreviations,library,unit);
+  const groups:HelpGroup[]=api.abbreviationsForUnit(project.abbreviations,library,unit,selected);
   const primary:Page=api.readerDocument(library,unit,selected,null);
   const peers:Page[]=api.comparisonKeys(library,unit,selected).map(k=>api.readerDocument(library,unit,k,null));
   const {manifest}=library.get(unit,selected);
@@ -110,10 +123,11 @@ export async function openReading(entry:{projectId:string;unit:string}, key?:str
   const editions=selection.editions.map(item=>({
     ...item,display:editionName(item.key,keys),models:api.editionModels(project,unit,item.key),
     status:item.latest ? '최신연구본' : '연구본',
-    summary:researchSummary(item.key,selection.latestKey,item.label),
+    summary:researchSummary(item.key,selection.latestKey,item.label,item.rule,item.pilot),
   }));
   return {
     primary,peers,editions,latestKey:selection.latestKey,
+    peerFiles:library.contractVersion==='1.5.0' ? new Map(peers.map(page=>[page.key,comparisonFile(page).hash])) : undefined,
     groups, helpId:'abbr:'+project.id+':'+pin.release+':'+unit,
     fixed:key!=null,stage:String(manifest.stage),...publicationLinks(pin),
     date:String(manifest.date),commit:String(pin.commit),source,transcription,
@@ -122,3 +136,44 @@ export async function openReading(entry:{projectId:string;unit:string}, key?:str
   };
 }
 export type Reading = Awaited<ReturnType<typeof openReading>>;
+
+export function sameProcedure(reading: Reading) {
+  const cycle=reading.primary.key.split('/')[0];
+  return reading.editions.filter(e=>e.cycle===cycle &&
+    (e.rule==='0.10')===(reading.primary.rule==='0.10'));
+}
+export const pilotNotice = '시범본 · 예외 공개 · 인간 전편 감수 전';
+
+// Derive the peer files from the same verified build snapshot as the fixed pages.
+// Never send editorial material or an entire second view in the initial HTML.
+export function comparisonFile(page:Page) {
+  const noteIds = new Set(page.paragraphs.flatMap(p=>p.notes.map(n=>n.id)));
+  const payload = {
+    key:page.key, date:page.date, label:page.label, anchor:editionAnchor(page.key),
+    language:page.metadata.language ?? 'zh-Hant',
+    paragraphs:page.paragraphs.map(({id,title,role,parts})=>({id,title,role,parts})),
+    notes:[...new Map(page.paragraphs.flatMap(p=>p.notes).map(note=>[note.id,note])).values()],
+    originalNotes:page.source.filter(row=>noteIds.has(row.id)).map(({id,anchor,original})=>({id,anchor,original})),
+  };
+  const body=JSON.stringify(payload);
+  return {hash:createHash('sha256').update(body).digest('hex'),body};
+}
+export type ComparisonData = {
+  key:string;date:string;label:string;anchor:string;language:string;
+  paragraphs:Pick<Paragraph,'id'|'title'|'role'|'parts'>[];
+  notes:Reference[];
+  originalNotes:Pick<Page['source'][number],'id'|'anchor'|'original'>[];
+};
+export function comparisonFiles() {
+  const {api,projects}=verified();
+  const files=new Map<string,string>();
+  for(const {library} of projects) {
+    if (library.contractVersion!=='1.5.0') continue;
+    for(const unit of library.units) for(const key of api.editionKeys(library,unit)) {
+      if (!api.comparisonKeys(library,unit,key).length) continue;
+      const {hash,body}=comparisonFile(api.readerDocument(library,unit,key,null));
+      files.set(hash,body);
+    }
+  }
+  return files;
+}

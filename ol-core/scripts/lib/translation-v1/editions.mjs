@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { compareVersions } from './reader.mjs';
+
+// A matching label or stage alone cannot identify a historical pilot.
+const original = JSON.parse(fs.readFileSync(new URL('./front-models.lock.json',import.meta.url),'utf8'));
+export function isPilot(library,unit,key,repo=library.publisher) {
+  if (repo!==original.project) return false;
+  const entry=original.entries.find(row=>row.unit===unit && row.key===key);
+  const folder=library.catalog.units[unit]?.versions[key];
+  return !!entry && !!folder && library.catalog.files[folder+'/manifest.json']?.sha256===entry.manifest;
+}
 
 // A correction of an older stage cannot move a reader back from a later stage.
 function rank(key) {
@@ -69,5 +79,6 @@ export function editionInfo(library,unit,key) {
   const record=library.get(unit,key);
   const {manifest:m}=record;
   return {key, stage:String(m.stage), cycle:String(m.cycle), number:String(m.number),
+    rule:String(m.rule),pilot:isPilot(library,unit,key),
     date:String(m.date), label:String(displayLabel(m)), noteCount:record.notes.length};
 }

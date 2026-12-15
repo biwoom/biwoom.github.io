@@ -21,7 +21,7 @@ export const GET: APIRoute = async () => {
   const records: CatalogRecord[] = [{
     id: translationGuide.id, title: translationGuide.label, url: translationGuide.href,
     kind: 'document', section: 'PAGES', context: '비움 번역과정 안내',
-    aliases: ['역경 안내', '번역 과정', '역경 단계'], searchText: '원전 저본 대조본 초역 감수 판본 약어 저장소 역경완료 Development Release D0 D1 D2 D3 D4 D5 R1',
+    aliases: ['역경 안내', '번역 과정', '역경 단계'], searchText: '원전 저본 대조본 초역 감수 판본 약어 저장소 역경완료 교차감수 독립독해 주모델 협의 정합성 윤문 시범본 예외 공개 감수이력 Development Release D0 D1 D2 D3 D4 D5 R1',
   }, {
     id: 'literature-directory', title: literatureIndex.label, url: literatureIndex.href,
     kind: 'document', section: 'PAGES', context: '불교문헌 · 불전문학 전체 보기',
@@ -41,7 +41,7 @@ export const GET: APIRoute = async () => {
           id: entry.id, kind: 'document', section,
           title: entry.data.title, url: entry.data.url,
           workId, work: work.label, context: entry.collection === 'published'
-            ? [entry.data.part,entry.latestEdition,researchSummary(entry.latestEdition,entry.latestEdition)].join(' · ')
+            ? [entry.data.part,entry.latestEdition,researchSummary(entry.latestEdition,entry.latestEdition,undefined,entry.rule,entry.pilot)].join(' · ')
             : entry.data.part,
           searchText: entry.collection === 'published' ? [entry.data.description,work.label].join(' ') : undefined,
         });
