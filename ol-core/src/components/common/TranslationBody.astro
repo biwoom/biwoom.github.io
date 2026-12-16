@@ -110,7 +110,7 @@ const rows = primary.paragraphs.map(p => {
           </aside>}
         </article>)}
       </details>}
-      {(variants.length || glossary.length || senses.length || revisions.length || discussions.length) && <details class="reading-study" data-pagefind-ignore>
+      {(variants.length > 0 || glossary.length > 0 || senses.length > 0 || revisions.length > 0 || discussions.length > 0) && <details class="reading-study" data-pagefind-ignore>
         <summary>{[revisions.length && (primary.rule==='0.10' ? '공개판 사이의 차이' : '수정 근거'),discussions.length && '소제목 협의',variants.length && '판본 차이 '+variants.length,glossary.length && '용어 '+glossary.length,senses.length && '어의 후보 '+senses.length].filter(Boolean).join(' · ')}</summary>
         {revisions.length > 0 && <div class="study-block">
           <b>{primary.rule==='0.10' ? '공개판 대조' : '변경 근거'} · {primary.comparison.from} → {primary.comparison.to}</b>

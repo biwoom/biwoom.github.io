@@ -8,6 +8,7 @@ export const sharedMenuVisibility = {
   blogSeries: false,
 };
 export const textIndex = { href: url("/text/"), label: "불교문헌" };
+export const textSeriesIndex = { href: url("/text/series/"), label: "시리즈" };
 export const literatureIndex = { href: url("/text/literature/"), label: "불전문학" };
 export const translationGuide = {
   href: url("/translation/"),

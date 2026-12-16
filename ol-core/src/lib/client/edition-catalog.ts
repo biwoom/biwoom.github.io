@@ -135,13 +135,35 @@ export function initCatalog() {
     const word = key(query.value);
     const terms = query.value.trim().split(/\s+/).map(key);
     let count = 0;
+    let hits = 0;
     for (const row of rows) {
       const data = row.dataset;
       const searchable = key(data.search ?? "");
-      const match =
-        (!category.value() || category.value() === data.category) &&
-        (!stage.value() || data.stage?.split(" ").includes(stage.value())) &&
-        (searchable.includes(word) || terms.every(term => searchable.includes(term)));
+      const eligible = (!category.value() || category.value() === data.category) &&
+        (!stage.value() || data.stage?.split(" ").includes(stage.value()));
+      const matches = (text: string) => text.includes(word) || terms.every(term => text.includes(term));
+      let match = eligible && matches(searchable);
+      const list = row.querySelector<HTMLElement>("[data-front-hits]");
+      if (list) {
+        // Apply every term and the selected edition to the same document before grouping.
+        const groupMatch = word === key(data.name ?? "") || word === "서문모음";
+        const showLinks = eligible && (!!stage.value() || (!!word && !match && !groupMatch));
+        let found = 0;
+        for (const item of list.querySelectorAll<HTMLElement>("[data-front-item]")) {
+          const link = item.querySelector<HTMLAnchorElement>("a")!;
+          const editions: Record<string, string> = JSON.parse(item.dataset.editions!);
+          const href = stage.value() ? editions[stage.value()] : link.dataset.default;
+          const included = eligible && !!href && (groupMatch || matches(searchable + " " + key(item.dataset.terms ?? "")));
+          item.hidden = !included;
+          if (included) {
+            link.href = href!;
+            found++;
+          }
+        }
+        list.hidden = !showLinks || !found;
+        if (!list.hidden) hits += found;
+        match = found > 0;
+      }
       row.hidden = !match;
       if (match) count++;
       for (const badge of row.querySelectorAll<HTMLElement>("[data-edition]")) {
@@ -149,7 +171,7 @@ export function initCatalog() {
           badge.dataset.edition !== (stage.value() || data.latestStage);
       }
     }
-    status.textContent = "문헌 " + count + "종";
+    status.textContent = "목록 " + count + "건" + (hits ? " · 권두 일치 " + hits + "편" : "");
     empty.hidden = count > 0;
   }
   for (const button of sorts)

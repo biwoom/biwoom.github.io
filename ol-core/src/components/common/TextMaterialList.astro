@@ -1,4 +1,5 @@
 ---
+import { frontRole } from "../../lib/library-series";
 import { url } from "../../lib/url";
 import type { Entry } from "../../lib/library";
 
@@ -7,7 +8,7 @@ const { entries, start = 0, filterable = false } = Astro.props;
 ---
 <ol class="ol-text-material-rows" start={start + 1}>
   {entries.map((entry, index) => (
-    <li id={`text-material-${entry.id}`} data-text-material-item data-search-text={filterable ? `${entry.data.title} ${entry.data.description}` : undefined}>
+    <li id={`text-material-${entry.id}`} data-text-material-item data-search-text={filterable ? [entry.data.title, entry.data.description, frontRole(entry.id)].filter(Boolean).join(' ') : undefined}>
       <a href={url(entry.data.url)}>
         <span class="ol-text-row-num">{String(start + index + 1).padStart(2, "0")}</span>
         <div>

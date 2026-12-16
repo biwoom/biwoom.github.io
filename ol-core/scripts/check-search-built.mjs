@@ -25,6 +25,17 @@ import { loadProjects, projectDocuments } from './lib/translation-v1/projects.mj
 const routes = publicRoutes(readRegistry());
 routes.set('/translation/', 'translation-guide');
 routes.set('/text/literature/', 'literature-directory');
+routes.set('/text/series/', 'text-series');
+const seriesIndex = page('/text/series/');
+const directory = catalog.filter(row=>row.section==='TEXT' && row.kind==='directory');
+assert.deepEqual(directory.map(row=>row.url),['/text/series/']);
+const seriesUrls = [...seriesIndex.matchAll(/data-series="[^"]+" href="([^"]+)"/g)].map(m=>m[1]);
+assert.deepEqual(catalog.filter(row=>row.kind==='series' && row.section==='TEXT').map(row=>row.url).sort(),seriesUrls.sort());
+assert.equal(new Set(seriesUrls).size,seriesUrls.length);
+for (const [,id,href] of seriesIndex.matchAll(/data-series="([^"]+)" href="(\/text\/series\/[a-z0-9-]+\/)"/g)) {
+  assert.ok(catalog.some(row => row.kind === 'series' && row.id === 'text-series-'+id && row.url === href));
+  routes.set(href,'text-series-'+id);
+}
 assert.ok(catalog.some(row => row.id === 'literature-directory' && row.title === '불전문학' && row.url === '/text/literature/'));
 assert.ok(catalog.some(row => row.id === 'translation-guide' && row.url === '/translation/' && row.title === '역경안내' && row.section === 'PAGES'));
 assert.ok(!catalog.some(row=>/translation-philosophy|philosophy\.md|비움의 불교역경과 AI 번역의 설계/.test(JSON.stringify(row))));
@@ -117,6 +128,16 @@ for (const { url, id, passages } of originals) {
   for (const [anchor] of passages) if (anchor) assert.ok(html.includes(`id="${anchor}"`), `${url}#${anchor}`);
 }
 const catalogueMatches = query => findCatalogRecords(catalog, query, 'ALL');
+const textMatches = query => findCatalogRecords(catalog, query, 'TEXT');
+assert.equal(textMatches('불교문헌 시리즈')[0]?.url, '/text/series/');
+assert.equal(textMatches('길장 저술')[0]?.url, '/text/series/jizang/');
+assert.deepEqual(textMatches('길장 저술').filter(item=>item.kind==='work').map(item=>item.title).sort(), ['대승현론','삼론현의']);
+assert.equal(textMatches('정토십요 시리즈')[0]?.url, '/text/library/f921223a9d8139/');
+assert.equal(textMatches('정토십요 서문모음')[0]?.url, '/text/library/f921223a9d8139/#text-group-jungto-front-matter');
+assert.ok(textMatches('총목').some(row=>row.url===frontIdentity('05').url));
+assert.ok(!textMatches('인광 총목').some(row=>row.url.startsWith('/text/read/')));
+assert.equal(catalog.filter(row=>row.section==='TEXT' && row.kind==='document').length, archived.size);
+assert.equal(new Set([...archived.values()].map(row=>row.url)).size, archived.size);
 for (const [query, route] of [
   ['마하붓다왐사', '/text/library/0e519513f4c7c9/'],
   ['담마빠다이야기', '/text/library/2e523ea50c1cac/'],

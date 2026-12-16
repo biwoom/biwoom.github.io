@@ -246,6 +246,9 @@ for (const project of projects) for (const unit of project.library.units) {
     for (const h of primary.toc) assert.ok(ids.has(h.id) && ids.has(h.segment));
     for (const p of primary.paragraphs) {
       assert.ok(ids.has(p.id), p.id);
+      // Translation text belongs inside its run. An empty study panel must not emit a bare 0.
+      const stray = ids.get(p.id).childNodes.filter(n=>n.nodeName==='#text' && n.value.trim());
+      assert.deepEqual(stray.map(n=>n.value.trim()), [], route+' '+p.id+' 구절 밖에 출력된 문자');
       if (pin.work) {
         assert.equal(p.original,'');
         assert.equal(attr(ids.get('han-'+p.id),'href'),primary.metadata.source.catalog);

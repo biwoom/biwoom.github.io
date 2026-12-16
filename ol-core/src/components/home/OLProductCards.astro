@@ -1,8 +1,8 @@
 ---
 import HomeArrow from "./HomeArrow.astro";
 import { textIndex, translationGuide } from "../../data/nav";
-interface Props { workCount: number; textCount: number }
-const { workCount, textCount } = Astro.props;
+interface Props { workCount: number; seriesCount: number; textCount: number }
+const { workCount, seriesCount, textCount } = Astro.props;
 ---
 <section class="wrap section collections" id="collections" aria-labelledby="collections-title">
   <div class="section-heading">
@@ -22,7 +22,7 @@ const { workCount, textCount } = Astro.props;
         <p>경전과 논서, 전기와 설화를 모았습니다. 문헌별로 서지정보와 목차를 살피고 원문과 번역을 읽을 수 있습니다.</p>
       </div>
       <div class="channel-bottom">
-        <span><b>{workCount}</b>종 문헌 · <b>{textCount}</b>개 문서</span>
+        <span><b>{workCount}</b>종 문헌 · <b>{textCount}</b>개 문서{seriesCount > 0 && <> · 시리즈 <b>{seriesCount}</b>개</>}</span>
         <span>문헌 찾기 <HomeArrow /></span>
       </div>
     </a>

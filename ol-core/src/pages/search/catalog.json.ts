@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { translationGuide, literatureIndex } from "../../data/nav";
+import { catalogRows, isCompilation, memberships, seriesDirectory } from '../../lib/library-series';
+import { translationGuide, literatureIndex, textSeriesIndex } from "../../data/nav";
 import { getCollection } from 'astro:content';
 import { readNewsEditions, newsIssuePath } from '../../../scripts/lib/news.mjs';
 import { storyTagPath } from '../../../scripts/lib/story-tags.mjs';
@@ -28,14 +29,26 @@ export const GET: APIRoute = async () => {
     aliases: ['불전문헌 전체 보기'], searchText: '전기 일화 문헌 목록 목차',
   }];
   const section = 'TEXT';
+  records.push({ id: 'text-series', title: '불교문헌 시리즈', url: textSeriesIndex.href,
+    kind: 'directory', section, context: '시리즈 목록', aliases: ['시리즈'] });
+  for (const author of seriesDirectory(text).authors) {
+    records.push({ id: 'text-series-'+author.id, title: author.label+' 시리즈', url: author.url,
+      kind: 'series', section, context: '저자별 모음', aliases: [author.label, author.original, author.label.replaceAll(' ', '')] });
+  }
   for (const work of text) {
       const workId = work.meta?.id ?? work.url;
       records.push({
-        id: workId, kind: 'work', section,
-        title: work.label, url: work.url, context: work.category,
-        aliases: work.originalTitle ? [work.originalTitle] : undefined,
-        searchText: [work.literature ? '불전문학' : '경론', work.category, work.bibliography, work.description].filter(Boolean).join(' '),
+        id: workId, kind: isCompilation(work) ? 'series' : 'work', section,
+        title: work.label, url: work.url, context: work.category + (isCompilation(work) ? ' · 편찬 총서' : ''),
+        aliases: [...(work.originalTitle ? [work.originalTitle] : []), ...(isCompilation(work) ? [work.label+' 시리즈'] : [])],
+        searchText: [work.literature ? '불전문학' : '경론', work.category, work.bibliography, work.description,
+          ...memberships(work).map(s => s.label+' 시리즈')].filter(Boolean).join(' '),
       });
+      if (isCompilation(work)) for (const group of catalogRows([work])) {
+        records.push({ id: group.rowId, kind: group.rowKind === 'work' ? 'work' : 'group', section,
+          title: group.label, url: group.url, context: work.category+' · '+group.description,
+          aliases: group.rowKind === 'front' ? [work.label+' 서문모음', work.label+' 권두 자료'] : [] });
+      }
       for (const entry of work.entries) {
         records.push({
           id: entry.id, kind: 'document', section,

@@ -1,0 +1,105 @@
+---
+import { catalogRows, catalogSummary, seriesDirectory, type AuthorSeries } from "../../lib/library-series";
+import { getWorkEditions, type Library } from "../../lib/library";
+import { textSeriesIndex } from "../../data/nav";
+import { url } from "../../lib/url";
+interface Props { library: Library[]; author?: AuthorSeries }
+const { library, author } = Astro.props;
+const { host, authors } = seriesDirectory(library);
+const hostRows = host ? catalogRows([host]) : [];
+const books = (author?.works ?? []).map(work => {
+  const { units, publication, editions } = getWorkEditions(work);
+  const archived = work.entries.filter(e => e.data.archived);
+  return { work, archived, units, publication, early: editions.some(e => e.collectionPilot) };
+});
+const filters = [
+  { value: "all", label: "전체", sizes: books.map(b => b.work.count) },
+  { value: "archive", label: "기존 번역", sizes: books.map(b => b.archived.length) },
+  { value: "new", label: "신역만", sizes: books.map(b => b.units.length) },
+].map(item => ({ ...item, count: item.sizes.filter(Boolean).length, total: item.sizes.reduce((a,b) => a+b,0) }));
+---
+{author ? (
+  <section class="section series-shelf" aria-labelledby="collection-title" data-author-series={author.id}>
+    <div class="heading">
+      <div>
+        <a class="small" href={textSeriesIndex.href}>← 시리즈 전체</a>
+        <h2 id="collection-title">{author.label} <span lang="zh-Hant">{author.original}</span></h2>
+        <p>{author.description}</p>
+      </div>
+    </div>
+    <div class="series-controls">
+      <div role="group" aria-label="번역 구분" data-translation-filters hidden>
+        {filters.filter(item => item.count).map(item =>
+          <button type="button" aria-pressed={item.value === "all"} data-scope={item.value}
+            data-count={item.count+'종 문헌 · '+item.total+'개 문서'}>{item.label}</button>)}
+      </div>
+      <span class="meta" role="status" data-series-count>{catalogSummary(catalogRows(author.works)).label}</span>
+    </div>
+    <div class="categories">
+      {books.map(({work, archived, units, publication, early}) => (
+        <article class="cat series-work" data-member={work.meta?.id}>
+          <div class="kicker">{work.category}　/　{work.originalTitle && <span lang={work.originalTitleLang}>{work.originalTitle}</span>}</div>
+          <h3><a href={url(work.url)}>{work.label}</a></h3>
+          <p class="attribution">{work.bibliography}</p>
+          <p>{work.description}</p>
+          <div class="series-editions">
+            {archived.length > 0 && <div data-translation="archive">
+              <strong>기존 번역 {archived.length}편</strong>
+              <a href={url(archived[0].data.url)} aria-label={work.label+' 기존 번역 첫 편 읽기'}>첫 편 읽기 →</a>
+              <small>기존 감수 기록 · 현행 단계 미연계</small>
+            </div>}
+            {units.length > 0 && <div data-translation="new">
+              <strong>{publication}</strong>
+              <a href={url(units[0].data.url)} aria-label={work.label+' 신역 첫 편 읽기'}>첫 편 읽기 →</a>
+              {early && <small>첫 편 D2 시범판은 인간 전편 감수 전입니다.</small>}
+            </div>}
+          </div>
+          <a class="series-open" href={url(work.url)}>{work.label} 문헌정보와 목차 →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+) : (
+  <section class="section series-shelf" aria-labelledby="collection-title">
+    <div class="heading">
+      <div><div class="kicker">01 / SERIES</div><h2 id="collection-title">시리즈</h2>
+        <p>한데 엮인 문헌은 책의 차례를 따라, 한 저자의 여러 저술은 문헌별로 살펴봅니다.</p>
+      </div>
+    </div>
+    <div class="categories" aria-label="불교문헌 시리즈 목록">
+      {host && <a class="cat series-card" data-series={host.meta?.id} href={url(host.url)}>
+        <div class="kicker">편찬 총서　/　공통 목차</div>
+        <h3>{host.label} 시리즈</h3>
+        <p>{host.description}</p>
+        <p class="range">{hostRows.map(row => row.label).join(" · ")}</p>
+        <div class="meta"><span>{catalogSummary(hostRows).label}</span><strong>전체 목차 →</strong></div>
+      </a>}
+      {authors.map(item => <a class="cat series-card" data-series={item.id} href={url(item.url)}>
+        <div class="kicker">저자별 모음　/　문헌별 목차</div>
+        <h3>{item.label} 시리즈</h3>
+        <p>{item.description}</p>
+        <p class="range">{item.works.map(work => work.label).join(" · ")}</p>
+        <div class="meta"><span>{catalogSummary(catalogRows(item.works)).label}</span><strong>저술 보기 →</strong></div>
+      </a>)}
+      {!host && !authors.length && <p class="empty">공개된 시리즈가 없습니다.</p>}
+    </div>
+  </section>
+)}
+<script>
+  const controls = document.querySelector<HTMLElement>("[data-translation-filters]");
+  if (controls) {
+    const buttons = controls.querySelectorAll<HTMLButtonElement>("[data-scope]");
+    const status = document.querySelector<HTMLElement>("[data-series-count]")!;
+    for (const button of buttons) button.addEventListener("click", () => {
+      const scope = button.dataset.scope;
+      buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      document.querySelectorAll<HTMLElement>("[data-member]").forEach(card => {
+        const versions = [...card.querySelectorAll<HTMLElement>("[data-translation]")];
+        versions.forEach(v => v.hidden = scope !== "all" && scope !== v.dataset.translation);
+        card.hidden = scope !== "all" && !versions.some(v => !v.hidden);
+      });
+      status.textContent = button.dataset.count!;
+    });
+    controls.hidden = false;
+  }
+</script>

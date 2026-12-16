@@ -36,7 +36,7 @@ const latestIssue = sharedMenuVisibility.news ? readNewsEditions()[0] : undefine
   <div class="archive-home">
     <main>
       <OLHero brand={pages.brand} />
-      <OLProductCards textCount={counts.text} workCount={counts.works} />
+      <OLProductCards textCount={counts.text} workCount={counts.works} seriesCount={counts.series} />
       <OLRecentLibraryDocuments {works} />
       <OLTranslationSummary {publishedStages} {hasPilot} {hasCollectionPilot} />
       <div class="wrap bottom">

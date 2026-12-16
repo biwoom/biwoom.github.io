@@ -45,7 +45,7 @@ export function initTextLibrary() {
     if (!target || !group) return;
     if (searching) { search.value = ''; filter(); }
     group.open = true;
-    target.scrollIntoView({block: 'start'});
+    (target.tagName === 'STRONG' ? group : target).scrollIntoView({block: 'start'});
   };
   window.addEventListener('hashchange', () => reveal(window.location.hash));
   document.querySelector('.ol-text-library-nav')?.addEventListener('click', event => {

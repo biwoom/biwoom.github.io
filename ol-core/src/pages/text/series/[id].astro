@@ -1,0 +1,16 @@
+---
+import LibraryIndex from "../../../components/common/LibraryIndex.astro";
+import { getLibrary } from "../../../lib/library";
+import { readRegistry } from "../../../../scripts/lib/content.mjs";
+import { authorSeries, validateSeries, seriesDirectory, type AuthorSeries } from "../../../lib/library-series";
+
+export async function getStaticPaths() {
+  const known = Object.entries(readRegistry().files as Record<string, { id: string }>)
+    .filter(([source]) => /^text\/[^/]+\/[^/]+\/index\.md$/.test(source)).map(([,row]) => row.id);
+  validateSeries(authorSeries, new Set(known));
+  const { authors } = seriesDirectory(await getLibrary("text"));
+  return authors.map(author => ({ params: { id: author.id }, props: { author } }));
+}
+interface Props { author: AuthorSeries }
+---
+<LibraryIndex view="collections" author={Astro.props.author} />

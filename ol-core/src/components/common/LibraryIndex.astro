@@ -1,39 +1,54 @@
 ---
+import SeriesShelf from "./SeriesShelf.astro";
+import { catalogRows, catalogSummary, memberships, frontRole, type AuthorSeries } from "../../lib/library-series";
+import { editionUrl } from "../../lib/translation";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCategories, getLibrary, getWorkEditions, getRecentLibraryDocuments, type Category } from "../../lib/library";
 import { publicationDay } from "../../lib/home-archive";
 import { beforeHumanReview, stageName } from "../../lib/translation-stages";
-import { textIndex, translationGuide, literatureIndex } from "../../data/nav";
+import { textIndex, translationGuide, literatureIndex, textSeriesIndex } from "../../data/nav";
 import { url } from "../../lib/url";
 import { storyTagsPath } from "../../../scripts/lib/story-tags.mjs";
 import FilterPanel from './FilterPanel.astro';
 import StageGuide from './StageGuide.astro';
 import '../../styles/pages/edition-archive.css';
 
-interface Props { category?: Category; view?: "works" | "categories" | "literature" }
-const { category, view = "works" } = Astro.props;
+interface Props { category?: Category; view?: "works" | "categories" | "literature" | "collections"; author?: AuthorSeries }
+const { category, author, view = "works" } = Astro.props;
+const collections = view === "collections";
 const directory = view === "categories";
 const literary = view === "literature";
-const home = !category && !directory && !literary;
-const collection = category?.series ?? await getLibrary("text");
+const home = !category && view === "works";
+const collection = category?.series ?? author?.works ?? await getLibrary("text");
 const literature = collection.filter(work => work.literature && work.count);
-const works = literary ? literature : collection;
-const recent = getRecentLibraryDocuments(works);
+const works = literary ? literature : author?.works ??
+  (collections ? collection.filter(work => memberships(work).length) : collection);
+const rows = catalogRows(works);
+const totals = catalogSummary(rows);
+const recent = getRecentLibraryDocuments(rows);
 const categories = [...new Set(works.map(work=>work.category))];
-const listed = directory ? getCategories("text", works).filter(group=>group.series.length) : [];
-const count = works.reduce((n,work) => n+work.count,0);
-const title = category?.label ?? (directory ? '카테고리' : literary ? literatureIndex.label : textIndex.label);
-const description = category?.description || (literary ? '문헌을 선택하면 작품 소개와 전체 목차를 볼 수 있습니다.' : directory ? '분류별로 문헌의 주제와 공개된 자료를 살펴봅니다.' :
+const listed = directory ? getCategories("text", works).map(group=>({
+  ...group, rows: catalogRows(group.series),
+})).filter(group=>group.rows.length) : [];
+const count = totals.documents;
+const title = category?.label ?? author?.label ?? (collections ? '시리즈' : directory ? '카테고리' : literary ? literatureIndex.label : textIndex.label);
+const description = author?.description || category?.description || (collections ? '편찬 총서와 저자별 모음에서 읽을 문헌을 찾습니다.' : literary ? '문헌을 선택하면 작품 소개와 전체 목차를 볼 수 있습니다.' : directory ? '분류별로 문헌의 주제와 공개된 자료를 살펴봅니다.' :
   '경론과 불전문학의 문헌 목록에서 원전, 한국어 번역과 연구를 찾아 읽습니다.');
 const categoriesUrl = url('/text/categories/');
 const displayDay = (date:Date) => publicationDay.format(date).replaceAll('-','.');
-const cards = (literary || directory ? [] : works).map(work => {
+const cards = (literary || directory || collections ? [] : rows).map(work => {
+  const series = memberships(work);
   const { units, codes, primary, editions, publication, sharedScope } = getWorkEditions(work);
   const date = work.meta?.data.date ?? work.entries[0].data.date;
-  const search = [work.label,work.originalTitle,work.category,work.bibliography,work.description,
-    work.literature ? '불전문학' : '경론', ...codes, ...editions.flatMap(e=>[...e.rules.map(rule=>stageName(e.code,rule)),e.hasPilot && '시범본 예외 공개']),...units.flatMap(e=>[e.data.title,e.data.description])].filter(Boolean).join(' ');
+  const front = work.rowKind === "front";
+  const search = [work.originalTitle,work.category,work.bibliography, ...series.map(s=>s.label+' 시리즈'),
+    work.literature ? '불전문학' : '경론', front ? '권두 자료' : [work.label,work.description,...codes,
+      ...editions.flatMap(e=>[...e.rules.map(rule=>stageName(e.code,rule)),e.hasPilot && '시범본 예외 공개']),
+      work.entries.some(e=>e.data.archived) && '기존 번역',...units.flatMap(e=>[e.data.part,e.data.title,e.data.description])].filter(Boolean).join(' ')].filter(Boolean).join(' ');
   const sharedCodes = sharedScope ? codes.join('·') : undefined;
-  return {work,date,editions,publication,sharedCodes,search,filter:codes.join(' ') || 'legacy',primary};
+  const legacy = work.entries.some(e=>e.collection !== 'published');
+  return {work,date,editions,publication,sharedCodes,search,series,front,units,legacy,
+    filter:[...codes,...(legacy || !codes.length ? ['legacy'] : [])].join(' '),primary};
 });
 const choices = [...new Set(cards.flatMap(c=>c.editions.map(e=>e.code)))]
   .sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
@@ -42,22 +57,32 @@ const choices = [...new Set(cards.flatMap(c=>c.editions.map(e=>e.code)))]
       .flatMap(item=>item.rules.map(rule=>stageName(value,rule))));
     return {value, label:value+' · '+[...new Set(names)].join(' / ')};
   });
-if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',label:'단계 미연계'});
+if (cards.some(card=>card.filter.includes('legacy'))) choices.unshift({value:'legacy',label:'단계 미연계'});
 ---
 <BaseLayout title={home ? '불교문헌 · TEXT' : title + ' · 불교문헌'} description={description} pagefindBody={false}>
-<main class="edition-archive layout-c" data-archive-frame data-library-index data-library-view={directory ? "categories" : literary ? "literature" : "series"}>
+<main class="edition-archive layout-c" data-archive-frame data-library-index data-library-view={collections ? "collections" : directory ? "categories" : literary ? "literature" : "series"}>
   <section class="hero">
     <div class="wrap hero-inner">
       <div>
         <div class="kicker">BIWOOM / TEXT INDEX</div>
         <h1 aria-label={title}>TEXT<span>.</span></h1>
-        <p class="lead">{home ? '불교문헌 — 원전, 번역, 연구의 열린 색인.' : directory ? '불교문헌 — 분류별 목차' : literary ? '불교문헌 — 불전문학 모아 읽기' : '불교문헌 / '+category?.label}</p>
+        <p class="lead">{home ? '불교문헌 — 원전, 번역, 연구의 열린 색인.' : collections ? '불교문헌 / 시리즈' + (author ? ' / '+author.label : '') : directory ? '불교문헌 — 분류별 목차' : literary ? '불교문헌 — 불전문학 모아 읽기' : '불교문헌 / '+category?.label}</p>
         <div class="c-summary">
-          <span><b>{works.length}</b> 종 문헌</span><span><b>{count}</b> 개 문서</span>
+          {author && <span class="meta">시리즈 전체</span>}
+          {totals.works > 0 && <span><b>{totals.works}</b>종 문헌</span>}
+          {totals.front > 0 && <span>권두 자료 <b>{totals.front}</b>묶음</span>}
+          {totals.related > 0 && <span>관련 자료 <b>{totals.related}</b>묶음</span>}
+          <span><b>{count}</b>개 문서</span>
+          {!author && totals.series > 0 && <span>시리즈 <b>{totals.series}</b>개</span>}
           {recent[0] && <span class="meta">최근 등록 · {displayDay(recent[0].document.data.date)}</span>}
         </div>
       </div>
-      {literary ? <div class="c-note">
+      {collections ? <div class="c-note">
+        <div class="kicker">TEXT / SERIES</div>
+        <h2>{author ? '저술별로 읽기' : '함께 읽는 문헌'}</h2>
+        <p>{author ? '문헌 목차에서 기존 번역과 신역의 공개 범위를 확인하세요.' : '시리즈에서 읽을 책을 고르거나 문헌 목록에서 원하는 자료를 바로 열 수 있습니다.'}</p>
+        <a class="small" href={author ? textSeriesIndex.href : textIndex.href}>{author ? '시리즈 전체' : '문헌 목록'} →</a>
+      </div> : literary ? <div class="c-note">
         <div class="kicker">BUDDHIST LITERATURE</div>
         <h2>이야기로 만나는 불전.</h2>
         <p>붓다와 제자들의 삶, 가르침이 전해진 인연을 읽습니다.</p>
@@ -74,10 +99,11 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
     <nav class="view-nav" aria-label="불교문헌 보기">
       <a href={textIndex.href} aria-current={home ? 'page':undefined}>문헌</a>
       <a href={categoriesUrl} aria-current={directory ? 'page':category ? 'location':undefined}>카테고리</a>
+      <a href={textSeriesIndex.href} aria-current={collections ? author ? 'location' : 'page' : undefined}>{textSeriesIndex.label}</a>
       <a href={literatureIndex.href} aria-current={literary ? 'page' : undefined}>{literatureIndex.label}</a>
       <a href={url(storyTagsPath)}>태그</a>
     </nav>
-    {literary ? (
+    {collections ? <SeriesShelf library={collection} {author} /> : literary ? (
       <section class="section" id="literature-view">
         <div class="heading">
           <div><div class="kicker">01 / LITERATURE</div><h2>{literatureIndex.label}</h2><p>{description}</p></div>
@@ -100,14 +126,14 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
       <section class="section" id="category-view">
         <div class="heading">
           <div><div class="kicker">01 / CATEGORIES</div><h2>분야에 따라 문헌을 읽다</h2><p>{description}</p></div>
-          <span class="meta">{listed.length}개 분류 · {works.length}종 문헌 · {count}개 문서</span>
+          <span class="meta">{listed.length}개 분류 · {totals.label}</span>
         </div>
         <div class="categories" aria-label="분류별 문헌과 공개 편수">
           {listed.map(group => <a class="cat" href={url(group.url)} data-library-category={group.key}>
             <div class="kicker">TEXT CATEGORY · 공개</div>
             <h3>{group.label}</h3><p>{group.description}</p>
-            <p>{group.series.map(item=>item.label).join(' · ')}</p>
-            <span class="meta">{group.series.length}종 · {group.count}개 문서 →</span>
+            <p>{group.rows.map(item=>item.label).join(' · ')}</p>
+            <span class="meta">{catalogSummary(group.rows).label} →</span>
           </a>)}
         </div>
         {!listed.length && <p class="empty">공개 문헌을 준비 중입니다.</p>}
@@ -118,9 +144,9 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
           <div><div class="kicker">01 / COLLECTIONS</div><h2>{category?.label ?? '문헌을 찾아 읽다'}</h2>
             <p>{category?.description || '원제와 서지, 번역판의 범위를 함께 살펴봅니다.'}</p>
           </div>
-          <span class="meta">{works.length}종 문헌 · {count}개 문서</span>
+          <span class="meta">{totals.label}</span>
         </div>
-        {works.length ? <>
+        {cards.length ? <>
           <form class="filterbar" data-catalog-tools role="search" aria-label="문헌 목록 필터" hidden>
             <button class="search-open" type="button" aria-label="문헌 검색 열기" aria-controls="query" aria-expanded="false">
               문헌 검색
@@ -128,12 +154,12 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
                 <circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" />
               </svg>
             </button>
-            <label class="search"><span>문헌 검색</span><input id="query" type="search" aria-label="문헌 검색" placeholder="문헌명·원제·서지 검색" autocomplete="off" /></label>
+            <label class="search"><span>문헌 검색</span><input id="query" type="search" aria-label="문헌 검색" placeholder="문헌명·시리즈·서지 검색" autocomplete="off" /></label>
             <FilterPanel id="category" label="분류" choices={categories.map(label=>({value:label,label}))}/>
             <FilterPanel id="stage" label="연구본 단계" choices={choices}/>
             <button type="reset">초기화</button>
           </form>
-          <div class="resultsbar"><span id="result-count" role="status" aria-live="polite">문헌 {works.length}종</span><span>표 제목을 눌러 문헌명과 등록일로 정렬하세요.</span></div>
+          <div class="resultsbar"><span id="result-count" role="status" aria-live="polite">목록 {cards.length}건</span><span>표 제목을 눌러 문헌명과 등록일로 정렬하세요.</span></div>
           <div class="table-wrap">
             <table class="catalog" aria-label="공개 문헌과 서지">
               <colgroup><col style="width:35%"/><col style="width:22%"/><col style="width:23%"/><col style="width:13%"/><col style="width:7%"/></colgroup>
@@ -143,17 +169,27 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
                 <th scope="col"><button type="button" data-sort="date">자료 / 등록일</button></th><th scope="col">열람</th>
               </tr></thead>
               <tbody>
-                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search})=>(
-                  <tr data-library-item data-work-row data-category={work.category} data-stage={filter} data-latest-stage={primary}
+                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search,front,units,series,legacy})=>(
+                  <tr data-library-item data-work-row data-row-kind={work.rowKind} data-category={work.category} data-stage={filter} data-latest-stage={primary}
                     data-search={search} data-name={work.label} data-date={date.toISOString()}>
                     <td>
-                      <div class="meta"><span class="dot"></span> {work.category}</div>
+                      <div class="meta"><span class="dot"></span> {work.category}{front && ' · 권두 자료'}</div>
                       <h3><a data-work-link href={url(work.url)}>{work.label}</a></h3>
                       {work.originalTitle && <p class="original" lang={work.originalTitleLang}>{work.originalTitle}</p>}
                       {work.description && <p class="desc">{work.description}</p>}
+                      {series.map(s => <a class="series-tag" href={url(s.url)}>{s.label} 시리즈</a>)}
+                      {front && <ul class="front-hits" data-front-hits hidden>
+                        {units.map(entry => <li data-front-item data-terms={[entry.data.title,entry.data.description,frontRole(entry.id)].join(' ')}
+                          data-editions={JSON.stringify(Object.fromEntries(entry.editions.map(key=>[key.split('/')[1],url(editionUrl(entry.data.url,key))])))}>
+                          <a href={url(entry.data.url)} data-default={url(entry.data.url)}>{entry.data.title}</a>
+                        </li>)}
+                      </ul>}
                     </td>
                     <td>{work.bibliography || '—'}</td>
                     <td>
+                      {legacy && editions.length > 0 && <div data-edition="legacy" hidden>
+                        <span class="chip">단계 미연계</span><span class="scope">기존 번역 {work.entries.filter(e=>e.data.archived).length}편</span>
+                      </div>}
                       {primary === 'mixed' && <div data-edition="mixed">
                         <span class="chip stage">편별 최신연구본</span>
                         <span class="scope">{publication} · 문헌정보에서 편별 최신연구본 확인</span>
@@ -164,7 +200,7 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
                       </div>) : <><span class="chip">단계 미연계</span><span class="scope">기존 기록 참조</span></>}
                     </td>
                     <td>{work.count}개<br/><time class="meta" datetime={date.toISOString()}>{displayDay(date)}</time></td>
-                    <td><a class="tablelink" href={url(work.url)} aria-label={work.label+' 목차'}>목차 →</a></td>
+                    <td><a class="tablelink" href={url(work.url)} aria-label={work.label+' 목차'}>{front ? work.count+'편 목차' : '목차'} →</a></td>
                   </tr>
                 ))}
               </tbody>
@@ -175,15 +211,15 @@ if (cards.some(card=>card.filter==='legacy')) choices.unshift({value:'legacy',la
         </> : <p class="empty">이 카테고리의 문헌은 준비 중입니다. <a href={categoriesUrl}>공개 문헌이 있는 분류 보기 →</a></p>}
       </section>
     )}
-    {!literary && <StageGuide />}
+    {!literary && !collections && <StageGuide />}
   </div>
   {home && <>
     <section class="lower section wrap">
       <div>
-        <div class="heading"><div><div class="kicker">02 / RECENT DOCUMENTS</div><h2>최근 등록 문서</h2><p>최근 공개한 자료를 본문에서 바로 읽습니다.</p></div></div>
-        <div class="recent-list">{recent.map(({document:entry})=><a class="recent-row" href={url(entry.data.url)}>
-          <div><span class="meta">{[entry.data.series, entry.data.part].filter(Boolean).join(' · ')}</span><h3>{entry.data.title}</h3></div>
-          <span class="date">{displayDay(entry.data.date)}<br/>읽기 →</span>
+        <div class="heading"><div><div class="kicker">02 / RECENT DOCUMENTS</div><h2>최근 등록 문서</h2><p>최근 공개한 자료의 본문과 묶음 목차를 엽니다.</p></div></div>
+        <div class="recent-list">{recent.map(({document:entry, group})=><a class="recent-row" href={url(group?.url ?? entry.data.url)}>
+          <div><span class="meta">{[entry.data.series, entry.data.part].filter(Boolean).join(' · ')}</span><h3>{group?.label ?? entry.data.title}</h3></div>
+          <span class="date">{displayDay(entry.data.date)}<br/>{group ? '목차' : '읽기'} →</span>
         </a>)}</div>
       </div>
       <aside class="method-box">

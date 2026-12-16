@@ -265,3 +265,13 @@
     overflow: visible;
   }
 }
+.ol-text-library .work-series-links {
+  font-size: .87rem;
+  color: var(--ol-accent);
+  margin: 10px 0;
+}
+.ol-text-library .front-note {
+  padding: 8px 14px;
+  color: var(--muted);
+  font-size: .87rem;
+}

@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
-import { literatureIndex } from "../../../data/nav";
+import { literatureIndex, textSeriesIndex } from "../../../data/nav";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { url } from "../../../lib/url";
 import { LIBRARY_LABELS } from "../../../lib/site-config";
@@ -46,6 +46,7 @@ const next = page.url.next?.replace(/\/?$/, "/");
       <nav class="ol-library-view-nav" aria-label={`${LIBRARY_LABELS.text} 보기`}>
         <a href={url("/text/")}>{LIBRARY_LABELS.text}</a>
         <a href={url("/text/categories/")}>카테고리</a>
+        <a href={textSeriesIndex.href}>{textSeriesIndex.label}</a>
         <a href={literatureIndex.href}>{literatureIndex.label}</a>
         <a href={url(storyTagsPath)} aria-current="page">태그</a>
       </nav>

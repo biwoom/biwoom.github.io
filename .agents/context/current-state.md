@@ -1,6 +1,10 @@
 # Current State
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
+
+## 2026-12-17 — 불교문헌 시리즈
+
+`/text/series/`는 정토십요의 공통 목차와 `/text/series/jizang/`의 독립 문헌 두 종을 연결한다. [시리즈 관리](../references/biwoom-content-management-manual.md#불교문헌-시리즈)에서 편입·집계·검사 기준을 확인한다. 현재 불교문헌은 4종, 권두 자료 1묶음, 공개 문서 691개다.
 
 ## 2026-12-16 — 비움역경시스템 공개 안내
 

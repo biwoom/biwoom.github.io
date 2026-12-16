@@ -88,11 +88,13 @@ export function getWorkEditions(work: Library) {
   return { units, ...summary, editions, hasPilot: editions.some(item => item.hasPilot) };
 }
 
-export function getRecentLibraryDocuments(library: Library[]) {
+export function getRecentLibraryDocuments(library: (Library & { rowKind?: string })[]) {
   const publicationDay = new Intl.DateTimeFormat("en-CA", {
     dateStyle: "short",
     timeZone: "Asia/Seoul",
   });
+  const grouped = new Map(library.filter(work => work.rowKind === "front")
+    .flatMap(work => work.entries.map(entry => [entry.id, work] as const)));
   const documents = library.flatMap((work) => work.entries)
     .filter((entry) => entry.collection !== "materials" && entry.data.kind === "document")
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -100,19 +102,23 @@ export function getRecentLibraryDocuments(library: Library[]) {
   for (const document of documents) {
     const day = publicationDay.format(document.data.date);
     const works = byDay.get(day) ?? new Map<string, typeof documents>();
-    const entries = works.get(document.data.seriesKey) ?? [];
+    const groupKey = grouped.get(document.id)?.url ?? document.data.seriesKey;
+    const entries = works.get(groupKey) ?? [];
     entries.push(document);
-    works.set(document.data.seriesKey, entries);
+    works.set(groupKey, entries);
     byDay.set(day, works);
   }
 
-  const recent: { document: (typeof documents)[number]; day: string }[] = [];
+  const recent: { document: (typeof documents)[number]; day: string; group?: Library }[] = [];
   for (const [day, works] of byDay) {
     // Take one document per work before returning to any work on the same day.
     for (let round = 0; round < 3; round++) {
       for (const entries of works.values()) {
         const document = entries[round];
-        if (document) recent.push({ document, day });
+        if (!document) continue;
+        const group = grouped.get(document.id);
+        if (group && round > 0) continue;
+        recent.push({ document, day, group: group && entries.length > 1 ? group : undefined });
         if (recent.length === 3) return recent;
       }
     }

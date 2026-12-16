@@ -1,3 +1,4 @@
+import { catalogRows, catalogSummary } from "./library-series";
 import { getCollection } from "astro:content";
 import { getLibrary, getWorkEditions } from "./library";
 import { url } from "./url";
@@ -20,17 +21,18 @@ export const publicationDay = new Intl.DateTimeFormat("en-CA", {
 
 export async function getArchiveWorks() {
   const text = await getLibrary("text");
-  const counts = { text: 0, works: 0 };
+  const rows = catalogRows(text);
+  const totals = catalogSummary(rows.filter(row => row.entries.some(e => e.collection !== "materials" && e.data.kind === "document")));
+  const counts = { text: 0, works: totals.works, series: totals.series };
   const publishedStages = new Set<string>();
   let hasPilot = false;
   let hasCollectionPilot = false;
-  const works = text.flatMap(work => {
+  const works = rows.flatMap(work => {
     const documents = work.entries.filter(entry => entry.collection !== "materials" && entry.data.kind === "document");
     const latest = documents.reduce<typeof documents[number] | undefined>((newest, entry) =>
       !newest || entry.data.date > newest.data.date ? entry : newest, undefined);
     if (!latest) return [];
     counts.text += documents.length;
-    counts.works++;
     const { codes, publication, editions, hasPilot: includesPilot } = getWorkEditions(work);
     hasPilot ||= includesPilot;
     hasCollectionPilot ||= editions.some(item => item.collectionPilot);
@@ -42,7 +44,7 @@ export async function getArchiveWorks() {
     }
     return [{
       key: work.key, url: work.url, title: work.label, category: work.category,
-      kind: work.literature ? "문학" : "경론",
+      kind: work.rowKind === "front" ? "권두 자료" : work.rowKind === "related" ? "관련 자료" : work.literature ? "문학" : "경론",
       publication,
       count: documents.length, date: latest.data.date, updated,
       originalTitle: work.originalTitle, originalTitleLang: work.originalTitleLang,

@@ -1,4 +1,6 @@
 ---
+import { memberships, isCompilation } from '../../lib/library-series';
+import { textSeriesIndex } from '../../data/nav';
 import SaveButton from "./SaveButton.astro";
 import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { literatureIndex, textIndex, translationGuide } from '../../data/nav';
@@ -18,6 +20,7 @@ const reading = first?.collection === 'published' && await openReading(first);
 const withOriginal = first && 'body' in first && hasOriginalBlocks(first.body ?? '');
 const noteLink = reading && reading.primary.paragraphs.some(p => p.notes.length);
 const date = series.meta?.data.date ?? first?.data.date;
+const collections = memberships(series);
 const heading = series.literature ? literatureIndex : textIndex;
 ---
 <section class="reader-top wrap" id="work-overview" aria-labelledby="work-title">
@@ -30,6 +33,12 @@ const heading = series.literature ? literatureIndex : textIndex;
   <h1 id="work-title">{series.label}
     {series.originalTitle && <span class="original" lang={series.originalTitleLang}>{series.originalTitle}</span>}
   </h1>
+  {collections.length > 0 && <nav class="row work-series-links" aria-label="소속 시리즈">
+    <a href={textSeriesIndex.href}>시리즈 전체</a>
+    {collections.map(item => isCompilation(series)
+      ? <span aria-current="page">{item.label} 시리즈 · 편찬 총서</span>
+      : <a href={url(item.url)}>{item.label} 시리즈 →</a>)}
+  </nav>}
   <SaveButton kind="work" itemId={series.meta?.id ?? series.key} title={series.label} href={url(series.url)} />
   {series.description && <p class="lead">{series.description}</p>}
   <div class="overview">

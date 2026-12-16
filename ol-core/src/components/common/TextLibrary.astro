@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { catalogRows, isCompilation } from '../../lib/library-series';
 import WorkOverview from './WorkOverview.astro';
 import TextBibliography from './TextBibliography.astro';
 import TextMaterialList from './TextMaterialList.astro';
@@ -9,6 +10,10 @@ import '../../styles/pages/work-overview.css';
 
 interface Props { series: Library }
 const { series } = Astro.props;
+const sections = isCompilation(series) ? catalogRows([series]) : [];
+const groups = series.parts.map(part => ({
+  part, section: sections.find(row => row.entries.some(e => e.id === part.entries[0].id))
+}));
 const intro = await Astro.slots.render("default");
 // The panel already supplies its title. Keep subheadings after an introductory paragraph.
 const leadingHeading = /^(\s*<div class="ol-prose"[^>]*>\s*)<h2 id="서지정보">서지정보<\/h2>/u;
@@ -22,8 +27,9 @@ const hasIntro = !!intro.replace(/<[^>]*>/g, "").trim();
         <div class="kicker">03 / CONTENTS</div>
         <div class="ol-text-section-head"><h2 id="materials-title">자료 목록</h2><span>{series.count}개 자료</span></div>
         {series.count > 0 && <form class="ol-text-filter" role="search"><label for="text-material-search">자료 찾기</label><div><input type="search" id="text-material-search" placeholder="자료 제목·설명 검색" autocomplete="off" /><button type="button" data-text-search-reset>초기화</button></div><p class="ol-text-search-status" role="status" aria-live="polite" data-text-search-status>{series.count}개 자료</p></form>}
-        {series.parts.map((part, i) => <details class="ol-text-material-group" id={`text-group-${i}`} data-text-material-group>
-          <summary><span>{String(i + 1).padStart(2, '0')}</span><strong>{materialLabel(part.entries[0])}</strong><small data-text-group-count>{part.entries.length}개 자료</small></summary>
+        {groups.map(({part,section}, i) => <details class="ol-text-material-group" id={`text-group-${i}`} data-text-material-group>
+          <summary><span>{String(i + 1).padStart(2, '0')}</span><strong id={section?.anchor}>{section?.label ?? materialLabel(part.entries[0])}</strong><small data-text-group-count>{part.entries.length}개 자료</small></summary>
+          {section?.rowKind === "front" && <p class="front-note">{section?.description} · 총목은 저본의 차례를 옮긴 자료입니다.</p>}
           <TextMaterialList entries={part.entries} filterable />
         </details>)}
         <p class="ol-text-search-empty" data-text-search-empty hidden>일치하는 자료가 없습니다.</p>
