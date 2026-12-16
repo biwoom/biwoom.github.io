@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-16
 
+## 2026-12-16 — 비움역경시스템 공개 안내
+
+홈과 역경안내의 공통 단계표, [역경기획 v0.5](../../content/pages/translation-plan.md)와 [역경 안내 v1.9](../../content/pages/translation-guide.md)는 공통 엔진 0.3.1과 연구 운영 규칙 `research-0.11.0`을 따른다. 정토십요 권두 10판과 삼론현의 신역 첫 편 D2 한 판은 각 판의 발행 당시 절차에 따라 설명한다. 기존 번역 685편의 감수 기록은 당시 기준으로 보존한다.
+
 ## 2026-12-16 — 기존 번역 685편 분리
 
 [보존 저장소](https://github.com/biwoom/translation-archive)의 원고를 [잠금](../../ol-core/scripts/lib/translation-archive.lock.json)과 주소 대장으로 검증한다. 네 문헌의 소개는 사이트에서 관리한다. 기존 번역의 판명·검색 표시와 신역의 단계 집계를 분리한다. [설계와 실행계획](../references/translation-archive-plan.md) · [수신·교정·복구](../references/biwoom-translation-integration-manual.md#기존-번역-보존본). 최초 수신에는 네트워크가 필요하다. 일반 빌드는 변환 본문, 리더와 한문 구절을 재사용하고 전체 공개 목록과 링크를 다시 검사한다.

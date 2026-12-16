@@ -114,7 +114,7 @@ export async function checkComparison(project) {
   assert.equal((timeline.match(/data-released="true"/g)??[]).length,2);
   assert.doesNotMatch(timeline,/D3|D4|D5|R1/);
   assert.ok(oldGuide.indexOf('해당 판의 변경표')>=0 &&
-    oldGuide.indexOf('해당 판의 변경표')<oldGuide.indexOf('현재 『정토십요』 역경 절차'));
+    oldGuide.indexOf('해당 판의 변경표')<oldGuide.indexOf('비움역경시스템의 공통 절차'));
   for (const panel of [oldGuide,await render('ReaderEdition',pilot)]) {
     assert.match(panel,/v0\.10[\s\S]*D3에서 다른 계열[\s\S]*D4에서 원문[\s\S]*D5에서 일상 한국어/);
     assert.match(panel,/href="\/translation\/#stage-guide"/);

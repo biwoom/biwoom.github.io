@@ -26,7 +26,7 @@
       "id": "pages-53dfbb7cee6fb5",
       "url": "/pages/brand/",
       "date": "2026-10-30",
-      "hash": "20aa40be96d74118aa7b84d36e61af376dbf7d0cff54ce602a51d25095df57f8",
+      "hash": "a686d18eb31e6b88460889ea3d5b5013d0090c5631c7a08c04807a7e1fd1fa8b",
       "seriesKey": "pages/standalone"
     },
     "text/980.참고자료/001.불교 참고 노트/001.자료/연기.md": {
@@ -2366,8 +2366,8 @@
       "url": "/text/library/d82f6271da4518/",
       "date": "2026-11-13",
       "seriesKey": "text/001.중관부/001.삼론현의",
-      "hash": "24a92c508e02516e2b25de1312bad61a05ab745863435c5d15156badfb727c93",
-      "updated": "2026-12-11"
+      "hash": "ed94ef3ac1168ec26f1e911cf541f6457ef0bc417580f15dafa1ee29de11253e",
+      "updated": "2026-12-16"
     },
     "text/001.중관부/002.대승현론/01.이제의/001.대의를 제시함.md": {
       "id": "text-7704537f117a53",
@@ -2768,21 +2768,21 @@
       "url": "/pages/support/",
       "date": "2026-11-08",
       "seriesKey": "pages/standalone",
-      "hash": "44c300d2cc8c3e1ecd6b41bad44a2d45eeb8373f4acdf2554f89da745f91a77c"
+      "hash": "df8c7c5fd4957f48c8e1da73bc63662354746655a9efe31b568911bd5f88399f"
     },
     "pages/cc0.md": {
       "id": "pages-a439d4fc8acf85",
       "url": "/pages/cc0/",
       "date": "2026-11-28",
       "seriesKey": "pages/standalone",
-      "hash": "367c353dcae4c19460be3d9451d0030ee2982b5899cb28b2b0e5ccb55b0a6faf"
+      "hash": "421ce00ce66001afc741b79daabc31b15d6feca2f96de6f800de503b5d847d9a"
     },
     "pages/contact.md": {
       "id": "pages-1b5c06233b44b9",
       "url": "/pages/contact/",
       "date": "2026-11-28",
       "seriesKey": "pages/standalone",
-      "hash": "868642cdc9c3b78e4c18da57ac6c5d14aac8f6ac8e4b0cccc036c113a7a05415"
+      "hash": "608f14da94b267c38e52f3b18e228a5038ad75f18adeac663b0909c0952090be"
     },
     "blog/005.비움제작일지/006.일지/비움의 안내 페이지를 새롭게 정리했습니다.md": {
       "id": "blog-68b92d3826ef76",
@@ -2798,7 +2798,7 @@
       "date": "2026-12-11",
       "seriesKey": "blog/005.비움제작일지",
       "categoryKey": "blog/005.비움제작일지/005.비움",
-      "hash": "b50b4d2b823661ff78d5d84e2c9d0308c070bd1304f777e733a14fb0de9102d3"
+      "hash": "8cfac13c400cadebe1f0470e2e55434452981e67fc281fb8ec4ea3e2853e1f0f"
     },
     "text/011.붓다전기/001.마하붓다왐사/01.서문/01-01-예경과 저술의 서원.md": {
       "id": "story-dcd8b46b83cb40",
@@ -7169,7 +7169,7 @@
       "url": "/pages/translation-guide/",
       "date": "2026-12-13",
       "seriesKey": "pages/standalone",
-      "hash": "3fbc9494f713e153071e63b701c33df3bb147654947547ae88d2e9b69d379eb2"
+      "hash": "04efe2cd3e89ece158306772ff9056d8021600b447866b277ae6ca77b62354f6"
     },
     "pages/translation-philosophy.md": {
       "id": "pages-40f63d44827456",
@@ -7183,7 +7183,7 @@
       "url": "/pages/translation-plan/",
       "date": "2026-12-14",
       "seriesKey": "pages/standalone",
-      "hash": "fa622ac49b1126757c6f59fc953d61bb9f8372c777e255438a761d6ea299003c"
+      "hash": "ca25de32c65635e85729b3029e869c3748ae4fe6e910ecfa7a4700562ab96f55"
     }
   },
   "folders": {

@@ -486,8 +486,8 @@ for (const section of ["text"]) {
   assert.deepEqual([...guideSection.matchAll(/href="(\/pages\/translation-[^"]+\/)"[^>]*>/g)].map(m=>m[1]),
     ['/pages/translation-plan/','/pages/translation-guide/']);
   for (const [file, title, examples] of [
-    ["plan", "비움 불교문헌 역경기획 v0.4", ["D3 타 계열 AI 교차감수와 토론", "D4 인간 1차 전편 감수", "D5 인간 2차 전편 감수", "인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
-    ["guide", "비움 불교문헌 역경 안내", ["v1.8", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
+    ["plan", "비움 불교문헌 역경기획 v0.5", ["인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
+    ["guide", "비움 불교문헌 역경 안내", ["안내서 v1.9", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
     assert.equal(researchUrl, `/pages/translation-${file}/`);
@@ -509,7 +509,10 @@ for (const section of ["text"]) {
     assert.ok(markdown.includes(SITE_URL + "/text/read/"));
     for (const guideText of [research, markdown]) {
       assert.ok(guideText.includes('동일 계열 AI 재검토본') && guideText.includes('최신연구본'), file);
-      for (const example of [...examples,'시범본 · 예외 공개 · 인간 전편 감수 전','D3 타 계열 AI 교차감수와 토론','D4 인간 1차 전편 감수','D5 인간 2차 전편 감수','1.5.0','0.10']) assert.ok(guideText.includes(example), `${file}: ${example}`);
+      for (const example of [...examples, '시범본 · 예외 공개 · 인간 전편 감수 전', '시범판 · 인간 전편 감수 전',
+        'D3 타 계열 AI 교차감수와 토론', 'D4 인간 1차 전편 감수', 'D5 인간 2차 전편 감수', 'D3-B1', 'D3-B2',
+        'research-0.11.0', '1.5.0', '0.10', '3.1.0', 'SL13-001-S003-E02', '685편', 'D2-read',
+        'edition.json', 'checks.json', 'manifest.json']) assert.ok(guideText.includes(example), `${file}: ${example}`);
       assert.doesNotMatch(guideText, /\/Users\/|\/staging\/|\/development\//);
     }
   }
@@ -524,7 +527,9 @@ for (const section of ["text"]) {
     assert.ok(row?.includes('>'+stageLabels[i]+'</strong>'), code+' 단계명');
     assert.ok(row.includes('aria-controls="steps-'+code+'"') && row.includes('id="steps-'+code+'"'));
     assert.match(row, /<details [^>]*>\s*<summary[^>]*>[\s\S]*?<\/summary>[\s\S]*?<\/details>/);
-    assert.equal(row.match(/<dt>/g)?.length,3,code+' 세부 단계');
+    assert.equal(row.match(/<dt>/g)?.length,['D2','D3'].includes(code) ? 4 : 3,code+' 세부 단계');
+    if (code==='D2') assert.match(row,/D2-A.*D2-B/s);
+    if (code==='D3') assert.match(row,/D3-A.*D3-B1.*D3-B2.*D3-C/s);
     if (['D3','D4','D5'].includes(code)) for (const part of 'ABC') assert.ok(row.includes(code+'-'+part));
     if (['D4','D5'].includes(code)) assert.match(row,/인간 감수자와 주모델/);
     assert.doesNotMatch(row, /인간 인간/);
@@ -815,6 +820,9 @@ assert.match(homeHtml, /02 \/ RECENT LIBRARY[\s\S]+03 \/ TRANSLATION PROCESS[\s\
 assert.match(homeHtml, /href="\/translation\/#stage-guide"/);
 if (publications.some(unit=>Object.values(unit.editionMeta).some(meta=>meta.pilot))) {
   assert.ok(homeHtml.includes('인간 전편 감수 전의 시범본으로 예외 공개'));
+}
+if (publications.some(unit=>Object.values(unit.editionMeta).some(meta=>meta.collectionPilot))) {
+  assert.ok(homeHtml.includes('『삼론현의』 신역 첫 편의 D2'));
 }
 const recent = homeHtml.match(/<section[^>]*aria-labelledby="ol-home-recent-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.equal(Boolean(recent), latestPublicWorks.size > 0);
