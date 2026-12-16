@@ -38,6 +38,33 @@ jobs:
           restore-keys: |
             generated-assets-core-v1-
 
+      - name: Restore pinned archive
+        uses: actions/cache@v4
+        with:
+          path: .astro/translation-archive
+          key: archive-v1-${{ hashFiles('ol-core/scripts/lib/translation-archive.lock.json') }}
+
+      - name: Restore pinned translations
+        uses: actions/cache@v4
+        with:
+          path: |
+            .astro/translation-v1
+            .astro/translation-abbreviations
+          key: translations-v1-${{ hashFiles('ol-core/scripts/lib/translation-v1/*.json') }}
+
+      - name: Restore incremental results
+        uses: actions/cache@v4
+        with:
+          path: .astro/incremental
+          key: readers-v1-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            readers-v1-${{ runner.os }}-
+
+      - name: Verify translation inputs
+        run: |
+          npm run archive -- ensure
+          npm run translation -- ensure
+
       - name: Check content
         run: npm run check
 

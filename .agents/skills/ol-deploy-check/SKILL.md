@@ -30,6 +30,8 @@ rg 'biwoom\.github\.io|/ol-home|base:' astro.config.mjs site-config.mjs ol-core/
    - For changes to routes, redirects, deploy configuration, or public output generation, run `npm run build` and inspect the affected pages and assets. Use `npm run check:built` for changes affecting shared or site-wide output.
    - Use `npm run check:content` when content rules need validation, and `npm run typecheck` for typed changes. The build includes content validation. Add `npm run check:content:fixtures` when a build also needs the full regression suite. Run `npm run check:registry` to check the committed registry against HEAD.
 
+   - For archive changes run `npm run archive -- ensure`, `npm run archive -- check`, and `npm run translation -- check`. Compare a forced `npm run build:full` and a repeat build after changes to incremental caching. Verify current public paths, edition selectors, original passages, the per-work directory and search. [Design and acceptance checks](../../references/translation-archive-plan.md).
+
 5. Inspect generated artifacts when relevant:
 
 ```sh
@@ -77,6 +79,10 @@ Report:
 - Concrete next action for GitHub settings or push, if needed.
 
 ## 수정 변경사항
+
+### 2026-12-16 — 기존 번역 보존과 증분 빌드
+
+보존 원고와 파생 캐시의 검증 범위를 추가했다.
 
 ### 2026-11-28 — 변경 영향별 검증
 

@@ -40,6 +40,7 @@ Node.js 22.12 이상에서 저장소 루트를 열고 실행합니다. 원고는
 
 ```sh
 npm ci
+npm run archive -- ensure
 npm run translation -- ensure
 npm run dev
 ```
@@ -79,6 +80,12 @@ content-registry.json    # 문서 식별자·주소·날짜·이력
 <details>
 <summary><strong>Obsidian 집필, 공개 범위와 문서 주소</strong></summary>
 
+### 기존 번역과 증분 빌드
+
+[기존 번역 저장소](https://github.com/biwoom/translation-archive)에서 삼론현의 19편, 대승현론 53편, 마하붓다왐사 239편, 담마빠다이야기 374편을 관리합니다. 비움은 [고정한 커밋](ol-core/scripts/lib/translation-archive.lock.json)에서 원고를 받아 지문과 주소 대장을 대조합니다. 문헌정보에서 기존 번역과 신역을 구분하고 이전 주소에서 그대로 열람합니다.
+
+`npm run build`는 입력이 같은 본문·리더·한문 검색 구절을 재사용합니다. `npm run build:full`로 파생 캐시를 읽지 않고 다시 생성할 수 있습니다. `npm run archive -- check`는 오프라인 검사, `npm run archive -- sync`는 고정 원고 복구 명령입니다. 원고는 보존 저장소에서 교정합니다. [설계와 검증](.agents/references/translation-archive-plan.md) · [교정과 연동](.agents/references/biwoom-translation-integration-manual.md#기존-번역-보존본)
+
 ### 집필
 
 상단과 모바일 메뉴에는 불교문헌과 역경안내가 있습니다. 블로그는 하단에서 열고, 비움 이름을 누르면 홈으로 돌아갑니다.
@@ -109,7 +116,7 @@ content/
 
 첫 H1을 제목으로 사용하며, H1이 없으면 파일명에서 번호·확장자를 뺀 이름을 사용합니다. 기존 `title` 예외가 있으면 우선합니다. `001.md`처럼 번호만 있는 파일은 본문에 H1 제목을 작성하세요.
 
-폴더와 파일의 숫자 접두어는 정렬에 사용합니다. 경론과 불전문학의 원고는 모두 `content/text/`에 둡니다. `/text/`에서 전체 문헌을 찾고 `/text/#literature`에서 작품 소개와 태그를 살펴봅니다. `/text/literature/`에서는 불전문학 문헌을 한눈에 볼 수 있습니다. 문헌 카드를 누르면 해당 작품의 소개와 목차가 열립니다. 이전 `/story/` 주소와 문서 ID는 유지됩니다.
+폴더와 파일의 숫자 접두어는 정렬에 사용합니다. 경론과 불전문학의 문헌 소개와 사이트 자체 원고는 `content/text/`에 둡니다. `/text/`에서 전체 문헌을 찾고 `/text/#literature`에서 작품 소개와 태그를 살펴봅니다. `/text/literature/`에서는 불전문학 문헌을 한눈에 볼 수 있습니다. 문헌 카드를 누르면 해당 작품의 소개와 목차가 열립니다. 이전 `/story/` 주소와 문서 ID는 유지됩니다.
 
 불전문학은 독서, 경론은 학술 보기로 시작합니다. 정토십요 권두 5편은 원문과 역문 또는 D1과 D2를 대조할 수 있습니다. 기존 10개 판은 인간 전편 감수 전에 예외로 공개한 시범본입니다. 사이트에는 문헌 소개만 작성합니다. 역문과 각주는 위 명령으로 받은 [고정 발행판](ol-core/scripts/lib/translation-v1/front.lock.json)을 사용합니다. 개발과 빌드 전에 누락된 캐시를 등록 커밋에서 복구합니다. 검증에 실패하면 생성을 중단합니다. 모바일은 문헌 목차 옆의 읽기 설정 아이콘으로 판과 모드를 선택합니다.
 
@@ -170,6 +177,10 @@ DESIGN·NET·엔터티·온톨로지 전용 기능은 제거했습니다. 기존
 </details>
 
 ## 수정 변경사항
+
+### 2026-12-16 — 기존 번역 보존과 증분 빌드
+
+기존 번역 저장소와 전체·증분 빌드 사용법을 추가했다.
 
 ### 2026-12-15 — 정토십요 v0.10과 권두 시범본
 

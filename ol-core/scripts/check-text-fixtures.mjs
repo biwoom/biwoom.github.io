@@ -782,3 +782,37 @@ test('the desktop and mobile document panels reveal the selected chapter without
   assert.ok(h.mobile.open && part.open);
   assert.equal(h.mobile.scrollTop,1020);
 });
+
+test('literature opens other parts with one shared request, retries failures and preserves available editions', async () => {
+  const groups=[new El(),new El()];
+  const slots=groups.map((group,i)=>{
+    const slot=new El();
+    slot.dataset.loadPart=String(i);
+    slot.closest=()=>group;
+    slot.children=['fallback'];
+    slot.replaceChildren=(...children)=>{slot.children=children};
+    return slot;
+  });
+  const list=new El();
+  list.dataset={partCatalog:'/text/library/test/materials.json',listEdition:'C01/R1/p001'};
+  list.querySelectorAll=()=>slots;
+  const document={querySelector:()=>list,createElement:()=>new El()};
+  const rows=groups.map((_,i)=>({partKey:String(i),title:'편 '+i,url:'/text/read/'+String(i).repeat(14)+'/',editions:i?[]:[list.dataset.listEdition]}));
+  let calls=0;
+  const fetch=async href=>{
+    assert.equal(href,list.dataset.partCatalog);
+    return {ok:++calls>1,json:async()=>rows};
+  };
+  const api=evaluate('ol-core/src/lib/client/part-catalog.ts',{document,fetch});
+  api.initPartCatalog();
+  assert.equal(calls,0);
+  groups[0].open=true;
+  await groups[0].handlers.toggle[0]();
+  assert.deepEqual(slots[0].children,['fallback']);
+  groups[1].open=true;
+  await Promise.all(groups.map(group=>group.handlers.toggle[0]()));
+  assert.equal(calls,2);
+  assert.equal(slots[0].children[0].href,rows[0].url+'editions/C01/R1/p001/');
+  assert.equal(slots[1].children[0].href,rows[1].url);
+  assert.throws(()=>api.partLinks([{...rows[0],url:'//example.invalid'}],'0'));
+});

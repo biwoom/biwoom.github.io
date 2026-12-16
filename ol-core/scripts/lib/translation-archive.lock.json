@@ -1,0 +1,11 @@
+{
+  "project": "biwoom/translation-archive",
+  "commit": "a5a699a8e4925675b3129ceb51cf162af48b14fd",
+  "catalog_sha256": "4facba41b20a9550afb58ea98dbb7783af8f2fb813283618551bda6c8d3636ef",
+  "works": {
+    "text-2232d4ff6b88a8": 19,
+    "text-cf06bceeef0f8e": 53,
+    "story-79331fa2225569": 239,
+    "story-0c9c534969dce6": 374
+  }
+}

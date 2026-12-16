@@ -2,11 +2,53 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { glob, type Loader } from "astro/loaders";
-import { projectPaths, normalizeContentPath, relativeContentPath } from "../../scripts/lib/paths.mjs";
-import { normalize, mediaEntries, readRegistry } from "../../scripts/lib/content.mjs";
+import { projectPaths, normalizeContentPath, relativeContentPath, archivePaths } from "../../scripts/lib/paths.mjs";
+import { normalize, mediaEntries, readRegistry, parse, isPublicSource, hash } from "../../scripts/lib/content.mjs";
 import { watchContent } from "../../scripts/lib/watch-content.mjs";
 import { acceptsCollectionChange, isDocumentEdit, isNewsContentChange, registryPolicy, refreshMode } from "../../scripts/lib/content-refresh.mjs";
+import { digest, resultCache, markdownRules } from '../../scripts/lib/incremental.mjs';
+import { markdownTree, isOriginalBlock } from '../../scripts/lib/markdown.mjs';
+import { visit } from 'unist-util-visit';
+import { resolveReference } from '../../scripts/remark-content.mjs';
 import { prepare } from "../../scripts/prepare-content.mjs";
+
+// Archive files share the text collection, schema and Markdown processor. The
+// ordinary glob may delete old IDs, so always attach the verified snapshot last.
+async function loadArchive(context: Parameters<Loader["load"]>[0], registry: ReturnType<typeof prepare>) {
+  const archive = archivePaths();
+  if (!archive) return;
+  const cache = resultCache("bodies", projectPaths().root);
+  const rules = markdownRules(projectPaths().root);
+  for (const key of Object.keys(archive.files)) {
+    const filePath = path.join(archive.directory, key);
+    const source = fs.readFileSync(filePath, "utf8");
+    const record = registry.files[key];
+    const { id, seriesKey } = record;
+    if (hash(source) !== record.hash) throw new Error("Archive changed during load: " + key);
+    const category = key.split("/").slice(0,2).join("/");
+    const fingerprint = digest([rules,key,record,registry.folders[seriesKey],
+      registry.files[seriesKey+"/index.md"], registry.files[category+"/index.md"],
+      isPublicSource(key,registry)]);
+    const targets = (refs: string[]) => digest(refs.map(url => resolveReference(key,url,registry)));
+    let entry = cache.read(id,fingerprint);
+    if (!entry || targets(entry.refs) !== entry.targets) {
+      const {body} = parse(source);
+      const refs: string[] = [];
+      let hasOriginal = false;
+      visit(markdownTree(body), node => {
+        if (isOriginalBlock(node)) hasOriginal = true;
+        if ('url' in node && typeof node.url === 'string') refs.push(node.url);
+      });
+      const data = {...normalize(key,source,registry), archived:true, hasOriginal};
+      const rendered = await context.renderMarkdown(source,{fileURL:pathToFileURL(filePath)});
+      entry = cache.write(id,fingerprint,{data,body,rendered,refs,targets:targets(refs)});
+    }
+    const data = await context.parseData({id,data:entry.data,filePath});
+    context.store.set({id,data,body:entry.body,rendered:entry.rendered,digest:fingerprint,
+      filePath:path.relative(projectPaths().root,filePath)});
+  }
+  cache.report();
+}
 
 export function markdownLoader(name: string): Loader {
   return {
@@ -56,6 +98,7 @@ export function markdownLoader(name: string): Loader {
             });
           },
         });
+        if (name === "text") await loadArchive(context,registry);
         policy = nextPolicy;
       };
       await refresh();

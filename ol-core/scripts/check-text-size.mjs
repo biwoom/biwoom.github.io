@@ -59,7 +59,16 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     }
     const parts=groups.map(group=>tree(group).filter(rows).map(row=>expected.get(attr(row,'id'))));
     const order=parts.flat();
-    const book={parts,order,literature:isLiterature(workOf.get(order[0]))};
+    const book={parts,order,literature:isLiterature(workOf.get(order[0])),
+      directory:'/'+path.relative(dist,path.dirname(file)).split(path.sep).join('/')+'/'};
+    if (book.literature && parts.length>1) {
+      const records=JSON.parse(fs.readFileSync(path.join(path.dirname(file),'materials.json'),'utf8'));
+      assert.deepEqual(records.map(entry=>entry.url),order,file);
+      const titles=new Map(documents.map(row=>[row.url,row.title]));
+      assert.ok(records.every(row=>row.title===titles.get(row.url)));
+      book.keys=[...new Set(records.map(entry=>entry.partKey))];
+      assert.deepEqual(book.keys.map(k=>records.filter(row=>row.partKey===k).map(row=>row.url)),parts,file);
+    }
     for (const url of order) books.set(url,book);
     measurements.works.push(measure(html,materialSection,rows));
   }
@@ -88,7 +97,17 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     if (book.literature) {
       const groups=nodes.filter(n=>hasClass(n,'reader-list-part'));
       if (book.parts.length>1) {
-        assert.deepEqual(groups.map(group=>tree(group).filter(links).map(a=>canonical(attr(a,'href')))),book.parts,route);
+        assert.equal(attr(nodes.find(n=>has(n,'data-part-catalog')),'data-part-catalog'),book.directory+'materials.json');
+        assert.equal(groups.length,book.parts.length);
+        groups.forEach((group,index)=>{
+          const items=tree(group);
+          const lazy=items.find(n=>has(n,'data-load-part'));
+          if(book.parts[index]===current) assert.equal(lazy,undefined);
+          else {
+            assert.equal(attr(lazy,'data-load-part'),book.keys[index]);
+            assert.deepEqual(items.filter(links).map(n=>attr(n,'href')),[book.directory+'#text-group-'+index]);
+          }
+        });
         assert.deepEqual(groups.map(group=>has(group,'open')),book.parts.map(part=>part===current),route);
       }
       const i=book.order.indexOf(url);

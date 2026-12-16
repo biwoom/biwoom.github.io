@@ -10,9 +10,9 @@ import ReaderBody from './ReaderBody.astro';
 import MaterialBody from './MaterialBody.astro';
 import ContentRights from './ContentRights.astro';
 import DocumentTags from './DocumentTags.astro';
-import { categoryUrl, type Entry, type Library } from '../../lib/library';
+import { categoryUrl, materialLabel, type Entry, type Library } from '../../lib/library';
 import { translationGuide } from '../../data/nav';
-import type { TextPart } from '../../lib/text-materials';
+import { textMaterialCatalogUrl, type TextPart } from '../../lib/text-materials';
 import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { readerTocHeadings } from '../../lib/reader-toc';
 import TextReaderToc from './TextReaderToc.astro';
@@ -43,11 +43,11 @@ const siblingUrl = (item: Entry) => url(edition && item.collection === 'publishe
 const materialUrl = url(series.url) + '#text-material-' + entry.id;
 ---
 <BaseLayout pagefindBody={!edition} title={`${entry.data.title}${reading ? ' · ' + editionSummary : ''} — ${series.label} · TEXT`} description={reading ? [editionSummary,reading.primary.metadata.author,reading.primary.warning].join(' · ') : entry.data.description} lang={entry.data.lang} academic
-  pagefindMeta={{ id: entry.id, title: entry.data.title, section: 'TEXT', sectionLabel: 'TEXT', category: entry.data.category, series: series.label, part: entry.data.part, breadcrumb: ['TEXT', entry.data.category, series.label, entry.data.part, editionSummary].filter(Boolean).join(' · ') }}>
+  pagefindMeta={{ id: entry.id, title: entry.data.title, section: 'TEXT', sectionLabel: 'TEXT', category: entry.data.category, series: series.label, part: entry.data.part, breadcrumb: ['TEXT', entry.data.category, series.label, materialLabel(entry), editionSummary].filter(Boolean).join(' · ') }}>
   <main class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode={series.literature ? 'read' : 'study'} data-text-left-hidden={series.literature || undefined} data-text-right-hidden={series.literature || undefined} data-work={series.meta?.id ?? series.key} data-lang="both" data-pair="source" data-text-workspace>
     <header class="ol-story-doc-hero ol-text-document-head">
       <div>
-      <nav class="ol-text-crumb" aria-label="현재 위치"><a href={url("/text/")}>불교문헌</a>{series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}<span>/</span><a href={url(series.url)}>{series.label}</a><span>/</span><span>{entry.data.part}</span></nav>
+      <nav class="ol-text-crumb" aria-label="현재 위치"><a href={url("/text/")}>불교문헌</a>{series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}<span>/</span><a href={url(series.url)}>{series.label}</a><span>/</span><span>{materialLabel(entry)}</span></nav>
       <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
       </div>
       <aside class="reader-version-grid hero-edition" aria-label="현재 역경 단계와 판본" data-pagefind-ignore>
@@ -70,7 +70,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           </div>
         </div> : <div>
           <span class="reader-kicker">EDITION / 역경 단계</span>
-          <strong>단계 미연계</strong>
+          <strong>{entry.data.archived && "기존 번역 · "}단계 미연계</strong>
           <a href={translationGuide.href+'#stage-guide'}>역경 단계 안내 ↗</a>
         </div>}
       </aside>
@@ -80,17 +80,17 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
       {series.parts.map((part, i) => (
         <a href={siblingUrl(part.entries[0])} class:list={{ active: part.key === currentPart.key }}
            aria-current={part.key === currentPart.key ? 'location' : undefined}>
-          <span>{String(i + 1).padStart(2, '0')}</span><strong>{part.label}</strong><small>{part.entries.length}</small>
+          <span>{String(i + 1).padStart(2, '0')}</span><strong>{part.label === '번역' ? materialLabel(part.entries[0]) : part.label}</strong><small>{part.entries.length}</small>
         </a>
       ))}
     </nav>
     <div class="ol-text-workspace-grid" data-reader-resizable-grid>
       <aside class="ol-story-part-sidebar ol-text-document-list" id="text-document-list" aria-label="문헌 자료 목록" data-pagefind-ignore>
-        <div data-text-list-content>
+        <div data-text-list-content data-part-catalog={listParts.length > 1 ? url(textMaterialCatalogUrl(series)) : undefined} data-list-edition={edition}>
           <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
           {listParts.map((part, partIndex) => {
             const current = part.key === currentPart.key;
-            const links = (
+            const links = current ? (
               <nav aria-label={part.label+' 자료 목록'} data-text-reader-links={current || undefined}>
                 {part.entries.map((item, i) => (
                   <a href={siblingUrl(item)} class:list={{ active: item.id === entry.id }}
@@ -98,6 +98,10 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
                     <span>{String(i + 1).padStart(2, '0')}</span><strong>{item.data.title}</strong>
                   </a>
                 ))}
+              </nav>
+            ) : (
+              <nav aria-label={part.label+' 자료 목록'} data-load-part={part.key}>
+                <a href={url(series.url)+'#text-group-'+partIndex}>{part.label} 목차 열기 →</a>
               </nav>
             );
             return listParts.length > 1 ? (
@@ -114,7 +118,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
         </div>
       </aside>
       <article class="ol-story-part-content ol-text-document" data-pagefind-body={!edition || undefined}>
-        <ReaderToolbar hasToc={headings.length > 0} hasOriginal={hasOriginalBlocks('body' in entry ? entry.body ?? '' : '')} currentUrl={citeUrl} title={reading ? entry.data.title + ' · ' + reading.primary.key : entry.data.title} currentPart={currentPart} academic>
+        <ReaderToolbar hasToc={headings.length > 0} hasOriginal={entry.data.hasOriginal ?? hasOriginalBlocks('body' in entry ? entry.body ?? '' : '')} currentUrl={citeUrl} title={reading ? entry.data.title + ' · ' + reading.primary.key : entry.data.title} currentPart={currentPart} academic>
           <ReaderModes {reading} href={entry.data.url} />
         </ReaderToolbar>
         <div class="ol-text-reading-column">
@@ -156,6 +160,8 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
 <script>
   import { initDocumentReader } from '../../lib/client/document-reader';
   import { initTextWorkspace } from '../../lib/client/text-workspace';
+  import { initPartCatalog } from '../../lib/client/part-catalog';
+  initPartCatalog();
   initDocumentReader();
   import { initReaderModes } from '../../lib/client/reader-modes';
   import { initReaderComparison } from '../../lib/client/reader-comparison';

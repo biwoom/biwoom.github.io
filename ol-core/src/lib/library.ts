@@ -4,6 +4,11 @@ import { getCollection } from "astro:content";
 import { categoryFolders, compareNames } from "../../scripts/lib/content.mjs";
 export type Section = "text" | "story";
 export type Entry = Awaited<ReturnType<typeof getDocuments>>[number];
+export function materialLabel(entry: Entry) {
+  const { archived, part } = entry.data;
+  if (!archived) return part;
+  return part === '번역' ? '기존 번역' : '기존 번역 · ' + part;
+}
 export async function getDocuments(section: Section) {
   const [documents, media] = await Promise.all([
     getCollection(section),

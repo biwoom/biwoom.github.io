@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'parse5';
 import { hasHan, searchPaths } from '../src/lib/search.mjs';
+import { digest, resultCache } from './lib/incremental.mjs';
+import { fileURLToPath } from 'node:url';
 import { isMainModule, projectPaths } from './lib/paths.mjs';
 
 const blocks = new Set(['p', 'pre', 'li', 'td', 'th', 'dt', 'dd', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
@@ -49,16 +51,20 @@ export function extractOriginalPassages(html) {
 export function buildOriginals(dist = projectPaths().dist) {
   const catalog = JSON.parse(fs.readFileSync(path.join(dist, searchPaths.catalog), 'utf8'));
   const documents = [];
+  const cache = resultCache("originals", path.dirname(dist));
+  const rules = digest([fs.readFileSync(fileURLToPath(import.meta.url),"utf8"), hasHan.toString(), fs.readFileSync(projectPaths().root+"/package-lock.json","utf8")]);
   for (const entry of catalog) {
     if (entry.section !== 'TEXT' || entry.kind !== 'document') continue;
     const html = fs.readFileSync(path.join(dist, decodeURIComponent(entry.url), 'index.html'), 'utf8');
     if (!hasHan(html)) continue;
-    const passages = extractOriginalPassages(html);
+    const key = digest([rules, html]);
+    const passages = cache.read(entry.id,key) ?? cache.write(entry.id,key,extractOriginalPassages(html));
     if (!passages.length) continue;
     const { id, url, title, section, workId, work, context } = entry;
     documents.push({ id, url, title, section, workId, work, context, passages });
   }
   fs.writeFileSync(path.join(dist, searchPaths.originals), JSON.stringify(documents));
+  cache.report();
   return documents;
 }
 

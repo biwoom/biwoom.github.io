@@ -4,7 +4,7 @@ import { textMaterialCatalogUrl, textRouteParam, hasLegacyMaterialPages } from "
 import { url } from "../../lib/url";
 
 export const getStaticPaths = (async () => (await getLibrary("text"))
-  .filter(hasLegacyMaterialPages)
+  .filter(series => hasLegacyMaterialPages(series) || (series.literature && series.parts.length > 1))
   .map(series => ({
     params: { catalog: textRouteParam(textMaterialCatalogUrl(series)).slice(0, -".json".length) },
     props: { series },
@@ -16,5 +16,7 @@ export const GET: APIRoute<{ series: Library }> = ({ props }) => Response.json(
     description: entry.data.description,
     url: url(entry.data.url),
     part: part.label,
+    partKey: part.key,
+    editions: entry.collection === 'published' ? entry.editions : undefined,
   }))),
 );

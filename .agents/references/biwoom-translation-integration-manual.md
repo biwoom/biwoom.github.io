@@ -1,6 +1,6 @@
 # 비움 역경프로젝트 공통 연동 매뉴얼
 
-문서 버전 v1.10 · 총서 3.1.0 · 정토십요 1.0.0, 1.5.0 · 다언어 발행 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-16 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
+문서 버전 v1.11 · 총서 3.1.0 · 정토십요 1.0.0, 1.5.0 · 다언어 발행 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-16 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 ## 적용 범위
 
@@ -19,6 +19,15 @@
 1. 비움 사이트의 `main`에서 현재 변경사항과 원격 상태를 확인한다. 사이트에 등록하기 전에 문헌 ID, 공개 저장소, 발행명과 커밋, 추가되는 편·판 및 기존 고정판 검증 결과를 확인한다.
 2. 기존 수집기와 규격 검사를 재사용한다. 다른 데이터 형식, 내부 감수 자료 또는 미승인 자료를 우회 등록하지 않는다.
 3. 등록 후 최신연구본·고정판·대조·각주·검색과 공개 범위를 검사한다. 작업 결과에는 변경한 등록 정보와 검증 결과를 남긴다. `main` 푸시는 자동 배포를 시작하므로 사용자가 요청한 범위에서만 전송한다.
+
+## 기존 번역 보존본
+
+[translation-archive](https://github.com/biwoom/translation-archive)는 이미 공개한 Markdown 네 종을 보존한다. 최초 커밋은 `a5a699a8e4925675b3129ceb51cf162af48b14fd`이다. 삼론현의 19편, 대승현론 53편, 마하붓다왐사 239편, 담마빠다이야기 374편이다. 각 문헌의 소개와 기존 레지스트리 항목을 유지한다. 신역의 `projects.json`에는 승인된 발행판만 등록한다. 종전의 감수 기록은 D·R에 배정하지 않는다.
+
+1. 교정할 때 역경 작업실의 `biwoom-publications/translation-archive`에서 기존 경로의 원고와 `catalog.json`만 함께 수정한다. 지문은 원본 바이트의 SHA-256이다. 변경한 편의 `bytes`, `hash`, `updated`를 고치고 수정 근거를 기록한다. 기존 주소와 최초 날짜는 고정한다. 기존 자료의 정정과 신규 신역 발행을 구별한다.
+2. 요청 범위의 교정본을 전송한 뒤 [잠금](../../ol-core/scripts/lib/translation-archive.lock.json)의 `commit`과 `catalog_sha256`을 원격의 전체 커밋과 목록 파일 지문으로 갱신한다. [주소 대장](../../content-registry.json)의 같은 경로에 교정한 `hash`와 `updated`만 일치시킨다. 경로·ID 변경이나 문헌별 수량 증감은 이 절차에 포함하지 않는다.
+3. 사이트 루트에서 `npm run archive -- ensure`와 `npm run archive -- check`를 실행한다. [수신기](../../ol-core/scripts/lib/translation-archive.mjs)가 일반 파일과 경로·수량·지문·대장을 검증한다. 캐시가 손상된 경우 `npm run archive -- sync`로 같은 커밋을 다시 받는다. 실패 시 잠금과 대장을 직전 정상 조합으로 함께 복원한다.
+4. `npm run check`, `npm run typecheck`, `npm run build:site`, `npm run check:built`로 기존 번역과 신역을 함께 검사한다. 이관이나 캐시 규칙 변경 시에는 [전체·반복 빌드 대조](translation-archive-plan.md)도 수행한다. 사이트 잠금과 주소 대장을 함께 커밋한 뒤 `npm run check:registry`로 확인한다.
 
 ## 삼론학 총서 3.1.0
 
@@ -53,7 +62,7 @@ python3 -B "$KIT/scripts/check-samnon.py" --root "$SAMNON" --site "$PWD"
 
 ## 공개한 연구본을 연결하는 순서
 
-현재 등록한 자료는 『정토십요』 권두 5편 D1·D2다. [고정 커밋 680f3a8](https://github.com/biwoom/jungto-studies/commit/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197)과 [최초 잠금 파일](../../ol-core/scripts/lib/translation-v1/front.lock.json)을 보존한다. 첫 발행 당시의 구절별 확인 기준은 [인계문서](jungto-reader-handoff.md)에 있다.
+이 절의 단일 문헌 등록 사례는 『정토십요』 권두 5편 D1·D2다. 삼론현의 신역은 위 총서 절을 따른다. [고정 커밋 680f3a8](https://github.com/biwoom/jungto-studies/commit/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197)과 [최초 잠금 파일](../../ol-core/scripts/lib/translation-v1/front.lock.json)을 보존한다. 첫 발행 당시의 구절별 확인 기준은 [인계문서](jungto-reader-handoff.md)에 있다.
 
 ### 1. 저장소가 제공하는 파일 확인
 
@@ -146,6 +155,10 @@ npm run check:built
 사이트 빌드는 등록한 모든 판에 [공통 공개 파일](translation-v1.md#공통-공개-파일-1)을 생성한다. 로컬 공개 저장소는 등록한 커밋을 포함한 작업 사본에서 공통 엔진의 `publication_v3/standard.mjs`로 같은 파일을 생성하고 대조한다. `npm run translation:test`로 D4·R 발행과 누락·위변조 거부를 확인한다. `npm run check:built`로 고정 주소 및 일반 주소에서 해당 판의 역문과 주석, 감수 단계와 모델, 판 명세와 검증값 세 링크를 확인한다. 공개 저장소의 표준 파일만 추가한 커밋은 원고 갱신 또는 신규 발행으로 등록하지 않는다.
 
 ## 수정 변경사항
+
+### 2026-12-16 — 기존 번역 보존과 증분 빌드
+
+기존 번역의 교정·수신·검증과 신역 발행의 경계를 추가했다.
 
 ### 2026-12-16 — 공통 공개 파일 1
 

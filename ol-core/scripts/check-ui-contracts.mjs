@@ -179,6 +179,7 @@ let count = 0;
 const publishedBlogTags = [];
 const publishedBlogCategories = [];
 const taggedStoryDocuments = [];
+const checkedSources = new Map();
 const drawerCounts = { text: 0 };
 for (const [source, record] of Object.entries(registry.files)) {
   const collection = source.split("/")[0],
@@ -190,6 +191,7 @@ for (const [source, record] of Object.entries(registry.files)) {
   )
     continue;
   const data = normalize(source, fs.readFileSync(file, "utf8"), registry);
+  checkedSources.set(source,data);
   if (!data.published || data.kind !== "document") continue;
   if (collection === "text" && data.storyTags.length) taggedStoryDocuments.push(data);
   const html = fs.readFileSync(
@@ -546,7 +548,7 @@ for (const section of ["text"]) {
   const documents = new Map();
   for (const [source] of Object.entries(registry.files)) {
     if (!source.startsWith(`${section}/`) || !fs.existsSync(contentFile(source))) continue;
-    const data = normalize(source, markdownPattern.test(source) ? fs.readFileSync(contentFile(source), "utf8") : "", registry);
+    const data = checkedSources.get(source) ?? normalize(source, markdownPattern.test(source) ? fs.readFileSync(contentFile(source), "utf8") : "", registry);
     if (!data.published || data.kind === "category") continue;
     series.set(data.seriesKey, data.seriesUrl);
     if (data.updated && markdownPattern.test(source)) {

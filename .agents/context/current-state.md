@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-16
 
+## 2026-12-16 — 기존 번역 685편 분리
+
+[보존 저장소](https://github.com/biwoom/translation-archive)의 원고를 [잠금](../../ol-core/scripts/lib/translation-archive.lock.json)과 주소 대장으로 검증한다. 네 문헌의 소개는 사이트에서 관리한다. 기존 번역의 판명·검색 표시와 신역의 단계 집계를 분리한다. [설계와 실행계획](../references/translation-archive-plan.md) · [수신·교정·복구](../references/biwoom-translation-integration-manual.md#기존-번역-보존본). 최초 수신에는 네트워크가 필요하다. 일반 빌드는 변환 본문, 리더와 한문 구절을 재사용하고 전체 공개 목록과 링크를 다시 검사한다.
+
 ## 2026-12-16 — 삼론현의 신역
 
 [공개 총서](https://github.com/biwoom/samnom-studies)의 SL13 첫 편을 기존 삼론현의 소개에 신역으로 연결했다. 일반 주소는 `/text/read/71f95d9ec38d65/`이다. C01/D2/p001은 교차감수와 인간 감수 전인 시범판이다. 정토십요 등록과 삼론현의 기존 번역은 유지한다. 대승현론은 새 발행 전이다.
@@ -37,7 +41,7 @@ Last updated: 2026-12-16
 - The publication target is `https://biwoom.github.io/`, built by GitHub Actions in `biwoom/biwoom.github.io`. Astro uses `SITE_URL` with root routes. Static compatibility redirects handle previous `/hub/` addresses. Registry URLs and identities are stable. The consolidation was prepared on the `biwoom-unification` branch.
 - Existing brand symbols remain under `ol-core/public/brand/`. Use `npm run brand:assets` to regenerate icons and the social sharing image.
 - 공개 자료의 이용 조건은 `content/pages/cc0.md`의 ‘CC0 안내’에서 관리한다. 푸터와 홈의 이용 조건 링크는 `/pages/cc0/`으로 바로 연결하며, 비움 소개의 기존 절 주소에서도 안내를 찾을 수 있다.
-- 학술모드의 공통 메뉴는 불교문헌과 역경안내다. 블로그는 하단에서 연다. 문학 원고도 content/text에서 관리하며 이전 주소는 호환 경로로 유지한다.
+- 학술모드의 공통 메뉴는 불교문헌과 역경안내다. 블로그는 하단에서 연다. 문학의 문헌 소개도 content/text에서 관리하며 이전 주소는 호환 경로로 유지한다.
 - 홈에서 불교문헌과 역경안내를 소개한다. 최근 공개 문헌 아래에 불교문헌과 공유하는 D0–D5·R1 단계표를 두고 운영일지와 운영 원칙을 이어서 표시한다. 문헌정보 상단과 홈 카드, 원제 검색은 각 문헌의 `index.md`에서 서지를 읽는다. 두 푸터는 공통 메뉴의 불교문헌과 역경안내를 차례로 표시한다. 불교문헌의 C형 표에서는 분류와 연구본 단계를 함께 선택할 수 있다. 단계 안내는 항상 표시한다. A형 역경안내에서 공통 원칙, D·R의 의미와 일곱 단계, 원본 저장소를 확인한다. 홈과 문헌 목록, 문헌정보는 단계별 공개 편수를 같은 기준으로 집계한다. 문헌정보의 출처는 등록된 역경프로젝트별 공개 기록에 연결한다. 성시 중각서 대조 사례는 연구자 안내서에 둔다. `/text/literature/`에서 문헌별 연두색 카드 두 개를 표시하며 개별 문서 목록은 각 문헌정보에 둔다. 카드·뉴스 영역과 블로그 시리즈 탐색은 숨긴다. 이전 포스트는 `content/blog/_drafts/`, 개편 전 안내 문서는 `content/pages/_drafts/2026-12-11/`에 보관한다.
 - Article sources live in `content/article/`. Publish referenced illustrations from `content/illustration/`. The article and document library readers share font and copy controls. Article titles, descriptions, prose and sources use Noto Serif KR.
 - `content/pages/`의 상설 문서와 ‘기여 및 협력’ 페이지는 홈과 같은 헤더와 푸터를 사용한다. 상설 문서 본문은 Pretendard Variable을 사용한다. 푸터의 ‘문의 및 제안’과 ‘운영 및 기여’는 각각 `/pages/contact/`와 `/pages/support/`에 연결한다.

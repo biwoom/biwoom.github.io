@@ -5,7 +5,7 @@ description: Create or revise BIWOOM Markdown and assets in the Obsidian vault u
 
 # BIWOOM Content Authoring
 
-Latest update: 2026-12-13.
+Latest update: 2026-12-16.
 
 BIWOOM is published from `biwoom/biwoom.github.io` at `https://biwoom.github.io/`. Use vault-relative Markdown links in authoring. The registry keeps root routes.
 
@@ -21,7 +21,7 @@ For translation projects, read the [역경프로젝트 공통 연동 매뉴얼](
 
 1. Read `.agents/references/biwoom-content-management-manual.md` and `ol-core/src/content.config.ts` before changing authoring rules.
 2. Use `content/` as the existing Obsidian vault. Do not install a CMS or edit personal `.obsidian` state.
-3. Place all library works in `text/category/work/section/document.md`, including 불전문학. Preserve earlier story IDs and redirects. Keep BLOG in `blog/series/category/post.md` (or a per-post folder/index.md) and public permanent pages under `pages/`.
+3. Keep the four existing translation sets in [translation-archive](https://github.com/biwoom/translation-archive). Edit the work introductions here. Use the [archive procedure](../../references/biwoom-translation-integration-manual.md#기존-번역-보존본) for corrections. Never restore the 685 files to the vault or edit generated cache entries. Place new local library works in `text/category/work/section/document.md`, including 불전문학. Preserve earlier story IDs and redirects. Keep BLOG in `blog/series/category/post.md` (or a per-post folder/index.md) and public permanent pages under `pages/`.
 4. Korean author-facing names are supported. Use optional numeric prefixes for order, such as `001.중관부`. Keep code and internal guide filenames ASCII.
 5. Prefer title/H1 and body only. `index.md` introductions and YAML are optional. Number-only filenames require an H1 title.
 6. Use the optional fields supported by the current schema/validator for exceptions only. Never add old hierarchy/order/entity/ontology fields or `prefixTags`. Tags are optional plain string arrays such as `tags: [수메다, 수밋따]`; classification prefixes and singular `tag` are not supported.
@@ -46,6 +46,10 @@ For 불전문학 documents, use optional `personTags`, `placeTags`, and `topicTa
 - When changing card links or metadata, use `npm run check:content`. When changing card selection, rendered placement, or which assets are published, verify the affected home and card-menu output and article links in a fresh build. Use `npm run check:built` for changes that affect shared generated output.
 
 ## 수정 변경사항
+
+### 2026-12-16 — 기존 번역 보존과 증분 빌드
+
+기존 번역과 사이트에서 집필하는 문헌을 구분했다.
 
 ### 2026-12-13 — 역경문헌 연결
 

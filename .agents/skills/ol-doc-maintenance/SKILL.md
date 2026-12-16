@@ -27,7 +27,7 @@ description: Maintain BIWOOM manuals, brand documents, AGENTS.md, README.md, and
 
 - The production target is `https://biwoom.github.io/` from `biwoom/biwoom.github.io`. The build preserves older `/hub/` links through redirects.
 - `content/` is the Obsidian vault. The common header links to 불교문헌 and 역경안내. Maintain the [공통 연동 매뉴얼](../../references/biwoom-translation-integration-manual.md) as the authoritative workflow for translation projects.
-- All library manuscripts use `content/text/` under category/work/part/item. Preserve historical story IDs and redirects. The literature tab lists works at `/text/literature/`.
+- Use `content/text/` for local manuscripts and work introductions. The four archived translations retain the logical category/work/part/item keys and use [the locked external snapshot](../../references/translation-archive-plan.md). Preserve historical story IDs and redirects. The literature tab lists works at `/text/literature/`.
 - DESIGN/NET and Entity/Ontology systems have been removed after general asset/prose migration. Do not restore their authoring rules or environment settings.
 - `ol-core/src/content.config.ts` defines normalized data; `ol-core/scripts/lib/content.mjs` shares source interpretation with validation.
 - `content-registry.json` is committed source metadata for stable URLs/dates/paths. `ol-core/public/generated/content/` is derived output and is not committed.
@@ -70,6 +70,10 @@ rg "ol-home|/biwoom|base:" astro.config.mjs ol-core/public ol-core/src README.md
 ```
 
 ## 수정 변경사항
+
+### 2026-12-16 — 기존 번역 보존과 증분 빌드
+
+문헌 원고 위치와 기존 번역 보존의 예외를 명시했다.
 
 ### 2026-12-13 — 정식 연동 매뉴얼
 

@@ -1,6 +1,7 @@
 import { PROJECT_ROOT, projectPaths, isMainModule, relativeContentPath, contentFile } from './lib/paths.mjs';
 import fs from "node:fs";
 import path from "node:path";
+import { archiveFiles } from "./lib/translation-archive.mjs";
 import { storyTagInputFields } from "./lib/story-tags.mjs";
 import {
   walk,
@@ -33,8 +34,10 @@ export function prepare(root = PROJECT_ROOT) {
   const files = ["text", "story", "blog", "pages"]
     .flatMap((c) => walk(path.join(base, c)))
     .filter((p) => markdownPattern.test(p) || mediaPattern.test(p));
+  // Locked documents are existing registry members, never candidates for inferred moves.
+  const archived = archiveFiles(registry, root);
   const relativeSet = new Set(
-    files.map((p) => relativeContentPath(p, root)),
+    [...files, ...archived].map((p) => relativeContentPath(p, root)),
   );
   for (const p of files) {
     const relative = relativeContentPath(p, root);

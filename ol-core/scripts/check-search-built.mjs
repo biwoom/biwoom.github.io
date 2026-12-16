@@ -4,7 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { SITE_URL } from '../../site-config.mjs';
-import { projectPaths } from './lib/paths.mjs';
+import { projectPaths, archivePaths } from './lib/paths.mjs';
 import { publicRoutes, readRegistry } from './lib/content.mjs';
 import { readHomeArticles } from './lib/home-articles.mjs';
 import { readNewsEditions, newsIssuePath } from './lib/news.mjs';
@@ -28,6 +28,19 @@ routes.set('/text/literature/', 'literature-directory');
 assert.ok(catalog.some(row => row.id === 'literature-directory' && row.title === '불전문학' && row.url === '/text/literature/'));
 assert.ok(catalog.some(row => row.id === 'translation-guide' && row.url === '/translation/' && row.title === '역경안내' && row.section === 'PAGES'));
 assert.ok(!catalog.some(row=>/translation-philosophy|philosophy\.md|비움의 불교역경과 AI 번역의 설계/.test(JSON.stringify(row))));
+const snapshot = archivePaths();
+const archived = new Map(catalog.filter(row => row.section==='TEXT' && row.kind==='document').map(row=>[row.id,row]));
+for (const [key, item] of Object.entries(snapshot.files)) {
+  const row = archived.get(item.id);
+  if (!routes.has(item.url)) {
+    assert.ok(!row && !fs.existsSync(path.join(dist,item.url,'index.html')),key);
+    continue;
+  }
+  assert.equal(row?.url,item.url,key);
+  assert.match(row.context,/^기존 번역(?: · |$)/);
+  assert.ok(!row.context.includes('기존 번역 · 번역'));
+  assert.ok(page(row.url).includes('기존 번역 · 단계 미연계'),key);
+}
 const publications=projectDocuments(loadProjects());
 for (const {url,id,latestEdition,editions,description,pilot} of publications) {
   routes.set(url,id);

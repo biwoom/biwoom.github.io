@@ -23,6 +23,8 @@ const schema = z.object({
     aliases: z.array(z.string()),
   })).default([]),
   published: z.boolean(),
+  archived: z.boolean().optional(),
+  hasOriginal: z.boolean().optional(),
   date: z.coerce.date(),
   updated: z.coerce.date().optional(),
   readingTime: z.number(),

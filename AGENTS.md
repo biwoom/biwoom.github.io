@@ -28,7 +28,7 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - 별도 요청이 없으면 이 저장소의 `main`에서 작업한다. 작업 전 브랜치, 미커밋 변경과 원격 상태를 확인하고 기존 작업을 보존한다. GitHub 전송은 사용자가 요청할 때 수행한다.
 - **새 역경프로젝트 연결, 기존 공개판 추가·갱신·복구 작업을 시작하기 전에 반드시 [비움 역경프로젝트 공통 연동 매뉴얼](.agents/references/biwoom-translation-integration-manual.md)을 읽고 따른다.** 해당 문서가 사이트 연동 절차의 기준이다. [데이터 규격과 개발 검사](.agents/references/translation-v1.md)는 기술 검증에 사용한다.
 - 공통 리더의 ‘읽기 설정’은 문헌 목차 옆 아이콘으로 여닫는다. 980px 이하에서는 접고, 더 넓은 화면에서는 펼쳐 시작한다. 이전 고정판에서만 최신연구본의 단계와 연결 주소를 표시한다. 공개판 미연계 문서는 하단 판별 카드와 단계표를 생략한다.
-- 리더의 상단 탭에는 모든 파트를 표시하고 문헌 목차에서 현재 파트의 문서 수를 제한하지 않는다. 불전문학은 다른 파트도 같은 목차에서 펼쳐 볼 수 있게 한다. 본문 하단에는 문헌 목차 링크를 중복하지 않고 파트 경계를 넘어 이전·다음 문서로 이동한다.
+- 리더의 상단 탭에는 모든 파트를 표시하고 문헌 목차에서 현재 파트의 문서 수를 제한하지 않는다. 불전문학은 현재 파트 전체와 모든 파트 탭을 HTML로 제공한다. 다른 파트는 펼칠 때 같은 사이트의 공용 목차에서 불러오고 실패 시 해당 문헌 목차로 연결한다. 본문 하단에는 문헌 목차 링크를 중복하지 않고 파트 경계를 넘어 이전·다음 문서로 이동한다.
 
 ## Current Architecture
 
@@ -44,7 +44,7 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - 세계불교뉴스는 `content/news/json/<호-ID>.json`의 주간 승인본을 빌드에서 읽는다. 초안과 검수 표지는 공개 저장소 밖에 둔다. `/news/`는 발행일 기준 최신호, `/news/archive/`는 최신호를 제외한 발행호 목록, `/news/<호-ID>/#<기사-ID>`는 영구 열람 주소다. 기사 순서는 승인된 `items` 배열을 따른다. 홈 뉴스가 활성화되면 최근 업데이트 아래에 최신호의 주요 기사 최대 세 건을 데스크톱 3열과 모바일 1열로 표시하고, 각 카드를 `/news/#<기사-ID>`로 연결한다. [주간호 추가·정정 절차](.agents/references/biwoom-content-management-manual.md#세계불교뉴스)
 - Keep the website story-card layout and text in HTML. Use WebP for new or replacement card illustrations, preserving the original assets and any transparency. Use complete card PNGs for sharing and distribution.
 - Vault CMS, Front Matter, and Decap CMS are not used.
-- All library manuscripts live in `content/text/` under category → work → part → item. Keep translation and research independent. Preserve legacy `story-` IDs. Classify literature by the permanent work introduction IDs in `ol-core/scripts/lib/library-works.mjs`. The old `/story/` and `/hub/story/` URLs redirect to current targets with query and fragment support.
+- Local library manuscripts and introductions live in `content/text/`. Keep the logical category → work → part → item structure. The 685 archived translations are owned by [biwoom/translation-archive](https://github.com/biwoom/translation-archive). Keep the four work introductions here and preserve every archive key in the registry. Do not copy manuscripts into the vault, assign D/R stages or change publication IDs. Use the [archive procedure](.agents/references/biwoom-translation-integration-manual.md#기존-번역-보존본). Keep translation and research independent. Preserve legacy `story-` IDs. Classify literature by the permanent work introduction IDs in `ol-core/scripts/lib/library-works.mjs`. The old `/story/` and `/hub/story/` URLs redirect to current targets with query and fragment support.
 - TEXT categories are 중관부, 반야부, 정토부, 선어록, 아비달마부, 유가부, 화엄부, 인명부, 대승부, 니까야, ordered 001–010. Each has a lowercase index.md introduction; preserve the existing 중관부/대승현론 content and identities. 정토부 includes the 정토십요 introduction. The seven literature categories follow as 011–017.
 - `/text/` uses the v1.1 C design with bibliography, search, category filter, sorting, `#literature`, recent documents and publication guidance. Show a work once. Derive category and edition choices from public works and display them in custom listboxes. Keep all seven stages visible. Share the stage definitions with `/translation/`. The guide describes the process across projects. D (Development) indicates translation and review progress. R (Release) indicates approval for publication. Use the same verified per-stage publication counts on the home page, catalog and work overview. Derive source links in the bibliography from the registered projects for each work. Keep individual passage examples in the research guide. The literature tab opens `/text/literature/` with one card per literary work linking to its bibliography. List individual documents within the work only. Keep `/text/#literature` as the work overview. `/text/categories/` lists categories with public works. Retain empty category sources and their direct URLs. `/text/tags/` is the literature tag directory.
 - Use the translation-v1 project registry and the existing locked `front-release.mjs` sync/check with `loadPublished(pin)` and `readerDocument()`. Keep the initial five FRONT IDs and URLs. Only approved, pinned public data enters the site. Keep development and review inputs separate. Validate historical receipt fields against the catalog. Use the latest published research edition per unit for all unversioned reading and search. Keep 1.1 heading simulations outside the 1.0 release pipeline. Keep the latest edition and the explicitly selected edition independent. Validate optional `abbreviationsLock` against the pinned translation and fail the build on registered table errors. Index the canonical URL once and preserve fixed links, warnings and references for all editions. Compare only aligned versions. See [연동 매뉴얼](.agents/references/biwoom-translation-integration-manual.md).
@@ -91,6 +91,7 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 
 - Preserve existing unpublished states, dates, rights, body text and assets when migrating content. Review `.agents/references/content-migration-inventory.json` for the original migration mapping.
 - Keep Astro at the root using `SITE_URL` from `site-config.mjs`. Use root routes such as `/text/` in public links and metadata. `sitePath` maps older internal links to the root, and the build emits compatibility redirects under `/hub/`. Preserve registry IDs, URLs, dates and existing path keys.
+- Run `npm run archive -- ensure` before offline checks on a new checkout. Keep verified sources separate from derived caches. Source errors stop builds. Invalidate dependent results when processing rules, templates, navigation or edition inputs change. For changes to incremental builds compare `npm run build:full` with a repeat `npm run build` and run `npm run check:built`. See the [design and plan](.agents/references/translation-archive-plan.md).
 - Keep `dist/`, `.astro/`, `node_modules/`, and `ol-core/public/generated/` out of commits. Do not edit generated assets as source.
 - Do not alter the user's `.obsidian` state. Personal workspace and plugin files are ignored.
 - Historical ATLAS/media archives may have been deleted by the user. Preserve those deletions; do not restore them.
@@ -116,6 +117,10 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - Upload requests perform only the requested push. Do not automatically add work-log commits, wait for Pages, or inspect Actions unless explicitly requested.
 
 ## 수정 변경사항
+
+### 2026-12-16 — 기존 번역 보존과 증분 빌드
+
+기존 번역의 정본과 주소 보존, 외부 입력 검증과 증분 빌드 대조, 불전문학의 공용 목차를 명시했다.
 
 ### 2026-12-16 — 삼론학 문헌별 공개판
 

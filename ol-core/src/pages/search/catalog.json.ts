@@ -5,7 +5,7 @@ import { readNewsEditions, newsIssuePath } from '../../../scripts/lib/news.mjs';
 import { storyTagPath } from '../../../scripts/lib/story-tags.mjs';
 import { getHomeArticles } from '../../lib/home-articles';
 import { researchSummary } from '../../lib/translation-stages';
-import { getLibrary } from '../../lib/library';
+import { getLibrary, materialLabel } from '../../lib/library';
 import { type CatalogRecord, searchUrl } from '../../lib/search.mjs';
 import { getStoryTags, storyTagTypeLabels } from '../../lib/story-tags';
 import { url } from '../../lib/url';
@@ -42,7 +42,7 @@ export const GET: APIRoute = async () => {
           title: entry.data.title, url: entry.data.url,
           workId, work: work.label, context: entry.collection === 'published'
             ? [entry.data.part,entry.latestEdition,researchSummary(entry.latestEdition,entry.latestEdition,undefined,entry.rule,entry.pilot,entry.editionMeta[entry.latestEdition].collectionPilot)].join(' · ')
-            : entry.data.part,
+            : materialLabel(entry),
           searchText: entry.collection === 'published' ? [entry.data.description,work.label].join(' ') : undefined,
         });
       }

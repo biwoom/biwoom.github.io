@@ -3,7 +3,7 @@ import SaveButton from "./SaveButton.astro";
 import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { literatureIndex, textIndex, translationGuide } from '../../data/nav';
 import { publicationDay } from '../../lib/home-archive';
-import { categoryUrl, getWorkEditions, type Library } from '../../lib/library';
+import { categoryUrl, getWorkEditions, materialLabel, type Library } from '../../lib/library';
 import { editionUrl, editionName, openReading } from '../../lib/translation';
 import { beforeHumanReview, stageName } from '../../lib/translation-stages';
 import { url } from '../../lib/url';
@@ -12,6 +12,7 @@ interface Props { series: Library; hasIntro: boolean }
 const { series, hasIntro } = Astro.props;
 const { units, codes, publication, editions, hasPilot } = getWorkEditions(series);
 const early = editions.filter(item => item.rules.every(rule => beforeHumanReview(item.code, rule))).map(item => item.code);
+const archiveCount = series.entries.filter(entry => entry.data.archived).length;
 const first = units.length ? units[0] : series.entries[0];
 const reading = first?.collection === 'published' && await openReading(first);
 const withOriginal = first && 'body' in first && hasOriginalBlocks(first.body ?? '');
@@ -46,6 +47,11 @@ const heading = series.literature ? literatureIndex : textIndex;
             <span class="chip stage">{code} · {[...new Set(rules.map(rule => stageName(code,rule)))].join(' / ')}{pilot && ' · 시범본'}</span>
           ) : <span class="chip">단계 미연계</span>}
         </dd>
+        {archiveCount > 0 && <>
+          <dt>기존 번역</dt>
+          <dd><a href="https://github.com/biwoom/translation-archive">{archiveCount}편 · 보존 원고</a> · 단계 미연계</dd>
+          {units.length > 0 && <><dt>신역</dt><dd>{units.length}편 공개</dd></>}
+        </>}
         {reading && <><dt>첫 편 최신연구본</dt><dd>{reading.primary.key} · {reading.date} 발행</dd></>}
       </dl>
       {first && <div class="row reading-links" role="group" aria-label="첫 자료 열람">
@@ -82,7 +88,7 @@ const heading = series.literature ? literatureIndex : textIndex;
         ))}
         {series.parts.map((part,i) => part.entries.some(entry=>entry.collection!=='published') && (
           <div class="material-row">
-            <a href={'#text-group-'+i}><span class="meta">{String(i+1).padStart(2,'0')} · {part.entries.length}개 자료</span><strong>{part.label}</strong></a>
+            <a href={'#text-group-'+i}><span class="meta">{String(i+1).padStart(2,'0')} · {part.entries.length}개 자료</span><strong>{materialLabel(part.entries[0])}</strong></a>
             <a class="small" href={url(part.entries[0].data.url)} aria-label={part.label+' 첫 자료 읽기'}>첫 글 →</a>
           </div>
         ))}

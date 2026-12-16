@@ -1,8 +1,17 @@
 # 비움 역경 데이터 규격과 개발 검사
 
-기술 안내 v1.11 · 총서 3.1.0 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-16 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
+기술 안내 v1.12 · 총서 3.1.0 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-16 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 새 프로젝트 연결과 공개판 갱신은 [비움 역경프로젝트 공통 연동 매뉴얼](biwoom-translation-integration-manual.md)을 먼저 읽고 진행한다. 이 문서에는 최초 권두 발행판을 재현하는 명령과 개발용 검사 방법을 정리했다.
+
+## 기존 번역과 증분 빌드
+
+[보존본 규격과 절차](biwoom-translation-integration-manual.md#기존-번역-보존본)는 `biwoom.translation-archive/1`을 사용한다. `.astro/translation-archive/<commit>`에서 잠긴 일반 파일만 읽는다. 이 보존본은 공통 발행 파일 생성기의 입력에서 제외한다.
+
+- [본문 변환](../../ol-core/src/lib/content-loaders.ts)은 사이트와 같은 Markdown 처리기와 스키마를 쓴다. 원고, 문헌과 분류, 공개 여부, 링크 목적지와 처리 규칙이 같을 때만 변환 본문·메타데이터를 재사용한다.
+- [리더 캐시](../../ol-core/scripts/lib/reader-cache.mjs)는 현재 생성할 경로가 정해진 다음에 검사한다. HTML은 현재 목차·이전과 다음·공통 파일·화면 설정·판별 입력에 종속된다. 신역의 공개 커밋이나 근거가 바뀌면 출처와 판 링크가 바뀌는 해당 프로젝트를 갱신한다. 공통 공개 JSON은 계속 검증된 원본에서 생성한다.
+- [한문 색인](../../ol-core/scripts/build-search-originals.mjs)은 HTML이 같은 문서의 추출 결과만 재사용한다. 현재 공개 목록으로 합쳐 쓰고 Pagefind와 호환 경로, 링크·검색·발행 검증은 전체를 대상으로 한다. 결과는 `.astro/incremental`에 둔다. 손상된 파생 결과는 다시 만든다.
+- [이관·캐시 회귀](../../ol-core/scripts/check-archive-fixtures.mjs)는 `npm run check:content:fixtures`에서 실행한다. `npm run build:full`과 반복 빌드의 `[incremental]` 집계, 페이지·색인·사이트맵을 대조한다. GitHub Actions에서 원격 입력과 파생 결과의 캐시는 분리한다.
 
 ## 공통 공개 파일 1
 
@@ -129,6 +138,10 @@ const parallel = compareVersions(previous, revised);
 - `changes`는 이전 판과의 비교 자료다. D2에는 유지한 구절도 있다. `reviews`, `decisions`, `runs`는 D4에서 확인한다. R1에서 과거 처분을 볼 때 같은 주기의 D4를 별도로 연다. `uses`는 C01/D2 좌표다. D3 이후 원문자열의 위치에 재적용하지 않는다.
 
 ## 수정 변경사항
+
+### 2026-12-16 — 기존 번역 보존과 증분 빌드
+
+본문·리더·검색의 재사용 범위와 잠금 검증을 명시했다.
 
 ### 2026-12-16 — 삼론학 문헌별 공개판
 
