@@ -5,7 +5,7 @@ description: Create or revise BIWOOM Markdown and assets in the Obsidian vault u
 
 # BIWOOM Content Authoring
 
-Latest update: 2026-12-16.
+Latest update: 2026-12-17.
 
 BIWOOM is published from `biwoom/biwoom.github.io` at `https://biwoom.github.io/`. Use vault-relative Markdown links in authoring. The registry keeps root routes.
 
@@ -33,7 +33,9 @@ For translation projects, read the [역경프로젝트 공통 연동 매뉴얼](
 12. BLOG series/category index.md holds title/description, optional thumbnailAsset and publication state; metadata is excluded from post counts/RSS. Each category belongs to one series. Optional series `## 읽는 순서` ordered relative post links override oldest-first order; keep TOC/previous-next identical. Preserve the empty essay series until the user adds content.
 13. Follow [Local verification](../../../AGENTS.md#local-verification). For prose edits, review the diff and prepare affected registry metadata. Use `npm run check:content` for paths, metadata, links, assets or publication changes. Build for new routes or generated output that needs verification. Use `npm run typecheck` when the change affects typed code or templates. Do not commit generated output or upload unless requested.
 
-블로그 포스트는 자세하고 친절하게 설명하며, 친숙한 용어와 일상어를 사용한다. 독자가 처음 읽는다는 전제에서 필요한 배경을 짚고, 불교·기술 용어는 처음 나올 때 쉽게 설명한다. 제작일지에는 무엇을 바꿨는지와 독자가 어디에서 어떻게 이용할 수 있는지를 함께 적는다. [블로그 포스트 집필 기준](../../references/biwoom-content-management-manual.md#블로그-포스트-문체)
+[기본 문서와 블로그 포스트](../../references/biwoom-content-management-manual.md#비움-기본-문서와-블로그-포스트)는 비움의 정체성과 역경 철학, 공부와 실천을 중심으로 쓴다. 문헌명·구절·번역판 비교·공개 현황과 시스템 세부 절차가 설명문, 본문, 링크, 수정 이력에 남지 않았는지 확인한다. 문헌과 역경 절차가 바뀌어도 그대로 읽을 수 있는 글로 다듬는다.
+
+블로그는 일상에서 겪을 만한 상황을 예로 들어 자세하고 친절하게 쓴다. 독자가 처음 읽는다는 전제에서 배경을 짚고, 불교·기술 용어는 처음 나올 때 쉽게 설명한다. 제작일지는 독자의 어려움과 그 과정에서 배운 점을 나눈다. [블로그 포스트 집필 기준](../../references/biwoom-content-management-manual.md#블로그-포스트-문체)
 
 For 불전문학 documents, use optional `personTags`, `placeTags`, and `topicTags` for canonical names alongside ordinary `tags`. Declare variants under `aliasTags.person`, `aliasTags.place`, or `aliasTags.topic` for a canonical name listed in the same document. See the authoring manual for the example and public index rules.
 
@@ -46,6 +48,10 @@ For 불전문학 documents, use optional `personTags`, `placeTags`, and `topicTa
 - When changing card links or metadata, use `npm run check:content`. When changing card selection, rendered placement, or which assets are published, verify the affected home and card-menu output and article links in a fresh build. Use `npm run check:built` for changes that affect shared generated output.
 
 ## 수정 변경사항
+
+### 2026-12-17 — 기본 문서와 블로그 포스트
+
+일상의 사례로 비움의 정체성과 역경 원리를 설명하고, 문헌별 사례와 시스템 절차를 분리하도록 했다.
 
 ### 2026-12-16 — 기존 번역 보존과 증분 빌드
 

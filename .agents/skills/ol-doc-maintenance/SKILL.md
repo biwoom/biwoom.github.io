@@ -39,6 +39,7 @@ description: Maintain BIWOOM manuals, brand documents, AGENTS.md, README.md, and
 
 ## Document Placement
 
+- [비움 기본 문서와 블로그 포스트](../../references/biwoom-content-management-manual.md#비움-기본-문서와-블로그-포스트)에는 비움의 정체성, 역경 철학과 원리, 일상의 실천을 담는다. 개별 문헌·구절·공개 현황과 시스템 세부 절차는 문헌정보와 역경 전용 안내에서 관리한다. 문헌이나 도구가 바뀌었다는 이유로 기본 문서와 블로그를 함께 고치지 않는다. 설명문·링크·수정 이력에도 같은 기준을 적용한다.
 - 편집 방향과 독서 경험은 [비움 소개](../../../content/pages/brand.md)를 기준으로 정리한다.
 - 운영 배경과 참여 방식은 [운영 및 기여](../../../content/pages/support.md)에서 확인한다. 지원의 취지를 설명할 때 운영 주체와 보시의 사용 목적을 정확히 전달한다.
 - 오류 제보·자료 제공·개선 및 협력의 공개 창구는 [문의 및 제안](../../../content/pages/contact.md)이다. 제안은 정확성·이용 조건·방향·운영 여건에 따라 검토하는 것으로 안내한다.
@@ -70,6 +71,10 @@ rg "ol-home|/biwoom|base:" astro.config.mjs ol-core/public ol-core/src README.md
 ```
 
 ## 수정 변경사항
+
+### 2026-12-17 — 기본 문서의 범위
+
+기본 문서와 블로그는 비움의 정체성과 역경 원칙을 설명하고, 문헌과 절차의 변경은 해당 안내에서 관리하도록 했다.
 
 ### 2026-12-16 — 기존 번역 보존과 증분 빌드
 

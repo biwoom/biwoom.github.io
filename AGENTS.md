@@ -64,6 +64,7 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 
 ## Content Rules
 
+- 비움 기본 문서(비움 소개·운영 및 기여·문의 및 제안·CC0 안내)와 블로그 포스트는 비움의 정체성, 역경 철학과 원리, 일상의 독서와 실천을 중심으로 쓴다. 개별 문헌명과 구절, 번역판 비교·공개 현황, 역경시스템의 단계·버전·조작법은 싣지 않는다. 설명문·링크·수정 이력에도 같은 기준을 적용한다. 문헌과 시스템이 바뀌면 해당 문헌정보와 역경 안내를 갱신한다. [기본 문서와 포스트의 집필 기준](.agents/references/biwoom-content-management-manual.md#비움-기본-문서와-블로그-포스트)
 - Authors may write Markdown without YAML. Title priority: optional `title` override → first H1 → descriptive filename.
 - Derive hierarchy and order from folders/files. Parse numeric prefixes such as `001.Name`, hide the prefix in labels, and accept numeric-only filenames when an H1 supplies the title.
 - In literary document display titles, hide compound chapter numbers such as `01-01-2` when the H1 or filename-derived title repeats the filename prefix. Keep explicit `title` overrides and source Markdown.
@@ -117,6 +118,10 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - Upload requests perform only the requested push. Do not automatically add work-log commits, wait for Pages, or inspect Actions unless explicitly requested.
 
 ## 수정 변경사항
+
+### 2026-12-17 — 기본 문서와 블로그의 집필 원칙
+
+문헌과 역경 절차가 바뀌어도 유효하도록 비움의 정체성과 역경 철학을 중심으로 쓰는 기준을 정했다.
 
 ### 2026-12-16 — 기존 번역 보존과 증분 빌드
 
