@@ -1,4 +1,5 @@
 ---
+libraryKind: text
 originalTitle: 大乘玄論
 originalTitleLang: zh-Hant
 bibliography: CBETA 서지상 길장 찬 · T1853 · 전5권

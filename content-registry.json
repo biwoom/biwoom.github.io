@@ -2366,8 +2366,9 @@
       "url": "/text/library/d82f6271da4518/",
       "date": "2026-11-13",
       "seriesKey": "text/001.중관부/001.삼론현의",
-      "hash": "ed94ef3ac1168ec26f1e911cf541f6457ef0bc417580f15dafa1ee29de11253e",
-      "updated": "2026-12-16"
+      "hash": "d287f3c8efc6961639101b29d93f6893a25cd6935a389e0ab66b00463fb2749d",
+      "updated": "2026-12-16",
+      "libraryKind": "text"
     },
     "text/001.중관부/002.대승현론/01.이제의/001.대의를 제시함.md": {
       "id": "text-7704537f117a53",
@@ -2745,8 +2746,9 @@
       "url": "/text/library/57e84aa08ef835/",
       "date": "2026-10-30",
       "seriesKey": "text/001.중관부/002.대승현론",
-      "hash": "c50838051d022abae191e38d0fe4396b101d9f3a9814e31d4700987bd47a8a93",
-      "updated": "2026-12-11"
+      "hash": "17a772ab5d6cb40eaa4f2ec05ba81ddbbb3d6efc428ad8979b0a829666a18b22",
+      "updated": "2026-12-11",
+      "libraryKind": "text"
     },
     "blog/005.비움제작일지/006.일지/이야기카드 메뉴를 열었습니다.md": {
       "id": "blog-c121a6d97ec8df",
@@ -4478,8 +4480,9 @@
       "url": "/text/library/0e519513f4c7c9/",
       "date": "2026-11-12",
       "seriesKey": "text/011.붓다전기/001.마하붓다왐사",
-      "hash": "ea6252e0e0f5e474f5d9cb15ac447dd4b0299e6d370859753ef37578dfbcbd08",
-      "updated": "2026-12-11"
+      "hash": "cb01f0b06de40c614a9dfae7ea00e32758baa8c1159ba0807724c744bccdc47c",
+      "updated": "2026-12-11",
+      "libraryKind": "literature"
     },
     "text/011.붓다전기/index.md": {
       "id": "story-4f7618c16bf614",
@@ -7125,8 +7128,9 @@
       "url": "/text/library/2e523ea50c1cac/",
       "date": "2026-11-25",
       "seriesKey": "text/014.가르침과 일화/001.담마빠다이야기",
-      "hash": "bec626dc83913954d3ba8e9dd5031175909781cb5ac6e79d2e41ecb6873d2896",
-      "updated": "2026-12-11"
+      "hash": "408f152096199f5b4b18d453288d27265ab2ad25961cc618d523b770c4d3b932",
+      "updated": "2026-12-11",
+      "libraryKind": "literature"
     },
     "text/014.가르침과 일화/index.md": {
       "id": "story-3b3090d638ffd8",
@@ -7161,8 +7165,9 @@
       "url": "/text/library/f921223a9d8139/",
       "date": "2026-12-13",
       "seriesKey": "text/003.정토부/001.정토십요",
-      "hash": "0d8a8fc27b4882884d27d9445bd73954d83460fa03f83ce08d6a872797606e99",
-      "updated": "2026-12-15"
+      "hash": "4c13f22dbef80765a232adea27de370c9b1a2febfba7e73dc7edf0cba39c6e2b",
+      "updated": "2026-12-15",
+      "libraryKind": "text"
     },
     "pages/translation-guide.md": {
       "id": "pages-972dc7ed90f717",

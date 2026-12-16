@@ -133,6 +133,11 @@ export function prepare(root = PROJECT_ROOT) {
       if (record.url !== url) registry.redirects[record.url] = url;
       record.url = url;
     }
+    if (data?.libraryKind !== undefined) {
+      if (relative !== info.seriesPath + '/index.md' || info.collection !== 'text' ||
+          !['text','literature'].includes(data.libraryKind)) throw new Error('Invalid libraryKind in '+relative);
+      record.libraryKind = data.libraryKind;
+    } else delete record.libraryKind;
     record.seriesKey = info.seriesPath;
     if (info.collection === "blog" && info.category) record.categoryKey = `${info.seriesPath}/${info.category}`;
     const revisedLibraryFile = record.date && record.hash && record.hash !== digest &&

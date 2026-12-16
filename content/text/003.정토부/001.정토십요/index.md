@@ -1,4 +1,5 @@
 ---
+libraryKind: text
 originalTitle: 原本淨土十要
 originalTitleLang: zh-Hant
 bibliography: 우익 지욱 선정 · 민국기 합본 전5책(본편 4책·별책 1책)

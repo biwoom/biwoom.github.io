@@ -4,7 +4,7 @@ import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { parse } from "parse5";
 import { isLiterature } from "./lib/library-works.mjs";
-import { walk } from "./lib/content.mjs";
+import { walk, readRegistry } from "./lib/content.mjs";
 import { projectPaths } from "./lib/paths.mjs";
 import { searchPaths } from "../src/lib/search.mjs";
 
@@ -15,6 +15,7 @@ const documents = JSON.parse(fs.readFileSync(path.join(dist,searchPaths.catalog)
 const expected = new Map(documents.map(entry=>['text-material-'+entry.id,entry.url]));
 const seen = new Set();
 const books=new Map();
+const kinds=new Map(Object.values(readRegistry().files).map(r=>[r.id,r.libraryKind]));
 const workOf=new Map(documents.map(entry=>[entry.url,entry.workId]));
 const hasClass=(node,name)=>attr(node,'class')?.split(' ').includes(name);
 const attr = (node,key) => node.attrs?.find(a=>a.name===key)?.value;
@@ -59,7 +60,7 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     }
     const parts=groups.map(group=>tree(group).filter(rows).map(row=>expected.get(attr(row,'id'))));
     const order=parts.flat();
-    const book={parts,order,literature:isLiterature(workOf.get(order[0])),
+    const book={parts,order,literature:isLiterature(workOf.get(order[0]),kinds.get(workOf.get(order[0]))),
       directory:'/'+path.relative(dist,path.dirname(file)).split(path.sep).join('/')+'/'};
     if (book.literature && parts.length>1) {
       const records=JSON.parse(fs.readFileSync(path.join(path.dirname(file),'materials.json'),'utf8'));

@@ -1,4 +1,5 @@
 ---
+libraryKind: literature
 originalTitle: Mahābuddhavaṁsa
 originalTitleLang: pi-Latn
 bibliography: 미얀마어 원본 기반 한국어 번역 · 11파트

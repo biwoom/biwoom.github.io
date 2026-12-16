@@ -577,7 +577,7 @@ for (const section of ["text"]) {
     if (data.kind === "series") {
       workIntroductions.set(sitePath(data.seriesUrl), data);
       const id = registry.files[source].id;
-      if (isLiterature(id)) literaryWorks.add(sitePath(data.seriesUrl));
+      if (isLiterature(id,data.libraryKind)) literaryWorks.add(sitePath(data.seriesUrl));
       const units = publications.filter(item=>item.workId===id);
       workPublications.set(sitePath(data.seriesUrl), summarizeEditions(units.map(unit=>({...unit,data:{part:unit.part}}))));
       for (const {url,date} of units) {
@@ -587,7 +587,7 @@ for (const section of ["text"]) {
     if (data.kind === "document" && markdownPattern.test(source)) documents.set(sitePath(data.url), data);
   }
   const linkedWorks = [...literature.matchAll(/<a class="cat" data-literature-work="([^"]+)" href="([^"]+)"/g)];
-  assert.ok(linkedWorks.every(([,id]) => isLiterature(id)));
+  assert.ok(linkedWorks.every(([,id,href]) => isLiterature(id,workIntroductions.get(href)?.libraryKind)));
   const expectedWorks = [...literaryWorks].filter(url => [...documents.values()].some(doc => sitePath(doc.seriesUrl) === url));
   assert.deepEqual(linkedWorks.map(([, , href]) => href).sort(), expectedWorks.sort(), 'One bibliography link per public literary work');
   const collectionIndex = fs.readFileSync(path.join(dist,'text/series/index.html'),'utf8');

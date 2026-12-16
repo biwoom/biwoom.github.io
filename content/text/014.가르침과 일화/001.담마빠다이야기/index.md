@@ -1,4 +1,5 @@
 ---
+libraryKind: literature
 title: 담마빠다이야기
 originalTitle: Dhammapada-aṭṭhakathā
 originalTitleLang: pi-Latn

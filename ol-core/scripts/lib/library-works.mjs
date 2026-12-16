@@ -1,6 +1,9 @@
 // Classify by the permanent work introduction ID, independent of physical paths.
 const literature = new Set(['story-79331fa2225569', 'story-0c9c534969dce6']);
-export function isLiterature(id) { return literature.has(id); }
+/** @param {string|undefined} id @param {string} [kind] */
+export function isLiterature(id, kind=undefined) {
+  return kind === undefined ? literature.has(id) : kind === 'literature';
+}
 export const jungtoWorkId = 'text-6f14593ddc5b97';
 
 /** Count each document once per stage, even when it has several cycles or printings.

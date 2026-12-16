@@ -1,4 +1,5 @@
 ---
+libraryKind: text
 originalTitle: 三論玄義
 originalTitleLang: zh-Hant
 bibliography: 길장 찬 · T1852 · 전1권

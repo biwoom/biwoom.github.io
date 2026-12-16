@@ -37,6 +37,7 @@ export async function getLibrary(section: Section) {
           entries: documents
             .filter((e) => e.data.partKey === partKey)
             .sort((a, b) =>
+              a.collection === 'published' && b.collection === 'published' ? a.data.order-b.data.order :
               compareNames(
                 a.data.source.split("/").at(-1),
                 b.data.source.split("/").at(-1),
@@ -45,7 +46,7 @@ export async function getLibrary(section: Section) {
         }));
       return {
         key,
-        literature: isLiterature(meta?.id),
+        literature: isLiterature(meta?.id,meta?.data.libraryKind),
         label: first.data.series,
         url: first.data.seriesUrl,
         category: first.data.category,

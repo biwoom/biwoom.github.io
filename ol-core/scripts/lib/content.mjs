@@ -110,13 +110,14 @@ export function hash(body) {
 export function shortId(value) {
   return hash(value.normalize("NFC")).slice(0, 14);
 }
-const workFields = ["originalTitle", "originalTitleLang", "bibliography"];
+const workFields = ["libraryKind", "originalTitle", "originalTitleLang", "bibliography"];
 export const inputFields = new Set([...workFields, "title", "description", "tags", "date", "updated", "published", "license", "licenseUrl", "rightsHolder", "copyrightNotice", "lang", "thumbnailAsset", ...storyTagInputFields]);
 export function validateInput(data) {
   if (storyTagInputFields.some(field => Object.hasOwn(data, field))) readStoryTags(data);
   for (const [key, value] of Object.entries(data)) {
     if (!inputFields.has(key)) throw new Error(`obsolete or unknown frontmatter field: ${key}`);
     if (storyTagInputFields.includes(key)) continue;
+    if (key === "libraryKind" && !["text","literature"].includes(value)) throw new Error("Invalid libraryKind");
     if (key === "tags") {
       if (!Array.isArray(value) || value.some(t => typeof t !== "string" || !t.trim())) throw new Error("tags must be a nonempty string array (or [])");
       if (value.some(t => t.includes("/"))) throw new Error("tags must use plain names without classification prefixes");
@@ -315,7 +316,9 @@ export function normalize(relative, source, registry = readRegistry(), root = PR
   const fallbackTitle = parts.collection === "blog" && intro ? nameInfo(path.basename(path.dirname(relative))).label : fileInfo.label;
   const metadata = titleAndDescription(data, body, fallbackTitle);
   // Treat a compound number repeated from the filename as a chapter label.
-  const literature = parts.collection === "story" || isLiterature(registry.files[parts.seriesPath + "/index.md"]?.id);
+  const work = registry.files[parts.seriesPath + "/index.md"];
+  const libraryKind = data.libraryKind ?? work?.libraryKind;
+  const literature = parts.collection === "story" || isLiterature(work?.id, libraryKind);
   const chapterPrefix = literature && !intro && !data.title?.trim()
     ? metadata.title.match(/^(\d+(?:-\d+)+)(?:\s+|-)\s*(?=\S)/)
     : null;
@@ -328,6 +331,7 @@ export function normalize(relative, source, registry = readRegistry(), root = PR
   const seriesMeta = parts.collection === "blog" && parts.seriesPath !== "blog/standalone" ? folderMetadata(parts.seriesPath, root) : null;
   return {
     ...metadata,
+    libraryKind,
     originalTitle: data.originalTitle?.trim() || undefined,
     originalTitleLang: data.originalTitleLang?.trim() || undefined,
     bibliography: data.bibliography?.trim() || undefined,
