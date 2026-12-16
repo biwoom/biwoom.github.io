@@ -137,7 +137,7 @@ test('reject unapproved stages, changed bytes and altered historical editions',(
   assert.throws(()=>changes(before,read(fixture(undefined,'다른 문장')).library),/변경/);
   assert.throws(()=>changes(before,read(fixture(['C01/R1/p001'])).library),/누락/);
 });
-test('only the exact registered SL13 pilot passes, including its notes',()=>{
+test('preserve the first SL13 pilot and open its authorized revision by default',()=>{
   const {pin,workId}=registry().find(p=>p.id==='samnon-sl13');
   const load=name=>fs.readFileSync(path.join(cache(pin),name));
   const {library,lock}=openWork(load,pin.project,pin.commit,pin.work,workId);
@@ -149,5 +149,22 @@ test('only the exact registered SL13 pilot passes, including its notes',()=>{
   assert.equal(pilot.paragraphs.length,8);
   assert.deepEqual(pilot.paragraphs.flatMap(p=>p.notes.map(n=>n.kind)).sort(),['교감주','역주','역주','역주','원서주']);
   assert.match(pilot.warning,/시범판.*인간 전편 감수 전/);
-  assert.throws(()=>read(fixture(['C01/D2/p001'])),/미승인 D2/);
+  const revised=readerDocument(library,'001','C01/D2/p002',null);
+  if(pin.release==='SL13-001-C01-D2-p002') {
+    assert.equal(readerDocument(library,'001',undefined,null).key,revised.key);
+  }
+  assert.match(revised.warning,/수정 시범판.*인간 전편 감수 전/);
+  assert.doesNotMatch(revised.warning,/사의.*검토 중/);
+  assert.equal(revised.paragraphs.length,8);
+  const notes=revised.paragraphs.flatMap(p=>p.notes);
+  assert.equal(notes.length,14);
+  assert.equal(notes.filter(n=>n.kind==='역주').length,12);
+  assert.deepEqual(notes.slice(-2).map(n=>n.id),['SL13-001-S008-N01','SL13-001-S008-N01-E01']);
+  for (const key of ['C01/D2/p001','C01/D2/p002','C01/D2/p003']) {
+    assert.throws(()=>read(fixture([key])),/미승인 D2/);
+  }
+  for(const file of ['checks.json','edition.json']) {
+    const corrupt=name=>name.endsWith('/p002/'+file)?Buffer.concat([load(name),Buffer.from(' ')]):load(name);
+    assert.throws(()=>openWork(corrupt,pin.project,pin.commit,pin.work,workId),/시범판 모델 근거|판 해시/);
+  }
 });

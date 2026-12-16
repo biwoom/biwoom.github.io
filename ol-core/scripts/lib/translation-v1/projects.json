@@ -17,12 +17,12 @@
       "contract": "3.1.0",
       "project": "biwoom/samnom-studies",
       "work": "SL13",
-      "commit": "ba6cfc098e15aadf613b27465ff91c59932b4938",
-      "release": "SL13-001-C01-D2-p001",
-      "collection_sha256": "8af1a071509d3b0c427aab02563a47b6e4a291e54be0710091c260d8d8286989",
-      "receipt_sha256": "7d571d4b91bd5e46fabd13f2e6049eaa7b8376bbe3c75871247464fa16cec666",
-      "catalog_sha256": "fe5fc9bf5531fa7bea8a521665c93367c7c50669e4c630adf6cca8d8113f7976",
-      "package_sha256": "42d2d416c74b5245e11cae4af3f497c008af7aceca6f79d2203f2a23bcbc9274"
+      "commit": "dd5efc57b296c22ecd71b4885a9069a0e8a55526",
+      "release": "SL13-001-C01-D2-p002",
+      "collection_sha256": "368f6e25b060c60553780011f303774428af526d02a1324b8b85e9dcaef214cf",
+      "receipt_sha256": "c7b025e08a9615a4426a444b0e89a04f5033a16e7d90a6c9fffebf6acbb5d9cb",
+      "catalog_sha256": "f999e2b6765ccb7f38bbb23eacef0385d032018227509cdf9e2545292e34c122",
+      "package_sha256": "7ee5e759891c000fb3aad6080e535d2d3e2bab0cc7f49a403107e4e6dc1680ad"
     }
   }
 ]

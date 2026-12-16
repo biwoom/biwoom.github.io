@@ -38,9 +38,12 @@ function record(c,e,project,stamp,citation) {
   assert.match(source,/^[A-Z]\d{2,3}n\d{4,5}[a-z]?$/);
   const pilot=stage==='D2';
   if (pilot) {
-    assert.deepEqual([project,work,c.workId,unit,key,stamp],
-      ['biwoom/samnom-studies','SL13','text-2232d4ff6b88a8','001','C01/D2/p001',
-       'd39a72a724fb2b1fa1123b8dbd08c7ee3c874b2fd7b3f1e7d205978dd3e05cb8'],'미승인 D2 시범판');
+    const approved=new Map([
+      ['C01/D2/p001','d39a72a724fb2b1fa1123b8dbd08c7ee3c874b2fd7b3f1e7d205978dd3e05cb8'],
+      ['C01/D2/p002','2395a39c37a771501dee987fa9d87e8bed5d93c8eff255ce2c55d6e84bd36a3c']
+    ]);
+    assert.deepEqual([project,work,c.workId,unit,stamp],
+      ['biwoom/samnom-studies','SL13','text-2232d4ff6b88a8','001',approved.get(key)],'미승인 D2 시범판');
   } else assert.ok(stage==='D4' || stage==='R'+Number(cycle.slice(1)),'미승인 공개 단계');
   const notes=[], seen=new Set();
   const locator=value=>{
@@ -84,7 +87,9 @@ function record(c,e,project,stamp,citation) {
   const file=citation+'/edition.json';
   return {key,manifest:{work,unit,stage,cycle,number,rule:'0.10',language:'lzh',date:day,closed,stamp,citation,
     label:pilot?'동일 계열 AI 재검토본':early?'인간 1차 전편 감수':'역경완료-'+stage.slice(1)+'차본',
-    warning:pilot?'시범판 · 타 계열 AI 교차감수와 인간 전편 감수 전입니다. 사의(四依)가 가리키는 대상은 검토 중입니다.':early?'한국어 윤문 전':'',
+    warning:pilot?(number==='p001'
+      ?'시범판 · 타 계열 AI 교차감수와 인간 전편 감수 전입니다. 사의(四依)가 가리키는 대상은 검토 중입니다.'
+      :'수정 시범판 · 타 계열 AI 교차감수와 인간 전편 감수 전입니다.'):early?'한국어 윤문 전':'',
     rights:'한국어 역문·주석 CC0 1.0',source:hash(JSON.stringify(sources)),
     review:{basis:pilot?'D2 시범판':early?'D4-C':'D5-C',previous:null},
     assets:{source:file,metadata:file,glossary:''},files:{}},
@@ -136,7 +141,7 @@ export function openWork(read,project,commit,work,workId) {
     const citation=path.posix.dirname(name);
     const row=record(c,e,project,stamp,citation);
     let disclosure;
-    if (row.manifest.stage==='D2') {
+    if (row.key==='C01/D2/p001') {
       // The original 3.1 pilot commit predates public model disclosure.
       const raw=fs.readFileSync(new URL('./sl13-review.lock.json',import.meta.url));
       assert.equal(hash(raw),'0b71115675bcdf6438965f294d21f617c07250deb3f9be1819268a53fb54599c','시범판 감수이력 해시');
@@ -144,6 +149,10 @@ export function openWork(read,project,commit,work,workId) {
     } else {
       const ref=citation+'/checks.json';
       const [value,sha256]=get(ref);
+      if (row.manifest.stage==='D2') {
+        assert.ok(Object.hasOwn(c.editions,'data/001/C01/D2/p001/edition.json'),'삼론현의 최초 시범판 누락');
+        assert.equal(sha256,'cae515914ffe032f9f7721411a60faf396a219365974b041ab80b1a204b69804','수정 시범판 모델 근거');
+      }
       files[ref]={sha256};
       reviews[ref]=sha256;
       row.manifest.assets.checks=ref;

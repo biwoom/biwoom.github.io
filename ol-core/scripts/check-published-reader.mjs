@@ -221,7 +221,7 @@ for (const project of projects) for (const unit of project.library.units) {
         (!primary.pilot || readerDocument(library,unit,k,null).pilot));
       if(primary.rule==='0.10') verifyModels(step,primary.key,false,code);
       else verifyModels(step,matches.includes(primary.key)?primary.key:matches.at(-1),false);
-      if(projectId==='samnon-sl13' && unit==='001' && primary.key==='C01/D2/p001' && ['D1','D2'].includes(code)) {
+      if(projectId==='samnon-sl13' && unit==='001' && ['C01/D2/p001','C01/D2/p002'].includes(primary.key) && ['D1','D2'].includes(code)) {
         const content=text(plain(step));
         assert.ok(content.includes(code==='D1'?'초역 모델':'재검토 모델') && content.includes('GPT-6.3 Astra Ultra'),route);
         if(code==='D1') assert.ok(content.includes('별도 발행 없음') && attr(step,'data-released')!=='true');
