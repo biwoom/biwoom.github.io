@@ -63,6 +63,12 @@ for (const project of projects) for (const unit of project.library.units) {
     const saved=JSON.parse(attr(nodes.find(n=>attr(n,'data-save-entry')),'data-save-entry'));
     assert.equal(saved.edition,primary.key);
     assert.equal(saved.href,fixed(primary.key));
+    if (pin.work) {
+      const title = primary.metadata.title;
+      assert.equal(text(plain(nodes.find(n=>n.tagName==='h1'))),text(title),route);
+      assert.ok(plain(nodes.find(n=>n.tagName==='title')).includes(title),route);
+      assert.equal(saved.title,title,route);
+    }
     assert.equal(attr(nodes.find(n=>attr(n,'data-copy-url')),'data-copy-url'),fixed(primary.key));
     const heroLinks=walk(hero[0]).filter(n=>n.tagName==='a');
     assert.ok(heroLinks.every(n=>attr(n,'href')!==route),'hero self-link '+route);
