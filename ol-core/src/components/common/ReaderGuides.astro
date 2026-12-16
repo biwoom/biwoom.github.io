@@ -60,6 +60,9 @@ const panels = reading ? ['history','help'] : ['help'];
               const code = stage.code==='R1' ? releaseCode : stage.code;
               const matching = procedure.filter(e => e.stage===code);
               const item = matching.find(e=>e.current) ?? matching.at(-1);
+              // A disclosed step can belong to the selected edition without a separate publication.
+              const evidence = modern ? procedure.find(e=>e.current) : item;
+              const models = evidence?.models.filter(m=>!modern || m.phase===code) ?? [];
               const steps=doc.steps?.filter(step=>step.stage.startsWith(code+'-')) ?? [];
               const completed=steps.find(step=>step.stage===code+'-C');
               return <li aria-current={item?.current ? 'step' : undefined} data-released={!!item}>
@@ -74,7 +77,7 @@ const panels = reading ? ['history','help'] : ['help'];
                     : [code==='D4'?'인간 정합성 감수':'인간 한국어 윤문',code==='D4'?'주모델 재검증':'주모델 의미 재검증','협의와 인간 최종 판정'])[i]}
                     <br /><time datetime={step.date}>{step.date}</time></p>)}
                 </details>}
-                {item && <EditionModels edition={item} />}
+                {evidence && models.length>0 && <EditionModels edition={{...evidence,models}} />}
                 {item?.current ? <small>{item.date} 공개{item.status && ' · '+item.status} · 읽는 중</small>
                   : item ? <a href={url(editionUrl(href,item.key))} data-edition-link>
                   {item.date} 공개{item.status && ' · '+item.status} · 이 판 읽기 →
@@ -85,6 +88,8 @@ const panels = reading ? ['history','help'] : ['help'];
           </ol>
           {procedure.some(e=>e.models?.some(m=>m.origin==='plan')) &&
             <p class="edition-model-note">기획안에 표시된 모델명은 연구책임자가 작업 후 확인한 정보입니다. 최초 연구본에는 모델 실행 기록이 없습니다. Extra High는 추론 강도입니다.</p>}
+          {procedure.some(e=>e.current && e.models.some(m=>m.origin==='receipt')) &&
+            <p class="edition-model-note">초역과 재검토 모델은 각각 D1 초역과 D2 독립 선독의 실행 기록에서 확인했습니다. 재검토 모델 표시는 독립 선독에 한정됩니다.</p>}
           <p>{doc.warning}</p>
           {modern && <p>{doc.history?.length
             ? '공개한 판단 근거 '+doc.history.length+'건은 학술·대조 모드에서 해당 구절 아래 ‘감수이력’을 펼쳐 확인할 수 있습니다. 일부 항목만 공개하므로 모든 제안의 처리 결과를 뜻하지 않습니다.'
@@ -104,6 +109,12 @@ const panels = reading ? ['history','help'] : ['help'];
             {reading.multiWork
               ? <p><a href={doc.metadata.source.catalog}>CBETA 원문</a> · <a href={sourceRoot+'/'+reading.source}>역문과 각주</a> · <a href={reading.receiptUrl}>발행 기록</a></p>
               : <p><a href={doc.metadata.source.catalog}>영인본</a> · <a href={data+reading.source}>전사 원문</a> · <a href={reading.receiptUrl}>발행 기록</a></p>}
+            <p>이 판의 공통 공개 파일 · JSON</p>
+            <div class="guide-files" data-public-files>
+              <a href={url(reading.standardRoot+'edition.json')}>역문과 주석</a>
+              <a href={url(reading.standardRoot+'checks.json')}>감수 단계와 모델</a>
+              <a href={url(reading.standardRoot+'manifest.json')}>판 명세와 검증값</a>
+            </div>
             <p>{doc.metadata.restriction}</p>
             <a href={sourceRoot+'/RIGHTS.md'}>이용 조건 ↗</a>
           </details>

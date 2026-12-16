@@ -6,6 +6,7 @@ import {displayLabel,isPilot} from './editions.mjs';
 import {checkWork,loadWork,syncWorks} from './collection.mjs';
 import {verifyReference} from './models.mjs';
 export {editionModels} from './models.mjs';
+export {standardFiles} from './standard.mjs';
 import {frontIdentity, jungtoWorkId} from '../library-works.mjs';
 import {checkAbbreviationsLock,loadAbbreviations} from './abbreviations.mjs';
 import {displayWarning,checkPin,loadPublished,cache,sync,readingEdition,editionKeys} from './front-release.mjs';
@@ -73,6 +74,9 @@ export function registry(entries=read('projects.json')) {
     return {id,workId,part,order,pin,abbreviationPin,modelReference};
   });
 }
+// 01–05 keep their historical identities. The first work reserves 06–14.
+const jungtoUnits={'06':'W001-SUL','07':'W001-SEO','08':'W001-01','09':'W001-02',
+  '10':'W001-03','11':'W001-04','12':'W001-05','13':'W001-06','14':'W001-48'};
 export function identity(id,unit) {
   if(id==='jungto-front' && ['01','02','03','04','05'].includes(unit)) return frontIdentity(unit);
   const token=createHash('sha256').update('translation-v1/'+id+'/'+unit).digest('hex').slice(0,14);
@@ -100,6 +104,13 @@ export function projectDocuments(projects,claimed=new Set()) {
       const editions=editionKeys(library,unit);
       const latestKey=readingEdition(library,unit);
       const {manifest,metadata}=library.get(unit,latestKey);
+      const first=projectId==='jungto-front' && Object.hasOwn(jungtoUnits,unit);
+      if (projectId==='jungto-front') for (const key of editions) {
+        const work=library.get(unit,key).manifest.review?.work;
+        if(first || work?.startsWith('W001-')) assert.ok(first && work===jungtoUnits[unit],'정토십요 편 번호와 내부 편명 불일치');
+      }
+      const section=first?'제1요 · 불설아미타경요해':part;
+      const rank=first?2:order;
       /** @type {Record<string,{rule:string,pilot:boolean,collectionPilot?:boolean}>} */
       const editionMeta=Object.fromEntries(editions.map(key=>[key,{
         rule:String(library.get(unit,key).manifest.rule),pilot:isPilot(library,unit,key),
@@ -108,8 +119,8 @@ export function projectDocuments(projects,claimed=new Set()) {
       const {rule,pilot}=editionMeta[latestKey];
       const labels=[...new Set(editions.map(k=>k.split('/')[1]))].join('·');
       return {
-        projectId,workId,unit,id,url,editions,editionMeta,rule,pilot,latestEdition:latestKey,part,
-        partKey:String(order).padStart(4,'0')+'.'+part,
+        projectId,workId,unit,id,url,editions,editionMeta,rule,pilot,latestEdition:latestKey,part:section,
+        partKey:String(rank).padStart(4,'0')+'.'+section,
         title:metadata.title, date:manifest.date, rights:manifest.rights,
         source:pin.project+'/'+(library.catalog.work??manifest.review?.work??'FRONT')+'/'+unit,
         description:[metadata.author,labels+' 연구본 공개','최신연구본 '+latestKey,displayLabel(manifest),

@@ -1,8 +1,17 @@
 # 비움 역경 데이터 규격과 개발 검사
 
-기술 안내 v1.10 · 총서 3.1.0 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-16 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
+기술 안내 v1.11 · 총서 3.1.0 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-16 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 새 프로젝트 연결과 공개판 갱신은 [비움 역경프로젝트 공통 연동 매뉴얼](biwoom-translation-integration-manual.md)을 먼저 읽고 진행한다. 이 문서에는 최초 권두 발행판을 재현하는 명령과 개발용 검사 방법을 정리했다.
+
+## 공통 공개 파일 1
+
+[생성기](../../ol-core/scripts/lib/translation-v1/standard.mjs)는 승인된 등록 자료를 읽어 `/translation/standard/<등록 ID>/<편>/<주기>/<단계>/<판 번호>/`에 `edition.json`, `checks.json`, `manifest.json`을 만들고 등록 ID 아래에 `catalog.json`을 둔다. 권두의 소자와 주석 부착점을 포함한다. 주석의 시작과 끝은 유니코드 코드 포인트 기준이다. 삼론현의의 CBETA 저본은 위치와 서지로 안내한다. 인용 주소와 원 발행 파일은 보존한다.
+
+- 정토십요 권두 10판은 당시 판 명세와 사후 확인 기록을 대조한다. D1 판의 이력은 D1뿐이고 D2의 공통 이력 파일에는 선행 D1과 D2를 구분해 담는다.
+- 총서 첫 시범판은 [공개용 발췌](../../ol-core/scripts/lib/translation-v1/sl13-review.lock.json)의 지문과 원고 지문을 함께 대조한다. 이후 총서 D4·R은 각 `edition.json` 옆에 같은 규격의 `checks.json`이 필요하다. 해당 지문은 사이트 패키지 잠금과 고정판 변경 검사에 포함된다.
+- 정토십요 1.5.0은 `checks.json`의 공개 모델 목록을 쓴다. D1·D2는 각 1건이 필요하다. D3 이후 공개 근거가 있는 역할을 해당 단계에 표시한다. 제1요 06~14의 내부 편명과 부문을 함께 검사한다.
+- 발행 여부는 선택한 판과 같은 주기의 실제 발행 목록에서 읽는다. 모델 역할은 선택한 판의 근거에만 연결한다. 감수이력과 하단 카드, 단계별 발행 링크, 판별 파일 경로와 실제 바이트는 `npm run check:built`로 검사한다.
 
 ## 3.1.0 한문 문헌 총서
 
@@ -37,8 +46,8 @@ D1~R을 모두 연구본으로 관리하고 D2는 ‘동일 계열 AI 재검토�
 권두 01–05의 C01 D1·D2 p001은 예외적으로 공개 기획안에 수록된 확인 표를 인용한다. 기록의 작업일, 사후 확인일, 판 발행일을 구별한다. [출처 검사](../../ol-core/scripts/check-model-source.mjs)는 번역 저장소의 지정 공개 커밋에서 `docs/versions.json`과 기획안 원문을 읽어 파일 해시, 번역 목록 해시, 편별 판 명세 및 인용값을 재검산한다. 일상 빌드는 기획안을 내려받지 않는다.
 
 ~~~sh
-REPO="../biwoom-translation/정토종문헌번역및연구"
-node ol-core/scripts/check-model-source.mjs "$REPO" a118fd79e29f7eda30b81291f978dfe05abec46f
+REPO="../biwoom-translation/한국어번역-프로젝트/정토종문헌번역및연구"
+node ol-core/scripts/check-model-source.mjs "../biwoom-translation/biwoom-publications/jungto-studies" a118fd79e29f7eda30b81291f978dfe05abec46f
 npm run translation -- check
 npm run translation:test
 npm run build
@@ -67,7 +76,7 @@ npm run translation:headings -- "$PUB" "$PUB/development/headings-v1.3" v1.3
 사이트 루트에서 다음 명령을 실행한다. 번역 프로젝트의 경로는 실제 위치에 맞춘다. 외부 개발 자료는 이 검사에만 필요하다.
 
 ~~~sh
-PUB="../biwoom-translation/정토종문헌번역및연구/publication"
+PUB="../biwoom-translation/한국어번역-프로젝트/정토종문헌번역및연구/publication"
 npm run translation -- ensure
 npm run translation -- check
 npm run translation:headings -- "$PUB"
@@ -94,7 +103,7 @@ node ol-core/scripts/lib/translation-v1/front-release.mjs check
 사이트 루트에서 다음 명령을 실행한다. 상대 경로는 사이트 루트 기준이다. 외부 번역 프로젝트를 다른 경로에 두었으면 `publication`의 절대경로를 지정한다.
 
 ~~~sh
-PUB="../biwoom-translation/정토종문헌번역및연구/publication"
+PUB="../biwoom-translation/한국어번역-프로젝트/정토종문헌번역및연구/publication"
 node ol-core/scripts/check-translation-v1.mjs "$PUB"
 node ol-core/scripts/check-translation-v1.mjs "$PUB" 02 C01/D5/p001 FRONT-02-038
 node ol-core/scripts/check-translation-v1.mjs "$PUB" 04 C01/D4/p001 FRONT-04-003

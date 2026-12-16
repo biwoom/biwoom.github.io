@@ -1,0 +1,26 @@
+{
+  "schema": "biwoom.review/1",
+  "repository": "biwoom/samnom-studies",
+  "work": "SL13",
+  "unit": "001",
+  "key": "C01/D2/p001",
+  "source_sha256": "d39a72a724fb2b1fa1123b8dbd08c7ee3c874b2fd7b3f1e7d205978dd3e05cb8",
+  "models": [
+    {
+      "role": "D1",
+      "model": "GPT-6.3 Astra Ultra",
+      "version": "6.3",
+      "day": "2026-12-16",
+      "origin": "receipt",
+      "scope": "D1"
+    },
+    {
+      "role": "D2",
+      "model": "GPT-6.3 Astra Ultra",
+      "version": "6.3",
+      "day": "2026-12-16",
+      "origin": "receipt",
+      "scope": "D2-read"
+    }
+  ]
+}

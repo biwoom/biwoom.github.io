@@ -16,6 +16,27 @@ const validLabel=s=>typeof s==='string' && s.trim()===s && s.length>0 && s.lengt
   !/[\x00-\x1f<>@]|https?:|file:|\/Users\/|\/private\/|\/home\/|sk-[\w-]{10,}|TEST01|모의|미발행/i.test(s);
 const known=s=>validLabel(s) && !/^(미확인|없음|미상|unknown|n\/a|-)$/i.test(s);
 
+// Fields not included in this allow-list (threads, prompts, account data) never reach the reader.
+export function validateDisclosure(doc,repository,view) {
+  const {work,unit,stamp,closed}=view.manifest;
+  const {models}=doc;
+  assert.deepEqual(doc,{schema:'biwoom.review/1',repository,work,unit,key:view.key,source_sha256:stamp,models},
+    '감수이력과 판 불일치');
+  assert.ok(Array.isArray(models) && models.length===2,'초역 및 재검토 모델 필요');
+  let previous='';
+  for (const [index,role] of ['D1','D2'].entries()) {
+    const {model,version,day}=models[index];
+    assert.deepEqual(models[index],{role,model,version,day,origin:'receipt',scope:index?'D2-read':'D1'},'실행 단계·공개 항목 확인');
+    assert.ok([model,version].every(v=>known(v) && /^[\p{L}\p{N}_ .()+-]{1,100}$/u.test(v)
+      && !/unknown|없음|미상|미확인|sk-|비공개/i.test(v)), '공개 모델 확인');
+    assert.match(day,/^\d{4}-\d\d-\d\d$/);
+    assert.ok(new Date(day).toISOString().slice(0,10)===day && day>=previous && day<=closed,'모델 작업일 확인');
+    previous=day;
+  }
+}
+
+export const reviewUrl=(id,unit,key)=>'/translation/standard/'+id+'/'+unit+'/'+key+'/checks.json';
+
 // Maintenance only. The build reads the locked extract and never executes or renders Markdown.
 export function planExtract(commit,bytes,versions,pin,catalog) {
   const sha256=digest(bytes);
@@ -69,7 +90,12 @@ export function validateRuns(view) {
   const {stage}=view.manifest;
   if (view.manifest.rule==='0.10') {
     assert.equal(view.runs.length,0,'새 절차의 원 실행 기록은 비공개입니다.');
-    for (const row of view.checks.models??[]) {
+    const models=view.checks.models??[];
+    for (const role of ['D1','D2']) {
+      const rows=models.filter(row=>row.role===role);
+      assert.ok(rows.length===1 && known(rows[0].model) && known(rows[0].version),role+' 공개 모델 한 건 필요');
+    }
+    for (const row of models) {
       assert.ok(Object.hasOwn(reviewRoles,row.role) && validLabel(row.model) && validLabel(row.version),
         '공개 모델의 단계·표시값 확인');
     }
@@ -81,17 +107,25 @@ export function validateRuns(view) {
   }
 }
 
-/** @returns {{origin:string; role:string; model:string; detail:string; source:string; href:string}[]} */
+/** @returns {{origin:string; role:string; model:string; detail:string; source:string; href:string; phase?:string}[]} */
 export function editionModels(project,unit,key) {
   const {pin,library,modelReference}=project;
   const view=library.get(unit,key);
   const m=view.manifest;
+  if (pin.work && library.contractVersion==='3.1.0') {
+    validateDisclosure(view.disclosure,pin.project,view);
+    return view.disclosure.models.map(row=>({
+      origin:row.origin, phase:row.role, role:roles[row.role], model:row.model,
+      detail:'작업일 '+row.day+(row.role==='D2'?' · 독립 선독':''),
+      source:'공개 감수 기록', href:reviewUrl(project.id,unit,key),
+    }));
+  }
   if (m.mode!=='candidate' || library.mode!=='candidate') return [];
   validateRuns(view);
   const base='https://github.com/'+pin.project+'/blob/';
   if (m.rule==='0.10') {
     return (view.checks.models??[]).filter(r=>known(r.model)).map(r=>({
-      origin:'checks',role:reviewRoles[r.role],model:r.model,detail:known(r.version)?'버전 '+r.version:'',
+      origin:'checks',phase:r.role.split('-')[0],role:roles[r.role]??reviewRoles[r.role],model:r.model,detail:known(r.version)?'버전 '+r.version:'',
       source:'공개 감수 기록',href:base+pin.commit+'/data/'+m.citation+'/checks.json'
     }));
   }

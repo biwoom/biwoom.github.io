@@ -14,6 +14,12 @@ function verified() {
   const api: API = createRequire(import.meta.url)(file);
   return cached = {api, projects: api.loadProjects()};
 }
+export function publicEditionFiles() {
+  const { api, projects } = verified();
+  return projects.flatMap(project => Array.from(api.standardFiles(project), ([file, body]) => ({
+    params: { file: project.id+'/'+file.slice(0, -5) }, props: { body }
+  })));
+}
 export const editionUrl = (url: string, key: string) => url + 'editions/' + key + '/';
 function publicationLinks(pin: {project:string; commit:string; release:string; work?:string}) {
   const repository = 'https://github.com/' + pin.project;
@@ -130,6 +136,7 @@ export function projectReading(api:API, project:ReturnType<API['loadProjects']>[
   }));
   return {
     primary,peers,editions,latestKey:selection.latestKey,
+    standardRoot:'/translation/standard/'+project.id+'/'+unit+'/'+selected+'/',
     peerFiles:library.contractVersion==='1.5.0' ? new Map(peers.map(page=>[page.key,comparisonFile(page).hash])) : undefined,
     groups, helpId:'abbr:'+project.id+':'+pin.release+':'+unit,
     fixed:key!=null,stage:String(manifest.stage),...publicationLinks(pin),

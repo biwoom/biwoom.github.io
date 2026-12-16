@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import { parse } from 'parse5';
 import { projectPaths } from './lib/paths.mjs';
-import { editionModels, loadProjects, identity, readerDocument, editionKeys, latestEdition, abbreviationsForUnit, comparisonKeys } from './lib/translation-v1/projects.mjs';
+import { editionModels, standardFiles, loadProjects, identity, readerDocument, editionKeys, latestEdition, abbreviationsForUnit, comparisonKeys } from './lib/translation-v1/projects.mjs';
 
 const {dist} = projectPaths();
 const read = route => fs.readFileSync(path.join(dist, route, 'index.html'),'utf8');
@@ -16,7 +16,17 @@ const plain = el => el.nodeName==='#text' ? el.value : (el.childNodes??[]).map(p
 const text = s=>s.replace(/\s+/g,' ').trim();
 let pages=0, markers=0;
 let citations=0;
-for (const project of loadProjects()) for (const unit of project.library.units) {
+const projects=loadProjects();
+for (const project of projects) {
+  const expected=standardFiles(project);
+  const dir=path.join(dist,'translation/standard',project.id);
+  const files=fs.readdirSync(dir,{recursive:true}).filter(name=>fs.statSync(path.join(dir,name)).isFile());
+  assert.deepEqual(files.sort(),[...expected.keys()].sort(),'표준 공개 파일 목록 '+project.id);
+  for (const [name,body] of expected) {
+    assert.ok(fs.readFileSync(path.join(dir,name),'utf8')===body,'표준 공개 파일 불일치 '+name);
+  }
+}
+for (const project of projects) for (const unit of project.library.units) {
   const {library,id:projectId,pin,abbreviations}=project;
   const {url,id} = identity(projectId,unit);
   const keys=editionKeys(library,unit);
@@ -176,10 +186,14 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
     }
     assert.deepEqual(timeline.filter(n=>attr(n,'data-released')==='true').map(n=>plain(n).trim().split(' ')[0]),
       primary.pilot?['D1','D2']:[...released]);
+    const downloads=nodes.find(n=>attr(n,'data-public-files')!==undefined);
+    assert.ok(downloads,'공통 공개 파일 링크 누락 '+route);
+    assert.deepEqual(walk(downloads).filter(n=>n.tagName==='a').map(n=>attr(n,'href')),
+      ['edition','checks','manifest'].map(name=>'/translation/standard/'+projectId+'/'+unit+'/'+primary.key+'/'+name+'.json'));
     const cards=nodes.filter(n=>attr(n,'data-version-card'));
     assert.equal(cards.length,choices.length);
-    const verifyModels=(container,k,compact)=>{
-      const expected=k ? editionModels(project,unit,k) : [];
+    const verifyModels=(container,k,compact,phase)=>{
+      const expected=k ? editionModels(project,unit,k).filter(row=>!phase || row.phase===phase) : [];
       const rows=walk(container).filter(n=>attr(n,'data-model-origin'));
       assert.equal(rows.length,expected.length,route+' '+k);
       for(const [i,row] of rows.entries()) {
@@ -197,7 +211,7 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
         let parent=row;
         while(parent && attr(parent,'data-pagefind-ignore')===undefined) parent=parent.parentNode;
         assert.ok(parent,'모델 정보가 검색 본문에 노출됨');
-        if (info.origin==='plan') assert.ok(!JSON.stringify([records,passages]).includes(info.model));
+        if (info.origin==='plan' || info.origin==='receipt') assert.ok(!JSON.stringify([records,passages]).includes(info.model));
         citations++;
       }
     };
@@ -205,14 +219,23 @@ for (const project of loadProjects()) for (const unit of project.library.units) 
       const code=plain(step).trim().split(' ')[0];
       const matches=keys.filter(k=>sameRule(k) && k.startsWith(cycle+'/'+code+'/') &&
         (!primary.pilot || readerDocument(library,unit,k,null).pilot));
-      verifyModels(step,matches.includes(primary.key)?primary.key:matches.at(-1),false);
+      if(primary.rule==='0.10') verifyModels(step,primary.key,false,code);
+      else verifyModels(step,matches.includes(primary.key)?primary.key:matches.at(-1),false);
+      if(projectId==='samnon-sl13' && unit==='001' && primary.key==='C01/D2/p001' && ['D1','D2'].includes(code)) {
+        const content=text(plain(step));
+        assert.ok(content.includes(code==='D1'?'초역 모델':'재검토 모델') && content.includes('GPT-6.3 Astra Ultra'),route);
+        if(code==='D1') assert.ok(content.includes('별도 발행 없음') && attr(step,'data-released')!=='true');
+        else assert.ok(content.includes('독립 선독'));
+      }
     }
     cards.forEach((card,i)=>verifyModels(card,keys[i],true));
     assert.equal(nodes.filter(n=>attr(n,'data-revision')).length,primary.comparison.changes.length,route);
     assert.equal(nodes.filter(n=>attr(n,'data-variant')).length,primary.variants.length,route);
     assert.doesNotMatch(html,/D2 → D1|원문 · B|예시 판|시나리오/);
     const rail = walk(nodes.find(n=>attr(n,'data-text-reader-links')!==undefined));
-    const all=library.units.slice().sort((a,b)=>Number(a)-Number(b));
+    const front=['01','02','03','04','05'];
+    const all=library.units.filter(n=>projectId!=='jungto-front' ||
+      front.includes(n)===front.includes(unit)).sort((a,b)=>Number(a)-Number(b));
     assert.deepEqual(rail.filter(n=>n.tagName==='a').map(n=>attr(n,'href')),all.map(id=>{
       const route=identity(projectId,id).url;
       return key && editionKeys(library,id).includes(key) ? route+'editions/'+key+'/' : route;

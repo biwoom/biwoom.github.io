@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {cache} from './lib/translation-v1/front-release.mjs';
-import {registry,projectDocuments,readerDocument,changes} from './lib/translation-v1/projects.mjs';
+import {registry,projectDocuments,readerDocument,changes,standardFiles,editionModels} from './lib/translation-v1/projects.mjs';
 import {openWork,extractWork} from './lib/translation-v1/collection.mjs';
 
 const project='biwoom/samnom-studies',contract='3.1.0';
@@ -29,6 +29,10 @@ function fixture(keys=['C01/D4/p001'],ko='첫 문장') {
       const row={id:work+'-001-S001',role:'body',heading:'제목',ko,notes:[],locator:'T45n1852:0001a01-0001a02'};
       const rel='data/001/'+key+'/edition.json';
       editions[rel]=save(base+rel,{contract,work,unit:'001',title,key,closed:date,date,source:'T45n1852',rows:[row]});
+      const models=['D1','D2'].map(role=>({role,model:'연구 모델',version:'1',day:date,
+        origin:'receipt',scope:role==='D2'?'D2-read':role}));
+      save(base+rel.replace('edition.json','checks.json'),{schema:'biwoom.review/1',repository:project,
+        work,unit:'001',key,source_sha256:editions[rel],models});
     }
     const catalog=save(base+'catalog.json',{contract,work,title,workId:id,author:'지은이',editions});
     save(base+'releases/'+release+'.json',{contract,repository:project,work,release,status:'approved',date,catalog});
@@ -105,10 +109,31 @@ test('reject unapproved stages, changed bytes and altered historical editions',(
   const files=fixture();
   files.set('works/SL13/data/001/C01/D4/p001/edition.json',Buffer.from('{}'));
   assert.throws(()=>read(files),/해시/);
+  const review='works/SL13/data/001/C01/D4/p001/checks.json';
+  for(const corrupt of [d=>d.models.pop(),d=>d.models[0].thread='private',d=>d.models[1].scope='D2',
+      d=>d.models[0].model='미상',d=>d.models[0].day='2026-12-17',d=>d.source_sha256='0'.repeat(64)]) {
+    const files=fixture(), d=JSON.parse(files.get(review));
+    corrupt(d); files.set(review,Buffer.from(JSON.stringify(d)));
+    assert.throws(()=>read(files));
+  }
   const before=read(fixture()).library;
+  const altered=fixture(), d=JSON.parse(altered.get(review));
+  d.models[0].model='다른 모델';
+  altered.set(review,Buffer.from(JSON.stringify(d)));
+  assert.throws(()=>changes(before,read(altered).library),/고정판 변경/);
   const next=read(fixture(['C01/D4/p001','C01/R1/p001'])).library;
   assert.deepEqual(changes(before,next),[{unit:'001',key:'C01/R1/p001'}]);
   assert.equal(readerDocument(next,'001').key,'C01/R1/p001');
+  const p={id:'samnon-sl13',workId:workId.SL13,library:next,pin:{work:'SL13',project}};
+  const standard=standardFiles(p);
+  assert.deepEqual(standard,standardFiles(p));
+  assert.equal(standard.size,7);
+  for(const stage of ['D4','R1']) {
+    const name='001/C01/'+stage+'/p001/';
+    assert.deepEqual([...standard.keys()].filter(s=>s.startsWith(name)).map(s=>s.slice(name.length)).sort(),
+      ['checks.json','edition.json','manifest.json']);
+    assert.deepEqual(JSON.parse(standard.get(name+'checks.json')).models.map(m=>m.role),['D1','D2']);
+  }
   assert.throws(()=>changes(before,read(fixture(undefined,'다른 문장')).library),/변경/);
   assert.throws(()=>changes(before,read(fixture(['C01/R1/p001'])).library),/누락/);
 });
@@ -118,6 +143,9 @@ test('only the exact registered SL13 pilot passes, including its notes',()=>{
   const {library,lock}=openWork(load,pin.project,pin.commit,pin.work,workId);
   assert.deepEqual(lock,pin);
   const pilot=readerDocument(library,'001','C01/D2/p001',null);
+  const models=editionModels({id:'samnon-sl13',pin,library},'001','C01/D2/p001');
+  assert.deepEqual(models.map(({role,model})=>[role,model]),[['초역','GPT-6.3 Astra Ultra'],['재검토','GPT-6.3 Astra Ultra']]);
+  assert.match(models[1].detail,/독립 선독/);
   assert.equal(pilot.paragraphs.length,8);
   assert.deepEqual(pilot.paragraphs.flatMap(p=>p.notes.map(n=>n.kind)).sort(),['교감주','역주','역주','역주','원서주']);
   assert.match(pilot.warning,/시범판.*인간 전편 감수 전/);

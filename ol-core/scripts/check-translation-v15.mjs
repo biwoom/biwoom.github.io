@@ -7,7 +7,7 @@ import path from 'node:path';
 import {test} from 'node:test';
 import {cache,checkRelease} from './lib/translation-v1/front-release.mjs';
 import {abbreviationsForUnit,changes,comparisonKeys,editionModels,editionSelection,
-  loadProjects,projectDocuments,readerDocument} from './lib/translation-v1/projects.mjs';
+  loadProjects,projectDocuments,readerDocument,standardFiles} from './lib/translation-v1/projects.mjs';
 import {contract} from './lib/translation-v1/v1.5/reader.mjs';
 import {checkComparison} from './lib/check-reader-comparison.mjs';
 
@@ -42,7 +42,7 @@ function fixture(t) {
   function add(unit,key,prior) {
     const [cycle,stage,number]=key.split('/');
     const early=stage==='D4', pilot=unit==='01';
-    const work=pilot?'FRONT-01':'W'+unit;
+    const work=pilot?'FRONT-01':({'06':'W001-SUL','07':'W001-SEO','08':'W001-01','09':'W001-02'})[unit];
     const root=(pilot?'FRONT':work)+'/'+unit;
     const record=catalog.units[unit]??={versions:{}};
     const base=published.library.get('01',d2);
@@ -66,7 +66,8 @@ function fixture(t) {
     }];
     if (!pilot && !early) history.push({id:'issue-2',segment:id,stage:'D5',summary:'어미를 다듬음',
       basis:'1.01',decision:'제3안 채택',reason:'읽기 쉬운 서술형',applied:ko});
-    const models=[{role:'D3-A',model:'검토 모델 가',version:'1'},{role:'D4-C',model:'주모델 나',version:'2'}];
+    const models=[{role:'D1',model:'번역 가',version:'1'},{role:'D2',model:'재검토 가',version:'1'},
+      {role:'D3-A',model:'검토 모델 가',version:'1'},{role:'D4-C',model:'주모델 나',version:'2'}];
     const headings=[{level:2,text:'마음',offset:0}];
     const point={segment:id,anchor:'마음',start:0,end:2,order:0,text_sha256:sha(ko)};
     const body={id:note,segment:id,kind:'역주',body:'다른 독법을 함께 보인다.',source:'1.01',
@@ -154,6 +155,14 @@ test('1.5.0 preserves historical citations and selects D4, D4 then R, R only and
   const project={...published,library,pin};
   assert.equal(library.contractVersion,'1.5.0');
   assert.equal(changes(published.library,library).length,7);
+  const standard=standardFiles(project);
+  assert.deepEqual(standard,standardFiles(project));
+  for(const [unit,key] of [['06',d4],['07',r1],['09',r2]]) {
+    const dir=unit+'/'+key+'/';
+    assert.deepEqual([...standard.keys()].filter(s=>s.startsWith(dir)).map(s=>s.slice(dir.length)).sort(),
+      ['checks.json','edition.json','manifest.json']);
+    assert.deepEqual(JSON.parse(standard.get(dir+'checks.json')).models.map(m=>m.role),['D1','D2','D3-A','D4-C']);
+  }
   const docs=projectDocuments([project]);
   assert.equal(docs.length,9);
   const item=unit=>docs.find(d=>d.unit===unit);
@@ -162,6 +171,8 @@ test('1.5.0 preserves historical citations and selects D4, D4 then R, R only and
     assert.equal(editionSelection(library,u).latestKey,k);
   }
   assert.equal(item('02').pilot,true);
+  assert.equal(item('06').part,'제1요 · 불설아미타경요해');
+  assert.equal(item('02').part,'권두');
   assert.equal(item('01').pilot,false);
   assert.equal(item('01').editionMeta[d2].pilot,true);
   assert.deepEqual(item('01').editionMeta[r1],{rule:'0.10',pilot:false});
@@ -185,7 +196,7 @@ test('1.5.0 preserves historical citations and selects D4, D4 then R, R only and
   assert.equal(page.paragraphs[0].notes[0].id,page.history[0].note);
   assert.equal(page.comparison.changes[0].after,page.history[1].applied);
   assert.equal(readerDocument(library,'06',d4,null).steps.length,6);
-  assert.deepEqual(editionModels(project,'08',r1).map(x=>x.origin),['checks','checks']);
+  assert.deepEqual(editionModels(project,'08',r1).map(x=>x.origin),['checks','checks','checks','checks']);
   assert.equal(editionModels(project,'01',d2)[0].origin,'plan');
   const stageTerms=abbreviationsForUnit(published.abbreviations,library,'01',d2).find(g=>g.id==='stage');
   assert.deepEqual(stageTerms.entries.map(e=>e.code),['D0','D1','D2']);
@@ -213,6 +224,8 @@ test('1.5.0 rejects invalid evidence even when all file and receipt hashes are r
   reject('07',r1,m=>m.review.previous=d4,/선행판/);
   reject('09',r2,m=>m.review.previous=null,/공개판/);
   reject('01',d2,m=>m.warning='표시 변경',/최초 명세/);
+  reject('07',r1,x=>x.models.shift(),/D1 공개 모델/,'checks.json');
+  reject('07',r1,x=>x.models.push(x.models[1]),/D2 공개 모델|중복|unique/i,'checks.json');
   reject('07',r1,x=>x.history[0].segment='missing',/이력 대상/,'checks.json');
   reject('07',r1,x=>x.history[0].summary='서명 원본',/비공개/,'checks.json');
   reject('07',r1,x=>x.history[0].decision='제3안 채택',/제3안/,'checks.json');

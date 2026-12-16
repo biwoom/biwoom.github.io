@@ -8,6 +8,7 @@ import path from 'node:path';
 import {projectPaths} from '../paths.mjs';
 import {cache,checkCoordinates,checkPin,replaceVerified,withRelease} from './front-release.mjs';
 import {latestEdition} from './editions.mjs';
+import {validateDisclosure} from './models.mjs';
 import {splitText} from './v1.5/reader.mjs';
 
 const contract='3.1.0', limit=16*1024*1024;
@@ -123,7 +124,7 @@ export function openWork(read,project,commit,work,workId) {
   const lock={contract,project,work,commit,release,collection_sha256,receipt_sha256,catalog_sha256,
     package_sha256:hash(JSON.stringify(c.editions))};
   checkPin(lock);
-  const units={},files={},records=new Map();
+  const units={},files={},records=new Map(), reviews={};
   let current=false;
   for(const [rel,expected] of Object.entries(c.editions)) {
     assert.match(rel,/^data\/\d{3,6}\/C\d{2,6}\/(D2|D4|R[1-9]\d*)\/p\d{3}\/edition\.json$/);
@@ -134,6 +135,23 @@ export function openWork(read,project,commit,work,workId) {
     assert.equal(rel,'data/'+e.unit+'/'+e.key+'/edition.json');
     const citation=path.posix.dirname(name);
     const row=record(c,e,project,stamp,citation);
+    let disclosure;
+    if (row.manifest.stage==='D2') {
+      // The original 3.1 pilot commit predates public model disclosure.
+      const raw=fs.readFileSync(new URL('./sl13-review.lock.json',import.meta.url));
+      assert.equal(hash(raw),'0b71115675bcdf6438965f294d21f617c07250deb3f9be1819268a53fb54599c','시범판 감수이력 해시');
+      disclosure=JSON.parse(raw.toString('utf8'));
+    } else {
+      const ref=citation+'/checks.json';
+      const [value,sha256]=get(ref);
+      files[ref]={sha256};
+      reviews[ref]=sha256;
+      row.manifest.assets.checks=ref;
+      disclosure=value;
+    }
+    validateDisclosure(disclosure,project,row);
+    row.disclosure=disclosure;
+    row.checks.models=disclosure.models.map(({role,model,version})=>({role,model,version}));
     assert.ok(e.date<=r.date,'발행일 확인');
     if(release===work+'-'+e.unit+'-'+e.key.replaceAll('/','-')) {
       assert.equal(e.date,r.date); current=true;
@@ -145,6 +163,7 @@ export function openWork(read,project,commit,work,workId) {
     records.set(citation,row);
   }
   assert.ok(current,'발행한 판 누락');
+  if (Object.keys(reviews).length) lock.package_sha256=hash(JSON.stringify([c.editions,reviews]));
   const library={contractVersion:contract,publisher:project,units:Object.keys(units),approvedOn:r.date,
     catalog:{work,language:'lzh',units,files},get(unit,key=units[unit].default) {
       const v=records.get(units[unit].versions[key]); assert.ok(v,'등록되지 않은 판'); return v;
