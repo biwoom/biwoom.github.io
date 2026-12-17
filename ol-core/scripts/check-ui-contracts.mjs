@@ -499,8 +499,8 @@ for (const section of ["text"]) {
   assert.deepEqual([...guideSection.matchAll(/href="(\/pages\/translation-[^"]+\/)"[^>]*>/g)].map(m=>m[1]),
     ['/pages/translation-plan/','/pages/translation-guide/']);
   for (const [file, title, examples] of [
-    ["plan", "비움 불교문헌 역경기획 v0.6", ["인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
-    ["guide", "비움 불교문헌 역경 안내", ["안내서 v1.10", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
+    ["plan", "비움 불교문헌 역경기획 v0.7", ["D3 준비와 개시", "biwoom.publication", "인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
+    ["guide", "비움 불교문헌 역경 안내", ["안내서 v1.11", "D3 준비", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
     assert.equal(researchUrl, `/pages/translation-${file}/`);
@@ -542,7 +542,7 @@ for (const section of ["text"]) {
     assert.match(row, /<details [^>]*>\s*<summary[^>]*>[\s\S]*?<\/summary>[\s\S]*?<\/details>/);
     assert.equal(row.match(/<dt>/g)?.length,['D2','D3'].includes(code) ? 4 : 3,code+' 세부 단계');
     if (code==='D2') assert.match(row,/D2-A.*D2-B/s);
-    if (code==='D3') assert.match(row,/D3-A.*D3-B1.*D3-B2.*D3-C/s);
+    if (code==='D3') assert.match(row,/D3-A.*자료를 준비.*다른 계열의 AI를 지정.*D3-B1.*D3-B2.*D3-C/s);
     if (['D3','D4','D5'].includes(code)) for (const part of 'ABC') assert.ok(row.includes(code+'-'+part));
     if (['D4','D5'].includes(code)) assert.match(row,/인간 감수자와 주모델/);
     assert.doesNotMatch(row, /인간 인간/);
