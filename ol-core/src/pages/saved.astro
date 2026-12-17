@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { palette, colors, type CitationIndex } from '../lib/client/shelf';
 import { getDocuments } from '../lib/library';
-import { editionUrl, openReading } from '../lib/translation';
+import { editionUrl, citationInfo } from '../lib/translation';
 import { url } from '../lib/url';
 import { textIndex } from '../data/nav';
 import '../styles/pages/edition-archive.css';
@@ -13,15 +13,7 @@ const citations: CitationIndex = {};
 for (const entry of await getDocuments('text')) {
   if (entry.collection !== 'published') continue;
   for (const key of entry.editions) {
-    const { primary, transcription, editions } = await openReading(entry, key);
-    citations[url(editionUrl(entry.data.url, key))] = {
-      edition: primary.key,
-      research: editions.find(item=>item.current)!.summary,
-      label: primary.metadata.sigla.B || primary.metadata.source.title,
-      transcription,
-      issued: primary.date,
-      addresses: Object.fromEntries(primary.paragraphs.map(p => [p.id, p.address])),
-    };
+    citations[url(editionUrl(entry.data.url, key))] = citationInfo(entry,key);
   }
 }
 

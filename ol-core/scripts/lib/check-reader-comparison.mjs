@@ -154,7 +154,8 @@ export async function checkComparison(project) {
   assert.deepEqual(revision.editions.map(item=>item.key),['C02/R2/p001']);
   assert.deepEqual(revision.archive.map(item=>item.key),['C01/R1/p001']);
   assert.equal(revision.peers.length,0);
-  assert.equal(read('09','C01/R1/p001').isArchive,true);
+  assert.throws(()=>read('09','C01/R1/p001'),/이전판/);
+  assert.doesNotMatch(await render('ReaderModes',revision),/github\.com|data-archive-edition/);
   assert.doesNotMatch(await render('TranslationBody',revision),/data-other=/);
   for (const reading of [modern,both]) {
     const lazy=await render('TranslationBody',reading);

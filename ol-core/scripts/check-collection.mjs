@@ -193,7 +193,14 @@ test('SL13 preserves both 3.1 pilots alongside the D1 and D2 research editions',
     const doc=projectDocuments([project])[0];
     assert.deepEqual(doc.readerEditions,[first.key,latest.key]);
     assert.deepEqual(doc.archive.map(r=>r.key),['C01/D2/p002','C01/D2/p001']);
-    for(const {key,href} of doc.archive) assert.equal(href,'https://github.com/biwoom/samnom-studies/blob/'+library.legacy.pin.commit+'/works/SL13/data/001/'+key+'/edition.json');
+    const root='https://github.com/biwoom/samnom-studies/blob/';
+    for(const {key,href,latest:current,reading,download} of doc.archive) {
+      const commit=key.endsWith('p001')?'92c70b7e48263a9911fc95bb12d560db264db090':'dd5efc57b296c22ecd71b4885a9069a0e8a55526';
+      assert.equal(href,root+library.legacy.pin.commit+'/works/SL13/data/001/'+key+'/edition.json');
+      assert.equal(reading,root+commit+'/works/SL13/README.md');
+      assert.equal(current,latest.key);
+      assert.equal(download,true);
+    }
     assert.deepEqual(comparisonKeys(library,unit,latest.key),[first.key]);
     assert.deepEqual(comparisonKeys(library,unit,first.key),[latest.key]);
     const changed=structuredClone(first);
@@ -209,4 +216,6 @@ test('the reader selects one printing per stage, independently of input order',(
   const expected=['C01/D1/p001','C02/D2/p002','C02/R2/p001'];
   assert.deepEqual(readerEditionKeys(all),expected);
   assert.deepEqual(readerEditionKeys(all.reverse()),expected);
+  assert.deepEqual(readerEditionKeys(['C02/D1/p999','C10/D1/p001','C02/D2/p1000','C02/D2/p999']),
+    ['C10/D1/p001','C02/D2/p1000']);
 });

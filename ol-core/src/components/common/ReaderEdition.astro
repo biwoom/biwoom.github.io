@@ -7,8 +7,8 @@ import { url } from '../../lib/url';
 import StageTable from './StageTable.astro';
 import ReaderPilotProcedure from './ReaderPilotProcedure.astro';
 import EditionModels from './EditionModels.astro';
-interface Props { reading: Reading; href: string }
-const { reading, href } = Astro.props;
+interface Props { reading: Reading; href: string; historyHref?:string }
+const { reading, href, historyHref } = Astro.props;
 const current=reading.primary;
 const procedure=sameProcedure(reading);
 const completed=current.steps?.filter(step=>step.stage.endsWith('-C')).map(step=>step.stage.slice(0,2));
@@ -29,10 +29,7 @@ const completed=current.steps?.filter(step=>step.stage.endsWith('-C')).map(step=
         : <a href={url(editionUrl(href,item.key))} data-edition-link>{item.display} 판으로 읽기 →</a>}
     </div>)}
   </div>
-  {reading.archive.length>0 && <details class="edition-archive">
-    <summary>이전 판 · GitHub에서 보기</summary>
-    <ul>{reading.archive.map(item=><li><a href={item.href}>{item.key} ↗</a></li>)}</ul>
-  </details>}
+  {reading.archive.length>0 && historyHref && <a href={url(historyHref)}>이전판 목록 · {reading.archive.length}판 →</a>}
   <div id="stage-guide">
     {current.pilot ? <ReaderPilotProcedure {reading} /> : <>
       <h3>역경 단계 안내 · D0–D5 / R{Number(current.key.split('/')[0].slice(1))}</h3>

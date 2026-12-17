@@ -8,7 +8,7 @@ import {loadAbbreviations,abbreviationsForUnit} from './abbreviations.mjs';
 import {verifyReference} from './models.mjs';
 import {checkCoordinates,extract,editionKeys,latestEdition,loadPublished,keepRelease,withRelease} from './front-release.mjs';
 import {checkWork,loadWork,extractWork,keepWork} from './collection.mjs';
-import {registry,projectFile,projectDocuments,loadProjects,changes} from './projects.mjs';
+import {registry,projectFile,projectDocuments,loadProjects,changes,readerEditionKeys} from './projects.mjs';
 
 import {parseArgs} from 'node:util';
 import {visit,isV4} from './v4/store.mjs';
@@ -24,8 +24,8 @@ const describe=(lib,table)=>lib.units.map(unit=>({
     abbreviations:abbreviationsForUnit(table,lib.legacy?.library??lib,unit).flatMap(g=>g.entries).length}),
 }));
 
-export function projectStatus({id,pin,library,abbreviationPin,abbreviations}) {
-  return {id,project:pin.project,release:pin.release,commit:pin.commit,units:describe(library,abbreviations),
+export function projectStatus({id,pin,library,abbreviationPin,abbreviations,previousEditions}) {
+  return {id,project:pin.project,release:pin.release,commit:pin.commit,units:describe(library,abbreviations),previousEditions,
     abbreviations:abbreviations && {commit:abbreviationPin.commit,groups:abbreviations.groups.length,
       entries:abbreviations.groups.flatMap(g=>g.entries).length}};
 }
@@ -74,11 +74,27 @@ function checkWorks(projects) {
 }
 function publish([cmd,...args]) {
   const fields={inspect:['repo','work','work-id','commit'],register:['repo','work','work-id','commit','id','order','part'],
-    updates:['id','work'],upgrade:['id','commit','work']};
-  assert.ok(Object.hasOwn(fields,cmd),'publication inspect | register | updates | upgrade');
+    updates:['id','work'],upgrade:['id','commit','work'],history:['id','commit','checkout']};
+  assert.ok(Object.hasOwn(fields,cmd),'publication inspect | register | updates | upgrade | history');
   const {values:o}=parseArgs({args,options:Object.fromEntries(fields[cmd].map(k=>[k,{type:'string'}]))});
   const saved=fs.readFileSync(projectFile,'utf8'), rows=parseRegistry(Buffer.from(saved),'projects.json');
   const prev=rows.find(row=>row.id===o.id);
+  if(cmd==='history') {
+    const project=registry(rows).find(p=>p.id===o.id);
+    assert.ok(project && isV4(project.pin),'기존 4.0.0 등록 필요');
+    assert.match(o.commit,/^[0-9a-f]{40}$/);
+    const {pin,workId,legacy}=project;
+    const old=legacy && loadProjects('check',[prev.legacy])[0];
+    return visit(pin.project,pin.work,workId,o.commit,(state,lock,_keep,readHistory)=>{
+      assert.deepEqual(lock,{...pin,commit:o.commit},'목록 등록 중 기존 발행 변경');
+      const history=readHistory(old);
+      prev.previousEditions=history.lock;
+      checkWorks(loadProjects('check',rows,{id:prev.id,state,history}));
+      history.keep();
+      replaceRegistration(rows,saved);
+      return {id:prev.id,previousEditions:history.lock,items:history.history.items.length};
+    },o.checkout);
+  }
   const write=cmd==='register'||cmd==='upgrade';
   const update=cmd==='updates'||cmd==='upgrade';
   if(cmd!=='inspect') assert.ok(o.id && !!prev===update,'등록·갱신 대상 확인');
@@ -89,7 +105,7 @@ function publish([cmd,...args]) {
   if(o.work && prior) assert.ok(!prior.pin.work,'문헌 변경 금지');
   if(update && !work) throw new Error('문헌 코드가 없는 기존 등록을 처음 승계할 때 --work를 지정하세요.');
   requireWork(workId,readRegistry(),true);
-  return visit(repo,work,workId,o.commit??'HEAD',(state,lock,keep)=>{
+  return visit(repo,work,workId,o.commit??'HEAD',(state,lock,keep,readHistory)=>{
     const old=prior?.library.v4;
     if(old) continuity(old,state);
     const added=[...state.records.keys()].filter(key=>!old?.records.has(key));
@@ -102,29 +118,37 @@ function publish([cmd,...args]) {
       assert.equal(candidates.length,1,'승계할 기존 등록 확인');
       [legacy]=candidates;
     }
+    const history=readHistory(legacy);
     const next=readLibrary({pin:lock,origins},state,legacy);
-    const before=prior?.library;
+    const before=prior?.library??legacy?.library;
+    const readers=unit=>readerEditionKeys(editionKeys(next,unit));
     const affected=next.units.flatMap(unit=>{
       const seen=before?.catalog.units[unit];
       const current=seen ? latestEdition(before,unit) : null;
       const selected=latestEdition(next,unit);
       const view=next.get(unit,selected);
       const previous=current && before.get(unit,current);
-      if(current===selected && previous?.v4?.digest===view.v4?.digest) return [];
+      const stages=readers(unit);
+      const priorStages=seen?readerEditionKeys(editionKeys(before,unit)):[];
+      if(current===selected && previous?.v4?.digest===view.v4?.digest && stages.join()===priorStages.join()) return [];
       return [{unit,current,selected,rights:view.manifest.rights,warning:view.manifest.warning,
-        readers:['canonical',...editionKeys(next,unit)],navigationChanged:!previous ||
+        readers:['canonical',...stages],retired:priorStages.filter(k=>!stages.includes(k)),navigationChanged:!previous ||
           previous.metadata.title!==view.metadata.title || previous.v4?.order!==view.v4?.order ||
           JSON.stringify(previous.v4?.path)!==JSON.stringify(view.v4?.path)}];
     });
-    const report={lock,added,affected,units:state.catalog.units.map(u=>u.unit)};
+    const report={lock,added,affected,previousEditions:history.lock,
+      currentEditions:Object.fromEntries(next.units.map(unit=>[unit,readers(unit)])),
+      archived:history.history.items.map(({unit,key})=>unit+'/'+key),units:state.catalog.units.map(u=>u.unit)};
     if(!write) return report;
     if(prev) {
       assert.ok(!old || old.lock.receipt_sha256!==lock.receipt_sha256,'해당 문헌의 새 발행이 없습니다.');
       rows[rows.indexOf(prev)]={id:prev.id,workId,part:prev.part,order:prev.order,lock,origins,
         legacy:old ? prev.legacy : prev};
     } else rows.push({id:o.id,workId,part:o.part,order:Number(o.order),lock,origins});
-    checkWorks(loadProjects('check',rows,{id:o.id,state}));
+    rows.find(row=>row.id===o.id).previousEditions=history.lock;
+    checkWorks(loadProjects('check',rows,{id:o.id,state,history}));
     assert.equal(fs.readFileSync(projectFile,'utf8'),saved,'등록 목록 변경 감지');
+    history.keep();
     keep();
     replaceRegistration(rows,saved);
     return report;

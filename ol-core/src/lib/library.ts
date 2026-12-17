@@ -60,6 +60,7 @@ export async function getLibrary(section: Section) {
         parts,
         entries: parts.flatMap((p) => p.entries),
         count: documents.length,
+        previousCount: documents.reduce((sum,entry)=>sum+(entry.collection==='published'?entry.archive.length:0),0),
       };
     })
     .sort(
@@ -80,7 +81,7 @@ export function getWorkEditions(work: Library) {
   const summary = summarizeEditions(units);
   // A work can contain historical and current editions at the same time.
   const editions = summary.editions.map(group => {
-    const meta = units.flatMap(unit => unit.editions
+    const meta = units.flatMap(unit => unit.readerEditions
       .filter(key => key.split('/')[1] === group.code)
       .map(key => unit.editionMeta[key]));
     const rules = [...new Set(meta.map(item => item.rule))];

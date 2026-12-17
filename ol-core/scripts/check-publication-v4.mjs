@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {parse,verify,sha,continuity} from './lib/translation-v1/v4/contract.mjs';
+import {previousEditions,encodeHistory,verifyHistory} from './lib/translation-v1/previous-editions.mjs';
 import {readLibrary} from './lib/translation-v1/v4/reader.mjs';
 import {registry,projectDocuments,readerDocument,editionKeys,readingEdition,
   comparisonKeys,standardFiles,loadProjects} from './lib/translation-v1/projects.mjs';
@@ -26,6 +27,18 @@ function project(state,legacy) {
   const p=legacy ? {...row(state),id:legacy.id,workId:legacy.workId} : row(state);
   return {...p,library:readLibrary(p,state,legacy)};
 }
+
+test('history is the verified complement of visible stages, including R corrections',()=>{
+  const state=generated(1,['C01/D1/p001','C01/D2/p001','C01/D2/p002','C01/R1/p001','C02/R2/p001'])();
+  const data=previousEditions(state);
+  assert.deepEqual(data.items.map(row=>row.key),['C01/R1/p001','C01/D2/p001']);
+  assert.deepEqual(verifyHistory(encodeHistory(data),state),data);
+  for(const items of [[],data.items.slice(1),[...data.items,...data.items],data.items.toReversed(),
+      [{...data.items[0],key:'C02/R2/p001'},data.items[1]],
+      [{...data.items[0],reading:{path:'../secret'}},data.items[1]]])
+    assert.throws(()=>verifyHistory(encodeHistory({...data,items}),state),/이전판 목록/);
+  assert.throws(()=>verifyHistory(encodeHistory({...data,receipt_sha256:'f'.repeat(64)}),state));
+});
 
 // Load generation creates a full catalogue and real edition files, not repeated mock lookups.
 function generated(count=1,keys=['C01/D4/p001'],mutate=()=>{}) {
@@ -126,9 +139,13 @@ if(process.argv.includes('--scale')) {
     const [old]=loadProjects('check',[legacy]);
     const state=original();
     state.catalog.workId=legacy.workId;
+    state.lock.project=work.lock.project;
+    state.lock.work='FRONT';
     state.catalog.legacy={units:old.library.units,lock_sha256:sha(JSON.stringify(old.pin))};
     const migrated={...work,id:legacy.id,workId:legacy.workId,legacy,lock:{...work.lock,work:'FRONT'}};
-    const [merged]=loadProjects('check',[migrated],{id:legacy.id,state});
+    const history=previousEditions(state,old);
+    migrated.previousEditions={commit:migrated.lock.commit,sha256:sha(encodeHistory(history))};
+    const [merged]=loadProjects('check',[migrated],{id:legacy.id,state,history:{history,lock:migrated.previousEditions}});
     const status=projectStatus(merged);
     assert.deepEqual(status.abbreviations,projectStatus(old).abbreviations);
     assert.ok(status.abbreviations.commit);

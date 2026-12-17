@@ -87,7 +87,7 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     assert.deepEqual(list.map(a=>canonical(attr(a,'href'))),current,'complete current part '+route);
     assert.deepEqual(list.filter(a=>has(a,'aria-current','page')).map(a=>attr(a,'href')),[route],route);
     const tabs=nodes.find(n=>hasClass(n,'ol-text-parts'));
-    const partTabs=tree(tabs).filter(links).slice(1);
+    const partTabs=tree(tabs).filter(links).filter(a=>!has(a,'data-previous-editions')).slice(1);
     assert.deepEqual(partTabs.map(a=>canonical(attr(a,'href'))),book.parts.map(part=>part[0]),route);
     assert.deepEqual(partTabs.map(a=>has(a,'aria-current','location')),book.parts.map(part=>part===current),route);
     const linked=nodes.some(n=>has(n,'data-current-edition'));

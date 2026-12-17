@@ -1,0 +1,26 @@
+---
+import {materialLabel,type Library,type Entry} from '../../lib/library';
+import {historyUrl} from '../../lib/translation';
+import {url} from '../../lib/url';
+
+interface Props {
+  series: Library;
+  currentPart?: Library['parts'][number];
+  entry?: Entry;
+  siblingUrl?: (item:Entry)=>string;
+}
+const {series,currentPart,entry,siblingUrl=(item:Entry)=>url(item.data.url)}=Astro.props;
+const current=entry?.collection==='published' && entry.archive.length ? entry.data.url : undefined;
+---
+<nav class="ol-story-part-nav ol-text-parts" aria-label={series.label+' 자료 구분 바로가기'} data-pagefind-ignore>
+  <a href={url(series.url)} class="ol-story-part-home" aria-label={series.label+' 문헌 목차로'}><span aria-hidden="true">⌂</span><strong>문헌정보</strong></a>
+  {series.parts.map((part,i)=>
+    <a href={siblingUrl(part.entries[0])} class:list={{active:part.key===currentPart?.key}}
+      aria-current={part.key===currentPart?.key?'location':undefined}>
+      <span>{String(i+1).padStart(2,'0')}</span><strong>{part.label==='번역'?materialLabel(part.entries[0]):part.label}</strong><small>{part.entries.length}</small>
+    </a>)}
+  {series.previousCount>0 && <a href={url(historyUrl(series.url,current))} class:list={{active:!entry}}
+      aria-current={!entry?'page':undefined} data-previous-editions>
+    <strong>이전판 목록</strong><small>{series.previousCount}</small>
+  </a>}
+</nav>

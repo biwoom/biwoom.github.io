@@ -7,7 +7,7 @@ import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { literatureIndex, textIndex, translationGuide } from '../../data/nav';
 import { publicationDay } from '../../lib/home-archive';
 import { categoryUrl, getWorkEditions, materialLabel, type Library } from '../../lib/library';
-import { editionUrl, openReading } from '../../lib/translation';
+import { historyUrl, editionUrl, openReading } from '../../lib/translation';
 import { beforeHumanReview, stageName } from '../../lib/translation-stages';
 import { url } from '../../lib/url';
 
@@ -94,10 +94,7 @@ const heading = series.literature ? literatureIndex : textIndex;
               {entry.readerEditions.map(key => <a class="chip stage" href={url(editionUrl(entry.data.url,key))}
                 aria-label={entry.data.title+' '+key+' '+editionLabel(key.split('/')[1],key===entry.latestEdition)+(entry.editionMeta[key].pilot ? ' 시범본 예외 공개' : entry.editionMeta[key].collectionPilot ? ' 시범판' : '')+' 읽기'}>{key}
                 {' · '+editionLabel(key.split('/')[1],key===entry.latestEdition)}{entry.editionMeta[key].pilot && ' · 시범본'}{entry.editionMeta[key].collectionPilot && ' · 시범판'}</a>)}
-              {entry.archive.length>0 && <details class="edition-archive">
-                <summary>이전 판 · GitHub</summary>
-                {entry.archive.map(item=><a class="chip" href={item.href}>{item.key} ↗</a>)}
-              </details>}
+              {entry.archive.length>0 && <a class="chip" href={url(historyUrl(series.url,entry.data.url))}>이전판 목록 · {entry.archive.length}판</a>}
             </div>
           </div>
         ))}

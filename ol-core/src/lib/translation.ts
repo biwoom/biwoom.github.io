@@ -21,6 +21,12 @@ export function publicEditionFiles() {
   })));
 }
 export const editionUrl = (url: string, key: string) => url + 'editions/' + key + '/';
+export const historyId = (href: string,key?: string) => {
+  const token=href.split('/').filter(Boolean).at(-1);
+  return key ? 'ed-'+token+'-'+key.replaceAll('/','-') : 'unit-'+token;
+};
+export const historyUrl = (series:string,href?:string,key?:string) =>
+  series+'editions/'+(href?'#'+historyId(href,key):'');
 function publicationLinks(pin: {project:string; commit:string; release:string; work?:string; contract?:string}) {
   const repository = 'https://github.com/' + pin.project;
   const sourceRoot = repository + '/blob/' + pin.commit;
@@ -116,6 +122,24 @@ interface HelpGroup {
 export function translationHeadings(page:Page) {
   return page.toc.map(h=>({slug:h.id,text:h.text,depth:h.level}));
 }
+// Keep stored bibliographic citations intact even after a printing leaves the reader.
+export function citationInfo(entry:{projectId:string;unit:string},key:string) {
+  const {api,projects}=verified();
+  const project=projects.find(p=>p.id===entry.projectId)!;
+  const {library}=project, {unit}=entry;
+  const selection=api.editionSelection(library,unit,key);
+  const item=selection.editions.find(e=>e.current)!;
+  const doc:Page=api.readerDocument(library,unit,key,null);
+  const pin=doc.v4?project.pin:(library.legacy??project).pin;
+  const source=String(library.get(unit,key).manifest.assets.source);
+  return {
+    edition:key,research:researchSummary(key,selection.latestKey,item.label,item.rule,item.pilot,
+      !doc.v4 && pin.contract==='3.1.0' && item.stage==='D2'),
+    label:doc.metadata.sigla.B || doc.metadata.source.title,
+    transcription:pin.work?doc.metadata.source.title:source.split('/').slice(-3,-1).join('/'),
+    issued:doc.date,addresses:Object.fromEntries(doc.paragraphs.map(p=>[p.id,p.address])),
+  };
+}
 export async function openReading(entry:{projectId:string;unit:string}, key?:string) {
   const {api,projects}=verified();
   const project=projects.find(p=>p.id===entry.projectId);
@@ -129,16 +153,16 @@ export function projectReading(api:API, project:ReturnType<API['loadProjects']>[
   const keys=selection.editions.map(item=>item.key);
   const visible=api.readerEditionKeys(keys);
   const archive=api.readerArchive(library,project.pin,unit,keys);
-  const isArchive=!visible.includes(selected);
+  if(!visible.includes(selected)) throw new Error('이전판은 목록에서 확인하세요. '+selected);
   const primary:Page=api.readerDocument(library,unit,selected,null);
   const current=primary.v4?project:library.legacy??project;
   const pin=primary.v4 ? {...project.pin,commit:primary.v4.commit,release:primary.v4.release} : current.pin;
   const groups:HelpGroup[]=primary.v4?.groups??api.abbreviationsForUnit(current.abbreviations,current.library,unit,selected);
-  const peers:Page[]=api.comparisonKeys(library,unit,selected).filter(k=>!isArchive && visible.includes(k)).map(k=>api.readerDocument(library,unit,k,null));
+  const peers:Page[]=api.comparisonKeys(library,unit,selected).filter(k=>visible.includes(k)).map(k=>api.readerDocument(library,unit,k,null));
   const {manifest}=library.get(unit,selected);
   const source=String(manifest.assets.source);
   const transcription=pin.work ? primary.metadata.source.title : source.split('/').slice(-3,-1).join('/');
-  const editions=selection.editions.filter(item=>item.current || visible.includes(item.key)).map(item=>({
+  const editions=selection.editions.filter(item=>visible.includes(item.key)).map(item=>({
     ...item,display:item.key,
     collectionPilot:!library.get(unit,item.key).v4 && (library.legacy??project).pin.contract==='3.1.0' && item.stage==='D2',
     models:api.editionModels(project,unit,item.key),
@@ -146,7 +170,7 @@ export function projectReading(api:API, project:ReturnType<API['loadProjects']>[
     summary:researchSummary(item.key,selection.latestKey,item.label,item.rule,item.pilot,!library.get(unit,item.key).v4 && (library.legacy??project).pin.contract==='3.1.0' && item.stage==='D2'),
   }));
   return {
-    primary,peers,editions,archive,isArchive,latestKey:selection.latestKey,
+    primary,peers,editions,archive,latestKey:selection.latestKey,
     standardRoot:primary.v4 ? '/translation/standard/v2/'+project.id+'/'+primary.citation+'/' : '/translation/standard/'+project.id+'/'+unit+'/'+selected+'/',
     peerFiles:current.library.contractVersion==='1.5.0' ? new Map(peers.map(page=>[page.key,comparisonFile(page).hash])) : undefined,
     groups, helpId:'abbr:'+project.id+':'+pin.release+':'+unit,
@@ -191,10 +215,13 @@ export function comparisonFiles() {
   for(const project of projects) {
     const library=project.library.legacy?.library??project.library;
     if (library.contractVersion!=='1.5.0') continue;
-    for(const unit of library.units) for(const key of api.editionKeys(library,unit)) {
-      if (!api.comparisonKeys(library,unit,key).length) continue;
-      const {hash,body}=comparisonFile(api.readerDocument(library,unit,key,null));
-      files.set(hash,body);
+    for(const unit of library.units) {
+      const visible=api.readerEditionKeys(api.editionKeys(project.library,unit));
+      for(const key of api.editionKeys(library,unit)) {
+        if (!visible.includes(key) || !api.comparisonKeys(library,unit,key).some(k=>visible.includes(k))) continue;
+        const {hash,body}=comparisonFile(api.readerDocument(library,unit,key,null));
+        files.set(hash,body);
+      }
     }
   }
   return files;

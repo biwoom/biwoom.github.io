@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReaderTabs from './ReaderTabs.astro';
+import { categoryUrl, type Library } from '../../lib/library';
+import { editionUrl, historyId } from '../../lib/translation';
+import { url } from '../../lib/url';
+
+interface Props { series:Library }
+const {series}=Astro.props;
+const entries=series.entries.filter(e=>e.collection==='published').filter(e=>e.archive.length);
+---
+<BaseLayout title={'이전판 목록 · '+series.label} description={series.label+'의 이전판과 발행 당시 공개 파일을 확인합니다.'}
+  academic noindex pagefindBody={false}>
+  <main class="ol-story-reader-page ol-story-doc-page ol-text-academic history" data-pagefind-ignore>
+    <header>
+      <nav class="ol-text-crumb" aria-label="현재 위치">
+        <a href={url('/text/')}>불교문헌</a>
+        {series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}
+        <span>/</span><a href={url(series.url)}>{series.label}</a>
+      </nav>
+      <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
+    </header>
+    <ReaderTabs {series} />
+    <div class="editions">
+      <h1>이전판 목록</h1>
+      <p class="lead">이전판의 본문과 각주는 GitHub에서 확인할 수 있습니다. 예전에 저장한 구절이나 각주 주소를 열면 이 목록에서 해당 판을 표시합니다.</p>
+      {entries.length>1 && <nav aria-label="편별 이전판">{entries.map(entry=><a href={'#'+historyId(entry.data.url)}>{entry.data.title}</a>)}</nav>}
+      {entries.map(entry=>
+        <section id={historyId(entry.data.url)}>
+          <h2><a href={url(entry.data.url)}>{entry.data.part} · {entry.data.title}</a></h2>
+          {entry.archive.map(item=>{
+            const file='/translation/standard/'+(item.v4?'v2/':'')+entry.projectId+'/'+(item.v4?'editions/':'')+entry.unit+'/'+item.key+'/edition.json';
+            return <article id={historyId(entry.data.url,item.key)} tabindex="-1" data-previous-key={item.key}>
+              <div class="line">
+                <h3>{item.key}</h3>
+                <span class="selected">선택한 이전판</span>
+                <a class="current" href={url(editionUrl(entry.data.url,item.latest))}>현재 판 읽기 · {item.latest} →</a>
+              </div>
+              <div class="row">
+                <div>
+                  <p class="name">{item.title}</p>
+                  <p><time datetime={item.published}>{item.published}</time> 공개 · 각주 {item.notes}개</p>
+                  {entry.editionMeta[item.key].pilot && <p>시범본 · 예외 공개 · 인간 전편 감수 전</p>}
+                  {item.warning && <p>{item.warning}</p>}
+                </div>
+                <div class="files">
+                  {item.reading && <a class="primary" href={item.reading} aria-label={item.key+' GitHub에서 읽기'}>GitHub에서 읽기 ↗</a>}
+                  <a class:list={{primary:!item.reading}} href={item.href} aria-label={item.key+' GitHub 원본 파일'}>{item.reading?'원본 JSON':'GitHub에서 판 파일 보기'} ↗</a>
+                </div>
+              </div>
+              <details>
+                <summary>출전과 파일 정보</summary>
+                <p>{item.rights}</p>
+                {item.sourceHash && <p>{item.reading?'원본 JSON':'판 명세'} SHA-256　<code>{item.sourceHash}</code></p>}
+                {item.download && <a href={url(file)} download={[entry.projectId,entry.unit,item.key.replaceAll('/','-')].join('-')+'.json'}>공통판 JSON 내려받기 ↓</a>}
+              </details>
+            </article>;
+          })}
+        </section>
+      )}
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .history {width:min(94%,1280px);margin:auto;padding-block:32px 80px;word-break:keep-all;overflow-wrap:anywhere}
+  .editions {max-width:890px;margin:32px auto}
+  .editions a, summary {color:var(--ol-accent);text-underline-offset:4px}
+  .editions a:hover {text-decoration:underline}
+  h1 {font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.04em}
+  .lead {font-size:15px;color:var(--ol-ink-2);margin-top:6px;line-height:1.8}
+  .editions nav,.line,.row,.files {display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .editions nav {margin-top:20px;font-size:14px}
+  h2 {font-size:18px;font-weight:650;padding:10px 0;border-bottom:2px solid var(--ol-accent)}
+  section {margin-top:28px;scroll-margin-top:100px}
+  article {padding:22px 18px;border-bottom:1px solid var(--ol-border);scroll-margin-top:110px;font-size:14px}
+  h3 {font:600 17px ui-monospace,Menlo,monospace}
+  article:target {background:var(--ol-text-selected);box-shadow:inset 4px 0 var(--ol-accent)}
+  .selected {display:none;font-size:13px;font-weight:650;color:var(--ol-accent)}
+  article:target .selected {display:inline}
+  .current {margin-left:auto}
+  .row {justify-content:space-between;align-items:flex-start;margin-top:10px;line-height:1.8;color:var(--ol-ink-2)}
+  .row>div:first-child {flex:1 1 300px;min-width:0}
+  .name {font-size:17px;font-weight:600;color:var(--ol-ink)}
+  .files {gap:8px}
+  .files a {display:inline-block;padding:9px 14px;font-weight:600;border:1px solid var(--ol-border);border-radius:5px;background:var(--ol-bg)}
+  .files .primary {background:var(--ol-accent);color:var(--ol-bg);border-color:var(--ol-accent)}
+  details {margin-top:12px;font-size:13px;line-height:1.9}
+  summary {width:fit-content;cursor:pointer}
+  code {word-break:break-all}
+  @media(max-width:700px) {
+    .history {padding-top:18px}
+    .history :global(.ol-text-parts) {flex-wrap:wrap;gap:0 16px}
+    .line {gap:8px}
+    .current {width:100%}
+    article {padding:18px 12px}
+    .files a {padding-inline:10px}
+  }
+</style>

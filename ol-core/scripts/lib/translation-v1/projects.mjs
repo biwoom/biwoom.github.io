@@ -6,16 +6,28 @@ import {editionLabel,readerEditionKeys} from './edition-label.mjs';
 export {readerEditionKeys};
 /**
  * @param {string[]} keys
- * @returns {Array<{key:string, href:string}>}
+ * @returns {Array<{key:string,href:string,title:string,warning:string,published:string,notes:number,reading?:string,download:boolean,v4:boolean,latest:string,rights:string,sourceHash:string}>}
  */
 export function readerArchive(library,pin,unit,keys) {
   const visible=new Set(readerEditionKeys(keys));
-  return keys.filter(k=>!visible.has(k)).reverse().map(key=>{
+  const stage=k=>k.split('/')[1].replace(/^R\d+$/,'R');
+  const prior=keys.filter(k=>!visible.has(k)).reverse();
+  const rows=library.history?.get(unit)??[];
+  if(library.history) assert.deepEqual(rows.map(r=>r.key).sort(),[...prior].sort(),'이전판 누락 '+unit);
+  const index=library.history ? rows : prior.map(key=>({key}));
+  return index.map(({key,reading,source_sha256})=>{
     const record=library.get(unit,key);
     const source=record.v4 ? pin : library.legacy?.pin??pin;
     const commit=record.v4?.commit??source.commit;
     const path=record.v4 || source.work ? record.manifest.assets.source : 'data/'+record.manifest.citation+'/translation.jsonl';
-    return {key,href:'https://github.com/'+source.project+'/blob/'+commit+'/'+path};
+    const root='https://github.com/'+source.project+'/blob/';
+    const latest=[...visible].find(k=>stage(k)===stage(key));
+    assert.ok(latest,'현행 단계 누락 '+unit+'/'+key);
+    return {key,href:root+commit+'/'+path,reading:reading?root+reading.commit+'/'+reading.path:undefined,
+      title:record.metadata.title,published:record.manifest.date,notes:record.notes.length,
+      warning:record.manifest.warning,rights:record.manifest.rights,latest,v4:!!record.v4,
+      download:record.v4?library.v4.records.get(unit+'/'+key).m.rights.download:true,
+      sourceHash:source_sha256??record.manifest.stamp??''};
   });
 }
 import {displayLabel,isPilot} from './editions.mjs';
@@ -27,7 +39,7 @@ import {frontIdentity, jungtoWorkId} from '../library-works.mjs';
 import {checkAbbreviationsLock,loadAbbreviations} from './abbreviations.mjs';
 import {displayWarning,checkPin,loadPublished,cache,sync,readingEdition,editionKeys} from './front-release.mjs';
 
-import {coordinates,isV4,loadData} from './v4/store.mjs';
+import {coordinates,isV4,loadData,loadHistory} from './v4/store.mjs';
 import {parse as parseRegistry} from './v4/contract.mjs';
 import {readLibrary} from './v4/reader.mjs';
 
@@ -108,7 +120,7 @@ export function registry(entries=read('projects.json')) {
       assert.equal(createHash('sha256').update(raw).digest('hex'),sha256,'모델 근거 해시');
       return JSON.parse(raw.toString('utf8'));
     });
-    return {id,workId,part,order,pin,abbreviationPin,modelReference,...(isV4(pin)?{legacy,origins:item.origins}:{})};
+    return {id,workId,part,order,pin,abbreviationPin,modelReference,...(isV4(pin)?{legacy,origins:item.origins,previousEditions:item.previousEditions}:{})};
   });
 }
 // 01–05 keep their historical identities. The first work reserves 06–14.
@@ -128,7 +140,16 @@ export function loadProjects(action='check',entries=undefined,candidate=undefine
     if(isV4(pin)) {
       const legacy=project.legacy && load(project.legacy);
       const state=project.id===candidate?.id?candidate.state:loadData(pin,project.workId,action);
-      return {...project,library:readLibrary(project,state,legacy),
+      const library=readLibrary(project,state,legacy);
+      const candidateHistory=project.id===candidate?.id && candidate.history;
+      if(candidateHistory) assert.deepEqual(candidateHistory.lock,project.previousEditions);
+      const history=candidateHistory ? candidateHistory.history : loadHistory(state,project.previousEditions,legacy,action);
+      library.history=new Map();
+      for(const item of history.items) {
+        if(!library.history.has(item.unit)) library.history.set(item.unit,[]);
+        library.history.get(item.unit).push(item);
+      }
+      return {...project,library,
         abbreviationPin:legacy?.abbreviationPin,abbreviations:legacy?.abbreviations};
     }
     const library=pin.work ? loadWork(pin,project.workId) : action==='sync' || (action==='ensure' && !fs.existsSync(cache(pin)))
@@ -163,7 +184,7 @@ export function projectDocuments(projects,claimed=new Set()) {
         ...(!library.get(unit,key).v4 && (library.legacy?.pin??pin).contract==='3.1.0' && key.includes('/D2/') ? {collectionPilot:true} : {}),
       }]));
       const {rule,pilot}=editionMeta[latestKey];
-      const labels=[...new Set(editions.map(k=>k.split('/')[1]))].join('·');
+      const labels=[...new Set(readerEditionKeys(editions).map(k=>k.split('/')[1]))].join('·');
       return {
         projectId,workId,unit,id,url,editions,editionMeta,rule,pilot,latestEdition:latestKey,part:section,
         readerEditions:readerEditionKeys(editions),archive:readerArchive(library,pin,unit,editions),

@@ -29,6 +29,7 @@ for (const file of walk(dist, { assets: true })) {
     '<title>비움 · 이동 안내</title></head><body>',
     '<a id="legacy-target" href="' + targetPath + '">새 주소에서 열기</a>',
     '<script>const target = document.getElementById("legacy-target");',
+    target.hash.startsWith('#ed-') ? 'location.replace(target.href);</script>' :
     'target.search = location.search; if (location.hash && (!target.hash || target.hash.startsWith("#text-material-"))) target.hash = location.hash; location.replace(target.href);</script>',
     '</body></html>',
   ].join(""));

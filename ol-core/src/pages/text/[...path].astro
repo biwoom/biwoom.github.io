@@ -1,5 +1,6 @@
 ---
-import { editionUrl } from "../../lib/translation";
+import PreviousEditions from "../../components/common/PreviousEditions.astro";
+import { editionUrl, historyUrl } from "../../lib/translation";
 import { render } from "astro:content";
 import { getLibrary, type Library } from "../../lib/library";
 import RedirectLayout from "../../layouts/RedirectLayout.astro";
@@ -11,11 +12,16 @@ export async function getStaticPaths() {
   const library = await getLibrary("text");
   return library.flatMap((series) => [
     { params: { path: textRouteParam(series.url) }, props: { series } },
+    ...(series.previousCount ? [{
+      params: { path: textRouteParam(historyUrl(series.url)) }, props: { series, history:true },
+    }] : []),
     ...series.parts.flatMap(part => part.entries.flatMap((entry, index) => {
       const versions = entry.collection === 'published' ? [undefined, ...entry.editions] : [undefined];
       return versions.map(edition => ({
         params: { path: textRouteParam(edition ? editionUrl(entry.data.url, edition) : entry.data.url) },
-        props: { series, reader: { entry, part, index, edition } },
+        props: edition && entry.collection==='published' && !entry.readerEditions.includes(edition)
+          ? { series, redirectTo:historyUrl(series.url,entry.data.url,edition), previousEdition:true }
+          : { series, reader:{entry,part,index,edition} },
       }));
     })),
     ...(hasLegacyMaterialPages(series) ? series.parts.flatMap(part => {
@@ -31,12 +37,14 @@ interface Props {
   series: Library;
   reader?: { entry: TextPart["entries"][number]; part: TextPart; index: number; edition?: string };
   redirectTo?: string;
+  previousEdition?: boolean;
+  history?: boolean;
 }
-const { series, reader, redirectTo } = Astro.props;
-const Intro = !reader && !redirectTo && series.meta && series.meta.collection !== 'published' ? (await render(series.meta)).Content : undefined;
+const { series, reader, redirectTo, history, previousEdition } = Astro.props;
+const Intro = !history && !reader && !redirectTo && series.meta && series.meta.collection !== 'published' ? (await render(series.meta)).Content : undefined;
 ---
 
-{redirectTo ? <RedirectLayout to={redirectTo} /> : reader ? (
+{redirectTo ? <RedirectLayout to={redirectTo} fixedTarget={previousEdition} /> : history ? <PreviousEditions {series} /> : reader ? (
   <TextReader {...reader} series={series} />
 ) : (
   <TextLibrary series={series}>

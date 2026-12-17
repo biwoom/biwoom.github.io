@@ -33,9 +33,10 @@ export async function getArchiveWorks() {
       !newest || entry.data.date > newest.data.date ? entry : newest, undefined);
     if (!latest) return [];
     counts.text += documents.length;
-    const { codes, publication, editions, hasPilot: includesPilot } = getWorkEditions(work);
+    const { codes, publication, units, hasPilot: includesPilot } = getWorkEditions(work);
     hasPilot ||= includesPilot;
-    hasCollectionPilot ||= editions.some(item => item.collectionPilot);
+    // The historical review notice also covers editions now listed in the archive.
+    hasCollectionPilot ||= units.some(unit => Object.values(unit.editionMeta).some(item => item.collectionPilot));
     for (const code of codes) publishedStages.add(code);
     let updated = work.meta?.data.updated;
     for (const entry of documents) {

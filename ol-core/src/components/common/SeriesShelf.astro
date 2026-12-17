@@ -8,9 +8,9 @@ const { library, author } = Astro.props;
 const { host, authors } = seriesDirectory(library);
 const hostRows = host ? catalogRows([host]) : [];
 const books = (author?.works ?? []).map(work => {
-  const { units, publication, editions } = getWorkEditions(work);
+  const { units, publication } = getWorkEditions(work);
   const archived = work.entries.filter(e => e.data.archived);
-  return { work, archived, units, publication, early: editions.some(e => e.collectionPilot) };
+  return { work, archived, units, publication, early: units.some(entry=>entry.archive.some(item=>entry.editionMeta[item.key].collectionPilot)) };
 });
 const filters = [
   { value: "all", label: "전체", sizes: books.map(b => b.work.count) },
@@ -51,7 +51,7 @@ const filters = [
             {units.length > 0 && <div data-translation="new">
               <strong>{publication}</strong>
               <a href={url(units[0].data.url)} aria-label={work.label+' 신역 첫 편 읽기'}>첫 편 읽기 →</a>
-              {early && <small>첫 편의 D1·D2는 인간 전편 감수 전입니다. 이전 시범판은 GitHub 링크로 안내합니다.</small>}
+              {early && <small>첫 편의 D1·D2는 인간 전편 감수 전입니다. 이전 시범판은 <a href={url(work.url+'editions/')}>이전판 목록</a>에서 찾을 수 있습니다.</small>}
             </div>}
           </div>
           <a class="series-open" href={url(work.url)}>{work.label} 문헌정보와 목차 →</a>

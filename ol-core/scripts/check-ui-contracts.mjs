@@ -491,7 +491,7 @@ for (const section of ["text"]) {
   assert.doesNotMatch(filters, /<select\b/);
   assert.equal(filters.match(/role="listbox"/g)?.length, 2);
   assert.equal(filters.match(/aria-haspopup="listbox"/g)?.length, 2);
-  assert.deepEqual([...filters.matchAll(/data-value="(legacy|[DR]\d+)"/g)].map(m=>m[1]), ["legacy", ...new Set(publications.flatMap(x=>x.editions.map(k=>k.split("/")[1])).sort((a,b)=>a.localeCompare(b,"en",{numeric:true})))]);
+  assert.deepEqual([...filters.matchAll(/data-value="(legacy|[DR]\d+)"/g)].map(m=>m[1]), ["legacy", ...new Set(publications.flatMap(x=>x.readerEditions.map(k=>k.split("/")[1])).sort((a,b)=>a.localeCompare(b,"en",{numeric:true})))]);
   assert.match(index, /비움 번역과정 안내[\s\S]+?href="\/translation\/">역경안내/);
   classes(guide, ["stage-history", "stage-timeline", "edition-key"], "edition history");
   assert.match(guide, /권두 5편의 D1·D2는 시범본으로 예외 공개/);
@@ -678,7 +678,8 @@ for (const section of ["text"]) {
       for (const doc of matched) {
         const record=projects.find(p=>p.id===doc.projectId).library.catalog.units[doc.unit];
         assert.equal(doc.latestEdition,record.default);
-        for (const item of doc.archive) assert.ok(overview.includes('href="'+item.href+'"'),item.key);
+        if(doc.archive.length) assert.ok(overview.includes('href="'+url+'editions/#unit-'+doc.url.split('/')[3]+'"'),doc.url);
+        for (const item of doc.archive) assert.ok(!overview.includes('href="'+item.href+'"'),item.key);
         for (const key of doc.readerEditions) {
           const label=overview.split('href="'+doc.url+'editions/'+key+'/"')[1].split('</a>')[0];
           assert.ok(label.includes(' · '+editionLabel(key.split('/')[1],key===doc.latestEdition)));

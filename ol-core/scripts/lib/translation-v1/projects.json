@@ -47,6 +47,10 @@
         "catalog_sha256": "f999e2b6765ccb7f38bbb23eacef0385d032018227509cdf9e2545292e34c122",
         "package_sha256": "7ee5e759891c000fb3aad6080e535d2d3e2bab0cc7f49a403107e4e6dc1680ad"
       }
+    },
+    "previousEditions": {
+      "commit": "300f954016ac1549426109019819d92b2f9a6dd7",
+      "sha256": "af283b62452da53b93ac73b7f2ef96d72dd7dae3c8f8bf1d531e7f526649ac28"
     }
   }
 ]

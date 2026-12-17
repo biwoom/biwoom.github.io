@@ -22,10 +22,6 @@ const parallel=sourceAvailable || !!reading?.peers.length;
         {item.collectionPilot && <small>시범판 · 인간 전편 감수 전</small>}
         {['0.10','research-0.11.0'].includes(item.rule) && item.stage==='D4' && <small>협의 완료 · 한국어 윤문 전</small>}
       </a>)}
-      {reading.archive.length>0 && <div class="edition-archive">
-        <strong>이전 판 · GitHub</strong>
-        {reading.archive.map(item=><a href={item.href} data-archive-edition={item.key}>{item.key} ↗</a>)}
-      </div>}
       <p>판을 바꾸면 같은 구절로 이동합니다. 대조는 같은 저본에서 구절 대응을 확인한 판끼리 가능합니다.</p>
       {reading.peers.length < reading.editions.length-1 && <p>전사나 구절 구성이 다른 판은 위의 고정 주소에서 따로 읽을 수 있습니다.</p>}
     </div>

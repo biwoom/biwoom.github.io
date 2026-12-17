@@ -7,9 +7,10 @@ export function isLiterature(id, kind=undefined) {
 export const jungtoWorkId = 'text-6f14593ddc5b97';
 
 /** Count each document once per stage, even when it has several cycles or printings.
- * @param {{data:{part:string}, editions:string[], latestEdition:string, editionMeta?:Record<string,{pilot:boolean,collectionPilot?:boolean}>}[]} units
+ * @param {{data:{part:string}, editions:string[], readerEditions?:string[], latestEdition:string, editionMeta?:Record<string,{pilot:boolean,collectionPilot?:boolean}>}[]} units
  */
 export function summarizeEditions(units) {
+  units=units.map(unit=>({...unit,editions:unit.readerEditions??unit.editions}));
   const codes = [...new Set(units.flatMap(unit => unit.editions.map(key => key.split('/')[1])))]
     .sort((a,b) => a.localeCompare(b, 'en', {numeric:true}));
   const latest = new Set(units.map(unit => unit.latestEdition));

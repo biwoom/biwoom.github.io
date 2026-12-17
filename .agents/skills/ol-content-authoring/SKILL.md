@@ -17,7 +17,7 @@ BIWOOM is published from `biwoom/biwoom.github.io` at `https://biwoom.github.io/
 
 ## 공통 발행 4.0.0
 
-기존 소개 ID를 재사용한다. 인간책임자가 문헌·편과 단계를 지정한 공개 지시가 곧 승인이다. 현재와 향후 모든 문헌의 편마다 단계별 최신판만 문헌 목록·판 선택·대조에 표시한다. 같은 단계에서는 주기와 공개 번호를 숫자로 비교하고 R은 가장 최근 마감 차수를 따른다. 주기·단계·공개 번호를 생략하지 않는다. 이전 판은 GitHub 고정 커밋으로 안내하고 기존 인용 주소로 직접 접근할 때만 본문과 각주를 보존한다. 추가 결재 없이 해당 판을 만들어 공개 저장소에 저장하고 비움사이트에 연결한다. 역경·준비·시험 지시만으로는 공개하지 않는다. D0은 원문 표시·재배포가 허용된 전사판이다. D1·D2·D3는 연구본, D4·D5·R은 검수본이다. D3는 교차감수와 토론을 마친 D2 문안이다. D4·D5 기명 확정과 R 편집 마감을 유지하고 D4에는 ‘한국어 윤문 전’을 표시한다. 자료별 권한과 검색 범위를 대조한다. [대조 기록](../../references/publication-alignment.md)
+기존 소개 ID를 재사용한다. 인간책임자가 문헌·편과 단계를 지정한 공개 지시가 곧 승인이다. 현재와 향후 모든 문헌의 편마다 단계별 최신판만 문헌 목록·판 선택·대조에 표시한다. 같은 단계에서는 주기와 공개 번호를 숫자로 비교하고 R은 가장 최근 마감 차수를 따른다. 주기·단계·공개 번호를 생략하지 않는다. 공개판을 만들 때 문헌별 이전판 목록도 생성한다. 판 선택에는 비움의 단계별 최신판 링크만 둔다. 이전판 고정 주소와 구절·각주 링크는 상단 ‘이전판 목록’의 해당 판으로 이동한다. 이전판 본문과 각주는 GitHub 고정 커밋에서 제공하며 리더 본문은 생성하지 않는다. 추가 결재 없이 해당 판을 만들어 공개 저장소에 저장하고 비움사이트에 연결한다. 역경·준비·시험 지시만으로는 공개하지 않는다. D0은 원문 표시·재배포가 허용된 전사판이다. D1·D2·D3는 연구본, D4·D5·R은 검수본이다. D3는 교차감수와 토론을 마친 D2 문안이다. D4·D5 기명 확정과 R 편집 마감을 유지하고 D4에는 ‘한국어 윤문 전’을 표시한다. 자료별 권한과 검색 범위를 대조한다. [대조 기록](../../references/publication-alignment.md)
 
 문헌 소개의 `libraryKind`는 `text` 또는 `literature`다. `seriesIds`에는 기존 저술 모음 ID만 쓴다. 기존 문헌의 ID·주소·권리와 기존 번역을 보존한다. 신규 소개와 준비된 주소 대장만 작성하고 신역 본문과 태그는 [공통 연동 매뉴얼](../../references/biwoom-translation-integration-manual.md)에 따라 승인된 판에서 가져온다.
 
@@ -54,6 +54,10 @@ For 불전문학 documents, use optional `personTags`, `placeTags`, and `topicTa
 - When changing card links or metadata, use `npm run check:content`. When changing card selection, rendered placement, or which assets are published, verify the affected home and card-menu output and article links in a fresh build. Use `npm run check:built` for changes that affect shared generated output.
 
 ## 수정 변경사항
+
+### 2026-12-17 — 이전판 목록
+
+단계별 최신판만 리더에서 열고 이전판 주소는 해당 판의 목록 항목으로 연결한다.
 
 ### 2026-12-17 — 단계 지정 공개
 

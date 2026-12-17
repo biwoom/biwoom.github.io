@@ -4,6 +4,10 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import { parse } from 'parse5';
+import { requireWork } from './lib/translation-v1/cli.mjs';
+import { readRegistry } from './lib/content.mjs';
+import { projectDocuments } from './lib/translation-v1/projects.mjs';
+import vm from 'node:vm';
 import { projectPaths } from './lib/paths.mjs';
 import { editionModels, standardFiles, loadProjects, identity, readerDocument, editionKeys, latestEdition, abbreviationsForUnit, comparisonKeys } from './lib/translation-v1/projects.mjs';
 
@@ -15,7 +19,8 @@ const attr = (el,key) => el?.attrs?.find(a=>a.name===key)?.value;
 const walk = el => [el,...(el.childNodes??[]).flatMap(walk)];
 const plain = el => el.nodeName==='#text' ? el.value : (el.childNodes??[]).map(plain).join('');
 const text = s=>s.replace(/\s+/g,' ').trim();
-let pages=0, markers=0;
+let pages=0, markers=0, redirects=0;
+const registry=readRegistry();
 let citations=0;
 const projects=loadProjects();
 for (const project of projects) {
@@ -39,6 +44,23 @@ for (const project of projects) {
     assert.ok(fs.readFileSync(path.join(dir,name),'utf8')===body,'표준 공개 파일 불일치 '+name);
   }
 }
+const documents=projectDocuments(projects);
+const historyPages=new Map();
+for(const workId of new Set(documents.map(d=>d.workId))) {
+  const base=requireWork(workId,registry)+'editions/';
+  const archived=documents.filter(d=>d.workId===workId).flatMap(d=>d.archive);
+  if(!archived.length) {
+    assert.ok(!fs.existsSync(path.join(dist,base,'index.html')),base);
+    continue;
+  }
+  const body=read(base),nodes=walk(parse(body));
+  historyPages.set(workId,{base,nodes});
+  assert.ok(!catalog.some(d=>d.url===base));
+  assert.ok(!fs.readFileSync(path.join(dist,'sitemap-0.xml'),'utf8').includes(base));
+  assert.doesNotMatch(body,/data-pagefind-body|data-current-edition|data-segment=|data-edition-choice|data-footnote-ref/);
+  assert.equal(nodes.filter(n=>attr(n,'data-previous-key')).length,archived.length);
+  assert.equal(nodes.filter(n=>attr(n,'data-previous-editions')!==undefined && attr(n,'aria-current')==='page').length,1);
+}
 for (const project of projects) for (const unit of project.library.units) {
   const {library,id:projectId,abbreviations}=project;
   const {url,id} = identity(projectId,unit);
@@ -56,6 +78,40 @@ for (const project of projects) for (const unit of project.library.units) {
   for (const key of [undefined,...allKeys]) {
     const route = key ? fixed(key) : url;
     const html = read(route);
+    const historyPage=historyPages.get(project.workId);
+    const token=url.split('/')[3];
+    const archive=documents.find(d=>d.url===url).archive;
+    if(key && !visible.includes(key)) {
+      const id='ed-'+token+'-'+key.replaceAll('/','-');
+      const target=historyPage.base+'#'+id;
+      for(const page of [html,read('/hub'+route)]) {
+        assert.doesNotMatch(page,/data-current-edition|data-segment=|data-pagefind-body|data-footnote-ref|data-reader-section/);
+        assert.ok(page.includes('content="noindex"') && page.includes('0;url='+target+'"'),route);
+        const tree=walk(parse(page));
+        const a=tree.find(n=>n.tagName==='a');
+        assert.equal(attr(a,'href'),target);
+        let destination;
+        const href='https://biwoom.github.io'+target;
+        vm.runInNewContext(plain(tree.find(n=>n.tagName==='script')),{
+          document:{getElementById:()=>({href,hasAttribute:name=>attr(a,name)!==undefined})},
+          URL,location:{search:'?view=compare&underline=test',hash:'#fn-old',replace:to=>{destination=to;}}
+        },{timeout:1000});
+        assert.equal(destination,href);
+      }
+      const items=historyPage.nodes.filter(n=>attr(n,'id')===id);
+      assert.equal(items.length,1);
+      const item=items[0],row=archive.find(r=>r.key===key);
+      assert.equal(attr(item,'data-previous-key'),key);
+      const links=walk(item).map(n=>attr(n,'href'));
+      assert.ok(links.includes(row.href) && links.includes(fixed(row.latest)));
+      if(row.reading) assert.ok(links.includes(row.reading));
+      assert.ok(plain(item).includes(row.title) && plain(item).includes(row.published));
+      const downloads=walk(item).filter(n=>attr(n,'download'));
+      assert.equal(downloads.length,Number(row.download));
+      if(downloads.length) assert.equal(JSON.parse(fs.readFileSync(path.join(dist,attr(downloads[0],'href')))).key,key);
+      redirects++;
+      continue;
+    }
     const primary = readerDocument(library,unit,key,null);
     const pin=primary.v4 ? project.pin : (library.legacy??project).pin;
     const groups=primary.v4?.groups??abbreviationsForUnit(abbreviations,library.legacy?.library??library,unit,primary.key);
@@ -84,11 +140,10 @@ for (const project of projects) for (const unit of project.library.units) {
     const choicesInMenu=menuLinks.filter(n=>attr(n,'data-edition-link')!==undefined);
     assert.deepEqual(choicesInMenu.map(n=>attr(n,'href')),keys.map(fixed),route);
     choicesInMenu.forEach((n,i)=>assert.ok(plain(n).includes(keys[i]),route+' 전체 판 번호 '+keys[i]));
-    for(const prior of allKeys.filter(k=>!visible.includes(k))) {
-      const archived=menuLinks.find(n=>attr(n,'data-archive-edition')===prior);
-      assert.ok(archived && attr(archived,'href').startsWith('https://github.com/'+project.pin.project+'/blob/'),route+' 이전 판');
-      if(primary.key!==prior) assert.ok(!nodes.some(n=>attr(n,'href')===fixed(prior)),route+' 구판에 대한 리더 링크');
-    }
+    assert.deepEqual(menuLinks.filter(n=>attr(n,'href')).map(n=>attr(n,'href')),keys.map(fixed),route+' 판 선택 내부 링크');
+    const tabs=nodes.filter(n=>attr(n,'data-previous-editions')!==undefined);
+    assert.deepEqual(tabs.map(n=>attr(n,'href')),historyPage?[historyPage.base+(archive.length?'#unit-'+token:'')]:[]);
+    for(const prior of archive) assert.ok(!nodes.some(n=>attr(n,'href')===fixed(prior.key)),route+' 이전판 본문 링크');
     if(primary.v4) {
       assert.deepEqual(nodes.filter(n=>attr(n,'data-against')).map(n=>attr(n,'data-against')),peers.map(p=>p.key));
       assert.equal(nodes.some(n=>attr(n,'data-compare')==='versions'),!!peers.length);
@@ -384,6 +439,8 @@ for (const project of projects) for (const unit of project.library.units) {
     pages++;
   }
 }
+assert.equal(redirects,documents.reduce((n,d)=>n+d.archive.length,0));
+console.log('이전판 목록',historyPages.size,'개 · 이전판 이동',redirects,'개');
 console.log('Verified '+pages+' published reader routes, original text, all comparable editions and '+markers+' references with returns.');
 
 console.log('감수이력과 하단 판별 카드의 모델명·근거 검증',citations,'곳');

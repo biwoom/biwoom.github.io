@@ -12,7 +12,7 @@ export function navigationInputs(series, reader) {
   const order = series.literature ? series.entries : part.entries;
   const at = series.literature ? order.findIndex(row => row.id === entry.id) : index;
   return [
-    series.meta?.id, series.label, series.url, series.categoryKey, series.category, series.literature,
+    series.meta?.id, series.label, series.url, series.categoryKey, series.category, series.literature, series.previousCount, entry.archive?.length,
     series.parts.map(p => [p.key,p.label,p.entries.length,link(p.entries[0],edition)]),
     part.key, index, part.entries.map(item => link(item,edition)),
     link(order[at-1],edition),link(order[at+1],edition)

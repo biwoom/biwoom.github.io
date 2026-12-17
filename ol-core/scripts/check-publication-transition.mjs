@@ -45,6 +45,12 @@ const readFiles=root=>list(root,'text/read').filter(f=>f.endsWith('/index.html')
 const pages=readFiles(before),latest=readFiles(after);
 if(mode==='same') {
   assert.deepEqual(latest,pages);
+  for(const folder of ['text/library','hub/text/library','hub/text/read']) {
+    const history=root=>list(root,folder).filter(f=>f.includes('/editions/') && f.endsWith('/index.html'));
+    const prior=history(before);
+    assert.deepEqual(history(after),prior);
+    for(const file of prior) assert.equal(hash(bytes(before,file)),hash(bytes(after,file)),file);
+  }
   assert.deepEqual(files,list(after,'translation/standard'));
   for(const file of list(before,'search').filter(f=>f.endsWith('.json'))) assert.equal(hash(bytes(before,file)),hash(bytes(after,file)),file);
 }
@@ -53,6 +59,15 @@ for(const file of pages) {
   if(mode==='preserve'||mode==='baseline') {
     if(file.includes('/editions/')) {
       const edition=file.split('/editions/')[1].split('/index.html')[0].replaceAll('/','-');
+      if(current.toString().includes('data-fixed-target')) {
+        const anchor='ed-'+file.split('/')[2]+'-'+edition;
+        const target=current.toString().match(/id="destination" href="([^"]+)"/)?.[1];
+        assert.ok(target?.endsWith('/editions/#'+anchor),file);
+        assert.ok(bytes(after,target.split('#')[0]+'index.html').toString().includes('id="'+anchor+'"'),file);
+        assert.doesNotMatch(current.toString(),/data-reader-section|data-footnote-ref/);
+        stats.readers++;
+        continue;
+      }
       const refs=b=>(b.toString().match(/<(?:a|li)\b[^>]*\b(?:data-footnote-ref|data-footnote-return)\b[^>]*>/g)??[])
         .filter(tag=>tag.includes('id="ref-'+edition+'-')||tag.includes('id="fn-'+edition+'-'))
         .map(tag=>tag.match(/(?:id|href|data-footnote-return)="[^"]+"/g));
@@ -67,7 +82,15 @@ if(mode==='correct') {
   assert.equal(added.length,1);
   assert.ok(added[0].endsWith('/editions/C01/R1/p002/index.html'));
   const dir=added[0].split('/editions/')[0]+'/';
-  assert.ok(stats.changed.length && stats.changed.every(f=>f.startsWith(dir)),JSON.stringify(stats.changed));
+  const retired=dir+'editions/C01/R1/p001/index.html';
+  assert.ok(stats.changed.includes(retired));
+  const redirect=bytes(after,retired).toString();
+  assert.match(redirect,/data-fixed-target/);
+  const history=redirect.match(/id="destination" href="([^"]+)#/)[1];
+  for(const file of stats.changed.filter(f=>!f.startsWith(dir))) {
+    assert.ok(bytes(after,file).toString().includes('href="'+history+'"'),file+' unrelated work changed');
+    assert.equal(body(bytes(before,file).toString()),body(bytes(after,file).toString()),file+' unrelated content changed');
+  }
   stats.added=added;
 }
 console.log(JSON.stringify(stats));

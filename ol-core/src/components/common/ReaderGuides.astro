@@ -1,13 +1,13 @@
 ---
-import { editionUrl, sameProcedure, pilotNotice, type Reading } from '../../lib/translation';
+import { historyUrl, editionUrl, sameProcedure, pilotNotice, type Reading } from '../../lib/translation';
 import { stageName, stagesForRule } from '../../lib/translation-stages';
 import { translationGuide } from '../../data/nav';
 import { url } from '../../lib/url';
 import ReaderIcon from './ReaderIcon.astro';
 import EditionModels from './EditionModels.astro';
 import ReaderPilotProcedure from './ReaderPilotProcedure.astro';
-interface Props { reading?: Reading; href: string }
-const { reading, href } = Astro.props;
+interface Props { reading?: Reading; href: string; seriesUrl?:string }
+const { reading, href, seriesUrl } = Astro.props;
 const doc = reading?.primary;
 const archivedPrevious = reading?.archive.find(item=>item.key===doc?.previous);
 const stages = stagesForRule(doc?.rule);
@@ -53,7 +53,7 @@ const panels = reading ? ['history','help'] : ['help'];
           {modern && <p>기초 판 · {doc.basis}<br />마감일 · {doc.closed}<br />발행일 · {doc.date}
             {doc.packageApprovedOn && <><br /><a href={reading.receiptUrl}>현재 발행 묶음 공개 승인일 · {doc.packageApprovedOn}</a></>}
             <br />직전 공개판 · {doc.previous
-              ? archivedPrevious ? <a href={archivedPrevious.href}>{doc.previous} · GitHub ↗</a>
+              ? archivedPrevious ? <a href={url(historyUrl(seriesUrl!,href,doc.previous))}>{doc.previous} · 이전판 목록 →</a>
               : <a href={url(editionUrl(href,doc.previous))} data-edition-link>{doc.previous}</a>
               : '이 편의 첫 발행입니다.'}</p>}
           {!doc.pilot && <p>이 판에 적용한 절차와 실제 공개된 판을 구분합니다. 감수 완료일과 발행일이 다를 수 있습니다.</p>}

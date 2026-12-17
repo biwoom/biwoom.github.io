@@ -4,9 +4,10 @@ import { SITE_URL } from '../lib/site-config';
 
 interface Props {
   to: string;
+  fixedTarget?: boolean;
 }
 
-const { to } = Astro.props;
+const { to, fixedTarget } = Astro.props;
 const target = url(to);
 const canonical = new URL(target, Astro.site ?? SITE_URL).href;
 ---
@@ -18,14 +19,16 @@ const canonical = new URL(target, Astro.site ?? SITE_URL).href;
   <meta name="robots" content="noindex" />
   <noscript><meta http-equiv="refresh" content={`0;url=${target}`} /></noscript>
   <link rel="canonical" href={canonical} />
-  <title>Redirecting...</title>
+  <title>{fixedTarget ? '이전판 목록으로 이동' : 'Redirecting...'}</title>
 </head>
 <body>
-  <a id="destination" href={target}>새 주소에서 열기</a>
+  <a id="destination" href={target} data-fixed-target={fixedTarget || undefined}>{fixedTarget ? '이전판 목록에서 해당 판 보기' : '새 주소에서 열기'}</a>
   <script is:inline>
     const next = new URL(document.getElementById('destination').href);
-    next.search = location.search;
-    if (location.hash && (!next.hash || next.hash.startsWith('#text-material-'))) next.hash = location.hash;
+    if (!document.getElementById('destination').hasAttribute('data-fixed-target')) {
+      next.search = location.search;
+      if (location.hash && (!next.hash || next.hash.startsWith('#text-material-'))) next.hash = location.hash;
+    }
     location.replace(next.href);
   </script>
 </body>
