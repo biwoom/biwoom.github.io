@@ -21,7 +21,7 @@ const early = stages.map(stage=>stage.code).filter(code=>publishedStages.has(cod
     <StageTable />
     <p class="meta">D(Development)는 번역·감수 진행 단계, R(Release)은 역경완료 차수입니다.
       {hasPilot && ' 『정토십요』 권두 5편의 D1·D2는 인간 전편 감수 전의 시범본으로 예외 공개합니다.'}
-      {hasCollectionPilot && ' 『삼론현의』 신역 첫 편의 D2는 교차감수와 인간 전편 감수 전인 별도 시범판입니다.'}
+      {hasCollectionPilot && ' 『삼론현의』 신역 첫 편의 D1·D2 연구본은 교차감수와 인간 전편 감수를 앞두고 있습니다.'}
       {!hasPilot && !hasCollectionPilot && early.length > 0 && ' '+early.join('·')+' 단계는 인간 전편 감수 전입니다.'}</p>
   </div>
 </section>

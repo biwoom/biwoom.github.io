@@ -94,7 +94,15 @@ function publish([cmd,...args]) {
     if(old) continuity(old,state);
     const added=[...state.records.keys()].filter(key=>!old?.records.has(key));
     const origins=Object.fromEntries([...state.records.keys()].map(key=>[key,prev?.origins?.[key]??lock.commit]));
-    const next=readLibrary({pin:lock,origins},state,old?prior.library.legacy:prior);
+    let legacy=old?prior.library.legacy:prior;
+    if(cmd==='inspect' && state.catalog.legacy) {
+      const candidates=loadProjects().map(p=>p.library.v4?p.library.legacy:p).filter(p=>
+        p?.pin.project===repo && p.workId===workId && (!p.pin.work||p.pin.work===work) &&
+        hash(JSON.stringify(p.pin))===state.catalog.legacy.lock_sha256);
+      assert.equal(candidates.length,1,'승계할 기존 등록 확인');
+      [legacy]=candidates;
+    }
+    const next=readLibrary({pin:lock,origins},state,legacy);
     const before=prior?.library;
     const affected=next.units.flatMap(unit=>{
       const seen=before?.catalog.units[unit];

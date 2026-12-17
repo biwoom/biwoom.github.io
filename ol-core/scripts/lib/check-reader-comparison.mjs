@@ -14,7 +14,8 @@ const transpile=(text,module=ts.ModuleKind.ESNext)=>ts.transpileModule(text,{
 const moduleUrl=text=>'data:text/javascript;base64,'+Buffer.from(transpile(text)).toString('base64');
 
 async function components() {
-  const stages=moduleUrl(source('lib/translation-stages.ts'));
+  const stages=moduleUrl(source('lib/translation-stages.ts').replace(
+    '../../scripts/lib/translation-v1/edition-label.mjs',new URL('./translation-v1/edition-label.mjs',import.meta.url).href));
   const lib=moduleUrl(source('lib/translation.ts').replace("'./translation-stages'",JSON.stringify(stages)));
   const url=moduleUrl('export {sitePath as url} from '+JSON.stringify(new URL('../../../site-config.mjs',import.meta.url).href));
   const imports=new Map([
@@ -149,7 +150,13 @@ export async function checkComparison(project) {
   assert.match(body,/공개판 사이의 차이/);
   assert.doesNotMatch(body,/data-other=/);
   const bytes=s=>Buffer.byteLength(s);
-  for (const reading of [modern,both,read('09')]) {
+  const revision=read('09');
+  assert.deepEqual(revision.editions.map(item=>item.key),['C02/R2/p001']);
+  assert.deepEqual(revision.archive.map(item=>item.key),['C01/R1/p001']);
+  assert.equal(revision.peers.length,0);
+  assert.equal(read('09','C01/R1/p001').isArchive,true);
+  assert.doesNotMatch(await render('TranslationBody',revision),/data-other=/);
+  for (const reading of [modern,both]) {
     const lazy=await render('TranslationBody',reading);
     const eager=await render('TranslationBody',{...reading,peerFiles:undefined});
     const files=reading.peers.map(comparisonFile);

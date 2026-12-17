@@ -9,6 +9,7 @@ import ReaderPilotProcedure from './ReaderPilotProcedure.astro';
 interface Props { reading?: Reading; href: string }
 const { reading, href } = Astro.props;
 const doc = reading?.primary;
+const archivedPrevious = reading?.archive.find(item=>item.key===doc?.previous);
 const stages = stagesForRule(doc?.rule);
 const procedure = reading ? sameProcedure(reading).filter(e=>!doc?.pilot || e.pilot) : [];
 const timeline = doc?.pilot ? stages.filter(s=>procedure.some(e=>e.stage===s.code)) : stages;
@@ -52,7 +53,8 @@ const panels = reading ? ['history','help'] : ['help'];
           {modern && <p>기초 판 · {doc.basis}<br />마감일 · {doc.closed}<br />발행일 · {doc.date}
             {doc.packageApprovedOn && <><br /><a href={reading.receiptUrl}>현재 발행 묶음 공개 승인일 · {doc.packageApprovedOn}</a></>}
             <br />직전 공개판 · {doc.previous
-              ? <a href={url(editionUrl(href,doc.previous))} data-edition-link>{doc.previous}</a>
+              ? archivedPrevious ? <a href={archivedPrevious.href}>{doc.previous} · GitHub ↗</a>
+              : <a href={url(editionUrl(href,doc.previous))} data-edition-link>{doc.previous}</a>
               : '이 편의 첫 발행입니다.'}</p>}
           {!doc.pilot && <p>이 판에 적용한 절차와 실제 공개된 판을 구분합니다. 감수 완료일과 발행일이 다를 수 있습니다.</p>}
           <ol class="review-timeline">
@@ -105,7 +107,7 @@ const panels = reading ? ['history','help'] : ['help'];
             <summary>판 정보와 출처</summary>
             <p>고정판 {doc.key}<br />{reading.multiWork || doc.v4 ? '저본' : '전사'} {reading.transcription}<br />운영 규칙 {doc.rule}<br />저장소 버전 {reading.commit.slice(0,12)}</p>
             {!reading.fixed && <a href={url(editionUrl(href,doc.key))} data-edition-link>이 판의 고정 주소</a>}
-            {reading.latestKey !== doc.key && <a href={url(href)} data-edition-link>최신연구본으로 이동</a>}
+            {reading.latestKey !== doc.key && <a href={url(href)} data-edition-link>최신 공개판으로 이동</a>}
             {doc.v4 ? <>
               {doc.v4.sources.map(s=><p>{s.url ? <a href={s.url}>{s.provider??s.title} ↗</a> : s.title} · {s.edition} · {s.lang}<br />{s.rights.notice}</p>)}
               <p><a href={sourceRoot+'/'+reading.source}>역문과 각주</a> · <a href={reading.receiptUrl}>발행 기록</a></p>
@@ -147,10 +149,10 @@ const panels = reading ? ['history','help'] : ['help'];
               <dt>D2 · 동일 계열 AI 재검토본</dt><dd>같은 계열의 AI가 원문과 초역을 대조하고 문장과 불교 용어를 검토한 판입니다. D2는 인간 감수자가 한 편 전체를 검토하기 전의 판입니다.</dd>
               {stages.filter(s=>!['D0','D1','D2','R1'].includes(s.code) && (procedure.some(e=>e.stage===s.code) || doc.steps?.some(step=>step.stage.startsWith(s.code+'-'))))
                 .map(s=><><dt>{s.code} · {s.name}</dt><dd>{s.detail}</dd></>)}
-              {procedure.some(e=>e.stage.startsWith('R')) && <><dt>R · 완료본</dt><dd>한 주기의 역경을 마친 판입니다. 숫자는 완료본의 차수를 뜻합니다. 공개할 때는 별도 승인을 받습니다.</dd></>}
+              {procedure.some(e=>e.stage.startsWith('R')) && <><dt>R · 완료본</dt><dd>한 주기의 역경을 마친 판입니다. 숫자는 완료본의 차수를 뜻합니다. 책임자가 지정한 판을 공개합니다.</dd></>}
               </>}
-              <dt>{doc.key}</dt><dd>앞에서부터 번역 주기({cycle}), 번역·승인 단계({reading.stage}), 연구본 번호({doc.key.split('/')[2]})입니다. 정정판은 끝 번호가 달라집니다.</dd>
-              {doc.v4 ? <><dt>저본 위치</dt><dd>{doc.v4.hasOriginal ? "원문을 공개할 수 있는 구절에 병기를 제공합니다." : "공개 범위에 따라 저본의 서지와 구절 위치만 안내합니다."}</dd></> : reading.multiWork ? <><dt>저본 위치</dt><dd>각 구절에 표시된 대장경 번호와 쪽·단·행을 따라 <a href={doc.metadata.source.catalog}>CBETA 원문</a>에서 대조할 수 있습니다.</dd></>
+              <dt>{doc.key}</dt><dd>앞에서부터 번역 주기({cycle}), 역경 단계({reading.stage}), 공개 번호({doc.key.split('/')[2]})입니다. 정정판은 끝 번호가 달라집니다.</dd>
+              {doc.v4 ? <><dt>저본 위치</dt><dd>{reading.stage==='D0' ? "저본을 옮겨 적은 전사판입니다." : doc.v4.hasOriginal ? "원문을 공개할 수 있는 구절에 병기를 제공합니다." : "공개 범위에 따라 저본의 서지와 구절 위치만 안내합니다."}</dd></> : reading.multiWork ? <><dt>저본 위치</dt><dd>각 구절에 표시된 대장경 번호와 쪽·단·행을 따라 <a href={doc.metadata.source.catalog}>CBETA 원문</a>에서 대조할 수 있습니다.</dd></>
                 : <><dt>원문과 전사</dt><dd>원본의 글자를 옮겨 적은 텍스트가 전사입니다. {reading.transcription}은 이 글에 사용한 전사판 번호입니다.</dd></>}
               <dt>각주 번호</dt><dd>본문 위의 작은 숫자는 이 판에서의 각주 순서입니다. 각주 아래의 번호는 각주를 다시 찾기 위한 식별자입니다.</dd>
               {!reading.groups.length && !doc.v4 && !reading.multiWork && <><dt>판본 기호</dt><dd>{Object.entries(doc.metadata.sigla).map(([siglum,label]) => <div>{siglum} · {label}{siglum === 'B' && ' (번역 저본)'}</div>)}</dd></>}
@@ -164,6 +166,7 @@ const panels = reading ? ['history','help'] : ['help'];
           <p>문헌 목차 옆의 ‘읽기 설정’을 누르면 도구를 펼치거나 접을 수 있습니다. PC에서는 펼친 상태로, 모바일에서는 접힌 상태로 시작합니다.</p>
           <p><b>독서</b>는 본문에 집중할 때, <b>학술</b>은 목차와 각주를 함께 볼 때 사용합니다.</p>
           {reading?.multiWork && <p>병기와 대조 모드에서 저본의 행 위치와 CBETA 열람 링크를 확인할 수 있습니다.</p>}
+          {doc?.v4 && !doc.v4.hasOriginal && !!reading?.peers.length && <p><b>대조</b>를 누르면 같은 구절의 번역 두 판을 함께 읽을 수 있습니다. 대조판 메뉴에서 다른 판을 고르세요. 저본 원문은 제공처 링크에서 확인할 수 있습니다.</p>}
           {reading && !reading.multiWork && (!doc?.v4 || doc.v4.hasOriginal) && <p><b>병기</b>는 원문 아래에 번역을 보여 줍니다. <b>대조</b>에서는 원문과 번역 또는 두 번역판을 비교합니다. 첫 칸에는 현재 판이 나옵니다. 여러 판이 있으면 ‘대조판’에서 다른 한 판을 고를 수 있습니다. 좁은 화면에서는 위아래로 이어집니다.</p>}
           <p>각주 번호를 눌러 주석을 열고 주석 본문을 누르면 읽던 자리로 돌아갑니다. 글자 도구로 본문과 각주의 크기를 조절할 수 있습니다.</p>
           <p>문장을 선택한 뒤 복사 메뉴에서 ‘선택문 인용 복사’를 누르세요.{reading && ' 인용할 때는 판 번호와 구절 번호를 함께 남겨 주세요.'}</p>

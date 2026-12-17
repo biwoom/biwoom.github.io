@@ -43,7 +43,21 @@ function generated(count=1,keys=['C01/D4/p001'],mutate=()=>{}) {
       if(m.stage!=='D4') delete m.warning;
       const docs=structuredClone(template.docs);
       for(const file of [docs.edition,docs.checks]) Object.assign(file,{unit:name,key});
-      docs.checks.basis=m.stage==='D4'?'D4-C':'D5-C';
+      const human=/^D[45]$|^R/.test(m.stage);
+      docs.checks.basis=({D0:'D0',D1:'D1',D2:'D2',D3:'D3-C',D4:'D4-C'})[m.stage]??'D5-C';
+      docs.checks.humanFinal=human;
+      docs.edition.tags=[human?'검수본':'연구본'];
+      if(m.stage==='D1') docs.checks.models.pop();
+      if(m.stage==='D0') {
+        docs.checks.models=[];
+        docs.edition.tags=[];
+        docs.edition.notes=[];
+        docs.edition.targetLang=catalog.sources[0].lang;
+        for(const [i,b] of docs.edition.blocks.entries()) b.runs=[{lang:docs.edition.targetLang,text:docs.source.rows[i].text}];
+        delete docs.source;
+        delete docs.alignment;
+        m.required=['blocks','notes'];
+      }
       mutate({m,docs,catalog,receipt,u,n});
       docs.checks.source_sha256=sha(wire(docs.edition));
       const dir='editions/'+name+'/'+key+'/';
@@ -121,6 +135,27 @@ if(process.argv.includes('--scale')) {
     assert.deepEqual(status.units.filter(r=>r.unit!==unit),projectStatus(old).units);
     assert.ok(!Object.hasOwn(status.units.find(r=>r.unit===unit),'abbreviations'));
   });
+  test('a single designated stage can be the first publication, including a source-only edition',()=>{
+    const stages=['D0','D1','D2','D3','D4','D5','R1'];
+    const keys=stages.map(stage=>'C01/'+stage+'/p001');
+    for(const [i,key] of keys.entries()) {
+      const p=project(generated(1,[key])());
+      const doc=projectDocuments([p])[0];
+      assert.equal(doc.latestEdition,key);
+      assert.ok(!doc.editionMeta[key].collectionPilot);
+      assert.ok(doc.description.includes('최신'+(i===0?'전사판':i<4?'연구본':'검수본')));
+      const page=readerDocument(p.library,unit,key,null);
+      assert.deepEqual(page.v4.tags,i===0?[]:[i<4?'연구본':'검수본']);
+      assert.equal(page.checks.humanFinal,i>=4);
+      assert.equal(page.checks.models.length,Math.min(i,2));
+      assert.throws(generated(1,[key],({docs})=>docs.edition.tags=[i<4?'검수본':'연구본']));
+      assert.throws(generated(1,[key],({docs})=>docs.checks.humanFinal=!docs.checks.humanFinal));
+    }
+    const mixed=project(generated(1,[...keys,'C01/D1/p002'])());
+    assert.equal(readingEdition(mixed.library,unit),keys.at(-1));
+    assert.throws(generated(1,[keys[0]],({catalog})=>catalog.sources[0].rights.search=false));
+    assert.throws(generated(1,[keys[3]],({docs})=>docs.checks.basis='D2'));
+  });
   test('D4, R1 and independently approved next cycle. Compare exact alignments only',()=>{
     const p=project(generated(1,[...both,'C02/D4/p001'])());
     assert.equal(readingEdition(p.library,unit),'C02/D4/p001');
@@ -164,7 +199,7 @@ if(process.argv.includes('--scale')) {
       ({docs})=>docs.edition.blocks[1].runs=[{lang:'pi',text:'a'},{lang:'pi',text:'\u0304li'}],
       ({m})=>m.rights.download=false
     ]) assert.throws(generated(1,both,mutate),undefined,String(mutate));
-    for(const stage of ['D1','D2','D3','D5','R2']) assert.throws(generated(1,['C01/'+stage+'/p001']));
+    for(const stage of ['D3-prep','D3-C','D6','R2']) assert.throws(generated(1,['C01/'+stage+'/p001']));
   });
   test('per-unit cache inputs distinguish source rights, origin, hierarchy and unrelated units',()=>{
     const state=generated(2)();

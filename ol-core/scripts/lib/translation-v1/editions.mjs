@@ -14,15 +14,15 @@ export function isPilot(library,unit,key,repo=library.publisher) {
 
 // A correction of an older stage cannot move a reader back from a later stage.
 function rank(key) {
-  const m = /^C(\d{2,})\/(D[1-5]|R[1-9]\d*)\/p(\d{3,})$/.exec(key);
+  const m = /^C(\d{2,})\/(D[0-5]|R[1-9]\d*)\/p(\d{3,})$/.exec(key);
   assert.ok(m, '잘못된 판 번호 '+key);
   const parts = [Number(m[1]), m[2][0]==='R' ? 6 : Number(m[2][1]), Number(m[3])];
-  assert.ok(parts.every(n=>Number.isSafeInteger(n) && n>0),key);
+  assert.ok(parts.every((n,i)=>Number.isSafeInteger(n) && (i===1 || n>0)),key);
   return parts;
 }
 export function editionKeys(library, unit) {
   const keys = Object.keys(library.catalog.units[unit].versions);
-  assert.ok(keys.length, '연구본 누락 '+unit);
+  assert.ok(keys.length, '공개판 누락 '+unit);
   const ranks = new Map(keys.map(key=>[key,rank(key)]));
   return keys.sort((a,b)=>{
     const x=ranks.get(a), y=ranks.get(b);
@@ -62,7 +62,23 @@ export function editionSelection(library,unit,explicit) {
 }
 
 // Never infer correspondence from display order, pagination or translated text.
+function alignedTranslations(left,right) {
+  if(!left.v4 || !right.v4 || left.v4.hasOriginal || right.v4.hasOriginal ||
+     left.v4.targetLang!==right.v4.targetLang || !isDeepStrictEqual(left.v4.base,right.v4.base) ||
+     left.manifest.work!==right.manifest.work || left.manifest.unit!==right.manifest.unit ||
+     left.manifest.language!==right.manifest.language) return false;
+  const a=left.page.paragraphs,b=right.page.paragraphs;
+  return a.length>0 && a.length===b.length && a.every((p,i)=>{
+    const q=b[i];
+    return p.id===q.id && p.format===q.format && p.role===q.role &&
+      p.address && p.address===q.address && p.locator.sourceId===left.v4.base.id &&
+      isDeepStrictEqual(p.locator,q.locator);
+  });
+}
 export function canCompare(left,right) {
+  if(left.v4?.base.exposure==='locator-only' || right.v4?.base.exposure==='locator-only') {
+    return alignedTranslations(left,right);
+  }
   if(left.v4 || right.v4) {
     const alignment=left.v4?.alignment;
     return !!alignment && alignment.groups.every(g=>g.sources.length===1 && g.targets.length===1) &&

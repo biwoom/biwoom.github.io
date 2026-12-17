@@ -97,7 +97,7 @@ export function initReaderCopy(root: Document | HTMLElement, readerBoundary?: ()
           const version = translated && selection.anchorNode.parentElement.closest<HTMLElement>('[data-cite]');
           if (translated && (version !== selection.focusNode?.parentElement?.closest('[data-cite]') ||
               segment !== selection.focusNode?.parentElement?.closest('[data-segment]'))) {
-            tellReader(feedback, '한 연구본의 같은 구절 안에서 인용할 문장을 선택해 주세요.');
+            tellReader(feedback, '한 판의 같은 구절 안에서 인용할 문장을 선택해 주세요.');
             return;
           }
           const link = new URL(version?.dataset.cite ?? address.href, window.location.origin);

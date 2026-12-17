@@ -1,3 +1,5 @@
+import { editionLabel } from '../../scripts/lib/translation-v1/edition-label.mjs';
+export { editionLabel };
 const legacyStages = [
   {
     code: "D0",
@@ -123,7 +125,7 @@ export const stageSteps = {
   D4: [
     ["D4-A · 전편 대조", "인간 감수자가 D2 원고 전체를 원문과 대조합니다. 난해한 구절은 먼저 직접 읽고 앞선 토론을 살핀 뒤 수정안을 작성합니다."],
     ["D4-B · 주모델 재검증", "주모델이 감수자가 기명한 원고 전체를 원문과 다시 비교해 빠진 근거나 다른 독법을 제시합니다."],
-    ["D4-C · 협의와 판정", "인간 감수자가 협의 후 문안을 결정하고 이름을 남깁니다. 먼저 공개할 필요가 있으면 이 판을 ‘한국어 윤문 전’으로 밝혀 별도 승인 후 발행합니다."],
+    ["D4-C · 협의와 판정", "인간 감수자가 협의 후 문안을 결정하고 이름을 남깁니다. D4 판을 공개할 때는 ‘한국어 윤문 전’이라고 밝힙니다."],
   ],
   D5: [
     ["D5-A · 한국어 윤문", "D4에서 확정한 글을 한국어로 읽으며 어순, 문장의 호흡, 주어와 지시어를 다듬고 원문과 각주를 재대조합니다."],
@@ -133,7 +135,7 @@ export const stageSteps = {
   R1: [
     ["마감 검사", "두 차례 전편 감수와 협의를 확인합니다. 중대한 미결은 해소하고, 판단을 유보한 곳은 독자에게 알리는 주석과 재검토 조건을 남깁니다."],
     ["완료본 확정", "D5-C의 문장·소제목·각주와 전사판을 그대로 이어받습니다. D5의 판단과 변경 이유는 감수이력에 남깁니다."],
-    ["발행과 개정", "자료별 공개 범위와 이용 조건을 검토하고 별도 승인 후 발행합니다. 다음 주기의 감수와 협의를 거쳐 R2를 내더라도 이전 판의 인용 주소는 보존합니다."],
+    ["발행과 개정", "책임자가 공개할 판을 지정하면 자료별 이용 조건을 대조하고 발행합니다. 다음 주기의 감수와 협의를 거쳐 R2를 내더라도 이전 판의 인용 주소는 보존합니다."],
   ],
 } as const;
 
@@ -151,7 +153,7 @@ export const beforeHumanReview = (code: string, rule?: string) =>
 
 export function researchSummary(key: string, latest: string, label?: string, rule?: string, pilot = false, collectionPilot = false) {
   const stage = key.split('/')[1];
-  return [key===latest ? '최신연구본' : '연구본', label ?? stageName(stage,rule),
+  return [editionLabel(stage,key===latest), label ?? stageName(stage,rule),
     pilot && '시범본 · 예외 공개', collectionPilot && '시범판', beforeHumanReview(stage,rule) && '인간 전편 감수 전',
     stage==='D4' && ['0.10','research-0.11.0'].includes(rule??'') && '한국어 윤문 전'].filter(Boolean).join(' · ');
 }

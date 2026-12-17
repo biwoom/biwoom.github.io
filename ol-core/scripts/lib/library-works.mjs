@@ -30,7 +30,7 @@ export function summarizeEditions(units) {
   const sharedScope = editions.every(e => e.count === units.length);
   const keys = units.flatMap(unit => unit.editions.map(key => unit.editionMeta?.[key]?.pilot));
   const pilots = units.flatMap(unit => unit.editions.filter(key => unit.editionMeta?.[key]?.collectionPilot));
-  const suffix = pilots.length ? (pilots.length===keys.length ? ' 시범판 공개' : ' 공개 · 첫 편 D2만 시범판')
+  const suffix = pilots.length ? (pilots.length===keys.length ? ' 시범판 공개' : ' 공개 · 이전 시범판 포함')
     : keys.every(Boolean) ? ' 시범본 예외 공개'
     : keys.some(Boolean) ? ' 공개 · 권두 최초 D1·D2만 시범본' : ' 공개';
   const publication = !editions.length ? undefined : sharedScope

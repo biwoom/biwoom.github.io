@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 export const sha = b => createHash('sha256').update(b).digest('hex');
 const raw = fs.readFileSync(new URL('publication.schema.json',import.meta.url));
-assert.equal(sha(raw),'2d6945b1d6bef8535f5cdc1f93d0260f8ed05530026b0edcd4ab78ac466365d0','4.0 schema');
+assert.equal(sha(raw),'951a6a236e9498149dde3a26b8c0606b24f7cadffc0bcacd96f7434c1216bc52','4.0 schema');
 const defs = JSON.parse(raw.toString()).definitions;
 const own = (o,k)=>Object.hasOwn(o,k);
 const ok = (condition,where)=>assert.ok(condition,'publication/4 '+where);
@@ -75,16 +75,29 @@ function checkEdition(m,docs,info,sourceMap) {
   const where=m.unit+'/'+m.key;
   const [cycle,stage,p]=m.key.split('/');
   ok(+cycle.slice(1)>0 && +p.slice(1)>0 && stage===m.stage &&
-    (stage==='D4'||stage==='R'+Number(cycle.slice(1))),where+' stage');
+    (/^D[0-5]$/.test(stage)||stage==='R'+Number(cycle.slice(1))),where+' stage');
   ok(m.closed<=m.published && (stage==='D4'?m.warning==='한국어 윤문 전':!m.warning),where+' warning');
-  ok(e && c && c.humanFinal && c.basis===(stage==='D4'?'D4-C':'D5-C'),where+' approval');
+  const basis={D0:'D0',D1:'D1',D2:'D2',D3:'D3-C',D4:'D4-C',D5:'D5-C'}[stage]??'D5-C';
+  const human=basis==='D4-C'||basis==='D5-C';
+  ok(e && c && c.humanFinal===human && c.basis===basis,where+' review');
+  const tag=human?'검수본':'연구본';
+  assert.deepEqual(e.tags.filter(t=>['연구본','검수본'].includes(t.trim())),stage==='D0'?[]:[tag],where+' tag');
   for(const row of [e,c]) ok(row.work===m.work && row.unit===m.unit && row.key===m.key,where+' identity');
-  ok(c.models.length===2 && c.models[0].day<=c.models[1].day,where+' models');
+  const inherited=c.models[0]?.origin==='transfer';
+  if(inherited) ok(m.work==='W001' && cycle==='C01' && /^0[6-9]$|^1[0-4]$/.test(m.unit),where+' transfer');
+  ok(c.models.length===(stage==='D0'?0:stage==='D1'?1:2),where+' models');
   for(const [i,a] of c.models.entries()) {
     ok(a.role===['D1','D2'][i] && a.scope===['D1','D2-read'][i] && a.day<=m.closed &&
+      (!i || a.day>=c.models[i-1].day) && a.origin===(inherited?'transfer':'receipt') &&
       !/미상|unknown|비공개|sk-/i.test(a.model+a.version),where+' model');
   }
-  ok(e.targetLang===info.targetLang && c.source_sha256===m.files['edition.json'].sha256,where+' text');
+  const base=info.sources.find(s=>s.role==='base');
+  ok(e.targetLang===(stage==='D0'?base.lang:info.targetLang) && c.source_sha256===m.files['edition.json'].sha256,where+' text');
+  if(stage==='D0') {
+    ok(base.exposure==='full' && (!m.rights.search||base.rights.search) &&
+      !source && !alignment && !docs.apparatus && !e.notes.length &&
+      e.blocks.every(b=>b.locator.sourceId===base.id && b.runs.every(r=>r.lang===base.lang)),where+' transcription');
+  }
   const required=['blocks','notes',...['source','alignment','apparatus'].filter(k=>own(docs,k))];
   assert.deepEqual([...m.required].sort(),required.sort(),where+' required');
   ok(!e.tags?.some(t=>t.includes('/')),where+' tag');
@@ -99,7 +112,7 @@ function checkEdition(m,docs,info,sourceMap) {
   const ends=new Set();
   const boundaries=new Map();
   for(const b of e.blocks) {
-    ok(!notes.has(b.id)&&!/^((passage|han|ol|fn|ref)-|C[0-9]+-|D[1-5]-)/.test(b.id),where+' collision');
+    ok(!notes.has(b.id)&&!/^((passage|han|ol|fn|ref)-|C[0-9]+-|D[0-5]-)/.test(b.id),where+' collision');
     const pos=b.locator,ref=sourceMap.get(pos.sourceId);
     ok(ref && ref.role!=='reference' && ref.exposure!=='bibliography-only',where+' locator');
     if(pos.type==='print-pdf') ok(pos.printedPages?.length===2&&pos.pdfPages?.length===2,where+' pages');
@@ -127,7 +140,7 @@ function checkEdition(m,docs,info,sourceMap) {
   if(docs.apparatus) unique(docs.apparatus.groups,g=>g.id);
   ok(!!source===!!alignment,where+' alignment');
   if(!source) {
-    ok(!info.sources.some(s=>s.role==='base'&&s.exposure==='full'),where+' full source missing');
+    ok(stage==='D0'||!info.sources.some(s=>s.role==='base'&&s.exposure==='full'),where+' full source missing');
     return;
   }
   const rows=unique(source.rows,s=>s.id);

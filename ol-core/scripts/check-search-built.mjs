@@ -1,3 +1,4 @@
+import {editionLabel} from './lib/translation-v1/edition-label.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,7 +58,7 @@ for (const {url,id,latestEdition,editions,description,pilot} of publications) {
   routes.set(url,id);
   assert.deepEqual(catalog.filter(row=>row.id===id || row.url.startsWith(url)).map(row=>row.url),[url]);
   const row = catalog.find(row=>row.id===id);
-  assert.ok(row.context.includes(latestEdition) && row.context.includes('최신연구본'));
+  assert.ok(row.context.includes(latestEdition) && row.context.includes(editionLabel(latestEdition.split('/')[1],true)));
   assert.equal(row.context.includes('시범본 · 예외 공개 · 인간 전편 감수 전'),pilot);
   assert.equal(row.searchText, [description,row.work].join(' '));
   assert.ok(page(url).includes('data-current-edition="'+latestEdition+'"'));

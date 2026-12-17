@@ -5,7 +5,7 @@ import { registry } from './translation-v1/projects.mjs';
 // Only fields rendered in tabs, the current list and adjacent links matter here.
 // Remote part rows are resolved from the separately regenerated work catalogue.
 function link(item, edition) {
-  return item && [item.data.url, item.data.title, item.data.part, !!item.editions?.includes(edition)];
+  return item && [item.data.url, item.data.title, item.data.part, !!(item.readerEditions??item.editions)?.includes(edition)];
 }
 export function navigationInputs(series, reader) {
   const { part, index, entry, edition } = reader;

@@ -17,6 +17,6 @@ export const GET: APIRoute<{ series: Library }> = ({ props }) => Response.json(
     url: url(entry.data.url),
     part: part.label,
     partKey: part.key,
-    editions: entry.collection === 'published' ? entry.editions : undefined,
+    editions: entry.collection === 'published' ? entry.readerEditions : undefined,
   }))),
 );

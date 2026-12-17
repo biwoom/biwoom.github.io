@@ -29,7 +29,8 @@ function view(record,catalog,commit,unitInfo) {
   const citation='editions/'+m.unit+'/'+m.key;
   const folder='publication/works/'+m.work+'/'+citation+'/';
   const manifest={...m,cycle,number,stamp,language:base.lang,citation,date:m.published,
-    label:stage==='D4'?'인간 1차 전편 감수':'발행 승인본',warning:m.warning??'',
+    label:({D0:'원문 전사',D1:'AI 초역',D2:'동일 계열 AI 재검토본',D3:'타 계열 AI 교차감수와 토론',
+      D4:'인간 1차 전편 감수',D5:'인간 2차 전편 감수'})[stage]??'역경완료-'+stage.slice(1)+'차본',warning:m.warning??'',
     assets:{source:folder+'edition.json',metadata:folder+'manifest.json',glossary:''},
     review:{basis:checks.basis,previous:m.previous},rights:m.rights.notice};
   const metadata={language:base.lang,work:m.work,title:e.title,author:e.author,sigla:{},
@@ -103,7 +104,17 @@ export function readLibrary(project,state,legacy) {
     if(Object.hasOwn(units,unit)) {
       const prior=old.get(unit,latestEdition(old,unit)).manifest;
       const base=catalog.sources.find(s=>s.role==='base');
-      assert.ok(prior.language===base.lang && prior.source===records.get(unit+'/'+editions[0].key).docs.alignment?.transcription,
+      const first=records.get(unit+'/'+editions[0].key).docs;
+      // The frozen 3.1 series published only segment IDs and CBETA addresses.
+      // Compare those exact coordinates without requiring source redistribution.
+      if(legacy.pin.contract==='3.1.0' && base.exposure==='locator-only') {
+        assert.equal(prior.language,base.lang,'승계 언어 불일치 '+unit);
+        const original=old.get(unit,latestEdition(old,unit)).source;
+        for(const item of editions) {
+          const blocks=records.get(unit+'/'+item.key).docs.edition.blocks;
+          assert.deepEqual(blocks.map(b=>[b.id,b.locator.label]),original.map(r=>[r.id,r.address]),'승계 저본 불일치 '+unit);
+        }
+      } else assert.ok(prior.language===base.lang && prior.source===first.alignment?.transcription,
         '승계 저본 불일치 '+unit);
     } else units[unit]={versions:{}};
     for(const item of editions) {

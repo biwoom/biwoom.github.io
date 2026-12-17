@@ -765,6 +765,49 @@ test('desktop tab row closes the active drawer and returns keyboard focus', () =
   assert.equal(trigger.focused,true);
 });
 
+test('locator-only SL13 compares both translations, with complete edition keys and no source toggle',()=>{
+  const keys=['C01/D1/p001','C01/D2/p003'];
+  for (const [selected,other] of [keys,keys.slice().reverse()]) {
+    const root=new El(),settings=new El(),menu=new El(),label=new El(),hero=new El(),link=new El();
+    root.dataset={mode:'study',lang:'both',pair:'versions',work:'SL13'};
+    const segment=new El();
+    segment.id='SL13-001-S003';
+    segment.getBoundingClientRect=()=>({top:100});
+    segment.getClientRects=()=>[{}];
+    settings.getBoundingClientRect=()=>({bottom:90});
+    const item=(field,value)=>{const el=new El();el.dataset[field]=value;return el;};
+    const peer=item('against',other),button=item('view','compare'),pair=item('compare','versions');
+    const row=item('other',other),note=item('other',other);
+    peer.dataset.code=other;
+    hero.dataset.currentEdition=selected;
+    menu.setAttribute('data-peer-choice','');
+    menu.select={'summary':new El(),'[data-peer-label]':label};
+    menu.lists={'[data-against]':[peer]};
+    settings.lists={'[data-compare]':[pair],'[data-view]':[item('view','study'),button],'[data-against]':[peer]};
+    root.select={'.reading-options':settings,'[data-peer-choice]':menu,'[data-current-edition]':hero};
+    root.lists={'[data-other]':[row,note],'.reading-translation [data-segment]':[segment],'[data-edition-link]':[link]};
+    const location=new URL('https://example.test/text/read/a/editions/'+selected+'/?compare=source&against=C01/D2/p002');
+    link.href=new URL('/text/read/a/editions/'+other+'/',location).href;
+    const document=Object.assign(new El(),{querySelector:()=>root,getElementById:()=>null});
+    const history={replaceState:(_state,_title,value)=>{location.href=value.href;}};
+    evaluate('ol-core/src/lib/client/reader-modes.ts',{
+      document,window:{scrollBy(){}},history,location,URLSearchParams,URL,Event,CustomEvent,matchMedia:()=>({matches:false}),
+      localStorage:{getItem:()=> 'compare=source&language=zh',setItem(){}},
+    }).initReaderModes();
+    button.fire('click');
+    assert.equal(root.dataset.mode,'compare');
+    assert.equal(root.dataset.pair,'versions');
+    assert.equal(label.textContent,other);
+    assert.equal(pair.attrs['aria-pressed'],'true');
+    assert.equal(location.searchParams.get('against'),other);
+    assert.equal(row.hidden,false);
+    assert.equal(note.hidden,false);
+    link.fire('click');
+    assert.equal(new URL(link.href).searchParams.get('against'),selected);
+    assert.equal(new URL(link.href).hash,'#SL13-001-S003');
+  }
+});
+
 test('D1 and D5 keep the selected pair, notes and segment, including invalid partner fallback',()=>{
   const root=new El(), settings=new El(), menu=new El(), label=new El(), hero=new El(), link=new El();
   root.dataset={mode:'read',lang:'ko',pair:'source',work:'test'};

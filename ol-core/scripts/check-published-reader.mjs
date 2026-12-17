@@ -1,3 +1,4 @@
+import {editionLabel,readerEditionKeys} from './lib/translation-v1/edition-label.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -39,9 +40,10 @@ for (const project of projects) {
   }
 }
 for (const project of projects) for (const unit of project.library.units) {
-  const {library,id:projectId,pin,abbreviations}=project;
+  const {library,id:projectId,abbreviations}=project;
   const {url,id} = identity(projectId,unit);
-  const keys=editionKeys(library,unit);
+  const allKeys=editionKeys(library,unit);
+  const visible=readerEditionKeys(allKeys);
   const lazy=library.contractVersion==='1.5.0';
   const latest=latestEdition(library,unit);
   const original=projectId==='jungto-front';
@@ -51,15 +53,18 @@ for (const project of projects) for (const unit of project.library.units) {
   assert.equal(records[0].url,url);
   const passages = originals.find(item=>item.url===url)?.passages;
   if(!library.get(unit,latest).v4) assert.ok(passages?.length,unit);
-  for (const key of [undefined,...keys]) {
+  for (const key of [undefined,...allKeys]) {
     const route = key ? fixed(key) : url;
     const html = read(route);
     const primary = readerDocument(library,unit,key,null);
+    const pin=primary.v4 ? project.pin : (library.legacy??project).pin;
     const groups=primary.v4?.groups??abbreviationsForUnit(abbreviations,library.legacy?.library??library,unit,primary.key);
     assert.equal(primary.key,key??latest);
-    const peers = comparisonKeys(library,unit,primary.key).map(k=>readerDocument(library,unit,k,null));
+    const keys=allKeys.filter(k=>visible.includes(k) || k===primary.key);
+    const peers = comparisonKeys(library,unit,primary.key).filter(k=>visible.includes(primary.key) && visible.includes(k)).map(k=>readerDocument(library,unit,k,null));
     const cycle=primary.key.split('/')[0];
-    const sameRule=k=>(library.get(unit,k).manifest.rule==='0.10')===(primary.rule==='0.10');
+    const modern=rule=>['0.10','research-0.11.0'].includes(rule);
+    const sameRule=k=>modern(library.get(unit,k).manifest.rule)===modern(primary.rule);
     const released=new Set(keys.filter(k=>sameRule(k) && k.startsWith(cycle+'/')).map(k=>k.split('/')[1]));
     assert.equal(html.includes('data-pagefind-body'),!key,route);
     for(const other of peers) assert.ok(html.includes('href="'+fixed(other.key)+'"'),route);
@@ -71,14 +76,27 @@ for (const project of projects) for (const unit of project.library.units) {
     assert.deepEqual(hero.map(n=>attr(n,'data-current-edition')),[primary.key],route);
     assert.equal(attr(hero[0],'data-latest-key'),latest);
     assert.doesNotMatch(html,/기본판|최신판|AI 학술감수/);
-    assert.ok(plain(hero[0]).includes(primary.key===latest?'최신연구본':'연구본'));
+    assert.ok(plain(hero[0]).includes(editionLabel(primary.key.split('/')[1],primary.key===latest)));
     const saved=JSON.parse(attr(nodes.find(n=>attr(n,'data-save-entry')),'data-save-entry'));
     assert.equal(saved.edition,primary.key);
     assert.equal(saved.href,fixed(primary.key));
+    const menuLinks=walk(nodes.find(n=>attr(n,'data-edition-choice')!==undefined));
+    const choicesInMenu=menuLinks.filter(n=>attr(n,'data-edition-link')!==undefined);
+    assert.deepEqual(choicesInMenu.map(n=>attr(n,'href')),keys.map(fixed),route);
+    choicesInMenu.forEach((n,i)=>assert.ok(plain(n).includes(keys[i]),route+' 전체 판 번호 '+keys[i]));
+    for(const prior of allKeys.filter(k=>!visible.includes(k))) {
+      const archived=menuLinks.find(n=>attr(n,'data-archive-edition')===prior);
+      assert.ok(archived && attr(archived,'href').startsWith('https://github.com/'+project.pin.project+'/blob/'),route+' 이전 판');
+      if(primary.key!==prior) assert.ok(!nodes.some(n=>attr(n,'href')===fixed(prior)),route+' 구판에 대한 리더 링크');
+    }
     if(primary.v4) {
+      assert.deepEqual(nodes.filter(n=>attr(n,'data-against')).map(n=>attr(n,'data-against')),peers.map(p=>p.key));
+      assert.equal(nodes.some(n=>attr(n,'data-compare')==='versions'),!!peers.length);
+      assert.equal(nodes.some(n=>attr(n,'data-compare')==='source'),primary.v4.hasOriginal);
+      if(!primary.v4.hasOriginal && peers.length) assert.ok(nodes.some(n=>attr(n,'data-pair')==='versions'),route);
       const ids=new Map(nodes.filter(n=>attr(n,'id')).map(n=>[attr(n,'id'),n]));
       assert.equal(ids.size,nodes.filter(n=>attr(n,'id')).length,route+' 중복 ID');
-      assert.equal(nodes.some(n=>attr(n,'data-view')==='compare'),primary.v4.hasOriginal,route);
+      assert.equal(nodes.some(n=>attr(n,'data-view')==='compare'),primary.v4.hasOriginal || peers.length>0,route);
       assert.equal(nodes.some(n=>attr(n,'data-language')==='zh'),primary.v4.hasOriginal,route);
       assert.ok(html.includes(primary.v4.commit) && html.includes(primary.v4.release),route);
       for(const name of ['checks','edition','manifest']) assert.ok(html.includes('/translation/standard/v2/'+projectId+'/'+primary.citation+'/'+name+'.json'));
@@ -123,7 +141,7 @@ for (const project of projects) for (const unit of project.library.units) {
     const switchLinks=heroLinks.filter(n=>attr(n,'data-latest-edition'));
     assert.deepEqual(switchLinks.map(n=>attr(n,'href')),primary.key===latest?[]:[fixed(latest)]);
     if(primary.key!==latest) assert.ok(plain(switchLinks[0]).includes(latest.split('/')[1]));
-    else assert.ok(plain(hero[0]).includes('최신연구본'));
+    else assert.ok(plain(hero[0]).includes(editionLabel(latest.split('/')[1],true)));
     assert.ok(plain(hero[0]).includes(primary.label) && plain(hero[0]).includes(primary.date));
     const peerButtons=nodes.filter(n=>attr(n,'data-against'));
     assert.deepEqual(peerButtons.map(n=>attr(n,'data-against')),peers.map(p=>p.key));
@@ -176,16 +194,16 @@ for (const project of projects) for (const unit of project.library.units) {
     assert.equal(attr(choices.find(n=>attr(n,'aria-current')==='true'),'href'),fixed(primary.key),route);
     const notice='시범본 · 예외 공개 · 인간 전편 감수 전';
     assert.equal(plain(hero[0]).includes(notice),primary.pilot,route+' 시범본 안내');
-    if(pin.work && primary.key.includes('/D2/')) {
+    if(!primary.v4 && pin.work && primary.key.includes('/D2/')) {
       assert.ok(plain(hero[0]).includes('시범판 · 인간 전편 감수 전'));
       assert.ok(plain(ids.get('ol-reader-history')).includes(primary.warning));
       assert.doesNotMatch(plain(hero[0]),/감수·협의 완료/);
     }
     if(primary.pilot) assert.ok(plain(ids.get('ol-reader-history')).includes(notice));
     for (const [i,choice] of choices.entries()) {
-      assert.equal(plain(choice).includes(notice),readerDocument(library,unit,keys[i],null).pilot);
-      assert.ok(plain(choice).includes(keys[i]===latest ? ' · 최신연구본' : ' · 연구본'));
-      assert.equal(plain(choice).includes('최신연구본'),keys[i]===latest);
+      assert.equal(plain(choice).includes(notice),readerDocument(library,unit,keys[i],null).pilot===true);
+      assert.ok(plain(choice).includes(' · '+editionLabel(keys[i].split('/')[1],keys[i]===latest)));
+      assert.equal(plain(choice).includes(editionLabel(keys[i].split('/')[1],true)),keys[i]===latest);
       assert.equal(plain(choice).includes('읽는 중'),keys[i]===primary.key);
     }
     const drawer=toolbar.filter(n=>hasClass(n,'reading-options'));
@@ -278,7 +296,12 @@ for (const project of projects) for (const unit of project.library.units) {
       if(projectId==='samnon-sl13' && unit==='001' && ['C01/D2/p001','C01/D2/p002'].includes(primary.key) && ['D1','D2'].includes(code)) {
         const content=text(plain(step));
         assert.ok(content.includes(code==='D1'?'초역 모델':'재검토 모델') && content.includes('GPT-6.3 Astra Ultra'),route);
-        if(code==='D1') assert.ok(content.includes('별도 발행 없음') && attr(step,'data-released')!=='true');
+        if(code==='D1') {
+          const published=matches.at(-1);
+          assert.equal(attr(step,'data-released'),String(!!published));
+          if(published) assert.ok(walk(step).some(n=>attr(n,'href')===fixed(published)),route+' 독립 초역 고정판 링크');
+          else assert.ok(content.includes('별도 발행 없음'));
+        }
         else assert.ok(content.includes('독립 선독'));
       }
     }
@@ -292,7 +315,7 @@ for (const project of projects) for (const unit of project.library.units) {
       front.includes(n)===front.includes(unit)).sort((a,b)=>Number(a)-Number(b));
     assert.deepEqual(rail.filter(n=>n.tagName==='a').map(n=>attr(n,'href')),all.map(id=>{
       const route=identity(projectId,id).url;
-      return key && editionKeys(library,id).includes(key) ? route+'editions/'+key+'/' : route;
+      return key && (id===unit || readerEditionKeys(editionKeys(library,id)).includes(key)) ? route+'editions/'+key+'/' : route;
     }));
     assert.equal(nodes.filter(n=>attr(n,'data-segment')!==undefined).length,primary.paragraphs.length);
     const links=walk(nodes.find(n=>attr(n,'data-story-toc-list')!==undefined)).filter(n=>n.tagName==='a');
@@ -303,43 +326,7 @@ for (const project of projects) for (const unit of project.library.units) {
       // Translation text belongs inside its run. An empty study panel must not emit a bare 0.
       const stray = ids.get(p.id).childNodes.filter(n=>n.nodeName==='#text' && n.value.trim());
       assert.deepEqual(stray.map(n=>n.value.trim()), [], route+' '+p.id+' 구절 밖에 출력된 문자');
-      if(primary.v4) {
-      const ids=new Map(nodes.filter(n=>attr(n,'id')).map(n=>[attr(n,'id'),n]));
-      assert.equal(ids.size,nodes.filter(n=>attr(n,'id')).length,route+' 중복 ID');
-      assert.equal(nodes.some(n=>attr(n,'data-view')==='compare'),primary.v4.hasOriginal,route);
-      assert.equal(nodes.some(n=>attr(n,'data-language')==='zh'),primary.v4.hasOriginal,route);
-      assert.ok(html.includes(primary.v4.commit) && html.includes(primary.v4.release),route);
-      for(const name of ['checks','edition','manifest']) assert.ok(html.includes('/translation/standard/v2/'+projectId+'/'+primary.citation+'/'+name+'.json'));
-      for(const p of primary.paragraphs) {
-        const section=walk(ids.get(p.id));
-        assert.equal(attr(section[0],'data-source-address'),p.address);
-        const sources=section.filter(n=>attr(n,'data-source-lang'));
-        assert.deepEqual(sources.map(n=>[attr(n,'lang'),attr(n,'dir'),plain(n)]),p.originals.map(r=>[r.lang,r.dir??'auto',r.text]));
-        for(const doc of [primary,...peers]) {
-          const row=section.find(n=>attr(n,'data-version')===doc.key);
-          assert.equal(attr(row,'lang'),doc.v4.targetLang);
-          const pieces=doc.paragraphs.find(r=>r.id===p.id).parts;
-          assert.equal(text(walk(row).filter(n=>attr(n,'data-translation-run')!==undefined)
-            .flatMap(n=>n.childNodes).map(n=>n.tagName==='sup'?'['+attr(walk(n).find(c=>c.tagName==='a'),'data-note')+']':plain(n)).join('')),
-            text(pieces.map(part=>part.text??'['+part.noteId+']').join('')),route);
-          for(const ref of walk(row).filter(n=>attr(n,'data-note'))) {
-            const note=ids.get(attr(ref,'href').slice(1));
-            assert.ok(plain(note).includes(doc.paragraphs.flatMap(p=>p.notes).find(n=>n.id===attr(ref,'data-note')).body));
-            assert.ok(ids.has(attr(note,'data-footnote-return').slice(1)));
-            markers++;
-          }
-        }
-      }
-      if(!key) for(const lang of Object.keys(primary.v4.searchBlocks)) {
-        const rows=JSON.parse(fs.readFileSync(path.join(dist,'search','originals-'+lang+'.json')));
-        const expected=primary.paragraphs.flatMap(p=>p.originals.filter(s=>s.lang===lang &&
-          primary.v4.sources.find(src=>src.id===s.sourceId).rights.search).map(s=>s.text));
-        assert.deepEqual(rows.find(r=>r.url===url).passages.map(item=>item[1]),expected);
-      }
-      pages++;
-      continue;
-    }
-    if (pin.work) {
+      if (pin.work) {
         assert.equal(p.original,'');
         assert.equal(attr(ids.get('han-'+p.id),'href'),primary.metadata.source.catalog);
         assert.ok(plain(ids.get(p.id)).includes(p.address));
@@ -364,7 +351,7 @@ for (const project of projects) for (const unit of project.library.units) {
         }
         assert.equal(attr(row,'data-other'),index?doc.key:undefined);
         const summary=attr(row,'data-research');
-        assert.ok(summary.startsWith(doc.key===latest?'최신연구본 · ':'연구본 · '));
+        assert.ok(summary.startsWith(editionLabel(doc.key.split('/')[1],doc.key===latest)+' · '));
         assert.equal(summary.includes('인간 전편 감수 전'),/\/D[12]\//.test(doc.key));
         if (doc.key.includes('/D2/')) assert.ok(summary.includes('동일 계열 AI 재검토본'));
         assert.equal(attr(row,'hidden')!==undefined,index>1);

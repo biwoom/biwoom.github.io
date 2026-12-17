@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {cache} from './lib/translation-v1/front-release.mjs';
-import {registry,projectDocuments,readerDocument,changes,standardFiles,editionModels} from './lib/translation-v1/projects.mjs';
+import {readerEditionKeys,comparisonKeys,registry,loadProjects,projectDocuments,readerDocument,changes,standardFiles,editionModels} from './lib/translation-v1/projects.mjs';
 import {openWork,extractWork} from './lib/translation-v1/collection.mjs';
 
 const project='biwoom/samnom-studies',contract='3.1.0';
@@ -138,7 +138,8 @@ test('reject unapproved stages, changed bytes and altered historical editions',(
   assert.throws(()=>changes(before,read(fixture(['C01/R1/p001'])).library),/누락/);
 });
 test('preserve the first SL13 pilot and open its authorized revision by default',()=>{
-  const {pin,workId}=registry().find(p=>p.id==='samnon-sl13');
+  const current=registry().find(p=>p.id==='samnon-sl13');
+  const {pin,workId}=current.legacy??current;
   const load=name=>fs.readFileSync(path.join(cache(pin),name));
   const {library,lock}=openWork(load,pin.project,pin.commit,pin.work,workId);
   assert.deepEqual(lock,pin);
@@ -167,4 +168,45 @@ test('preserve the first SL13 pilot and open its authorized revision by default'
     const corrupt=name=>name.endsWith('/p002/'+file)?Buffer.concat([load(name),Buffer.from(' ')]):load(name);
     assert.throws(()=>openWork(corrupt,pin.project,pin.commit,pin.work,workId),/시범판 모델 근거|판 해시/);
   }
+});
+
+test('SL13 preserves both 3.1 pilots alongside the D1 and D2 research editions',()=>{
+  const project=loadProjects().find(p=>p.id==='samnon-sl13');
+  const {library}=project;
+  const unit='001';
+  const first=library.get(unit,'C01/D1/p001'), latest=library.get(unit,'C01/D2/p003');
+  for(const [edition,models,notes] of [[first,1,1],[latest,2,14]]) {
+    assert.deepEqual(edition.v4.tags,['연구본']);
+    assert.equal(edition.checks.humanFinal,false);
+    assert.equal(editionModels(project,unit,edition.key).length,models);
+    assert.equal(edition.notes.length,notes);
+    assert.equal(edition.source.length,8);
+    assert.ok(edition.source.every(p=>!p.original));
+    assert.deepEqual(edition.source,first.source);
+  }
+  const revised=library.get(unit,'C01/D2/p002');
+  assert.match(revised.manifest.warning,/수정 시범판/);
+  assert.match(library.get(unit,'C01/D2/p001').manifest.warning,/시범판/);
+  assert.deepEqual(latest.notes.map(n=>n.body),revised.notes.map(n=>n.body));
+  if(project.pin.release==='SL13-001-C01-D2-p003') {
+    assert.equal(library.get(unit).key,latest.key);
+    const doc=projectDocuments([project])[0];
+    assert.deepEqual(doc.readerEditions,[first.key,latest.key]);
+    assert.deepEqual(doc.archive.map(r=>r.key),['C01/D2/p002','C01/D2/p001']);
+    for(const {key,href} of doc.archive) assert.equal(href,'https://github.com/biwoom/samnom-studies/blob/'+library.legacy.pin.commit+'/works/SL13/data/001/'+key+'/edition.json');
+    assert.deepEqual(comparisonKeys(library,unit,latest.key),[first.key]);
+    assert.deepEqual(comparisonKeys(library,unit,first.key),[latest.key]);
+    const changed=structuredClone(first);
+    changed.page.paragraphs[0].locator.label+='-changed';
+    const lib={...library,get:(u,k)=>k===first.key?changed:library.get(u,k)};
+    assert.deepEqual(comparisonKeys(lib,unit,latest.key),[]);
+    assert.equal(Object.keys(library.catalog.units[unit].versions).length,4);
+  }
+});
+
+test('the reader selects one printing per stage, independently of input order',()=>{
+  const all=['C02/D2/p001','C01/D2/p003','C02/R2/p001','C01/D1/p001','C01/R1/p004','C02/D2/p002'];
+  const expected=['C01/D1/p001','C02/D2/p002','C02/R2/p001'];
+  assert.deepEqual(readerEditionKeys(all),expected);
+  assert.deepEqual(readerEditionKeys(all.reverse()),expected);
 });

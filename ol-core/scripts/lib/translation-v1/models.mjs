@@ -114,7 +114,7 @@ export function editionModels(project,unit,key) {
   const m=view.manifest;
   if(view.v4) return view.checks.models.map(row=>({
     origin:'checks',phase:row.role,role:roles[row.role],model:row.model,
-    detail:'버전 '+row.version+' · 작업일 '+row.day,source:'공개 감수 기록',
+    detail:'버전 '+row.version+' · 작업일 '+row.day,source:row.origin==='transfer'?'이관 전 실행 기록':'공개 감수 기록',
     href:'/translation/standard/v2/'+project.id+'/'+m.citation+'/checks.json'
   }));
   if(library.legacy) return editionModels(library.legacy,unit,key);

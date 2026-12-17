@@ -5,23 +5,28 @@ import { url } from '../../lib/url';
 import ReaderIcon from './ReaderIcon.astro';
 interface Props { reading?: Reading; href: string }
 const { reading, href } = Astro.props;
-const parallel=reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal);
+const sourceAvailable=reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal);
+const parallel=sourceAvailable || !!reading?.peers.length;
 ---
 <div id="ol-reading-options" class="reading-options" role="group" aria-label="읽기 설정" data-pagefind-ignore>
   {reading && <details class="edition-choice" data-edition-choice>
     <summary title="단계별 판본 선택">
-      <span>판 선택</span><strong>{reading.stage} · {reading.primary.label}</strong><ReaderIcon name="down" />
+      <span>판 선택</span><strong>{reading.primary.key} · {reading.primary.label}</strong><ReaderIcon name="down" />
     </summary>
     <div class="edition-menu">
-      <strong>이 문서의 연구본</strong>
+      <strong>이 문서의 공개판</strong>
       {reading.editions.map(item => <a href={url(editionUrl(href, item.key))} data-edition-link aria-current={item.current ? 'true' : undefined}>
         <span>{item.display} · {item.label}</span>
         <small>{item.date} 공개{item.status && ' · '+item.status}{item.current && ' · 읽는 중'}</small>
         {item.pilot && <small>시범본 · 예외 공개 · 인간 전편 감수 전</small>}
-        {reading.multiWork && item.stage==='D2' && <small>시범판 · 인간 전편 감수 전</small>}
+        {item.collectionPilot && <small>시범판 · 인간 전편 감수 전</small>}
         {['0.10','research-0.11.0'].includes(item.rule) && item.stage==='D4' && <small>협의 완료 · 한국어 윤문 전</small>}
       </a>)}
-      <p>판을 바꾸면 같은 구절로 이동합니다. 대조는 전사와 구절 구성이 일치하는 판끼리 가능합니다.</p>
+      {reading.archive.length>0 && <div class="edition-archive">
+        <strong>이전 판 · GitHub</strong>
+        {reading.archive.map(item=><a href={item.href} data-archive-edition={item.key}>{item.key} ↗</a>)}
+      </div>}
+      <p>판을 바꾸면 같은 구절로 이동합니다. 대조는 같은 저본에서 구절 대응을 확인한 판끼리 가능합니다.</p>
       {reading.peers.length < reading.editions.length-1 && <p>전사나 구절 구성이 다른 판은 위의 고정 주소에서 따로 읽을 수 있습니다.</p>}
     </div>
   </details>}
@@ -29,16 +34,16 @@ const parallel=reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal
     <div class="reading-switch" role="group" aria-label="읽기 모드">
       <button type="button" data-view="read" title="독서 · 본문에 집중"><ReaderIcon name="read" />독서</button>
       <button type="button" data-view="study" title="학술 · 목차와 주석을 함께 읽기"><ReaderIcon name="study" />학술</button>
-      {parallel && <button type="button" data-view="compare" title="대조 · 원문이나 다른 판과 비교"><ReaderIcon name="compare" />대조</button>}
+      {parallel && <button type="button" data-view="compare" title={sourceAvailable ? "대조 · 원문이나 다른 판과 비교" : "대조 · 두 번역판을 구절별로 비교"}><ReaderIcon name="compare" />대조</button>}
     </div>
     {reading && parallel && <>
-      <div class="reading-switch" role="group" aria-label="본문 언어" data-languages>
+      {sourceAvailable && <div class="reading-switch" role="group" aria-label="본문 언어" data-languages>
         <button type="button" data-language="ko">{reading.primary.v4?.targetLang.startsWith("ko")??true ? "한국어" : "역문"}</button>
         <button type="button" data-language="zh">원문</button>
         <button type="button" data-language="both" title="원문과 한국어를 이어서 읽기">병기</button>
-      </div>
+      </div>}
       <div class="reading-switch" role="group" aria-label="대조 대상" data-comparisons>
-        <button type="button" data-compare="source" title="원문과 현재 번역판 대조">원문과 번역</button>
+        {sourceAvailable && <button type="button" data-compare="source" title="원문과 현재 번역판 대조">원문과 번역</button>}
         {reading.peers.length > 0 && <button type="button" data-compare="versions" title="두 번역판 대조">두 번역판</button>}
       </div>
       {reading.peers.length > 0 && <details class="edition-choice peer-choice" data-peer-choice>
@@ -62,7 +67,7 @@ const parallel=reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal
     </>}
   </div>
   <div class="reader-aids">
-    {reading && <button type="button" data-aid-trigger="history" aria-expanded="false" aria-controls="ol-reader-history" title="연구본별 감수이력과 근거 자료"><ReaderIcon name="history" />감수이력</button>}
+    {reading && <button type="button" data-aid-trigger="history" aria-expanded="false" aria-controls="ol-reader-history" title="판별 감수이력과 근거 자료"><ReaderIcon name="history" />감수이력</button>}
     <button type="button" data-aid-trigger="help" aria-expanded="false" aria-controls="ol-reader-help" title="약어와 읽기 도구 안내"><ReaderIcon name="help" />{reading ? '약어·도움말' : '도움말'}</button>
   </div>
 </div>

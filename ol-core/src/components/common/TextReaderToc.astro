@@ -24,7 +24,7 @@ const {headings,reading,href}=Astro.props;
           return <details data-peer-toc data-other={peer.key} hidden={i>0}>
             <summary>대조판 목차 · {peer.key}</summary>
             <ul>{peer.toc.map(h=>{
-              const target='#'+prefix+h.id+(h.id===h.segment?'-title':'');
+              const target='#'+prefix+(peer.v4 ? h.segment+'-title' : h.id+(h.id===h.segment?'-title':''));
               return <li><a data-level={h.level} data-peer-fragment={lazy ? target : undefined}
                 href={lazy ? url(editionUrl(href,peer.key))+'#'+h.id : target}>{h.text}</a></li>;
             })}</ul>

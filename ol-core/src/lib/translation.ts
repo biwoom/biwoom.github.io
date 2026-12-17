@@ -1,4 +1,4 @@
-import { researchSummary } from './translation-stages';
+import { editionLabel, researchSummary } from './translation-stages';
 import type { CollectionEntry } from 'astro:content';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -33,11 +33,6 @@ export function workSources(workId: string) {
     .sort((a,b) => a.order-b.order)
     .map(({part,pin}) => ({part, ...publicationLinks(pin)}));
 }
-export function editionName(key:string, keys:string[]) {
-  const stage = key.split('/')[1];
-  return keys.some(k => k !== key && k.split('/')[1] === stage) ? key : stage;
-}
-
 export async function publishedEntries(entries: CollectionEntry<'text'>[]) {
   const { api,projects } = verified();
   const claimed = new Set(entries.flatMap(e=>[e.id,e.data.url]));
@@ -48,6 +43,7 @@ export async function publishedEntries(entries: CollectionEntry<'text'>[]) {
     const {id,projectId,unit,latestEdition,editions,url,source,part,partKey,title,description}=row;
     return {
       id:String(id), projectId:String(projectId),unit:String(unit),latestEdition,editions,collection:'published' as const,
+      readerEditions:row.readerEditions,archive:row.archive,
       searchBlocks:row.publication?.searchBlocks as Record<string,number[]>|undefined,
       publicationDigest:row.publication?.digest as string|undefined,
       rule:String(row.rule), pilot:!!row.pilot,
@@ -131,21 +127,26 @@ export function projectReading(api:API, project:ReturnType<API['loadProjects']>[
   const selection=api.editionSelection(library,unit,key);
   const selected=selection.selectedKey;
   const keys=selection.editions.map(item=>item.key);
+  const visible=api.readerEditionKeys(keys);
+  const archive=api.readerArchive(library,project.pin,unit,keys);
+  const isArchive=!visible.includes(selected);
   const primary:Page=api.readerDocument(library,unit,selected,null);
   const current=primary.v4?project:library.legacy??project;
   const pin=primary.v4 ? {...project.pin,commit:primary.v4.commit,release:primary.v4.release} : current.pin;
   const groups:HelpGroup[]=primary.v4?.groups??api.abbreviationsForUnit(current.abbreviations,current.library,unit,selected);
-  const peers:Page[]=api.comparisonKeys(library,unit,selected).map(k=>api.readerDocument(library,unit,k,null));
+  const peers:Page[]=api.comparisonKeys(library,unit,selected).filter(k=>!isArchive && visible.includes(k)).map(k=>api.readerDocument(library,unit,k,null));
   const {manifest}=library.get(unit,selected);
   const source=String(manifest.assets.source);
   const transcription=pin.work ? primary.metadata.source.title : source.split('/').slice(-3,-1).join('/');
-  const editions=selection.editions.map(item=>({
-    ...item,display:editionName(item.key,keys),models:api.editionModels(project,unit,item.key),
-    status:item.latest ? '최신연구본' : '연구본',
-    summary:researchSummary(item.key,selection.latestKey,item.label,item.rule,item.pilot,(library.legacy??project).pin.contract==='3.1.0' && item.stage==='D2'),
+  const editions=selection.editions.filter(item=>item.current || visible.includes(item.key)).map(item=>({
+    ...item,display:item.key,
+    collectionPilot:!library.get(unit,item.key).v4 && (library.legacy??project).pin.contract==='3.1.0' && item.stage==='D2',
+    models:api.editionModels(project,unit,item.key),
+    status:editionLabel(item.stage,item.latest),
+    summary:researchSummary(item.key,selection.latestKey,item.label,item.rule,item.pilot,!library.get(unit,item.key).v4 && (library.legacy??project).pin.contract==='3.1.0' && item.stage==='D2'),
   }));
   return {
-    primary,peers,editions,latestKey:selection.latestKey,
+    primary,peers,editions,archive,isArchive,latestKey:selection.latestKey,
     standardRoot:primary.v4 ? '/translation/standard/v2/'+project.id+'/'+primary.citation+'/' : '/translation/standard/'+project.id+'/'+unit+'/'+selected+'/',
     peerFiles:current.library.contractVersion==='1.5.0' ? new Map(peers.map(page=>[page.key,comparisonFile(page).hash])) : undefined,
     groups, helpId:'abbr:'+project.id+':'+pin.release+':'+unit,

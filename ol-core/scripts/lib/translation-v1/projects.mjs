@@ -2,6 +2,22 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
+import {editionLabel,readerEditionKeys} from './edition-label.mjs';
+export {readerEditionKeys};
+/**
+ * @param {string[]} keys
+ * @returns {Array<{key:string, href:string}>}
+ */
+export function readerArchive(library,pin,unit,keys) {
+  const visible=new Set(readerEditionKeys(keys));
+  return keys.filter(k=>!visible.has(k)).reverse().map(key=>{
+    const record=library.get(unit,key);
+    const source=record.v4 ? pin : library.legacy?.pin??pin;
+    const commit=record.v4?.commit??source.commit;
+    const path=record.v4 || source.work ? record.manifest.assets.source : 'data/'+record.manifest.citation+'/translation.jsonl';
+    return {key,href:'https://github.com/'+source.project+'/blob/'+commit+'/'+path};
+  });
+}
 import {displayLabel,isPilot} from './editions.mjs';
 import {checkWork,loadWork,syncWorks} from './collection.mjs';
 import {verifyReference} from './models.mjs';
@@ -144,17 +160,18 @@ export function projectDocuments(projects,claimed=new Set()) {
       /** @type {Record<string,{rule:string,pilot:boolean,collectionPilot?:boolean}>} */
       const editionMeta=Object.fromEntries(editions.map(key=>[key,{
         rule:String(library.get(unit,key).manifest.rule),pilot:isPilot(library,unit,key),
-        ...((library.legacy?.pin??pin).work && key.includes('/D2/') ? {collectionPilot:true} : {}),
+        ...(!library.get(unit,key).v4 && (library.legacy?.pin??pin).contract==='3.1.0' && key.includes('/D2/') ? {collectionPilot:true} : {}),
       }]));
       const {rule,pilot}=editionMeta[latestKey];
       const labels=[...new Set(editions.map(k=>k.split('/')[1]))].join('·');
       return {
         projectId,workId,unit,id,url,editions,editionMeta,rule,pilot,latestEdition:latestKey,part:section,
+        readerEditions:readerEditionKeys(editions),archive:readerArchive(library,pin,unit,editions),
         partKey:String(rank).padStart(4,'0')+'.'+group,
         publication:v4,
         title:v4?v4.label+' · '+metadata.title:metadata.title, date:manifest.date, rights:manifest.rights,
         source:pin.project+'/'+(library.catalog.work??manifest.review?.work??'FRONT')+'/'+unit,
-        description:[metadata.author,labels+' 연구본 공개','최신연구본 '+latestKey,displayLabel(manifest),
+        description:[metadata.author,labels+' 공개',editionLabel(manifest.stage,true)+' '+latestKey,displayLabel(manifest),
           pilot ? '시범본 · 예외 공개 · 인간 전편 감수 전' : displayWarning(manifest.warning)].filter(Boolean).join(' · '),
       };
     }).sort((a,b)=>a.publication && b.publication

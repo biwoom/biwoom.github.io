@@ -29,7 +29,7 @@ function stepsForReader() {
     ['[data-view="compare"]', '대조', document.querySelector('[data-compare="versions"]')
       ? '원문과 번역을 나란히 읽거나 두 번역판을 선택해 표현의 차이를 비교합니다.'
       : '원문과 현재 번역을 나란히 읽습니다.'],
-    ['[data-aid-trigger="history"]', '감수이력', '연구본별 감수 단계와 변경 근거를 살펴봅니다.'],
+    ['[data-aid-trigger="history"]', '감수이력', '판별 감수 단계와 변경 근거를 살펴봅니다.'],
   ]);
   step('다시 읽을 글과 구절 모으기', [
     ['.reader-saves [data-save-entry]', '북마크', '문헌정보에서는 문헌 전체를, 리더기에서는 읽고 있는 문서와 판본을 보관함에 추가합니다.'],

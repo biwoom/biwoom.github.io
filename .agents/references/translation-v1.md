@@ -1,12 +1,14 @@
 # 비움 역경 데이터 규격과 개발 검사
 
-기술 안내 v1.14 · 공통 발행 4.0.0 · 총서 3.1.0 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-17 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
+기술 안내 v1.15 · 공통 발행 4.0.0 · 총서 3.1.0 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-17 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 새 프로젝트 연결과 공개판 갱신은 [비움 역경프로젝트 공통 연동 매뉴얼](biwoom-translation-integration-manual.md)을 먼저 읽고 진행한다. 이 문서에는 최초 권두 발행판을 재현하는 명령과 개발용 검사 방법을 정리했다.
 
 ## 공통 발행 4.0.0과 공통 공개 파일 2
 
-[스키마](../../ol-core/scripts/lib/translation-v1/v4/publication.schema.json) SHA-256은 `2d6945b1d6bef8535f5cdc1f93d0260f8ed05530026b0edcd4ab78ac466365d0`이다. 엔진의 `publication_v4`와 사이트 [검증기](../../ol-core/scripts/lib/translation-v1/v4/contract.mjs) 사본을 동시에 검토한다. 4.0.0은 Git 입력 계약, 2는 다운로드 경로, research-0.11.0은 감수 규칙이다.
+인간책임자가 문헌·편과 단계를 지정한 공개 지시가 곧 승인이다. 현재와 향후 모든 문헌의 편마다 단계별 최신판만 문헌 목록·판 선택·대조에 표시한다. 같은 단계에서는 주기와 공개 번호를 숫자로 비교하고 R은 가장 최근 마감 차수를 따른다. 주기·단계·공개 번호를 생략하지 않는다. 이전 판은 GitHub 고정 커밋으로 안내하고 기존 인용 주소로 직접 접근할 때만 본문과 각주를 보존한다. 추가 결재 없이 해당 판을 만들어 공개 저장소에 저장하고 비움사이트에 연결한다. 역경·준비·시험 지시만으로는 공개하지 않는다. D0은 원문 표시·재배포가 허용된 전사판이다. D1·D2·D3는 연구본, D4·D5·R은 검수본이다. D3는 교차감수와 토론을 마친 D2 문안이다. D4·D5 기명 확정과 R 편집 마감을 유지하고 D4에는 ‘한국어 윤문 전’을 표시한다. `edition.tags`의 단계 태그와 `checks.basis`, `humanFinal`을 일치시킨다. D0은 모델 0건, D1은 초역 1건, 나머지는 초역·선독 2건을 확인한다. 기존 이관 자료의 모델 근거는 `transfer`로 구별한다.
+
+[스키마](../../ol-core/scripts/lib/translation-v1/v4/publication.schema.json) SHA-256은 `951a6a236e9498149dde3a26b8c0606b24f7cadffc0bcacd96f7434c1216bc52`이다. 엔진의 `publication_v4`와 사이트 [검증기](../../ol-core/scripts/lib/translation-v1/v4/contract.mjs) 사본을 동시에 검토한다. 4.0.0은 Git 입력 계약, 2는 다운로드 경로, research-0.11.0은 감수 규칙이다.
 
 - [수신기](../../ol-core/scripts/lib/translation-v1/v4/store.mjs)가 Git 트리에서 등록한 문헌과 루트 목록만 읽는다. 일반 파일, 경로, 중복 키, 지문·바이트, 승인 확인서 사슬, 판별 모델과 권리, 각주 및 구절 대응을 검증한다. 원본은 `.astro/translation-v1/v4/소유자/저장소/문헌/커밋/`에 둔다. 모의 원본은 임시 사본의 `simulation`에만 둔다. GitHub API나 원격 원문을 독자 브라우저에서 호출하지 않는다.
 - [판독기](../../ol-core/scripts/lib/translation-v1/v4/reader.mjs)가 문자열 편 키와 표시 순서를 분리한다. 판별 공개 파일은 `/translation/standard/v2/<id>/catalog.json`과 `editions/<unit>/<cycle>/<stage>/<print>/`에 둔다. 구판의 `/translation/standard/<id>/`와 일반·고정 주소를 유지한다. 공개 허용 원문은 검증한 대응에서만 읽는다. 언어별 원문 검색 파일 `/search/originals-<lang>.json`은 검색어의 문자 범위가 일치할 때만 읽는다. 기존 한문 파일은 그대로 쓴다.
@@ -84,7 +86,7 @@ python3 -B -m publication_v4.sandbox "$TRIAL" --recover
 
 이 절의 1.5.0은 구판 호환 검사와 제1요 모의 시험에 적용한다. 현재 실제 등록된 권두의 발행 규격은 1.0.0이다.
 
-현재 권두 5편의 최초 10판은 규격 1.0.0으로 고정한 예외 공개 시범본이다. 저장소와 최초 판 명세 해시까지 일치해야 해당 표시가 붙는다. 규칙 0.10을 적용한 신규 열람판은 D4-C 뒤 별도 승인된 D4와 D5-C를 마친 뒤 승인된 R로 제한한다. D4를 먼저 발행하지 않아도 된다. D1·D2·D3·D5의 내부 기록은 열람판이 아니다.
+현재 권두 5편의 최초 10판은 규격 1.0.0으로 고정한 예외 공개 시범본이다. 저장소와 최초 판 명세 해시까지 일치해야 해당 표시가 붙는다. 당시 규칙 0.10의 D4·R 제한은 구판 판독에만 쓴다. 신규 공개판은 공통 발행 4.0.0을 따른다.
 
 - 승인 확인서의 계약으로 [판독기](../../ol-core/scripts/lib/translation-v1/v1.5/reader.mjs)를 선택한다. [스키마](../../ol-core/scripts/lib/translation-v1/v1.5/bundle.schema.json)와 판독기는 [발행자 사본](https://github.com/biwoom/jungto-studies/tree/6d2ef651c4d640873e16e9fc0f3a43ee11b77983/schema/v1.5)과 대조한다. 옛 판을 포함해도 판별 단계 설명은 해당 판의 규칙을 따른다.
 - 편별 기본판, 고정 주소, 전사와 구절, 주석 부착점, 직전 발행판과의 관계, D3~D5 감수·협의의 공개 요약과 모델 근거를 검사한다. 이설이 있는 항목은 인간의 판정과 연결 각주가 모두 필요하다. 비공개 토론이나 내부 경로를 노출하지 않는다.
@@ -192,6 +194,10 @@ const parallel = compareVersions(previous, revised);
 - `changes`는 이전 판과의 비교 자료다. D2에는 유지한 구절도 있다. `reviews`, `decisions`, `runs`는 D4에서 확인한다. R1에서 과거 처분을 볼 때 같은 주기의 D4를 별도로 연다. `uses`는 C01/D2 좌표다. D3 이후 원문자열의 위치에 재적용하지 않는다.
 
 ## 수정 변경사항
+
+### 2026-12-17 — 단계 지정 공개
+
+책임자의 단계 지정 지시로 발행하고 전사판·연구본·검수본의 근거와 태그를 대조하도록 정리했다.
 
 ### 2026-12-17 — 중앙 관리와 발행판 대조
 

@@ -1,3 +1,4 @@
+import {editionLabel} from './lib/translation-v1/edition-label.mjs';
 import { projectPaths, contentFile } from './lib/paths.mjs';
 import { frontIdentity, isLiterature, jungtoWorkId, summarizeEditions } from './lib/library-works.mjs';
 import { loadProjects, projectDocuments, readerDocument } from './lib/translation-v1/projects.mjs';
@@ -494,7 +495,7 @@ for (const section of ["text"]) {
   assert.match(index, /비움 번역과정 안내[\s\S]+?href="\/translation\/">역경안내/);
   classes(guide, ["stage-history", "stage-timeline", "edition-key"], "edition history");
   assert.match(guide, /권두 5편의 D1·D2는 시범본으로 예외 공개/);
-  assert.match(guide, /D4와 역경완료본 R을 공개하거나 R만 공개/);
+  assert.match(guide, /D1·D2·D3는 연구본, D4·D5·R은 검수본/);
   assert.doesNotMatch(guide, /연구논문|translation-philosophy|philosophy\.md/);
   for (const asset of ['pages/translation-philosophy/index.html','translation/philosophy.md']) {
     assert.ok(!fs.existsSync(path.join(dist,asset)), '숨김 논문 경로 제외 '+asset);
@@ -504,8 +505,8 @@ for (const section of ["text"]) {
   assert.deepEqual([...guideSection.matchAll(/href="(\/pages\/translation-[^"]+\/)"[^>]*>/g)].map(m=>m[1]),
     ['/pages/translation-plan/','/pages/translation-guide/']);
   for (const [file, title, examples] of [
-    ["plan", "비움 불교문헌 역경기획 v0.7", ["D3 준비와 개시", "biwoom.publication", "인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
-    ["guide", "비움 불교문헌 역경 안내", ["안내서 v1.11", "D3 준비", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
+    ["plan", "비움 불교문헌 역경기획 v0.8", ["D3 준비와 개시", "biwoom.publication", "인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
+    ["guide", "비움 불교문헌 역경 안내", ["안내서 v1.12", "D3 준비", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
     assert.equal(researchUrl, `/pages/translation-${file}/`);
@@ -526,7 +527,7 @@ for (const section of ["text"]) {
     assert.doesNotMatch(markdown, /\]\(\//);
     assert.ok(markdown.includes(SITE_URL + "/text/read/"));
     for (const guideText of [research, markdown]) {
-      assert.ok(guideText.includes('동일 계열 AI 재검토본') && guideText.includes('최신연구본'), file);
+      assert.ok(guideText.includes('동일 계열 AI 재검토본') && guideText.includes('연구본') && guideText.includes('검수본'), file);
       for (const example of [...examples, '시범본 · 예외 공개 · 인간 전편 감수 전', '시범판 · 인간 전편 감수 전',
         'D3 타 계열 AI 교차감수와 토론', 'D4 인간 1차 전편 감수', 'D5 인간 2차 전편 감수', 'D3-B1', 'D3-B2',
         'research-0.11.0', '4.0.0', '0.3.2', 'p002', '1.5.0', '0.10', '3.1.0', 'SL13-001-S003-E02', '685편', 'D2-read',
@@ -677,9 +678,10 @@ for (const section of ["text"]) {
       for (const doc of matched) {
         const record=projects.find(p=>p.id===doc.projectId).library.catalog.units[doc.unit];
         assert.equal(doc.latestEdition,record.default);
-        for (const key of doc.editions) {
+        for (const item of doc.archive) assert.ok(overview.includes('href="'+item.href+'"'),item.key);
+        for (const key of doc.readerEditions) {
           const label=overview.split('href="'+doc.url+'editions/'+key+'/"')[1].split('</a>')[0];
-          assert.ok(label.includes(key===doc.latestEdition ? ' · 최신연구본' : ' · 연구본'));
+          assert.ok(label.includes(' · '+editionLabel(key.split('/')[1],key===doc.latestEdition)));
         }
       }
       const first=matched[0];
@@ -688,8 +690,8 @@ for (const section of ["text"]) {
       const initial=matched.find(d=>overview.includes('href="'+d.url+'?view=study&'))??first;
       const initialView=projects.find(p=>p.id===initial.projectId).library.get(initial.unit,initial.latestEdition);
       assert.equal(overview.includes('view=compare&amp;compare=source'),initialView.v4?.hasOriginal??true,url);
-      const links = matched.flatMap(item=>item.editions.map(key=>item.url+'editions/'+key+'/'));
-      assert.deepEqual([...overview.matchAll(/href="([^"]+\/editions\/[^"]+)"/g)].map(m=>m[1]).sort(),links.sort());
+      const links = matched.flatMap(item=>item.readerEditions.map(key=>item.url+'editions/'+key+'/'));
+      assert.deepEqual([...overview.matchAll(/href="(\/text\/read\/[^"]+\/editions\/[^"]+)"/g)].map(m=>m[1]).sort(),links.sort());
     } else {
       assert.match(overview,/단계 미연계/);
       assert.doesNotMatch(overview, /\/editions\/|view=compare|chip stage/);
@@ -877,7 +879,7 @@ if (publications.some(unit=>Object.values(unit.editionMeta).some(meta=>meta.pilo
   assert.ok(homeHtml.includes('인간 전편 감수 전의 시범본으로 예외 공개'));
 }
 if (publications.some(unit=>Object.values(unit.editionMeta).some(meta=>meta.collectionPilot))) {
-  assert.ok(homeHtml.includes('『삼론현의』 신역 첫 편의 D2'));
+  assert.ok(homeHtml.includes('『삼론현의』 신역 첫 편의 D1·D2 연구본'));
 }
 const recent = homeHtml.match(/<section[^>]*aria-labelledby="ol-home-recent-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.equal(Boolean(recent), latestPublicWorks.size > 0);
@@ -932,13 +934,13 @@ for (const {projectId,unit,url,editions,latestEdition} of publications) {
     const page = readerDocument(library,unit,key,null);
     const {manifest} = library.get(unit,key);
     assert.deepEqual(citationIndex[route], {
-      research:[key===latestEdition?'최신연구본':'연구본',page.label,
+      research:[editionLabel(key.split('/')[1],key===latestEdition),page.label,
         page.pilot && '시범본 · 예외 공개',
-        library.contractVersion==='3.1.0' && manifest.stage==='D2' && '시범판',
-        ['D1','D2'].includes(manifest.stage) && '인간 전편 감수 전',
+        !page.v4 && (library.legacy?.pin.contract??library.contractVersion)==='3.1.0' && manifest.stage==='D2' && '시범판',
+        (['D1','D2'].includes(manifest.stage) || (page.v4 && manifest.stage==='D3')) && '인간 전편 감수 전',
         ['0.10','research-0.11.0'].includes(manifest.rule) && manifest.stage==='D4' && '한국어 윤문 전'].filter(Boolean).join(' · '),
       edition:key, label:page.metadata.sigla.B || page.metadata.source.title,
-      transcription:page.v4 || library.contractVersion==='3.1.0' ? page.metadata.source.title : manifest.assets.source.split('/').slice(-3,-1).join('/'),
+      transcription:page.v4 || (library.legacy?.pin.contract??library.contractVersion)==='3.1.0' ? page.metadata.source.title : manifest.assets.source.split('/').slice(-3,-1).join('/'),
       issued:page.date, addresses:Object.fromEntries(page.paragraphs.map(p=>[p.id,p.address])),
     },route+' only exports public citation fields');
   }
