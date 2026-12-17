@@ -280,7 +280,11 @@ for (const [source, record] of Object.entries(registry.files)) {
     assert.match(html, /<nav class="ol-story-part-nav ol-text-parts"/, `${record.url}: shared reader part navigation`);
   }
   if (collection === "text") {
-    assert.ok(html.includes('data-mode="' + (record.id.startsWith("story-") ? 'read' : 'study') + '"'), record.url);
+    const main = html.match(/<main [^>]*data-text-workspace[^>]*>/)?.[0];
+    assert.match(main, /data-mode="study"/, record.url);
+    assert.doesNotMatch(main, /data-text-(left|right)-hidden/, record.url);
+    const init = html.indexOf('data-reader-view-init');
+    assert.ok(init > html.indexOf(main) && init < html.indexOf('data-reader-resizable-grid'), record.url);
     assert.ok(html.includes('data-view="read"') && html.includes('data-view="study"'), record.url);
     assert.ok(!html.includes('data-view="compare"'), record.url);
     assert.equal((html.match(/data-text-list-content/g) ?? []).length, 1);
@@ -300,7 +304,6 @@ for (const [source, record] of Object.entries(registry.files)) {
   if (collection === "text") {
     classes(html, ["ol-text-academic", "ol-text-workspace-grid", "ol-text-reader-rail"], record.url);
     assert.match(html, /<main[^>]*data-text-workspace/);
-    assert.equal(/<main[^>]*data-text-left-hidden/.test(html), record.id.startsWith("story-"), `${record.url}: match the default reading mode`);
     assert.match(html, /data-text-focus/);
     assert.match(html, /data-text-left-toggle/);
     assert.match(html, /class="ol-text-list-label-compact">문헌<\/span>/);
@@ -632,6 +635,8 @@ for (const section of ["text"]) {
     assert.ok(overview, url);
     classes(detail, ["edition-archive", "layout-c", "ol-text-library-grid", "ol-text-filter", "ol-text-material-group", "ol-text-bibliography"], url);
     classes(overview, ["crumb", "overview", "material-list", "reading-links"], url);
+    assert.match(overview, /class="button-link primary" href="[^"]+\?view=study&amp;language=both"/, url);
+    assert.match(overview, /class="button-link" href="[^"]+\?view=read&amp;language=ko"/, url);
     assert.equal(overview.match(/class="overview-card"/g)?.length, 2, url);
     assert.ok(overview.includes('href="#text-materials"') && overview.includes('href="#text-intro"'), url);
     assert.ok(detail.includes('id="text-material-search"') && detail.includes('id="text-intro"'), url);

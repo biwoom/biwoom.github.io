@@ -16,7 +16,7 @@ import { textMaterialCatalogUrl, type TextPart } from '../../lib/text-materials'
 import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { readerTocHeadings } from '../../lib/reader-toc';
 import TextReaderToc from './TextReaderToc.astro';
-import { historyUrl, openReading, editionUrl, translationHeadings } from '../../lib/translation';
+import { historyUrl, openReading, editionUrl, editionAnchor, translationHeadings } from '../../lib/translation';
 import TranslationBody from './TranslationBody.astro';
 import ReaderEdition from './ReaderEdition.astro';
 import ReaderIcon from './ReaderIcon.astro';
@@ -47,7 +47,43 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
 ---
 <BaseLayout pagefindBody={!edition} title={`${readerTitle}${reading ? ' · ' + editionSummary : ''} — ${series.label} · TEXT`} description={reading ? [editionSummary,reading.primary.metadata.author,reading.primary.warning].join(' · ') : entry.data.description} lang={entry.data.lang} academic
   pagefindMeta={{ id: entry.id, title: readerTitle, section: 'TEXT', sectionLabel: 'TEXT', category: entry.data.category, series: series.label, part: entry.data.part, breadcrumb: ['TEXT', entry.data.category, series.label, materialLabel(entry), editionSummary].filter(Boolean).join(' · ') }}>
-  <main class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode={series.literature ? 'read' : 'study'} data-text-left-hidden={series.literature || undefined} data-text-right-hidden={series.literature || undefined} data-work={series.meta?.id ?? series.key} data-lang="both" data-pair={reading?.primary.v4 && !reading.primary.v4.hasOriginal && reading.peers.length ? 'versions' : 'source'} data-text-workspace>
+  <main class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode="study" data-work={series.meta?.id ?? series.key} data-lang="both" data-pair={reading?.primary.v4 && !reading.primary.v4.hasOriginal && reading.peers.length ? 'versions' : 'source'} data-text-workspace>
+    <!-- Resolve the initial layout synchronously, before the parser reaches either panel. -->
+    <script is:inline data-reader-view-init
+      data-published={reading ? true : undefined}
+      data-has-source={reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal) ? true : undefined}
+      data-peer-anchors={reading?.peers.map(({key}) => [editionAnchor(key),'fn-'+key.replaceAll('/','-'),'ref-'+key.replaceAll('/','-')].join(' ')).join(' ') || undefined}>
+      (() => {
+        const script = document.currentScript;
+        const root = script.parentElement;
+        const state = root.dataset;
+        const params = new URLSearchParams(location.search);
+        let saved;
+        try { saved = new URLSearchParams(localStorage.getItem('biwoom:reader:v1:' + state.work) || ''); } catch {}
+        const pick = (name, allowed) => [params.get(name), saved?.get(name)].find(value => allowed.includes(value));
+        const pairs = [];
+        if (script.hasAttribute('data-has-source')) pairs.push('source');
+        const peers = script.dataset.peerAnchors?.split(' ') || [];
+        if (peers.length) pairs.push('versions');
+        state.mode = pick('view', pairs.length ? ['study','read','compare'] : ['study','read']) || 'study';
+        state.pair = pick('compare', pairs) || state.pair;
+        if (pairs.includes('source')) state.lang = pick('language', ['ko','zh','both']) || (state.mode === 'read' ? 'ko' : 'both');
+        if (peers.some(prefix => location.hash.startsWith('#' + prefix + '-'))) {
+          state.mode = 'compare';
+          state.pair = 'versions';
+        } else if (script.hasAttribute('data-published') && location.hash.startsWith('#passage-')) {
+          state.mode = 'study';
+          state.lang = 'both';
+        }
+        const wide = matchMedia('(min-width: 1360px)').matches;
+        const panels = wide && script.hasAttribute('data-published') &&
+          /^(open|closed)-(toc|footnotes|history|help|none)$/.exec(params.get('panels'));
+        if (panels) state.initialPanel = panels[2];
+        else if (wide && location.hash === '#ol-reader-footnotes') state.initialPanel = 'footnotes';
+        root.toggleAttribute('data-text-left-hidden', panels ? panels[1] === 'closed' : !wide || state.mode !== 'study');
+        root.toggleAttribute('data-text-right-hidden', state.initialPanel ? state.initialPanel === 'none' : !wide || state.mode === 'read');
+      })();
+    </script>
     <header class="ol-story-doc-hero ol-text-document-head">
       <div>
       <nav class="ol-text-crumb" aria-label="현재 위치"><a href={url("/text/")}>불교문헌</a>{series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}<span>/</span><a href={url(series.url)}>{series.label}</a><span>/</span><span>{materialLabel(entry)}</span></nav>

@@ -30,6 +30,10 @@
   border:0; background:transparent; border-radius:5px; cursor:pointer;
 }
 .ol-text-reader .reading-options button:hover,.ol-text-reader .reader-aids button[aria-expanded=true] {background:var(--ol-text-selected);color:var(--ol-accent)}
+.ol-text-reader:not([data-text-ready])[data-mode=read] [data-reader-original] {display:none}
+.ol-text-reader[data-mode=study] .reading-switch [data-view=study],
+.ol-text-reader[data-mode=read] .reading-switch [data-view=read],
+.ol-text-reader[data-mode=compare] .reading-switch [data-view=compare],
 .ol-text-reader .reading-switch button[aria-pressed=true] {background:var(--ol-accent);color:var(--ol-bg)}
 .edition-choice {position:relative; margin:0}
 .edition-choice summary {

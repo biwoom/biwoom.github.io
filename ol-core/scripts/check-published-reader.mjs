@@ -112,6 +112,9 @@ for (const project of projects) for (const unit of project.library.units) {
       redirects++;
       continue;
     }
+    assert.match(html, /<main [^>]*data-mode="study"[^>]*data-text-workspace/);
+    const init=html.indexOf('data-reader-view-init');
+    assert.ok(init>0 && init<html.indexOf('data-reader-resizable-grid'),route+' 첫 패널 배치');
     const primary = readerDocument(library,unit,key,null);
     const pin=primary.v4 ? project.pin : (library.legacy??project).pin;
     const groups=primary.v4?.groups??abbreviationsForUnit(abbreviations,library.legacy?.library??library,unit,primary.key);

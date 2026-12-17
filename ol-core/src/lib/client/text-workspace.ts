@@ -194,18 +194,11 @@ export function initTextWorkspace() {
     else if (wide.matches) openPanel(activePanel);
     syncTabs();
   });
-  root.addEventListener('reader:restore', event => {
-    const state = (event as CustomEvent<string>).detail;
-    if (!wide.matches || !/^(open|closed)-(toc|footnotes|history|help|none)$/.test(state)) return;
-    const [list,panel] = state.split('-');
-    setLeft(list==='closed');
-    if (panel==='none') resetPanels();
-    else openPanel('ol-reader-'+panel);
-    syncTabs();
-  });
-  // Initial defaults follow the same breakpoint as the three-column dock.
-  setLeft(!wide.matches || ['read','compare'].includes(root.dataset.mode ?? 'study'));
-  root.toggleAttribute('data-text-right-hidden', !wide.matches || root.dataset.mode === 'read');
+  // Use the pre-paint layout directly. Never open the default TOC before a requested aid.
+  const requested = root.dataset.initialPanel;
+  if (requested && requested !== 'none') {
+    activePanel = dialogs.find(dialog => dialog.id === 'ol-reader-' + requested)?.id ?? activePanel;
+  }
   layout();
   root.setAttribute('data-text-ready', '');
 }

@@ -24,8 +24,7 @@ for (const row of trial) {
   assert.ok(!row.url.includes('editions/'));
   assert.equal(sitemap.split(row.url + '</loc>').length, 2, row.url);
   assert.ok(!sitemap.includes(row.url + 'editions/'));
-  const text = row.title.includes('시험 문헌 TIB ');
-  assert.ok(html.includes(text ? 'data-mode="study"' : 'data-mode="read"'), row.url);
+  assert.ok(html.includes('data-mode="study"'), row.url);
   if (row.title.includes('시험 문헌 RTL ')) {
     assert.ok(html.includes('lang="ar"') && html.includes('dir="rtl"'));
   } else if (row.title.includes('시험 문헌 MBV ')) {

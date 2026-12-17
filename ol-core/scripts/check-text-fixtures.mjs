@@ -157,10 +157,39 @@ test('mobile aid focuses its heading and dismisses only after an outward one-fin
   assert.equal(swipe(220, 104), false);
   assert.ok(dialog.open);
 });
-function workspace({ opened = true, initialNote = false, wideScreen = true, emptyToc = false, withNotes = true } = {}) {
+const readerMarkup=fs.readFileSync('ol-core/src/components/common/TextReader.astro','utf8');
+const initialScript=readerMarkup.match(/<script is:inline data-reader-view-init[\s\S]*?>\n([\s\S]*?)<\/script>/);
+function beforePanels(root,{url='',saved='',wide=true,source=true,peers='D1 fn-C01-D1-p001 ref-C01-D1-p001',published=true}={}) {
+  assert.ok(initialScript);
+  const script = new El();
+  script.parentElement=root;
+  if(source)script.setAttribute('data-has-source','');
+  if(peers)script.dataset.peerAnchors=peers;
+  if(published)script.setAttribute('data-published','');
+  const location=new URL(url,'https://example.test/text/read/unit/');
+  vm.runInNewContext(initialScript[1],{
+    document:{currentScript:script},location,URLSearchParams,
+    localStorage:{getItem:key=>{if(saved===null)throw new Error('blocked');return key==='biwoom:reader:v1:'+root.dataset.work?saved:'';}},
+    matchMedia:q=>{assert.equal(q,'(min-width: 1360px)');return {matches:wide};},
+  });
+}
+function startModes(globals) {
+  const root=globals.document.querySelector('[data-text-workspace]');
+  const options=root.querySelector('.reading-options');
+  const pairs=options.querySelectorAll('[data-compare]').map(b=>b.dataset.compare);
+  beforePanels(root,{url:globals.location.href,saved:globals.localStorage?.getItem('biwoom:reader:v1:'+root.dataset.work),
+    source:pairs.includes('source'),peers:pairs.includes('versions')?'D1':'',published:pairs.length>0});
+  evaluate('ol-core/src/lib/client/reader-modes.ts',globals).initReaderModes();
+}
+
+function workspace({ opened = true, initialNote = false, wideScreen = true, initial, emptyToc = false, withNotes = true } = {}) {
   const root=new El(),slot=new El(),printSlot=new El(),left=new El(),list=new El(),mobile=new El(),mobileSlot=new El(),leftBtn=new El(),focusBtn=new El(),focusLabel=new El();
   const toc=new El(),notes=new El();toc.id='ol-reader-toc';notes.id='ol-reader-footnotes';
   if (!opened) { root.setAttribute('data-text-left-hidden',''); root.setAttribute('data-text-right-hidden',''); }
+  root.dataset={mode:'study',lang:'both',pair:'source',work:'test'};
+  beforePanels(root,{...initial,wide:wideScreen});
+  const before=[root.dataset.mode,root.hasAttribute('data-text-left-hidden'),root.hasAttribute('data-text-right-hidden')];
+  const openedAids=[];
   toc.parentElement=root;notes.parentElement=root;notes.open=initialNote;
   if (emptyToc) toc.setAttribute('data-reader-toc-empty','');
   const dialogs=withNotes?[toc,notes]:[toc],tabs=['toc','footnotes'].map(type=>{const e=new El();e.dataset.textPanel=type;return e;});
@@ -170,7 +199,7 @@ function workspace({ opened = true, initialNote = false, wideScreen = true, empt
   root.select={'[data-close-aid]':closeAid,'[data-text-panel-slot]':slot,'[data-text-print-notes]':printSlot,'#text-document-list':left,'[data-text-list-content]':list,'#text-list-dialog':mobile,'[data-text-left-toggle]':leftBtn,'[data-text-focus]':focusBtn,'[data-text-focus-label]':focusLabel};
   root.lists={'.ol-reader-toc':dialogs,'[data-text-panel]':tabs};mobile.select={'[data-reader-mobile-list-slot]':mobileSlot,'.ol-reader-list-panel':mobilePanel,'[data-reader-list-close]':closeBtn};
   for(const dialog of dialogs){
-    dialog.addEventListener('reader:open',()=>{dialogs.forEach(d=>{d.open=false;});dialog.open=true;root.removeAttribute('data-text-right-hidden');root.fire('reader:panel');});
+    dialog.addEventListener('reader:open',()=>{openedAids.push(dialog.id);dialogs.forEach(d=>{d.open=false;});dialog.open=true;root.removeAttribute('data-text-right-hidden');root.fire('reader:panel');});
     dialog.addEventListener('reader:reset',()=>{dialog.open=false;root.fire('reader:panel');});
   }
   const body=new El();body.style.overflow='auto';
@@ -179,8 +208,43 @@ function workspace({ opened = true, initialNote = false, wideScreen = true, empt
   const Event=class{constructor(type){this.type=type;}};
   const drawer=evaluate('ol-core/src/lib/client/reader-drawer.ts',{document,window});
   evaluate('ol-core/src/lib/client/text-workspace.ts',{document,Event,window},{'./reader-drawer':drawer}).initTextWorkspace();
-  return {root,closeAid,slot,printSlot,window,left,list,mobile,mobileSlot,mobilePanel,closeBtn,leftBtn,focusBtn,focusLabel,toc,notes,tabs,wide,narrow,body};
+  if (initial) {
+    root.select['.reading-options']=new El();
+    document.getElementById=()=>null;
+    const location=new URL(initial.url??'', 'https://example.test/text/read/unit/');
+    root.addEventListener('reader:view',()=>assert.fail('Mount should not reset panels after the first layout'));
+    evaluate('ol-core/src/lib/client/reader-modes.ts',{document,window,location,URLSearchParams,Event}).initReaderModes();
+  }
+  return {root,before,openedAids,closeAid,slot,printSlot,window,left,list,mobile,mobileSlot,mobilePanel,closeBtn,leftBtn,focusBtn,focusLabel,toc,notes,tabs,wide,narrow,body};
 }
+test('TEXT first layout and mounted panels agree for defaults, preferences, links and panel overrides',()=>{
+  for (const [initial,mode,leftHidden,rightHidden,aid] of [
+    [{},'study',false,false,'toc'],
+    [{saved:null},'study',false,false,'toc'],
+    [{url:'?view=compare',source:false,peers:'',published:false},'study',false,false,'toc'],
+    [{saved:'view=read'},'read',true,true],
+    [{url:'?view=read&language=ko'},'read',true,true],
+    [{url:'?view=study',saved:'view=read'},'study',false,false,'toc'],
+    [{url:'?view=study&panels=closed-none'},'study',true,true],
+    [{url:'?view=compare&compare=versions'},'compare',true,false,'toc'],
+    [{url:'?view=compare&panels=open-footnotes'},'compare',false,false,'footnotes'],
+    [{url:'?view=read&panels=invalid'},'read',true,true],
+    [{url:'#ol-reader-footnotes'},'study',false,false,'footnotes'],
+    [{url:'#passage-01',saved:'view=read'},'study',false,false,'toc'],
+    [{url:'#D1-FRONT-02-038',saved:'view=read'},'compare',true,false,'toc'],
+  ]) {
+    const h=workspace({initial});
+    assert.deepEqual(h.before,[mode,leftHidden,rightHidden],JSON.stringify(initial));
+    assert.equal(h.root.hasAttribute('data-text-left-hidden'),leftHidden);
+    assert.equal(h.root.hasAttribute('data-text-right-hidden'),rightHidden);
+    assert.deepEqual(h.openedAids,aid?['ol-reader-'+aid]:[]);
+    const compact=workspace({initial,wideScreen:false});
+    assert.deepEqual(compact.before,[mode,true,true]);
+    assert.ok(compact.root.hasAttribute('data-text-left-hidden') && compact.root.hasAttribute('data-text-right-hidden'));
+    assert.deepEqual(compact.openedAids,[]);
+  }
+});
+
 test('TEXT focus restores the actual previous panel/list state and selecting a panel leaves focus mode',()=>{
   const h=workspace();assert.ok(h.toc.open);assert.equal(h.tabs[0].attrs['aria-pressed'],'true');
   h.tabs[1].fire('click');assert.ok(h.notes.open);assert.equal(h.toc.open,false);
@@ -443,9 +507,9 @@ test('published reader restores shared settings and keeps the active segment, ed
   const localStorage={getItem:()=>saved,setItem:(k,v)=>{assert.equal(k,'biwoom:reader:v1:'+root.dataset.work);saved=v;}};
   const history={replaceState:(_state,_title,address)=>{location.href=address.href;}};
   const window={scrollBy:(_dx,dy)=>{offset+=dy;}};
-  evaluate('ol-core/src/lib/client/reader-modes.ts',{
+  startModes({
     document,window,history,location,localStorage,URLSearchParams,URL,Event,CustomEvent,matchMedia:()=>({matches:true}),
-  }).initReaderModes();
+  });
   assert.equal(root.dataset.mode,'compare');
   assert.equal(root.dataset.lang,'both');
   assert.equal(pairs[1].attrs['aria-pressed'],'true');
@@ -455,6 +519,10 @@ test('published reader restores shared settings and keeps the active segment, ed
   views[2].fire('click');
   assert.equal(offset,0);
   assert.equal(location.hash,'#FRONT-02-038');
+  swap.fire('click');
+  assert.equal(new URL(swap.href).searchParams.get('panels'),'closed-footnotes');
+  // The reader explicitly reopens the list before switching editions.
+  root.removeAttribute('data-text-left-hidden');
   swap.fire('click');
   const target=new URL(swap.href);
   assert.equal(target.pathname,'/text/read/d1797f100a278f/editions/C01/D1/p001/');
@@ -733,9 +801,9 @@ test('edition menu supports keyboard selection, dismissal and outside clicks', (
   picker.contains=el=>[first,second,summary].includes(el);
   root.select={'.reading-options':settings,'[data-edition-choice]':picker};
   root.dataset={mode:'study',lang:'both',pair:'source'};
-  evaluate('ol-core/src/lib/client/reader-modes.ts',{
+  startModes({
     document, location:new URL('https://example.test/text/read/unit/'), URLSearchParams, Event,
-  }).initReaderModes();
+  });
   picker.fire('keydown',{key:'ArrowDown'});
   assert.ok(picker.open);
   assert.equal(document.activeElement,first);
@@ -790,10 +858,10 @@ test('locator-only SL13 compares both translations, with complete edition keys a
     link.href=new URL('/text/read/a/editions/'+other+'/',location).href;
     const document=Object.assign(new El(),{querySelector:()=>root,getElementById:()=>null});
     const history={replaceState:(_state,_title,value)=>{location.href=value.href;}};
-    evaluate('ol-core/src/lib/client/reader-modes.ts',{
+    startModes({
       document,window:{scrollBy(){}},history,location,URLSearchParams,URL,Event,CustomEvent,matchMedia:()=>({matches:false}),
       localStorage:{getItem:()=> 'compare=source&language=zh',setItem(){}},
-    }).initReaderModes();
+    });
     button.fire('click');
     assert.equal(root.dataset.mode,'compare');
     assert.equal(root.dataset.pair,'versions');
@@ -832,9 +900,9 @@ test('D1 and D5 keep the selected pair, notes and segment, including invalid par
   link.href=new URL('/text/read/a/editions/C01/D5/p001/',location).href;
   const document=Object.assign(new El(),{querySelector:()=>root,getElementById:()=>null});
   const history={replaceState:(_state,_title,value)=>{location.href=value.href;}};
-  evaluate('ol-core/src/lib/client/reader-modes.ts',{
+  startModes({
     document,window:{scrollBy(){}},history,location,URLSearchParams,URL,Event,CustomEvent,matchMedia:()=>({matches:false}),
-  }).initReaderModes();
+  });
   const check=index=>{
     assert.equal(label.textContent,choices[index].dataset.code);
     for(const elements of [rows,notes]) assert.deepEqual(elements.map(e=>e.hidden),[index!==0,index!==1]);
@@ -863,10 +931,10 @@ for(const mobileStart of [true,false]) test('reading drawer supports both layout
   settings.lists={'details[open]':[picker]};
   root.dataset={work:'test',mode:'study',lang:'both',pair:'source'};
   root.select={'.reading-options':settings,'[data-reading-toggle]':trigger};
-  evaluate('ol-core/src/lib/client/reader-modes.ts',{
+  startModes({
     document,window:{matchMedia:q=>{assert.equal(q,'(max-width: 980px)');return media;}},
     location:new URL('https://example.test/text/read/one/'),URLSearchParams,URL,Event,
-  }).initReaderModes();
+  });
   const check=open=>{
     assert.equal(settings.hidden,!open);
     assert.equal(settings.hasAttribute('data-reading-open'),open);

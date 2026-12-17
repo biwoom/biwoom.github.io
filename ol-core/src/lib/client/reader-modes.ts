@@ -78,11 +78,10 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
   const groups = { mode:'view', lang:'language', pair:'compare' };
   const storage = 'biwoom:reader:v1:' + root.dataset.work;
   const params = new URLSearchParams(location.search);
-  let saved = new URLSearchParams();
-  try { saved = new URLSearchParams(localStorage.getItem(storage) ?? ''); } catch {}
+  // TextReader has already resolved the link, saved settings and initial panel layout.
+  const initialMode = root.dataset.mode;
   const buttons = (key:string) => [...options.querySelectorAll<HTMLButtonElement>('[data-'+key+']')];
   const translated = buttons('compare').length > 0 || !!root.querySelector('.reading-translation');
-  const valid = (key:string, value:string|null) => buttons(key).some(b => b.dataset[key] === value);
   const position = () => {
     const limit = (root.querySelector('.ol-reader-toolbar') ?? options).getBoundingClientRect().bottom + 42;
     const rows = [...root.querySelectorAll<HTMLElement>(translated ? '.reading-translation [data-segment]' : '.ol-story-chapter :is(h2,h3,h4,h5)')];
@@ -118,21 +117,18 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
     peerMenu!.querySelector('summary')!.focus({preventScroll:true});
     if (current && top!==undefined) window.scrollBy(0,current.getBoundingClientRect().top-top);
   });
-  const apply = (modeChange:boolean) => {
+  const apply = (modeChange:boolean, initial = false) => {
     for (const [attr,key] of Object.entries(groups)) {
       for (const button of buttons(key)) button.setAttribute('aria-pressed', String(root.dataset[attr] === button.dataset[key]));
     }
     showPeer();
-    if (modeChange) {
+    if (modeChange || initial) {
       const original = root.querySelector<HTMLButtonElement>('[data-original-toggle]');
       if (original && (original.getAttribute('aria-pressed') === 'true') !== (root.dataset.mode === 'read')) original.click();
-      root.dispatchEvent(new Event('reader:view'));
     }
+    if (modeChange) root.dispatchEvent(new Event('reader:view'));
   };
   for (const [attr,key] of Object.entries(groups)) {
-    const fallback = attr === 'lang' && root.dataset.mode === 'read' ? 'ko' : root.dataset[attr];
-    const value = [params.get(key),saved.get(key)].find(v=>valid(key,v));
-    root.dataset[attr] = value ?? fallback;
     for (const button of buttons(key)) button.addEventListener('click', () => {
       const current = position() ?? document.getElementById(location.hash.slice(1))?.closest<HTMLElement>('[data-segment]');
       const top = current?.getBoundingClientRect().top;
@@ -178,10 +174,8 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
   } else if (hash?.closest('.reading-source')) {
     root.dataset.lang='both'; root.dataset.pair='source';
   } else if (hash?.closest('.reading-target')) root.dataset.lang='both';
-  apply(true);
-  if (translated && params.has('panels')) {
-    root.dispatchEvent(new CustomEvent('reader:restore',{detail:params.get('panels')}));
-  }
+  apply(root.dataset.mode !== initialMode && !root.dataset.initialPanel, true);
+  delete root.dataset.initialPanel;
   for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-edition-link]')) {
     link.addEventListener('click', () => {
       const address = new URL(link.href);
