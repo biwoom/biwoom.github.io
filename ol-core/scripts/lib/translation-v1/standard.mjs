@@ -81,6 +81,11 @@ export function standardEdition(project,unit,key) {
 
 export function standardFiles(project) {
   const {id,pin,library,workId}=project;
+  if(library.v4) {
+    const out=library.legacy ? standardFiles(library.legacy) : new Map();
+    for(const [name,bytes] of library.v4.files) out.set('v2/'+name,bytes.toString('utf8'));
+    return out;
+  }
   const files=new Map(), editions=[];
   for(const unit of [...library.units].sort()) for(const key of editionKeys(library,unit)) {
     assert.match(unit,/^\d+$/);

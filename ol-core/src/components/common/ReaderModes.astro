@@ -5,6 +5,7 @@ import { url } from '../../lib/url';
 import ReaderIcon from './ReaderIcon.astro';
 interface Props { reading?: Reading; href: string }
 const { reading, href } = Astro.props;
+const parallel=reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal);
 ---
 <div id="ol-reading-options" class="reading-options" role="group" aria-label="읽기 설정" data-pagefind-ignore>
   {reading && <details class="edition-choice" data-edition-choice>
@@ -18,7 +19,7 @@ const { reading, href } = Astro.props;
         <small>{item.date} 공개{item.status && ' · '+item.status}{item.current && ' · 읽는 중'}</small>
         {item.pilot && <small>시범본 · 예외 공개 · 인간 전편 감수 전</small>}
         {reading.multiWork && item.stage==='D2' && <small>시범판 · 인간 전편 감수 전</small>}
-        {item.rule==='0.10' && item.stage==='D4' && <small>협의 완료 · 한국어 윤문 전</small>}
+        {['0.10','research-0.11.0'].includes(item.rule) && item.stage==='D4' && <small>협의 완료 · 한국어 윤문 전</small>}
       </a>)}
       <p>판을 바꾸면 같은 구절로 이동합니다. 대조는 전사와 구절 구성이 일치하는 판끼리 가능합니다.</p>
       {reading.peers.length < reading.editions.length-1 && <p>전사나 구절 구성이 다른 판은 위의 고정 주소에서 따로 읽을 수 있습니다.</p>}
@@ -28,11 +29,11 @@ const { reading, href } = Astro.props;
     <div class="reading-switch" role="group" aria-label="읽기 모드">
       <button type="button" data-view="read" title="독서 · 본문에 집중"><ReaderIcon name="read" />독서</button>
       <button type="button" data-view="study" title="학술 · 목차와 주석을 함께 읽기"><ReaderIcon name="study" />학술</button>
-      {reading && <button type="button" data-view="compare" title="대조 · 원문이나 다른 판과 비교"><ReaderIcon name="compare" />대조</button>}
+      {parallel && <button type="button" data-view="compare" title="대조 · 원문이나 다른 판과 비교"><ReaderIcon name="compare" />대조</button>}
     </div>
-    {reading && <>
+    {reading && parallel && <>
       <div class="reading-switch" role="group" aria-label="본문 언어" data-languages>
-        <button type="button" data-language="ko">한국어</button>
+        <button type="button" data-language="ko">{reading.primary.v4?.targetLang.startsWith("ko")??true ? "한국어" : "역문"}</button>
         <button type="button" data-language="zh">원문</button>
         <button type="button" data-language="both" title="원문과 한국어를 이어서 읽기">병기</button>
       </div>

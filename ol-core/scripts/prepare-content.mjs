@@ -1,6 +1,7 @@
 import { PROJECT_ROOT, projectPaths, isMainModule, relativeContentPath, contentFile } from './lib/paths.mjs';
 import fs from "node:fs";
 import path from "node:path";
+import { randomUUID } from "node:crypto";
 import { archiveFiles } from "./lib/translation-archive.mjs";
 import { storyTagInputFields } from "./lib/story-tags.mjs";
 import {
@@ -25,6 +26,8 @@ import {
   isPublicSource,
 } from "./lib/content.mjs";
 export function prepare(root = PROJECT_ROOT) {
+  const file = projectPaths(root).registry;
+  const initial = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
   const registry = readRegistry(root),
     base = projectPaths(root).content;
   const today = publicationDay();
@@ -163,10 +166,21 @@ export function prepare(root = PROJECT_ROOT) {
       else delete registry.folders[key].hidden;
     }
   }
-  const serialized = JSON.stringify(registry, null, 2) + "\n",
-    file = projectPaths(root).registry;
-  if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== serialized)
-    fs.writeFileSync(file, serialized);
+  const serialized = JSON.stringify(registry, null, 2) + "\n";
+  if (initial !== serialized) {
+    // Other builds and the registration CLI must never observe a truncated registry.
+    const temp = file + "." + randomUUID() + ".tmp";
+    const fd = fs.openSync(temp, "wx", initial === null ? 0o666 : fs.statSync(file).mode & 0o777);
+    try {
+      try { fs.writeFileSync(fd, serialized); } finally { fs.closeSync(fd); }
+      const current = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
+      if (current !== initial && current !== serialized)
+        throw new Error("주소 대장이 준비 중 변경되었습니다. 내용을 확인한 뒤 다시 실행하세요.");
+      if (current !== serialized) fs.renameSync(temp, file);
+    } finally {
+      if (fs.existsSync(temp)) fs.unlinkSync(temp);
+    }
+  }
   return registry;
 }
 if (isMainModule(import.meta.url)) {

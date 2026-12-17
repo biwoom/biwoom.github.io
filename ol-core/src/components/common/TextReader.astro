@@ -26,7 +26,7 @@ import '../../styles/reader-modes.css';
 interface Props { edition?: string; entry: Entry; series: Library; part: TextPart; index: number; }
 const { entry, series, part: currentPart, index, edition } = Astro.props;
 const reading = entry.collection === 'published' ? await openReading(entry, edition) : undefined;
-const readerTitle = reading?.multiWork ? reading.primary.metadata.title : entry.data.title;
+const readerTitle = reading?.primary.v4 || reading?.multiWork ? reading.primary.metadata.title : entry.data.title;
 const latest = reading?.editions.find(item => item.latest);
 const active = reading?.editions.find(item => item.current);
 const editionSummary = reading && [reading.primary.key,active?.summary].join(' · ');
@@ -62,8 +62,8 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           <strong>{reading.stage} · {reading.primary.label}</strong>
           {active?.pilot && <small>시범본 · 예외 공개 · 인간 전편 감수 전</small>}
           {reading.multiWork && reading.stage==='D2' && <small>시범판 · 인간 전편 감수 전</small>}
-          {reading.primary.rule==='0.10' && reading.stage==='D4' && <small>인간 1차 전편 감수·협의 완료 · 한국어 윤문 전</small>}
-          {reading.primary.rule==='0.10' && reading.stage.startsWith('R') && <small>인간 2차 전편 감수·협의 완료</small>}
+          {['0.10','research-0.11.0'].includes(reading.primary.rule) && reading.stage==='D4' && <small>인간 1차 전편 감수·협의 완료 · 한국어 윤문 전</small>}
+          {['0.10','research-0.11.0'].includes(reading.primary.rule) && reading.stage.startsWith('R') && <small>인간 2차 전편 감수·협의 완료</small>}
           <div class="hero-edition-line">
             <span><time datetime={reading.date}>{reading.date}</time> 공개</span>
             {edition ? <span>{reading.primary.key}</span>
@@ -135,8 +135,8 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           <ContentRights data={entry.data} />
           {(prev || next || !series.literature) && <nav class="ol-text-document-next" aria-label="자료 탐색">
             {!series.literature && <a href={url(series.url)}>← 문헌 목차</a>}
-            {prev && <a rel="prev" href={siblingUrl(prev)} aria-label={'이전 문서 · '+prev.data.title} title={prev.data.title}>이전 {prev.data.part} 자료</a>}
-            {next && <a rel="next" href={siblingUrl(next)} aria-label={'다음 문서 · '+next.data.title} title={next.data.title}>다음 {next.data.part} 자료 →</a>}
+            {prev && <a rel="prev" href={siblingUrl(prev)} aria-label={'이전 문서 · '+prev.data.title} title={prev.data.title}>이전 {materialLabel(prev)} 자료</a>}
+            {next && <a rel="next" href={siblingUrl(next)} aria-label={'다음 문서 · '+next.data.title} title={next.data.title}>다음 {materialLabel(next)} 자료 →</a>}
           </nav>}
         </div>
       </article>

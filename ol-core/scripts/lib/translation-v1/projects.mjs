@@ -11,10 +11,14 @@ import {frontIdentity, jungtoWorkId} from '../library-works.mjs';
 import {checkAbbreviationsLock,loadAbbreviations} from './abbreviations.mjs';
 import {displayWarning,checkPin,loadPublished,cache,sync,readingEdition,editionKeys} from './front-release.mjs';
 
+import {coordinates,isV4,loadData} from './v4/store.mjs';
+import {parse as parseRegistry} from './v4/contract.mjs';
+import {readLibrary} from './v4/reader.mjs';
+
 function read(name) {
   const file=new URL(name,import.meta.url);
   assert.ok(fs.lstatSync(file).isFile(),'등록 파일 형식 '+name);
-  return JSON.parse(fs.readFileSync(file,'utf8'));
+  return parseRegistry(fs.readFileSync(file),name);
 }
 const lockName=/^[a-z0-9-]+\.lock\.json$/;
 function inProject(id,fn) {
@@ -39,13 +43,30 @@ export function registry(entries=read('projects.json')) {
     checkPin(pin);
     const key=pin.project.toLowerCase();
     const works=repos.get(key)??new Set();
-    if(Object.hasOwn(pin,'work')) {
+    let legacy;
+    if(isV4(pin)) {
+      coordinates(pin.project,pin.work,pin.commit);
+      assert.match(pin.collection_sha256,/^[a-f0-9]{64}$/);
+      assert.ok(item.origins && !item.modelReference && !item.abbreviationsLock);
+      // The original FRONT data/ and publication/works/ are independent namespaces.
+      assert.ok(!works.has('*')&&!works.has(pin.work)&&!works.has(workId),'중복 발행 묶음 '+key);
+      works.add(pin.work); works.add(workId);
+      if(item.legacy) {
+        assert.ok(!item.legacy.legacy && !isV4(item.legacy.lock));
+        [legacy]=registry([item.legacy]);
+        assert.ok(legacy.id===id && legacy.workId===workId && legacy.pin.project===pin.project &&
+          (!legacy.pin.work || legacy.pin.work===pin.work),'이전 계열 불일치');
+      }
+    } else if(Object.hasOwn(pin,'work')) {
       checkWork(pin.work);
       assert.equal(pin.contract,'3.1.0');
       assert.ok(pin.release.startsWith(pin.work+'-') && key!=='biwoom/jungto-studies');
       assert.match(pin.collection_sha256,/^[a-f0-9]{64}$/);
       assert.ok(!works.has('*') && !works.has(pin.work) && !works.has(workId),'중복 발행 묶음 '+key);
       works.add(pin.work); works.add(workId);
+    } else if(id==='jungto-front') {
+      assert.ok(!pin.contract && !works.has('*') && !works.has('FRONT') && !works.has(workId),'중복 발행 묶음 '+key);
+      works.add('FRONT'); works.add(workId);
     } else {
       assert.ok(!works.size && !pin.contract,'중복 발행 묶음 '+key);
       works.add('*');
@@ -71,7 +92,7 @@ export function registry(entries=read('projects.json')) {
       assert.equal(createHash('sha256').update(raw).digest('hex'),sha256,'모델 근거 해시');
       return JSON.parse(raw.toString('utf8'));
     });
-    return {id,workId,part,order,pin,abbreviationPin,modelReference};
+    return {id,workId,part,order,pin,abbreviationPin,modelReference,...(isV4(pin)?{legacy,origins:item.origins}:{})};
   });
 }
 // 01–05 keep their historical identities. The first work reserves 06–14.
@@ -82,17 +103,25 @@ export function identity(id,unit) {
   const token=createHash('sha256').update('translation-v1/'+id+'/'+unit).digest('hex').slice(0,14);
   return {id:'text-'+token,url:'/text/read/'+token+'/'};
 }
-export function loadProjects(action='check') {
-  const rows=registry();
-  syncWorks(rows,action);
-  return rows.map(project=>inProject(project.id,()=>{
+/** @returns {Array<{id:string,workId:string,part:string,order:number,pin:any,library:any,abbreviations:any,abbreviationPin?:any,modelReference?:any}>} */
+export function loadProjects(action='check',entries=undefined,candidate=undefined) {
+  const rows=registry(entries);
+  syncWorks(rows.map(p=>isV4(p.pin)?p.legacy:p).filter(Boolean),action);
+  function load(project) {
     const {pin}=project;
+    if(isV4(pin)) {
+      const legacy=project.legacy && load(project.legacy);
+      const state=project.id===candidate?.id?candidate.state:loadData(pin,project.workId,action);
+      return {...project,library:readLibrary(project,state,legacy),
+        abbreviationPin:legacy?.abbreviationPin,abbreviations:legacy?.abbreviations};
+    }
     const library=pin.work ? loadWork(pin,project.workId) : action==='sync' || (action==='ensure' && !fs.existsSync(cache(pin)))
       ? sync(pin) : loadPublished(pin);
     verifyReference(pin,library,project.modelReference);
     const abbreviations=loadAbbreviations(project.abbreviationPin,pin,library,action);
     return {...project,library,abbreviations};
-  }));
+  }
+  return rows.map(project=>inProject(project.id,()=>load(project)));
 }
 /** @param {Array<{id:string,workId:string,part:string,order:number,pin:any,library:any}>} projects */
 export function projectDocuments(projects,claimed=new Set()) {
@@ -103,30 +132,33 @@ export function projectDocuments(projects,claimed=new Set()) {
       claimed.add(id); claimed.add(url);
       const editions=editionKeys(library,unit);
       const latestKey=readingEdition(library,unit);
-      const {manifest,metadata}=library.get(unit,latestKey);
+      const {manifest,metadata,v4}=library.get(unit,latestKey);
       const first=projectId==='jungto-front' && Object.hasOwn(jungtoUnits,unit);
-      if (projectId==='jungto-front') for (const key of editions) {
+      if (projectId==='jungto-front' && !v4) for (const key of editions) {
         const work=library.get(unit,key).manifest.review?.work;
         if(first || work?.startsWith('W001-')) assert.ok(first && work===jungtoUnits[unit],'정토십요 편 번호와 내부 편명 불일치');
       }
-      const section=first?'제1요 · 불설아미타경요해':part;
+      const section=v4?[part,...v4.path.map(x=>x.label)].join(' · '):first?'제1요 · 불설아미타경요해':part;
+      const group=v4?v4.path.map(p=>String(p.order).padStart(16,'0')+'-'+p.id).join('/') : section;
       const rank=first?2:order;
       /** @type {Record<string,{rule:string,pilot:boolean,collectionPilot?:boolean}>} */
       const editionMeta=Object.fromEntries(editions.map(key=>[key,{
         rule:String(library.get(unit,key).manifest.rule),pilot:isPilot(library,unit,key),
-        ...(pin.work && key.includes('/D2/') ? {collectionPilot:true} : {}),
+        ...((library.legacy?.pin??pin).work && key.includes('/D2/') ? {collectionPilot:true} : {}),
       }]));
       const {rule,pilot}=editionMeta[latestKey];
       const labels=[...new Set(editions.map(k=>k.split('/')[1]))].join('·');
       return {
         projectId,workId,unit,id,url,editions,editionMeta,rule,pilot,latestEdition:latestKey,part:section,
-        partKey:String(rank).padStart(4,'0')+'.'+section,
-        title:metadata.title, date:manifest.date, rights:manifest.rights,
+        partKey:String(rank).padStart(4,'0')+'.'+group,
+        publication:v4,
+        title:v4?v4.label+' · '+metadata.title:metadata.title, date:manifest.date, rights:manifest.rights,
         source:pin.project+'/'+(library.catalog.work??manifest.review?.work??'FRONT')+'/'+unit,
         description:[metadata.author,labels+' 연구본 공개','최신연구본 '+latestKey,displayLabel(manifest),
           pilot ? '시범본 · 예외 공개 · 인간 전편 감수 전' : displayWarning(manifest.warning)].filter(Boolean).join(' · '),
       };
-    }));
+    }).sort((a,b)=>a.publication && b.publication
+      ? a.partKey.localeCompare(b.partKey,'en',{numeric:true}) || a.publication.order-b.publication.order : 0));
 }
 
 // An upgrade must continue to serve every fixed citation from the previous release.

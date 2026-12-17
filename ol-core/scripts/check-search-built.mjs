@@ -127,11 +127,35 @@ for (const { url, id, passages } of originals) {
   assert.ok(html.includes('data-search-originals-body'), url);
   for (const [anchor] of passages) if (anchor) assert.ok(html.includes(`id="${anchor}"`), `${url}#${anchor}`);
 }
+// Every searchable language must link back to the exact canonical work and passage.
+const indexes = new Map();
+for (const entry of publications) {
+  const languages = entry.publication?.searchBlocks;
+  if (!languages) continue;
+  assert.deepEqual(archived.get(entry.id)?.originalLanguages, {...languages}, entry.url);
+  for (const lang of Object.keys(languages)) {
+    const filename = 'originals-' + lang + '.json';
+    if (!indexes.has(filename)) indexes.set(filename, new Map());
+    indexes.get(filename).set(entry.id,entry.url);
+  }
+}
+assert.deepEqual(fs.readdirSync(path.join(dist,'search')).filter(name=>/^originals-.*\.json$/.test(name)).sort(),
+  [...indexes.keys()].sort(), '공개 원문 검색 파일 범위');
+for (const [filename, expected] of indexes) {
+  const rows = JSON.parse(read('/search/' + filename));
+  assert.deepEqual(rows.map(row=>row.id).sort(), [...expected.keys()].sort(), filename);
+  for (const {id,url,passages} of rows) {
+    assert.equal(url, expected.get(id));
+    assert.ok(passages.length, url);
+    for (const [anchor,text] of passages) assert.ok(text && anchor && page(url).includes('id="' + anchor + '"'),url+'#'+anchor);
+  }
+}
 const catalogueMatches = query => findCatalogRecords(catalog, query, 'ALL');
 const textMatches = query => findCatalogRecords(catalog, query, 'TEXT');
 assert.equal(textMatches('불교문헌 시리즈')[0]?.url, '/text/series/');
 assert.equal(textMatches('길장 저술')[0]?.url, '/text/series/jizang/');
-assert.deepEqual(textMatches('길장 저술').filter(item=>item.kind==='work').map(item=>item.title).sort(), ['대승현론','삼론현의']);
+const members = [...page('/text/series/jizang/').matchAll(/data-member="([^"]+)"/g)].map(m => m[1]);
+assert.deepEqual(textMatches('길장 저술').filter(item=>item.kind==='work').map(item=>item.id).sort(), members.sort());
 assert.equal(textMatches('정토십요 시리즈')[0]?.url, '/text/library/f921223a9d8139/');
 assert.equal(textMatches('정토십요 서문모음')[0]?.url, '/text/library/f921223a9d8139/#text-group-jungto-front-matter');
 assert.ok(textMatches('총목').some(row=>row.url===frontIdentity('05').url));

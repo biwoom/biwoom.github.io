@@ -15,6 +15,12 @@ BIWOOM is published from `biwoom/biwoom.github.io` at `https://biwoom.github.io/
 - 독자가 원문과 맥락을 찾아볼 수 있게 확인한 판본과 위치를 남긴다. 전승이나 해석이 여럿이면 그 차이를 밝히고, 번역·해설·각색의 성격을 구분한다. 처음 읽는 사람도 이해할 수 있는 문장을 쓰며 기존 자료의 오류와 깨진 출전 링크도 돌본다. [비움 소개](../../../content/pages/brand.md)
 - 별도 이용 조건이 없는 비움 자체 제작 자료에 CC0 1.0을 적용한다. 외부에서 받은 문헌과 번역·삽화는 공개 전에 출처와 재배포 조건을 확인하고 자료별 권리 표시를 보존한다. [CC0 안내](../../../content/pages/cc0.md)
 
+## 공통 발행 4.0.0
+
+기존 소개 ID를 재사용하고 공개 승인 전에는 새 열람판을 등록하지 않는다. 자료별 권한과 검색 범위를 대조한다. [대조 기록](../../references/publication-alignment.md)
+
+문헌 소개의 `libraryKind`는 `text` 또는 `literature`다. `seriesIds`에는 기존 저술 모음 ID만 쓴다. 기존 문헌의 ID·주소·권리와 기존 번역을 보존한다. 신규 소개와 준비된 주소 대장만 작성하고 신역 본문과 태그는 [공통 연동 매뉴얼](../../references/biwoom-translation-integration-manual.md)에 따라 승인된 판에서 가져온다.
+
 ## Workflow
 
 For translation projects, read the [역경프로젝트 공통 연동 매뉴얼](../../references/biwoom-translation-integration-manual.md) before onboarding a work, adding editions or restoring a registration. Use the existing project registry. Keep the work introduction in `content/text` and load verified publications through the shared reader.
@@ -48,6 +54,14 @@ For 불전문학 documents, use optional `personTags`, `placeTags`, and `topicTa
 - When changing card links or metadata, use `npm run check:content`. When changing card selection, rendered placement, or which assets are published, verify the affected home and card-menu output and article links in a fresh build. Use `npm run check:built` for changes that affect shared generated output.
 
 ## 수정 변경사항
+
+### 2026-12-17 — 중앙 관리와 발행판 대조
+
+중앙 지시, 공개 저장소와 사이트의 승인 범위 및 3자 대조 절차를 구분했다.
+
+### 2026-12-17 — 공통 공개 규격 4.0.0
+
+공통 발행 문헌을 다룰 때의 작업 기준과 확인 경로를 추가했다.
 
 ### 2026-12-17 — 기본 문서와 블로그 포스트
 

@@ -10,12 +10,25 @@ import {checkCoordinates,extract,editionKeys,latestEdition,loadPublished,keepRel
 import {checkWork,loadWork,extractWork,keepWork} from './collection.mjs';
 import {registry,projectFile,projectDocuments,loadProjects,changes} from './projects.mjs';
 
+import {parseArgs} from 'node:util';
+import {visit,isV4} from './v4/store.mjs';
+import {continuity,parse as parseRegistry} from './v4/contract.mjs';
+import {readLibrary} from './v4/reader.mjs';
+import {indexStoryTags} from '../story-tags.mjs';
+
 const hash=buffer=>createHash('sha256').update(buffer).digest('hex');
 const git=(dir,...args)=>execFileSync('git',['--git-dir',dir,...args],{maxBuffer:16*1024*1024});
 const describe=(lib,table)=>lib.units.map(unit=>({
   unit,latest:latestEdition(lib,unit),editions:editionKeys(lib,unit),
-  ...(table && {abbreviations:abbreviationsForUnit(table,lib,unit).flatMap(g=>g.entries).length}),
+  ...(table && (!lib.legacy || Object.hasOwn(lib.legacy.library.catalog.units,unit)) && {
+    abbreviations:abbreviationsForUnit(table,lib.legacy?.library??lib,unit).flatMap(g=>g.entries).length}),
 }));
+
+export function projectStatus({id,pin,library,abbreviationPin,abbreviations}) {
+  return {id,project:pin.project,release:pin.release,commit:pin.commit,units:describe(library,abbreviations),
+    abbreviations:abbreviations && {commit:abbreviationPin.commit,groups:abbreviations.groups.length,
+      entries:abbreviations.groups.flatMap(g=>g.entries).length}};
+}
 
 // Inspection never puts unregistered data in the site cache.
 export function inspectCommit(dir,project,commit,folder,release,previous) {
@@ -43,28 +56,86 @@ function inspectWork(dir,project,commit,folder,work,workId,previous) {
   return {lock,added:changes(previous,library),units:describe(library)};
 }
 const openProject=p=>p.pin.work ? loadWork(p.pin,p.workId) : loadPublished(p.pin);
-export function requireWork(workId,content=readRegistry()) {
+export function requireWork(workId,content=readRegistry(),explicit=false) {
   const name=Object.keys(content.files).find(key=>content.files[key].id===workId);
   assert.ok(name?.startsWith('text/') && name.endsWith('/index.md') && isPublicSource(name,content),
     'content/text의 공개 문헌 index.md ID가 필요합니다. '+workId);
   const meta=normalize(name,fs.readFileSync(contentFile(name),'utf8'),content);
   assert.ok(meta.published && meta.kind==='series','문헌정보 ID를 지정하세요. '+workId);
+  if(explicit) assert.ok(['text','literature'].includes(meta.libraryKind) &&
+    meta.libraryKind===content.files[name].libraryKind,'문헌 소개에 libraryKind를 선언하고 주소 대장을 준비하세요.');
   return meta.seriesUrl;
 }
 function checkWorks(projects) {
   const content=readRegistry();
-  for (const {workId} of projects) requireWork(workId,content);
-  projectDocuments(projects,new Set(Object.values(content.files).flatMap(f=>[f.id,f.url])));
+  for (const {workId,pin} of projects) requireWork(workId,content,isV4(pin));
+  const docs=projectDocuments(projects,new Set(Object.values(content.files).flatMap(f=>[f.id,f.url])));
+  indexStoryTags(docs.map(d=>({source:d.source,storyTags:d.publication?.storyTags})));
+}
+function publish([cmd,...args]) {
+  const fields={inspect:['repo','work','work-id','commit'],register:['repo','work','work-id','commit','id','order','part'],
+    updates:['id','work'],upgrade:['id','commit','work']};
+  assert.ok(Object.hasOwn(fields,cmd),'publication inspect | register | updates | upgrade');
+  const {values:o}=parseArgs({args,options:Object.fromEntries(fields[cmd].map(k=>[k,{type:'string'}]))});
+  const saved=fs.readFileSync(projectFile,'utf8'), rows=parseRegistry(Buffer.from(saved),'projects.json');
+  const prev=rows.find(row=>row.id===o.id);
+  const write=cmd==='register'||cmd==='upgrade';
+  const update=cmd==='updates'||cmd==='upgrade';
+  if(cmd!=='inspect') assert.ok(o.id && !!prev===update,'등록·갱신 대상 확인');
+  if(write) assert.match(o.commit,/^[0-9a-f]{40}$/,'승인한 전체 커밋 필요');
+  const prior=prev && loadProjects().find(p=>p.id===o.id);
+  const repo=prior?.pin.project??o.repo, workId=prior?.workId??o['work-id'];
+  const work=prior?.pin.work??o.work;
+  if(o.work && prior) assert.ok(!prior.pin.work,'문헌 변경 금지');
+  if(update && !work) throw new Error('문헌 코드가 없는 기존 등록을 처음 승계할 때 --work를 지정하세요.');
+  requireWork(workId,readRegistry(),true);
+  return visit(repo,work,workId,o.commit??'HEAD',(state,lock,keep)=>{
+    const old=prior?.library.v4;
+    if(old) continuity(old,state);
+    const added=[...state.records.keys()].filter(key=>!old?.records.has(key));
+    const origins=Object.fromEntries([...state.records.keys()].map(key=>[key,prev?.origins?.[key]??lock.commit]));
+    const next=readLibrary({pin:lock,origins},state,old?prior.library.legacy:prior);
+    const before=prior?.library;
+    const affected=next.units.flatMap(unit=>{
+      const seen=before?.catalog.units[unit];
+      const current=seen ? latestEdition(before,unit) : null;
+      const selected=latestEdition(next,unit);
+      const view=next.get(unit,selected);
+      const previous=current && before.get(unit,current);
+      if(current===selected && previous?.v4?.digest===view.v4?.digest) return [];
+      return [{unit,current,selected,rights:view.manifest.rights,warning:view.manifest.warning,
+        readers:['canonical',...editionKeys(next,unit)],navigationChanged:!previous ||
+          previous.metadata.title!==view.metadata.title || previous.v4?.order!==view.v4?.order ||
+          JSON.stringify(previous.v4?.path)!==JSON.stringify(view.v4?.path)}];
+    });
+    const report={lock,added,affected,units:state.catalog.units.map(u=>u.unit)};
+    if(!write) return report;
+    if(prev) {
+      assert.ok(!old || old.lock.receipt_sha256!==lock.receipt_sha256,'해당 문헌의 새 발행이 없습니다.');
+      rows[rows.indexOf(prev)]={id:prev.id,workId,part:prev.part,order:prev.order,lock,origins,
+        legacy:old ? prev.legacy : prev};
+    } else rows.push({id:o.id,workId,part:o.part,order:Number(o.order),lock,origins});
+    checkWorks(loadProjects('check',rows,{id:o.id,state}));
+    assert.equal(fs.readFileSync(projectFile,'utf8'),saved,'등록 목록 변경 감지');
+    keep();
+    replaceRegistration(rows,saved);
+    return report;
+  });
+}
+function replaceRegistration(rows,saved) {
+  const temp=new URL('./projects.'+process.pid+'.tmp',projectFile);
+  fs.writeFileSync(temp,JSON.stringify(rows,null,2)+'\n',{flag:'wx'});
+  try {
+    assert.equal(fs.readFileSync(projectFile,'utf8'),saved,'등록 목록 변경 감지');
+    fs.renameSync(temp,projectFile);
+  } finally { if(fs.existsSync(temp)) fs.unlinkSync(temp); }
 }
 function run([cmd,...args]) {
+  if(cmd==='publication') return publish(args);
   if (['check','sync','ensure'].includes(cmd)) {
     const projects=loadProjects(cmd);
     checkWorks(projects);
-    return projects.map(({id,pin,library,abbreviationPin,abbreviations})=>({
-      id,project:pin.project,release:pin.release,commit:pin.commit,units:describe(library,abbreviations),
-      abbreviations:abbreviations && {commit:abbreviationPin.commit,groups:abbreviations.groups.length,
-        entries:abbreviations.groups.flatMap(g=>g.entries).length},
-    }));
+    return projects.map(projectStatus);
   }
   if(cmd==='inspect') return inspect(...args.slice(0,3));
   if(cmd==='inspect-work') {
@@ -76,7 +147,7 @@ function run([cmd,...args]) {
     const projects=loadProjects();
     for (const id of args) assert.ok(projects.some(p=>p.id===id),'미등록 프로젝트 '+id);
     return projects.filter(p=>!args.length || args.includes(p.id)).map(p=>({
-      id:p.id,current:p.pin.commit,...(p.pin.work
+      id:p.id,current:p.pin.commit,...(isV4(p.pin) ? publish(['updates','--id',p.id]) : p.pin.work
         ? withRelease(p.pin.project,'HEAD',(dir,sha)=>inspectWork(dir,p.pin.project,sha,null,p.pin.work,p.workId,p.library))
         : inspect(p.pin.project,undefined,'HEAD',p.library)),
     }));
@@ -85,9 +156,10 @@ function run([cmd,...args]) {
   if(collection || cmd==='register' || cmd==='upgrade') {
     const [id,repo,release,commit,workId,order,part]=args;
     assert.match(commit,/^[0-9a-f]{40}$/,'승인한 전체 커밋 필요');
-    const saved=fs.readFileSync(projectFile,'utf8'), rows=JSON.parse(saved);
+    const saved=fs.readFileSync(projectFile,'utf8'), rows=parseRegistry(Buffer.from(saved),'projects.json');
     const prior=registry(rows).find(p=>p.id===id);
     assert.equal(Boolean(prior),cmd.startsWith('upgrade'),'등록과 갱신을 구분하세요.');
+    assert.ok(!isV4(prior?.pin),'publication upgrade 명령을 사용하세요.');
     if(collection) checkWork(release);
     if(prior) {
       assert.equal(prior.pin.project,repo);
@@ -113,6 +185,7 @@ function run([cmd,...args]) {
       const projects=registry(rows);
       const verified=collection ? keepWork(folder,result.lock,prior?.workId??workId) : keepRelease(folder,result.lock);
       checkWorks(projects.map(p=>{
+        if(isV4(p.pin)) return loadProjects('check',[rows.find(row=>row.id===p.id)])[0];
         const library=p.id===id ? verified : openProject(p);
         try {
           verifyReference(p.pin,library,p.modelReference);
@@ -123,12 +196,7 @@ function run([cmd,...args]) {
       }));
       return result;
     },projectPaths().astro);
-    const temp=new URL('./projects.'+process.pid+'.tmp',projectFile);
-    fs.writeFileSync(temp,JSON.stringify(rows,null,2)+'\n',{flag:'wx'});
-    try {
-      assert.equal(fs.readFileSync(projectFile,'utf8'),saved,'등록 목록 변경 감지');
-      fs.renameSync(temp,projectFile);
-    } finally { if(fs.existsSync(temp)) fs.unlinkSync(temp); }
+    replaceRegistration(rows,saved);
     return report;
   }
   throw new Error('inspect-work OWNER/REPO WORK WORK_ID [COMMIT] | register-work ID OWNER/REPO WORK COMMIT WORK_ID ORDER PART | upgrade-work ID OWNER/REPO WORK COMMIT | check | ensure | sync | inspect OWNER/REPO [RELEASE [COMMIT]] | updates [ID] | register ID OWNER/REPO RELEASE COMMIT WORK_ID ORDER PART [ABBR.lock.json] | upgrade ID OWNER/REPO RELEASE COMMIT [ABBR.lock.json]');

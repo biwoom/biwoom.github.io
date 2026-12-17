@@ -54,7 +54,16 @@ test("published library edits record a revision once and keep the registration d
   const intro = "text/001.중관부/001.대승현론/index.md";
   write(root, intro, "# 문헌 소개");
   write(root, rel, "# 첫글");
-  const initial = prepare(root);
+  // A simultaneous reader holding the previous file sees its complete snapshot.
+  const registry = path.join(root, "content-registry.json");
+  const reader = fs.openSync(registry, "r");
+  let initial;
+  try {
+    initial = prepare(root);
+    assert.deepEqual(JSON.parse(fs.readFileSync(reader, "utf8")).files, {});
+    assert.deepEqual(JSON.parse(fs.readFileSync(registry, "utf8")), initial);
+    assert.ok(!fs.readdirSync(root).some(name => name.endsWith(".tmp")));
+  } finally { fs.closeSync(reader); }
   for (const file of [intro, rel]) assert.equal(initial.files[file].updated, undefined);
 
   // A checkout or a filesystem touch is not an editorial change.

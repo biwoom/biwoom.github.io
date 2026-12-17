@@ -80,6 +80,14 @@ content-registry.json    # 문서 식별자·주소·날짜·이력
 <details>
 <summary><strong>Obsidian 집필, 공개 범위와 문서 주소</strong></summary>
 
+### 다언어 공개판 연결
+
+새 문헌은 `content/text/분류/문헌/index.md`의 서지에 `libraryKind: text`(경론) 또는 `libraryKind: literature`(불전문학)를 적습니다. `npm run prepare:content`로 주소 대장을 준비합니다. 기존 문헌은 같은 소개와 주소를 사용합니다.
+
+발행자가 승인한 `biwoom.publication` 4.0.0의 Git 커밋을 확인하고 `npm run translation -- publication`의 `inspect`와 `register`로 [등록 목록](ol-core/scripts/lib/translation-v1/projects.json)에 한 행을 추가합니다. 후속 판은 `updates`로 검토하고 `upgrade`로 그 행만 갱신합니다. 원문 공개와 검색, 구절 대조는 판별 권리와 검증 결과를 따릅니다. 기존 번역과 고정판은 계속 읽을 수 있습니다.
+
+[연동 매뉴얼](.agents/references/biwoom-translation-integration-manual.md) · [기술 검사](.agents/references/translation-v1.md) · [모의 전환 결과](.agents/references/publication-v4-verification.md) · [중앙 관리·Git·사이트 대조](.agents/references/publication-alignment.md)
+
 ### 기존 번역과 증분 빌드
 
 [기존 번역 저장소](https://github.com/biwoom/translation-archive)에서 삼론현의 19편, 대승현론 53편, 마하붓다왐사 239편, 담마빠다이야기 374편을 관리합니다. 비움은 [고정한 커밋](ol-core/scripts/lib/translation-archive.lock.json)에서 원고를 받아 지문과 주소 대장을 대조합니다. 문헌정보에서 기존 번역과 신역을 구분하고 이전 주소에서 그대로 열람합니다.
@@ -179,6 +187,14 @@ DESIGN·NET·엔터티·온톨로지 전용 기능은 제거했습니다. 기존
 </details>
 
 ## 수정 변경사항
+
+### 2026-12-17 — 중앙 관리와 발행판 대조
+
+중앙 지시, 공개 저장소와 사이트의 승인 범위 및 3자 대조 절차를 구분했다.
+
+### 2026-12-17 — 공통 공개 규격 4.0.0
+
+공통 발행 문헌 소개와 최초 등록·후속 갱신 절차를 안내했다.
 
 ### 2026-12-17 — 기본 문서와 블로그
 

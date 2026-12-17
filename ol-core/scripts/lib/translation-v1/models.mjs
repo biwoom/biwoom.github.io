@@ -112,6 +112,12 @@ export function editionModels(project,unit,key) {
   const {pin,library,modelReference}=project;
   const view=library.get(unit,key);
   const m=view.manifest;
+  if(view.v4) return view.checks.models.map(row=>({
+    origin:'checks',phase:row.role,role:roles[row.role],model:row.model,
+    detail:'버전 '+row.version+' · 작업일 '+row.day,source:'공개 감수 기록',
+    href:'/translation/standard/v2/'+project.id+'/'+m.citation+'/checks.json'
+  }));
+  if(library.legacy) return editionModels(library.legacy,unit,key);
   if (pin.work && library.contractVersion==='3.1.0') {
     validateDisclosure(view.disclosure,pin.project,view);
     return view.disclosure.models.map(row=>({

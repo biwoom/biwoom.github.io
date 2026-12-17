@@ -516,6 +516,15 @@ test('시리즈 소속과 문헌별 리더를 분리하고 권두·관련 자료
   const entries=Array.from({length:9},(_,i)=>published(String(i+6).padStart(2,'0')));
   const host=work(jungtoWorkId,front);
   const [a,b]=api.authorSeries[0].members.map(id=>work(id,[{id}]));
+  const added=work("text-new",[{id:"unit"}]);
+  added.meta.data={seriesIds:["jizang"]};
+  a.meta.data={seriesIds:["jizang"]};
+  assert.equal(api.memberships(added)[0].id,"jizang");
+  const members=api.seriesDirectory([added,b,a]).authors[0].works;
+  assert.equal(members.length,3);
+  assert.equal(members[2],added);
+  added.meta.data.seriesIds=["missing"];
+  assert.throws(()=>api.seriesDirectory([added]),/시리즈 ID/);
   assert.equal(api.seriesDirectory([host]).authors.length,0);
   assert.equal(api.seriesDirectory([a,work(b.meta.id,[])]).authors[0].works.length,1);
   assert.equal(api.seriesDirectory([b,a]).authors[0].works[0],a);

@@ -63,6 +63,13 @@ export function editionSelection(library,unit,explicit) {
 
 // Never infer correspondence from display order, pagination or translated text.
 export function canCompare(left,right) {
+  if(left.v4 || right.v4) {
+    const alignment=left.v4?.alignment;
+    return !!alignment && alignment.groups.every(g=>g.sources.length===1 && g.targets.length===1) &&
+      alignment.groups.length===left.source.length && isDeepStrictEqual(alignment,right.v4?.alignment) &&
+      isDeepStrictEqual(left.source,right.source) && isDeepStrictEqual(left.page.paragraphs.map(p=>[p.format,p.originals]),
+        right.page.paragraphs.map(p=>[p.format,p.originals]));
+  }
   if (left.manifest.work!==right.manifest.work || left.manifest.language!==right.manifest.language ||
       left.manifest.unit!==right.manifest.unit || left.manifest.source!==right.manifest.source ||
       !isDeepStrictEqual(left.source,right.source) || left.body.length!==right.body.length ||

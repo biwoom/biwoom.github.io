@@ -50,7 +50,7 @@ jobs:
           path: |
             .astro/translation-v1
             .astro/translation-abbreviations
-          key: translations-v1-${{ hashFiles('ol-core/scripts/lib/translation-v1/*.json') }}
+          key: translations-v4-${{ hashFiles('ol-core/scripts/lib/translation-v1/*.json', 'ol-core/scripts/lib/translation-v1/v4/*') }}
 
       - name: Restore incremental results
         uses: actions/cache@v4
@@ -64,6 +64,7 @@ jobs:
         run: |
           npm run archive -- ensure
           npm run translation -- ensure
+          node --test ol-core/scripts/check-publication-v4.mjs
 
       - name: Check content
         run: npm run check

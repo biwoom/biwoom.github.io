@@ -31,8 +31,8 @@ function createCache(footer) {
   const rules = sourceDigest(root, [
     'ol-core/src','ol-core/scripts/lib','ol-core/scripts/remark-content.mjs',
     'ol-core/scripts/rehype-reader-footnotes.mjs','astro.config.mjs','site-config.mjs',
-    'package-lock.json','dist/_astro'
-  ], file => !file.startsWith('ol-core/scripts/lib/') || !file.endsWith('.json'));
+    'package-lock.json','ol-core/public/fonts','dist/_astro'
+  ], file => !file.startsWith('ol-core/scripts/lib/') || !file.endsWith('.json') || file.endsWith('.schema.json'));
   const shared = digest([rules,footer,new Date().getFullYear()]);
   const projects = new Map(registry().map(project => [project.id,digest(project)]));
   const pages = resultCache('readers',root);
@@ -46,7 +46,7 @@ export async function renderReader(route, props, footer, next) {
   const { pages, shared, projects } = state;
   const { reader, series } = props;
   const { entry } = reader;
-  const project = projects.get(entry.projectId);
+  const project = entry.publicationDigest ?? projects.get(entry.projectId);
   if (!entry.data.archived && !project) return next();
   const key = readerKey(shared, series, reader, project);
   const html = pages.read(route,key);

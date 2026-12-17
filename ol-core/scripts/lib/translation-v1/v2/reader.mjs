@@ -92,7 +92,7 @@ export function splitText(text, markers) {
 
 // The shared transcription and its legacy title never change when reviewing a translation.
 const defaults = source => [{level:2,text:source.title,offset:0}];
-function validateTitles(source,row,manifest) {
+function validateTitles(source,row) {
   if (!row.headings) return;
   requireValid(source?.layer==='본문', '소제목 대상 '+row.id);
   const letters=points(row.ko);
@@ -166,7 +166,7 @@ function checkTitleLog(v,prior) {
 
 function checkView(v) {
   const src=keyed(v.source,'전사'), ko=keyed(v.translation,'역문'), notes=keyed(v.notes,'각주');
-  const {unit,cycle,stage}=v.manifest;
+  const {unit,stage}=v.manifest;
   requireValid(v.metadata.unit===unit && v.checks.rows===ko.size && v.checks.notes===notes.size, '편·구절·주석 집계');
   requireValid(src.size > 0 && equal([...src.keys()],[...ko.keys()]) &&
     v.alignments.every(a=>a.source.length===1 && equal(a.source,a.target)), '다른 편 구절');
@@ -194,7 +194,7 @@ function checkView(v) {
   const pieces=new Map();
   for (const r of ko.values()) {
     requireValid(r.ko.trim() && hash(r.ko)===r.sha256,'역문 해시 '+r.id);
-    validateTitles(src.get(r.id),r,v.manifest);
+    validateTitles(src.get(r.id),r);
     if (r.headings) requireValid(v.alignments.some(a=>a.source.length===1 && a.target.length===1 &&
       a.source[0]===r.id && a.target[0]===r.id),'소제목 일대일 대응 '+r.id);
     pieces.set(r.id,splitText(r.ko,attached.get(r.id)));

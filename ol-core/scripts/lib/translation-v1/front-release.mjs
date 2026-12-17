@@ -102,6 +102,10 @@ function validate(input,hash) {
 export function readerDocument(library,unit,key=undefined,against=undefined) {
   key ??= readingEdition(library,unit);
   const v=library.get(unit,key);
+  if(v.v4) {
+    if(against) assert.ok(comparisonKeys(library,unit,key).includes(against),'대조 불가');
+    return v.page;
+  }
   const ids=new Set(v.source.map(s=>s.id));
   const peers=against===null ? [] : comparisonKeys(library,unit,key);
   if (against) assert.ok(peers.includes(against),'같은 전사·구절의 다른 판을 선택하세요.');

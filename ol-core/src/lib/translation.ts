@@ -17,16 +17,16 @@ function verified() {
 export function publicEditionFiles() {
   const { api, projects } = verified();
   return projects.flatMap(project => Array.from(api.standardFiles(project), ([file, body]) => ({
-    params: { file: project.id+'/'+file.slice(0, -5) }, props: { body }
+    params: { file: file.startsWith('v2/') ? 'v2/'+project.id+'/'+file.slice(3,-5) : project.id+'/'+file.slice(0,-5) }, props: { body }
   })));
 }
 export const editionUrl = (url: string, key: string) => url + 'editions/' + key + '/';
-function publicationLinks(pin: {project:string; commit:string; release:string; work?:string}) {
+function publicationLinks(pin: {project:string; commit:string; release:string; work?:string; contract?:string}) {
   const repository = 'https://github.com/' + pin.project;
   const sourceRoot = repository + '/blob/' + pin.commit;
-  const base = pin.work ? sourceRoot+'/works/'+pin.work : sourceRoot;
+  const base = pin.contract==='4.0.0' ? sourceRoot+'/publication/works/'+pin.work : pin.work ? sourceRoot+'/works/'+pin.work : sourceRoot;
   const catalogUrl = pin.work ? base+'/catalog.json' : base+'/data/catalog.json';
-  return {repository, sourceRoot, catalogUrl, multiWork:!!pin.work, receiptUrl:base+'/releases/'+pin.release+'.json'};
+  return {repository, sourceRoot, catalogUrl, multiWork:pin.contract==='3.1.0', receiptUrl:base+'/releases/'+pin.release+'.json'};
 }
 export function workSources(workId: string) {
   return verified().projects.filter(project => project.workId === workId)
@@ -43,16 +43,20 @@ export async function publishedEntries(entries: CollectionEntry<'text'>[]) {
   const claimed = new Set(entries.flatMap(e=>[e.id,e.data.url]));
   return api.projectDocuments(projects,claimed).map(row=>{
     const intro = entries.find(e=>e.id===row.workId && e.data.published && e.data.kind==='series');
+    if(row.publication && !intro?.data.libraryKind) throw new Error('문헌 분류 누락 '+row.workId);
     if (!intro) throw new Error('공개 문헌 소개가 없습니다. '+row.projectId+' / '+row.workId);
     const {id,projectId,unit,latestEdition,editions,url,source,part,partKey,title,description}=row;
     return {
       id:String(id), projectId:String(projectId),unit:String(unit),latestEdition,editions,collection:'published' as const,
+      searchBlocks:row.publication?.searchBlocks as Record<string,number[]>|undefined,
+      publicationDigest:row.publication?.digest as string|undefined,
       rule:String(row.rule), pilot:!!row.pilot,
       editionMeta:row.editionMeta as Record<string,{rule:string;pilot:boolean;collectionPilot?:boolean}>,
       data: {
         ...intro.data, kind:'document' as const,url,source,part:String(part),partKey,
-        order:Number(unit),title:String(title),description,
-        date:new Date(row.date),updated:undefined,tags:[],storyTags:[],
+        order:Number(row.publication?.order ?? unit),title:String(title),description,
+        date:new Date(row.date),updated:undefined,tags:(row.publication?.tags??[]) as string[],
+        storyTags:(row.publication?.storyTags??[]) as CollectionEntry<'text'>['data']['storyTags'],
         originalTitle:undefined,originalTitleLang:undefined,bibliography:undefined,
         copyrightNotice:String(row.rights),
       },
@@ -76,7 +80,9 @@ export type Revision = {id:string; reason?:string} & (
 export interface Paragraph {
   id: string; role: 'main'|'inline'; original: string; address: string; title: string;
   headings: Heading[];
-  parts: ({text: string}|{heading:Heading}|{noteId: string; at: number; order: number})[];
+  originals?: {id:string;sourceId:string;lang:string;text:string;dir?:string}[];
+  dir?:string;format?:string;
+  parts: ({text: string;lang?:string;dir?:string}|{heading:Heading}|{noteId: string; at: number; order: number})[];
   notes: Reference[];
 }
 export interface HistoryItem {
@@ -85,7 +91,9 @@ export interface HistoryItem {
   alternative?:string; reference?:string; proposer?:string; reopen?:string;
   accepted?:string; excluded?:string; unresolved?:string; applied?:string;
 }
+interface Witness { id:string;title:string;edition:string;lang:string;provider?:string;url?:string;rights:{search:boolean;notice:string} }
 export interface Page {
+  v4?:{base:Witness;sources:Witness[];hasOriginal:boolean;targetLang:string;search:boolean;groups:HelpGroup[];commit:string;release:string};
   key: string; rule:string; date:string; label: string; warning: string; citation: string;
   history?:HistoryItem[];
   steps?:{stage:string;date:string;sha256:string}[];
@@ -119,12 +127,14 @@ export async function openReading(entry:{projectId:string;unit:string}, key?:str
   return projectReading(api,project,entry.unit,key);
 }
 export function projectReading(api:API, project:ReturnType<API['loadProjects']>[number], unit:string, key?:string) {
-  const {library,pin}=project;
+  const {library}=project;
   const selection=api.editionSelection(library,unit,key);
   const selected=selection.selectedKey;
   const keys=selection.editions.map(item=>item.key);
-  const groups:HelpGroup[]=api.abbreviationsForUnit(project.abbreviations,library,unit,selected);
   const primary:Page=api.readerDocument(library,unit,selected,null);
+  const current=primary.v4?project:library.legacy??project;
+  const pin=primary.v4 ? {...project.pin,commit:primary.v4.commit,release:primary.v4.release} : current.pin;
+  const groups:HelpGroup[]=primary.v4?.groups??api.abbreviationsForUnit(current.abbreviations,current.library,unit,selected);
   const peers:Page[]=api.comparisonKeys(library,unit,selected).map(k=>api.readerDocument(library,unit,k,null));
   const {manifest}=library.get(unit,selected);
   const source=String(manifest.assets.source);
@@ -132,12 +142,12 @@ export function projectReading(api:API, project:ReturnType<API['loadProjects']>[
   const editions=selection.editions.map(item=>({
     ...item,display:editionName(item.key,keys),models:api.editionModels(project,unit,item.key),
     status:item.latest ? '최신연구본' : '연구본',
-    summary:researchSummary(item.key,selection.latestKey,item.label,item.rule,item.pilot,!!pin.work && item.stage==='D2'),
+    summary:researchSummary(item.key,selection.latestKey,item.label,item.rule,item.pilot,(library.legacy??project).pin.contract==='3.1.0' && item.stage==='D2'),
   }));
   return {
     primary,peers,editions,latestKey:selection.latestKey,
-    standardRoot:'/translation/standard/'+project.id+'/'+unit+'/'+selected+'/',
-    peerFiles:library.contractVersion==='1.5.0' ? new Map(peers.map(page=>[page.key,comparisonFile(page).hash])) : undefined,
+    standardRoot:primary.v4 ? '/translation/standard/v2/'+project.id+'/'+primary.citation+'/' : '/translation/standard/'+project.id+'/'+unit+'/'+selected+'/',
+    peerFiles:current.library.contractVersion==='1.5.0' ? new Map(peers.map(page=>[page.key,comparisonFile(page).hash])) : undefined,
     groups, helpId:'abbr:'+project.id+':'+pin.release+':'+unit,
     fixed:key!=null,stage:String(manifest.stage),...publicationLinks(pin),
     date:String(manifest.date),commit:String(pin.commit),source,transcription,
@@ -150,7 +160,7 @@ export type Reading = Awaited<ReturnType<typeof openReading>>;
 export function sameProcedure(reading: Reading) {
   const cycle=reading.primary.key.split('/')[0];
   return reading.editions.filter(e=>e.cycle===cycle &&
-    (e.rule==='0.10')===(reading.primary.rule==='0.10'));
+    (e.rule==='0.10'||e.rule==='research-0.11.0')===(reading.primary.rule==='0.10'||!!reading.primary.v4));
 }
 export const pilotNotice = '시범본 · 예외 공개 · 인간 전편 감수 전';
 
@@ -177,7 +187,8 @@ export type ComparisonData = {
 export function comparisonFiles() {
   const {api,projects}=verified();
   const files=new Map<string,string>();
-  for(const {library} of projects) {
+  for(const project of projects) {
+    const library=project.library.legacy?.library??project.library;
     if (library.contractVersion!=='1.5.0') continue;
     for(const unit of library.units) for(const key of api.editionKeys(library,unit)) {
       if (!api.comparisonKeys(library,unit,key).length) continue;

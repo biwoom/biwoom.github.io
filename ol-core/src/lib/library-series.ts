@@ -32,11 +32,20 @@ export const isCompilation = (work: Library) => work.meta?.id === jungtoWorkId;
 export function frontRole(id: string) {
   return prefaces.has(id) ? "서문" : id === contents ? "총목" : undefined;
 }
+function declaredSeries(work: Library) {
+  const ids = work.meta?.data?.seriesIds ?? [];
+  for (const id of ids) {
+    if (isCompilation(work) || !authorSeries.some(s => s.id === id))
+      throw new Error("문헌 소개의 시리즈 ID를 확인하세요. " + work.label + " / " + id);
+  }
+  return ids;
+}
 export function memberships(item: Library | Row) {
   const work = 'host' in item ? item.host : item;
   if (!work.count) return [];
   if (isCompilation(work)) return [{ id: jungtoWorkId, label: work.label, url: work.url }];
-  return authorSeries.filter(series => series.members.includes(work.meta?.id ?? ""));
+  const declared = declaredSeries(work);
+  return authorSeries.filter(series => series.members.includes(work.meta?.id ?? "") || declared.includes(series.id));
 }
 
 type Row = Library & { rowId: string; rowKind: "work" | "front" | "related"; host: Library; anchor?: string };
@@ -86,8 +95,19 @@ export function catalogSummary(rows: Row[]) {
 export function seriesDirectory(library: Library[]) {
   const byId = new Map(library.filter(w => w.count && w.meta).map(w => [w.meta!.id, w]));
   const host = byId.get(jungtoWorkId);
+  const additions = new Map<string, Library[]>();
+  for (const work of byId.values()) {
+    for (const id of declaredSeries(work)) {
+      const rows = additions.get(id) ?? [];
+      rows.push(work);
+      additions.set(id, rows);
+    }
+  }
   const authors = authorSeries.flatMap(series => {
     const works = series.members.flatMap(id => byId.get(id) ?? []);
+    for (const work of additions.get(series.id) ?? []) {
+      if (!series.members.includes(work.meta!.id)) works.push(work);
+    }
     return works.length ? [{...series, works}] : [];
   });
   return { host, authors };

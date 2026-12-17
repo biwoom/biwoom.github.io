@@ -81,7 +81,7 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
   let saved = new URLSearchParams();
   try { saved = new URLSearchParams(localStorage.getItem(storage) ?? ''); } catch {}
   const buttons = (key:string) => [...options.querySelectorAll<HTMLButtonElement>('[data-'+key+']')];
-  const translated = buttons('compare').length > 0;
+  const translated = buttons('compare').length > 0 || !!root.querySelector('.reading-translation');
   const valid = (key:string, value:string|null) => buttons(key).some(b => b.dataset[key] === value);
   const position = () => {
     const limit = (root.querySelector('.ol-reader-toolbar') ?? options).getBoundingClientRect().bottom + 42;

@@ -374,6 +374,11 @@ for (const [source, record] of Object.entries(registry.files)) {
 }
 const tagDirectoryPage = number => number > 1 ? `${storyTagsPath}${number}/` : storyTagsPath;
 const storyTagDirectory = fs.readFileSync(path.join(dist, storyTagsPath, "index.html"), "utf8");
+for (const {workId,source,url,publication} of publications) {
+  if(!publication?.storyTags.length) continue;
+  const seriesUrl=Object.values(registry.files).find(row=>row.id===workId).url;
+  taggedStoryDocuments.push({source,url,seriesUrl,storyTags:publication.storyTags});
+}
 const storyTags = indexStoryTags(taggedStoryDocuments);
 const taggedWorks = [...new Set(taggedStoryDocuments.map(data => sitePath(data.seriesUrl)))].sort();
 function verifyTagScope(html, route) {
@@ -641,7 +646,7 @@ for (const section of ["text"]) {
     assert.equal((detail.match(/>발행 기록<\/a>/g) ?? []).length, pins.length);
     for (const pin of pins) {
       const repo = 'https://github.com/'+pin.project;
-      const base=repo+'/blob/'+pin.commit+(pin.work ? '/works/'+pin.work : '');
+      const base=repo+'/blob/'+pin.commit+(pin.contract==='4.0.0'?'/publication':'')+(pin.work ? '/works/'+pin.work : '');
       const catalogHref=base+(pin.work ? '/catalog.json' : '/data/catalog.json');
       for (const href of [repo,catalogHref,base+'/releases/'+pin.release+'.json']) {
         assert.ok(detail.includes('href="'+href+'"'),href);
@@ -680,7 +685,9 @@ for (const section of ["text"]) {
       const first=matched[0];
       const lib=projects.find(p=>p.id===first.projectId).library;
       if (lib.get(first.unit,first.latestEdition).notes.length) assert.match(overview, /#ol-reader-footnotes/);
-      assert.match(overview, /view=compare&amp;compare=source/);
+      const initial=matched.find(d=>overview.includes('href="'+d.url+'?view=study&'))??first;
+      const initialView=projects.find(p=>p.id===initial.projectId).library.get(initial.unit,initial.latestEdition);
+      assert.equal(overview.includes('view=compare&amp;compare=source'),initialView.v4?.hasOriginal??true,url);
       const links = matched.flatMap(item=>item.editions.map(key=>item.url+'editions/'+key+'/'));
       assert.deepEqual([...overview.matchAll(/href="([^"]+\/editions\/[^"]+)"/g)].map(m=>m[1]).sort(),links.sort());
     } else {
@@ -929,9 +936,9 @@ for (const {projectId,unit,url,editions,latestEdition} of publications) {
         page.pilot && '시범본 · 예외 공개',
         library.contractVersion==='3.1.0' && manifest.stage==='D2' && '시범판',
         ['D1','D2'].includes(manifest.stage) && '인간 전편 감수 전',
-        manifest.rule==='0.10' && manifest.stage==='D4' && '한국어 윤문 전'].filter(Boolean).join(' · '),
+        ['0.10','research-0.11.0'].includes(manifest.rule) && manifest.stage==='D4' && '한국어 윤문 전'].filter(Boolean).join(' · '),
       edition:key, label:page.metadata.sigla.B || page.metadata.source.title,
-      transcription:library.contractVersion==='3.1.0' ? page.metadata.source.title : manifest.assets.source.split('/').slice(-3,-1).join('/'),
+      transcription:page.v4 || library.contractVersion==='3.1.0' ? page.metadata.source.title : manifest.assets.source.split('/').slice(-3,-1).join('/'),
       issued:page.date, addresses:Object.fromEntries(page.paragraphs.map(p=>[p.id,p.address])),
     },route+' only exports public citation fields');
   }

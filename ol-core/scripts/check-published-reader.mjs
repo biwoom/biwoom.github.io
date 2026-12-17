@@ -19,7 +19,19 @@ let citations=0;
 const projects=loadProjects();
 for (const project of projects) {
   const expected=standardFiles(project);
-  const dir=path.join(dist,'translation/standard',project.id);
+  const root=path.join(dist,'translation/standard');
+  for(const [name,body] of expected) if(name.startsWith('v2/')) {
+    const file=path.join(root,'v2',project.id,name.slice(3));
+    assert.equal(fs.readFileSync(file,'utf8'),body,file);
+  }
+  if(project.library.v4) {
+    const dir=path.join(root,'v2',project.id);
+    const files=fs.readdirSync(dir,{recursive:true}).filter(n=>fs.statSync(path.join(dir,n)).isFile());
+    assert.deepEqual(files.sort(),[...project.library.v4.files.keys()].sort());
+    for(const file of files) expected.delete('v2/'+file);
+    if(!expected.size) continue;
+  }
+  const dir=path.join(root,project.id);
   const files=fs.readdirSync(dir,{recursive:true}).filter(name=>fs.statSync(path.join(dir,name)).isFile());
   assert.deepEqual(files.sort(),[...expected.keys()].sort(),'표준 공개 파일 목록 '+project.id);
   for (const [name,body] of expected) {
@@ -38,12 +50,12 @@ for (const project of projects) for (const unit of project.library.units) {
   assert.equal(records.length,1);
   assert.equal(records[0].url,url);
   const passages = originals.find(item=>item.url===url)?.passages;
-  assert.ok(passages?.length,unit);
+  if(!library.get(unit,latest).v4) assert.ok(passages?.length,unit);
   for (const key of [undefined,...keys]) {
     const route = key ? fixed(key) : url;
     const html = read(route);
     const primary = readerDocument(library,unit,key,null);
-    const groups=abbreviationsForUnit(abbreviations,library,unit,primary.key);
+    const groups=primary.v4?.groups??abbreviationsForUnit(abbreviations,library.legacy?.library??library,unit,primary.key);
     assert.equal(primary.key,key??latest);
     const peers = comparisonKeys(library,unit,primary.key).map(k=>readerDocument(library,unit,k,null));
     const cycle=primary.key.split('/')[0];
@@ -63,6 +75,42 @@ for (const project of projects) for (const unit of project.library.units) {
     const saved=JSON.parse(attr(nodes.find(n=>attr(n,'data-save-entry')),'data-save-entry'));
     assert.equal(saved.edition,primary.key);
     assert.equal(saved.href,fixed(primary.key));
+    if(primary.v4) {
+      const ids=new Map(nodes.filter(n=>attr(n,'id')).map(n=>[attr(n,'id'),n]));
+      assert.equal(ids.size,nodes.filter(n=>attr(n,'id')).length,route+' 중복 ID');
+      assert.equal(nodes.some(n=>attr(n,'data-view')==='compare'),primary.v4.hasOriginal,route);
+      assert.equal(nodes.some(n=>attr(n,'data-language')==='zh'),primary.v4.hasOriginal,route);
+      assert.ok(html.includes(primary.v4.commit) && html.includes(primary.v4.release),route);
+      for(const name of ['checks','edition','manifest']) assert.ok(html.includes('/translation/standard/v2/'+projectId+'/'+primary.citation+'/'+name+'.json'));
+      for(const p of primary.paragraphs) {
+        const section=walk(ids.get(p.id));
+        assert.equal(attr(section[0],'data-source-address'),p.address);
+        const sources=section.filter(n=>attr(n,'data-source-lang'));
+        assert.deepEqual(sources.map(n=>[attr(n,'lang'),attr(n,'dir'),plain(n)]),p.originals.map(r=>[r.lang,r.dir??'auto',r.text]));
+        for(const doc of [primary,...peers]) {
+          const row=section.find(n=>attr(n,'data-version')===doc.key);
+          assert.equal(attr(row,'lang'),doc.v4.targetLang);
+          const pieces=doc.paragraphs.find(r=>r.id===p.id).parts;
+          assert.equal(text(walk(row).filter(n=>attr(n,'data-translation-run')!==undefined)
+            .flatMap(n=>n.childNodes).map(n=>n.tagName==='sup'?'['+attr(walk(n).find(c=>c.tagName==='a'),'data-note')+']':plain(n)).join('')),
+            text(pieces.map(part=>part.text??'['+part.noteId+']').join('')),route);
+          for(const ref of walk(row).filter(n=>attr(n,'data-note'))) {
+            const note=ids.get(attr(ref,'href').slice(1));
+            assert.ok(plain(note).includes(doc.paragraphs.flatMap(p=>p.notes).find(n=>n.id===attr(ref,'data-note')).body));
+            assert.ok(ids.has(attr(note,'data-footnote-return').slice(1)));
+            markers++;
+          }
+        }
+      }
+      if(!key) for(const lang of Object.keys(primary.v4.searchBlocks)) {
+        const rows=JSON.parse(fs.readFileSync(path.join(dist,'search','originals-'+lang+'.json')));
+        const expected=primary.paragraphs.flatMap(p=>p.originals.filter(s=>s.lang===lang &&
+          primary.v4.sources.find(src=>src.id===s.sourceId).rights.search).map(s=>s.text));
+        assert.deepEqual(rows.find(r=>r.url===url).passages.map(item=>item[1]),expected);
+      }
+      pages++;
+      continue;
+    }
     if (pin.work) {
       const title = primary.metadata.title;
       assert.equal(text(plain(nodes.find(n=>n.tagName==='h1'))),text(title),route);
@@ -255,7 +303,43 @@ for (const project of projects) for (const unit of project.library.units) {
       // Translation text belongs inside its run. An empty study panel must not emit a bare 0.
       const stray = ids.get(p.id).childNodes.filter(n=>n.nodeName==='#text' && n.value.trim());
       assert.deepEqual(stray.map(n=>n.value.trim()), [], route+' '+p.id+' 구절 밖에 출력된 문자');
-      if (pin.work) {
+      if(primary.v4) {
+      const ids=new Map(nodes.filter(n=>attr(n,'id')).map(n=>[attr(n,'id'),n]));
+      assert.equal(ids.size,nodes.filter(n=>attr(n,'id')).length,route+' 중복 ID');
+      assert.equal(nodes.some(n=>attr(n,'data-view')==='compare'),primary.v4.hasOriginal,route);
+      assert.equal(nodes.some(n=>attr(n,'data-language')==='zh'),primary.v4.hasOriginal,route);
+      assert.ok(html.includes(primary.v4.commit) && html.includes(primary.v4.release),route);
+      for(const name of ['checks','edition','manifest']) assert.ok(html.includes('/translation/standard/v2/'+projectId+'/'+primary.citation+'/'+name+'.json'));
+      for(const p of primary.paragraphs) {
+        const section=walk(ids.get(p.id));
+        assert.equal(attr(section[0],'data-source-address'),p.address);
+        const sources=section.filter(n=>attr(n,'data-source-lang'));
+        assert.deepEqual(sources.map(n=>[attr(n,'lang'),attr(n,'dir'),plain(n)]),p.originals.map(r=>[r.lang,r.dir??'auto',r.text]));
+        for(const doc of [primary,...peers]) {
+          const row=section.find(n=>attr(n,'data-version')===doc.key);
+          assert.equal(attr(row,'lang'),doc.v4.targetLang);
+          const pieces=doc.paragraphs.find(r=>r.id===p.id).parts;
+          assert.equal(text(walk(row).filter(n=>attr(n,'data-translation-run')!==undefined)
+            .flatMap(n=>n.childNodes).map(n=>n.tagName==='sup'?'['+attr(walk(n).find(c=>c.tagName==='a'),'data-note')+']':plain(n)).join('')),
+            text(pieces.map(part=>part.text??'['+part.noteId+']').join('')),route);
+          for(const ref of walk(row).filter(n=>attr(n,'data-note'))) {
+            const note=ids.get(attr(ref,'href').slice(1));
+            assert.ok(plain(note).includes(doc.paragraphs.flatMap(p=>p.notes).find(n=>n.id===attr(ref,'data-note')).body));
+            assert.ok(ids.has(attr(note,'data-footnote-return').slice(1)));
+            markers++;
+          }
+        }
+      }
+      if(!key) for(const lang of Object.keys(primary.v4.searchBlocks)) {
+        const rows=JSON.parse(fs.readFileSync(path.join(dist,'search','originals-'+lang+'.json')));
+        const expected=primary.paragraphs.flatMap(p=>p.originals.filter(s=>s.lang===lang &&
+          primary.v4.sources.find(src=>src.id===s.sourceId).rights.search).map(s=>s.text));
+        assert.deepEqual(rows.find(r=>r.url===url).passages.map(item=>item[1]),expected);
+      }
+      pages++;
+      continue;
+    }
+    if (pin.work) {
         assert.equal(p.original,'');
         assert.equal(attr(ids.get('han-'+p.id),'href'),primary.metadata.source.catalog);
         assert.ok(plain(ids.get(p.id)).includes(p.address));

@@ -2,13 +2,21 @@
 
 Last updated: 2026-12-17
 
+## 2026-12-17 — 중앙 관리와 발행판 대조
+
+실제 등록 상태는 정토십요 5편 10판과 삼론현의 1편 2판, 보존본 685편이다. 신규 4.0.0과 기존 형식의 검증·복원 절차를 구분한다. 실발행과 전송은 각 승인 범위를 따른다. [검증 범위와 결과](../references/publication-alignment.md)
+
+## 2026-12-17 — 다언어 공통 발행 4.0.0
+
+[공통 발행 4.0.0](../references/biwoom-translation-integration-manual.md) 0~5단계를 로컬에서 구현했다. 기존 문헌 소개 5종에 분류를 명시했다. 운영 등록은 정토십요와 삼론현의의 6편 12판이다. 기존 번역 685편과 공통 공개 파일 38개를 보존한다. 마하붓다왐사·담마빠다이야기 신역은 [모의 전환](../references/publication-v4-verification.md)까지 진행했다. 첫 실발행과 이전 계열 승계는 별도 승인 대상이다.
+
 ## 2026-12-17 — 불교문헌 시리즈
 
 `/text/series/`는 정토십요의 공통 목차와 `/text/series/jizang/`의 독립 문헌 두 종을 연결한다. [시리즈 관리](../references/biwoom-content-management-manual.md#불교문헌-시리즈)에서 편입·집계·검사 기준을 확인한다. 현재 불교문헌은 4종, 권두 자료 1묶음, 공개 문서 691개다.
 
-## 2026-12-16 — 비움역경시스템 공개 안내
+## 2026-12-17 — 비움역경시스템 공개 안내
 
-홈과 역경안내의 공통 단계표, [역경기획 v0.5](../../content/pages/translation-plan.md)와 [역경 안내 v1.9](../../content/pages/translation-guide.md)는 공통 엔진 0.3.1과 연구 운영 규칙 `research-0.11.0`을 따른다. 정토십요 권두 10판과 삼론현의 신역 첫 편 D2 한 판은 각 판의 발행 당시 절차에 따라 설명한다. 기존 번역 685편의 감수 기록은 당시 기준으로 보존한다.
+홈과 역경안내의 공통 단계표, [역경기획 v0.7](../../content/pages/translation-plan.md)와 [역경 안내 v1.11](../../content/pages/translation-guide.md)는 공통 엔진 0.3.2와 연구 운영 규칙 `research-0.11.0`을 따른다. 정토십요 권두 10판과 삼론현의 신역 첫 편 D2 두 판은 각 판의 발행 당시 절차에 따라 설명한다. 기존 번역 685편의 감수 기록은 당시 기준으로 보존한다.
 
 ## 2026-12-16 — 기존 번역 685편 분리
 
@@ -30,13 +38,13 @@ Last updated: 2026-12-17
 
 ## 2026-12-14 — 다언어·다문헌 공통 발행
 
-정토십요 권두는 규격 1.0.0과 기존 잠금을 유지한다. 신규 작품은 공통 발행 2.0.0을 지원한다. 삼론현의 연동은 비공개 검사로 한정했다.
+정토십요 권두는 규격 1.0.0과 기존 잠금을 유지한다. 당시 공통 발행 2.0.0의 호환성을 검사했고 삼론현의 연동은 비공개로 시험했다. 이후 시범판 두 판을 등록했으며 신규 문헌에는 4.0.0을 쓴다.
 
 ## 역경학술모드 v1.1
 
 - 불교문헌 [보관함](../../ol-core/src/pages/saved.astro)은 문헌·문서 북마크와 발췌를 관리한다. 이야기카드는 `/articles/saved/`에서 관리한다. 리더기 첫 방문 안내는 중앙 모달로 열고 북마크 옆에서 다시 연다.
 
-- 역경안내 04는 [비움의 불교역경과 AI 번역의 설계 v1.1.3](../../content/pages/translation-philosophy.md), [역경기획 v0.3.3](../../content/pages/translation-plan.md), [통합 안내서 v1.7](../../content/pages/translation-guide.md)를 연결한다. 논문·기획 버튼은 같은 줄에 배치한다. 기획서 주소는 /pages/translation-plan/이고 내려받기는 /translation/plan.md이다. 연구 부록은 ol-core/public/research/front-c01-p001의 audit.py와 notes.csv이다. 불교문헌 검색은 700px 이하에서 돋보기로 펼치고 초기화로 접는다.
+- 역경안내는 공개된 [역경기획](../../content/pages/translation-plan.md)과 [연구자 안내서](../../content/pages/translation-guide.md)를 연결한다. 해당 원고와 내려받기 파일을 함께 대조한다. 비공개 [연구논문](../../content/pages/translation-philosophy.md)은 링크와 내려받기에서 제외한다. 불교문헌 검색은 700px 이하에서 돋보기로 펼치고 초기화로 접는다.
 
 - 기본 작업 브랜치는 `main`이다. [통합 전 검증 기록](academic-v11-local.md)은 학술모드 개발 사본의 이력이다. 문헌 5종 690편, 독서·학술·대조와 권두 5편 D1·D2를 연결했다. 모바일에서 설정 도구는 기본으로 닫힌다.
 - 프로젝트 연결·등록판 갱신 전에 [정식 연동 매뉴얼](../references/biwoom-translation-integration-manual.md)을 읽는다. `npm run translation -- ensure`는 등록된 커밋에 한해 없는 캐시를 준비한다. 신규 공개판 등록과 갱신은 명시적으로 진행한다.

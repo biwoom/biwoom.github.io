@@ -5,6 +5,12 @@ description: Maintain BIWOOM manuals, brand documents, AGENTS.md, README.md, and
 
 # BIWOOM Doc Maintenance
 
+## 공통 발행 4.0.0
+
+현재 절차와 구판 복원 명령을 분리한다. D3 준비, 실제 교차감수, D4·R 발행, GitHub 전송과 사이트 등록을 구별한다. [대조 기록](../../references/publication-alignment.md)
+
+[연동 매뉴얼](../../references/biwoom-translation-integration-manual.md)·[기술 검사](../../references/translation-v1.md)·[설계](../../references/biwoom-unified-publication-design.md)·[시험표](../../references/biwoom-unified-publication-examples.md), 소개 작성 안내와 양쪽 AGENTS.md를 대조한다. 엔진의 `publication_v4/README.md`와 공개 스키마, 사이트 검증기 사본을 맞춘다. 구판 절차와 합성 사례, 실제 공개 승인을 구분한다.
+
 ## Workflow
 
 1. Classify the document:
@@ -71,6 +77,14 @@ rg "ol-home|/biwoom|base:" astro.config.mjs ol-core/public ol-core/src README.md
 ```
 
 ## 수정 변경사항
+
+### 2026-12-17 — 중앙 관리와 발행판 대조
+
+중앙 지시, 공개 저장소와 사이트의 승인 범위 및 3자 대조 절차를 구분했다.
+
+### 2026-12-17 — 공통 공개 규격 4.0.0
+
+공통 발행 문헌을 다룰 때의 작업 기준과 확인 경로를 추가했다.
 
 ### 2026-12-17 — 기본 문서의 범위
 

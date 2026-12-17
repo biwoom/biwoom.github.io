@@ -66,8 +66,8 @@ const heading = series.literature ? literatureIndex : textIndex;
       {first && <div class="row reading-links" role="group" aria-label="첫 자료 열람">
         <a class="button-link primary" href={url(first.data.url)+'?view=read&language=ko'}>한국어 읽기 →</a>
         {reading ? <>
-          <a class="button-link" href={url(first.data.url)+'?view=study&language=zh'}>원문 읽기 →</a>
-          <a class="button-link" href={url(first.data.url)+'?view=compare&compare=source'}>대조 읽기 →</a>
+          {(!reading.primary.v4 || reading.primary.v4.hasOriginal) && <><a class="button-link" href={url(first.data.url)+'?view=study&language=zh'}>원문 읽기 →</a>
+          <a class="button-link" href={url(first.data.url)+'?view=compare&compare=source'}>대조 읽기 →</a></>}
           {noteLink && <a class="button-link" href={url(first.data.url)+'?view=study&language=both#ol-reader-footnotes'}>각주 모음 →</a>}
         </> : <a class="button-link" href={url(first.data.url)+'?view=study'}>{withOriginal ? '원문과 번역 읽기' : '학술 보기'} →</a>}
       </div>}

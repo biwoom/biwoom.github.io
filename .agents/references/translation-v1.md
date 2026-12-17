@@ -1,8 +1,60 @@
 # 비움 역경 데이터 규격과 개발 검사
 
-기술 안내 v1.12 · 총서 3.1.0 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-16 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
+기술 안내 v1.14 · 공통 발행 4.0.0 · 총서 3.1.0 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-17 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 새 프로젝트 연결과 공개판 갱신은 [비움 역경프로젝트 공통 연동 매뉴얼](biwoom-translation-integration-manual.md)을 먼저 읽고 진행한다. 이 문서에는 최초 권두 발행판을 재현하는 명령과 개발용 검사 방법을 정리했다.
+
+## 공통 발행 4.0.0과 공통 공개 파일 2
+
+[스키마](../../ol-core/scripts/lib/translation-v1/v4/publication.schema.json) SHA-256은 `2d6945b1d6bef8535f5cdc1f93d0260f8ed05530026b0edcd4ab78ac466365d0`이다. 엔진의 `publication_v4`와 사이트 [검증기](../../ol-core/scripts/lib/translation-v1/v4/contract.mjs) 사본을 동시에 검토한다. 4.0.0은 Git 입력 계약, 2는 다운로드 경로, research-0.11.0은 감수 규칙이다.
+
+- [수신기](../../ol-core/scripts/lib/translation-v1/v4/store.mjs)가 Git 트리에서 등록한 문헌과 루트 목록만 읽는다. 일반 파일, 경로, 중복 키, 지문·바이트, 승인 확인서 사슬, 판별 모델과 권리, 각주 및 구절 대응을 검증한다. 원본은 `.astro/translation-v1/v4/소유자/저장소/문헌/커밋/`에 둔다. 모의 원본은 임시 사본의 `simulation`에만 둔다. GitHub API나 원격 원문을 독자 브라우저에서 호출하지 않는다.
+- [판독기](../../ol-core/scripts/lib/translation-v1/v4/reader.mjs)가 문자열 편 키와 표시 순서를 분리한다. 판별 공개 파일은 `/translation/standard/v2/<id>/catalog.json`과 `editions/<unit>/<cycle>/<stage>/<print>/`에 둔다. 구판의 `/translation/standard/<id>/`와 일반·고정 주소를 유지한다. 공개 허용 원문은 검증한 대응에서만 읽는다. 언어별 원문 검색 파일 `/search/originals-<lang>.json`은 검색어의 문자 범위가 일치할 때만 읽는다. 기존 한문 파일은 그대로 쓴다.
+- [리더 캐시](../../ol-core/scripts/lib/reader-cache.mjs)는 규격·리더 코드와 서체·스타일, 편별 판 목록과 최초 검증 커밋, 권리·저본·표시 순서, 실제 탐색 링크에 의존한다. 원본 검증과 공통 검색·배포 검사는 반복 빌드에서도 수행한다. 시뮬레이션에는 운영 캐시나 운영 작업실을 연결하지 않는다.
+
+### 중앙·Git·사이트 대조
+
+같은 개발 환경에서 세 곳을 함께 점검할 때는 사이트에서 `npm run archive -- ensure`, `npm run translation -- ensure`, `npm run check:registry`, `npm run build`, `npm run check:built`를 마친 뒤 엔진 루트에서 `python3 -B check_publications.py`를 실행한다. 이 명령은 오프라인에서 동작한다. GitHub의 현재 브랜치와 일치하는지 확인하려면 원격 커밋을 별도로 대조한다. 사이트 빌드와 공개 CI는 비공개 엔진에 의존하지 않는다.
+
+- 중앙은 준비와 실제 D3 개시를 구분하고 발행자가 설치판·지시·마감 원고와 승인을 확인한다. 발행 도구가 `publication/` 전체를 검사하는 동안 사이트는 등록한 문헌과 루트 목록만 읽는다.
+- 발행 명세의 `required`는 `blocks`, `notes`와 실제 첨부된 선택 파일의 기능을 빠짐없이 한 번씩 기록한다. 편 키, 문헌 소개 ID, 확인서의 추가 순서와 원문 대응을 검증한다. 사이트는 중복 JSON 키를 거부한다. 운영 수신은 `biwoom/`, 임시 Git 시험은 `example/`로 분리한다.
+- 4.0.0이 등록되면 `origins`의 커밋에 해당 판의 명세·파일·확인서가 있는지 대조한다. 구판의 1.0.0·3.1.0 공통 파일 1과 4.0.0 파일 2는 서로 다른 주소를 사용한다. 검사 범위와 판별 결과는 [대조 기록](publication-alignment.md)에 남긴다.
+
+### 모의 전환 재현
+
+사이트 루트에서 기존 원본을 `npm run archive -- ensure`와 `npm run translation -- ensure`로 확보한다. 아래는 엔진과 사이트가 같은 상위 경로에 있는 개발 환경용이다. 모의 시험은 GitHub에 접근하지 않는다. `BIWOOM_V4_FIXTURES`는 임시 디렉터리에 만든 비 Git 사본에서만 설정한다.
+
+~~~sh
+SITE="$PWD"
+ENGINE="$(cd ../biwoom-translation/biwoom-translation-engine && pwd)"
+cmp "$ENGINE/publication_v4/contract.mjs" ol-core/scripts/lib/translation-v1/v4/contract.mjs
+cmp "$ENGINE/publication_v4/publication.schema.json" ol-core/scripts/lib/translation-v1/v4/publication.schema.json
+npm run translation:test
+node ol-core/scripts/check-publication-v4.mjs --scale
+cd "$ENGINE"
+python3 -B -m unittest tests.test_publication_v4
+TRIAL="$(python3 -B -m publication_v4.sandbox "$SITE")"
+python3 -B -m publication_v4.rehearse "$TRIAL"
+python3 -B -m publication_v4.sandbox "$TRIAL" --recover
+(
+  cd "$TRIAL" || exit 1
+  export BIWOOM_V4_FIXTURES="$TRIAL/.astro/fixture-git"
+  npm run build:full && cp -R dist .astro/cold
+  npm run build && cp -R dist .astro/warm
+  node "$SITE/ol-core/scripts/check-publication-transition.mjs" .astro/cold .astro/warm same
+  (cd "$ENGINE" && python3 -B -m publication_v4.rehearse "$TRIAL" correct)
+  npm run build && cp -R dist .astro/changed
+  node "$SITE/ol-core/scripts/check-publication-transition.mjs" .astro/warm .astro/changed correct
+  npm run build:full && npm run check:built
+  node "$SITE/ol-core/scripts/check-publication-transition.mjs" .astro/changed dist same
+  node "$SITE/ol-core/scripts/check-publication-trial.mjs" dist
+  node "$ENGINE/publication_v4/site-audit.mjs" --trial
+)
+~~~
+
+새 경론과 기존 저술 모음 편입까지 확인하려면 위 대조를 마친 뒤 엔진에서 `python3 -B -m publication_v4.rehearse "$TRIAL" extend`를 실행한다. 같은 임시 사본에서 모의 환경 변수를 설정하고 전체 빌드·생성본 검사와 `node "$SITE/ol-core/scripts/check-publication-trial.mjs" dist`, `node "$ENGINE/publication_v4/site-audit.mjs" --trial`을 반복한다. 마지막 명령은 고정 커밋과 각 판의 최초 출전에서 파일과 확인서를 읽어 비교한다.
+
+별도의 운영 빌드와 모의 전환 사이에는 `node ol-core/scripts/check-publication-transition.mjs dist "$TRIAL/.astro/cold" preserve`로 기존 본문·태그·각주와 표준 파일을 대조한다. `--scale`은 합성 파일 검증과 리더 데이터 구성만 측정한다. [검증 기록](publication-v4-verification.md)에서 실측 범위를 확인한다.
 
 ## 기존 번역과 증분 빌드
 
@@ -15,7 +67,7 @@
 
 ## 공통 공개 파일 1
 
-[생성기](../../ol-core/scripts/lib/translation-v1/standard.mjs)는 승인된 등록 자료를 읽어 `/translation/standard/<등록 ID>/<편>/<주기>/<단계>/<판 번호>/`에 `edition.json`, `checks.json`, `manifest.json`을 만들고 등록 ID 아래에 `catalog.json`을 둔다. 권두의 소자와 주석 부착점을 포함한다. 주석의 시작과 끝은 유니코드 코드 포인트 기준이다. 삼론현의의 CBETA 저본은 위치와 서지로 안내한다. 인용 주소와 원 발행 파일은 보존한다.
+[생성기](../../ol-core/scripts/lib/translation-v1/standard.mjs)는 기존 형식의 승인 자료를 읽어 `/translation/standard/<등록 ID>/<편>/<주기>/<단계>/<판 번호>/`에 `edition.json`, `checks.json`, `manifest.json`을 만들고 등록 ID 아래에 `catalog.json`을 둔다. 권두의 소자와 주석 부착점을 포함한다. 주석의 시작과 끝은 유니코드 코드 포인트 기준이다. 삼론현의의 CBETA 저본은 위치와 서지로 안내한다. 인용 주소와 원 발행 파일은 보존한다.
 
 - 정토십요 권두 10판은 당시 판 명세와 사후 확인 기록을 대조한다. D1 판의 이력은 D1뿐이고 D2의 공통 이력 파일에는 선행 D1과 D2를 구분해 담는다.
 - 총서 첫 시범판은 [공개용 발췌](../../ol-core/scripts/lib/translation-v1/sl13-review.lock.json)의 지문과 원고 지문을 함께 대조한다. 이후 총서 D4·R은 각 `edition.json` 옆에 같은 규격의 `checks.json`이 필요하다. 해당 지문은 사이트 패키지 잠금과 고정판 변경 검사에 포함된다.
@@ -29,6 +81,8 @@
 승인된 역문과 주석을 표시하고 원전은 저본 좌표와 CBETA 링크로 제시한다. 실제 D2 시범판은 지정된 저장소·문헌·편·판·지문이 일치해야 한다. 그 밖의 D2와 모든 D1·D3·D5를 거부한다. [총서 검사](../../ol-core/scripts/check-collection.mjs)에서는 복수 문헌, 미승인 단계, 기존 판 변경과 누락, 시범판 각주를 확인한다. 모의 규격 3.0.0을 운영에 사용하지 않는다.
 
 ## 정토십요 v0.10과 공개 규격 1.5.0
+
+이 절의 1.5.0은 구판 호환 검사와 제1요 모의 시험에 적용한다. 현재 실제 등록된 권두의 발행 규격은 1.0.0이다.
 
 현재 권두 5편의 최초 10판은 규격 1.0.0으로 고정한 예외 공개 시범본이다. 저장소와 최초 판 명세 해시까지 일치해야 해당 표시가 붙는다. 규칙 0.10을 적용한 신규 열람판은 D4-C 뒤 별도 승인된 D4와 D5-C를 마친 뒤 승인된 R로 제한한다. D4를 먼저 발행하지 않아도 된다. D1·D2·D3·D5의 내부 기록은 열람판이 아니다.
 
@@ -138,6 +192,14 @@ const parallel = compareVersions(previous, revised);
 - `changes`는 이전 판과의 비교 자료다. D2에는 유지한 구절도 있다. `reviews`, `decisions`, `runs`는 D4에서 확인한다. R1에서 과거 처분을 볼 때 같은 주기의 D4를 별도로 연다. `uses`는 C01/D2 좌표다. D3 이후 원문자열의 위치에 재적용하지 않는다.
 
 ## 수정 변경사항
+
+### 2026-12-17 — 중앙 관리와 발행판 대조
+
+중앙 지시, 공개 저장소와 사이트의 승인 범위 및 3자 대조 절차를 구분했다.
+
+### 2026-12-17 — 공통 공개 규격 4.0.0
+
+4.0.0 지문 일치, 모의 Git과 동일·교정 빌드 대조 명령을 추가했다.
 
 ### 2026-12-16 — 기존 번역 보존과 증분 빌드
 

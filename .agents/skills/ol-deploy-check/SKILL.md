@@ -5,6 +5,12 @@ description: Verify BIWOOM build and GitHub Pages deployment readiness. Use when
 
 # BIWOOM Deploy Check
 
+## 공통 발행 4.0.0
+
+운영과 시험 저장소를 구분한다. 엔진과 함께 변경할 때는 빌드 후 로컬 3자 대조를 수행한다. 공개 CI에 엔진이나 비공개 기록을 요구하지 않는다. [대조 기록](../../references/publication-alignment.md)
+
+[기술 검사](../../references/translation-v1.md)에 따라 `npm run translation -- check`와 `npm run translation:test`를 수행한다. `BIWOOM_V4_FIXTURES`가 운영 환경과 CI에 없어야 한다. 원본 오류 시 배포를 중단한다. 캐시 변경 시 전체·반복·한 편 교정 결과와 검색·일반/고정 주소·표준 파일을 대조한다. 합성 시험은 격리 사본에서만 한다.
+
 ## Workflow
 
 1. Confirm repository and remote state:
@@ -79,6 +85,14 @@ Report:
 - Concrete next action for GitHub settings or push, if needed.
 
 ## 수정 변경사항
+
+### 2026-12-17 — 중앙 관리와 발행판 대조
+
+중앙 지시, 공개 저장소와 사이트의 승인 범위 및 3자 대조 절차를 구분했다.
+
+### 2026-12-17 — 공통 공개 규격 4.0.0
+
+공통 발행 문헌을 다룰 때의 작업 기준과 확인 경로를 추가했다.
 
 ### 2026-12-16 — 기존 번역 보존과 증분 빌드
 

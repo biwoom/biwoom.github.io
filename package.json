@@ -13,7 +13,7 @@
     "precheck:registry": "npm run archive -- ensure",
     "translation": "node ol-core/scripts/lib/translation-v1/cli.mjs",
     "translation:headings": "node ol-core/scripts/check-translation-headings.mjs",
-    "translation:test": "node --test ol-core/scripts/check-project-fixtures.mjs ol-core/scripts/check-translation-v15.mjs ol-core/scripts/check-collection.mjs",
+    "translation:test": "node --test ol-core/scripts/check-project-fixtures.mjs ol-core/scripts/check-translation-v15.mjs ol-core/scripts/check-collection.mjs ol-core/scripts/check-publication-v4.mjs",
     "predev": "npm run translation -- ensure",
     "prebuild:site": "npm run translation -- ensure",
     "check:content": "node ol-core/scripts/check-content.mjs",

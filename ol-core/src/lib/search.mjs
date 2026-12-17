@@ -15,7 +15,7 @@ const collator = new Intl.Collator('ko');
 /** @typedef {typeof searchSections[number]} SearchSection */
 /** @typedef {SearchSection | 'ALL'} SearchFilter */
 /** @typedef {{id: string, title: string, url: string, section?: SearchSection, context?: string, workId?: string, work?: string}} SearchTarget */
-/** @typedef {SearchTarget & {kind: 'work' | 'document' | 'tag' | 'series' | 'group' | 'directory', aliases?: string[], searchText?: string, tagType?: import('../../scripts/lib/story-tags.mjs').StoryTagType, documentCount?: number}} CatalogRecord */
+/** @typedef {SearchTarget & {kind: 'work' | 'document' | 'tag' | 'series' | 'group' | 'directory', aliases?: string[], searchText?: string, originalLanguages?:Record<string,number[]>, tagType?: import('../../scripts/lib/story-tags.mjs').StoryTagType, documentCount?: number}} CatalogRecord */
 /** @typedef {SearchTarget & {passages: [anchor: string, text: string][]}} OriginalDocument */
 /** @typedef {SearchTarget & {kind: CatalogRecord['kind'] | 'original', excerpt?: string, match?: [before: string, text: string, after: string]}} SearchResult */
 
@@ -91,7 +91,7 @@ function originalKey(text) {
 /** @param {OriginalDocument[]} documents @param {string} input @returns {SearchResult[]} */
 export function findOriginalPassages(documents, input) {
   const query = originalKey(input);
-  if (!hasHan(query)) return [];
+  if (!query) return [];
   const results = [];
   const graphemes = typeof Intl.Segmenter === 'function'
     ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : undefined;

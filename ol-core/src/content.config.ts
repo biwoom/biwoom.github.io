@@ -14,6 +14,7 @@ const schema = z.object({
   description: z.string(),
   originalTitle: z.string().optional(),
   libraryKind: z.enum(["text","literature"]).optional(),
+  seriesIds: z.array(z.string()).optional(),
   originalTitleLang: z.string().optional(),
   bibliography: z.string().optional(),
   tags: z.array(z.string().trim().min(1).refine((tag) => !tag.includes("/"), "Use plain tag names without prefixes"))

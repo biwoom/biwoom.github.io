@@ -17,7 +17,9 @@ const groups = series.parts.map(part => ({
 const intro = await Astro.slots.render("default");
 // The panel already supplies its title. Keep subheadings after an introductory paragraph.
 const leadingHeading = /^(\s*<div class="ol-prose"[^>]*>\s*)<h2 id="서지정보">서지정보<\/h2>/u;
-const hasIntro = !!intro.replace(/<[^>]*>/g, "").trim();
+// A registered work always has source and receipt links, even with only a heading in Markdown.
+const hasIntro = !!intro.replace(/<[^>]*>/g, "").trim()
+  || series.entries.some(entry => entry.collection === "published");
 ---
 <BaseLayout title={series.label+' · 불교문헌'} description={series.description} pagefindBody={false}>
   <main class="edition-archive layout-c ol-text-library" data-archive-frame>

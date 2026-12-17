@@ -48,20 +48,21 @@ const rows = primary.paragraphs.map(p => {
   <button type="button" hidden>다시 불러오기</button>
   <a hidden>대조판 고정 주소로 열기 ↗</a>
 </div>}
-<div class="ol-prose ol-kr reading-translation" data-search-originals-body>
+<div class="ol-prose ol-kr reading-translation"  data-search-originals-body>
   {rows.map(({p,sourceNotes,revisions,discussions,variants,glossary,senses,history}) => (
     <section id={p.id} data-segment={p.role} data-source-label={base} data-source-address={p.address} data-transcription={Astro.props.reading.transcription} data-issued={Astro.props.reading.date} aria-label={p.title}>
       <div class="reading-address" data-pagefind-ignore>
         <a href={'#'+p.id} data-pagefind-ignore>{p.id}</a><span>저본 {p.address}</span>
       </div>
       <div class="reading-columns">
-        <div class="reading-source">
+        {(!primary.v4 || p.originals?.length) ? <div class="reading-source">
           <small data-pagefind-ignore>원문 · {base}</small>
-          {Astro.props.reading.multiWork
+          {primary.v4 ? p.originals?.map((original,i)=><p id={'han-'+p.id+(i?'-'+i:'')} lang={original.lang} dir={original.dir??'auto'}
+            data-source-lang={original.lang} data-pagefind-ignore={primary.v4?.sources.find(s=>s.id===original.sourceId)?.rights.search ? undefined : true}>{original.text}</p>) : Astro.props.reading.multiWork
             ? <p data-pagefind-ignore><a id={'han-'+p.id} href={primary.metadata.source.catalog}>CBETA에서 원문 보기 ↗</a><br />{p.address}</p>
             : <p id={'han-'+p.id} lang={sourceLanguage}>{p.original}</p>}
           {sourceNotes.map(s => <p class="source-note" id={s.id}><small data-pagefind-ignore>{s.id.split('-').at(-1)} · {s.address} · {s.anchor}　</small><span lang={sourceLanguage}>{s.original}</span></p>)}
-        </div>
+        </div> : null}
         {docs.map(({doc,paragraphs,number,label,anchor,cite,summary},i) => {
           const row=paragraphs.get(p.id)!;
           const prefix=i ? anchor+'-' : '';
@@ -70,7 +71,7 @@ const rows = primary.paragraphs.map(p => {
           const titleId=i ? block+'-title' : 'passage-'+p.id;
           const lines=runs(row);
           const firstLine=lines.findIndex(line=>line.pieces.length>0);
-          return <div class="reading-target" lang="ko" data-other={i>0 ? doc.key : undefined} hidden={i>1} data-pagefind-ignore={i>0 || undefined} data-research={summary} data-version-date={doc.date} data-version={doc.key} data-cite={cite}>
+          return <div class="reading-target" lang={doc.v4?.targetLang??'ko'} dir={row.dir} data-format={row.format} data-other={i>0 ? doc.key : undefined} hidden={i>1} data-pagefind-ignore={i>0 || doc.v4?.search===false || undefined} data-research={summary} data-version-date={doc.date} data-version={doc.key} data-cite={cite}>
             <small data-pagefind-ignore>{label} · {doc.label}{i === 0 && <span class="reading-current">현재 판</span>}</small>
             {row.role==='main'
               ? <h2 class="edition-heading" id={titleId} data-heading-segment={p.id}><small data-pagefind-ignore>편집 소제목</small>{row.title}</h2>
@@ -79,7 +80,7 @@ const rows = primary.paragraphs.map(p => {
               const Tag=heading?.level===2 ? 'h2' : 'h3';
               return <>
                 {heading && <Tag class="edition-heading additional" id={prefix+heading.id} data-heading-segment={heading.segment}>{heading.text}</Tag>}
-                {pieces.length>0 && <p id={k===firstLine ? block : block+'-part-'+k} data-translation-run>{pieces.map(({part,index})=>'text' in part ? part.text :
+                {pieces.length>0 && <p id={k===firstLine ? block : block+'-part-'+k} data-translation-run>{pieces.map(({part,index})=>'text' in part ? (part.lang ? <span lang={part.lang} dir={part.dir}>{part.text}</span> : part.text) :
                   <sup data-pagefind-ignore><a id={'ref-'+noteKey(doc,part.noteId)+'-'+p.id+'-'+index}
                     href={'#fn-'+noteKey(doc,part.noteId)} data-footnote-ref data-note={part.noteId}
                     aria-label={label+' 각주 '+number.get(part.noteId)}>{number.get(part.noteId)}</a></sup>)}</p>}
@@ -182,6 +183,9 @@ const rows = primary.paragraphs.map(p => {
   </section>)}
 </ReaderNotes>}
 <style>
+  [data-format="verse"] [data-translation-run] { white-space:pre-wrap }
+  [data-format="inline"] [data-translation-run] { font-size:.9em }
+  [data-format="quote"] [data-translation-run] { padding-inline-start:1em; border-inline-start:2px solid currentColor }
   .review-history article {overflow-wrap:anywhere;white-space:pre-line}
   .review-history aside {border-inline-start:2px solid var(--ol-accent);padding-inline-start:1em}
   [data-peer-message]:not([hidden]) {display:flex;gap:.7em;align-items:center;flex-wrap:wrap;

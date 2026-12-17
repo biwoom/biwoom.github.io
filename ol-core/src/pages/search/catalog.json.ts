@@ -56,6 +56,7 @@ export const GET: APIRoute = async () => {
           workId, work: work.label, context: entry.collection === 'published'
             ? [entry.data.part,entry.latestEdition,researchSummary(entry.latestEdition,entry.latestEdition,undefined,entry.rule,entry.pilot,entry.editionMeta[entry.latestEdition].collectionPilot)].join(' · ')
             : materialLabel(entry),
+          originalLanguages: entry.collection === 'published' ? entry.searchBlocks : undefined,
           searchText: entry.collection === 'published' ? [entry.data.description,work.label].join(' ') : undefined,
         });
       }

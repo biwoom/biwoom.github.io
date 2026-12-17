@@ -27,7 +27,7 @@ type Search = {
   groups: { catalog: Group; originals?: Group; body?: BodyGroup };
 };
 const sourceOrder = ['originals', 'catalog', 'body'] as const;
-const labels = { catalog: '작품·제목·태그', originals: '한문 원문', body: '본문' };
+const labels = { catalog: '작품·제목·태그', originals: '원문', body: '본문' };
 const batch = 8;
 const newGroup = (): Group => ({ rows: [], limit: batch, busy: true });
 
@@ -90,6 +90,26 @@ export function initSearchModal() {
   const suggestions = overlay.querySelector<HTMLElement>('[data-search-suggestions]');
   const loadCatalog = lazy(() => fetchJson<CatalogRecord[]>(overlay.dataset.searchCatalog!));
   const loadOriginals = lazy(() => fetchJson<OriginalDocument[]>(overlay.dataset.searchOriginals!));
+  const shards = new Map<string,Promise<OriginalDocument[]>>();
+  async function originalResults(query:string) {
+    const block = (query.normalize('NFC').trim().codePointAt(0)??0)>>8;
+    const languages = new Set<string>();
+    for(const item of await loadCatalog()) {
+      for(const [lang,blocks] of Object.entries(item.originalLanguages??{})) {
+        if(blocks.includes(block)) languages.add(lang);
+      }
+    }
+    const files = hasHan(query) ? [loadOriginals()] : [];
+    for(const lang of languages) {
+      const file = overlay.dataset.searchOriginals!.replace(/\.json$/, '-'+lang+'.json');
+      if(!shards.has(lang)) shards.set(lang,fetchJson<OriginalDocument[]>(file).catch(error=>{
+        shards.delete(lang);
+        throw error;
+      }));
+      files.push(shards.get(lang)!);
+    }
+    return findOriginalPassages((await Promise.all(files)).flat(),query);
+  }
   const loadPagefind = lazy(async () => {
     const pagefind: Pagefind = await import(/* @vite-ignore */ overlay.dataset.pagefindPath!);
     await pagefind.options({ baseUrl: url('/') });
@@ -200,7 +220,7 @@ export function initSearchModal() {
 
   function startSearch(query: string, scope: SearchFilter) {
     const catalog = newGroup();
-    const originals = hasHan(query) && (scope === 'ALL' || scope === 'TEXT') ? newGroup() : undefined;
+    const originals = query.trim() && (scope === 'ALL' || scope === 'TEXT') ? newGroup() : undefined;
     const run: Search = { query, groups: { catalog, originals } };
     active = run;
     render(run);
@@ -213,8 +233,8 @@ export function initSearchModal() {
       }
     }
     if (originals) {
-      void populate(originals, async () => findOriginalPassages(await loadOriginals(), query),
-        '한문 원문 색인을 불러올 수 없습니다');
+      void populate(originals, () => originalResults(query),
+        '원문 색인을 불러올 수 없습니다');
     }
     void populate(catalog, async () => findCatalogRecords(await loadCatalog(), query, scope),
       '제목·태그 색인을 불러올 수 없습니다');

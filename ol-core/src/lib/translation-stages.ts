@@ -138,7 +138,7 @@ export const stageSteps = {
 } as const;
 
 export const stagesForRule = (rule?: string) =>
-  rule && rule !== '0.10' ? legacyStages : stages;
+  rule && !['0.10','research-0.11.0'].includes(rule) ? legacyStages : stages;
 
 export const stageName = (code: string, rule?: string) => {
   const stage = stagesForRule(rule).find(item => item.code === code);
@@ -153,5 +153,5 @@ export function researchSummary(key: string, latest: string, label?: string, rul
   const stage = key.split('/')[1];
   return [key===latest ? '최신연구본' : '연구본', label ?? stageName(stage,rule),
     pilot && '시범본 · 예외 공개', collectionPilot && '시범판', beforeHumanReview(stage,rule) && '인간 전편 감수 전',
-    stage==='D4' && rule==='0.10' && '한국어 윤문 전'].filter(Boolean).join(' · ');
+    stage==='D4' && ['0.10','research-0.11.0'].includes(rule??'') && '한국어 윤문 전'].filter(Boolean).join(' · ');
 }

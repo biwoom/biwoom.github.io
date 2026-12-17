@@ -110,7 +110,7 @@ export function hash(body) {
 export function shortId(value) {
   return hash(value.normalize("NFC")).slice(0, 14);
 }
-const workFields = ["libraryKind", "originalTitle", "originalTitleLang", "bibliography"];
+const workFields = ["libraryKind", "seriesIds", "originalTitle", "originalTitleLang", "bibliography"];
 export const inputFields = new Set([...workFields, "title", "description", "tags", "date", "updated", "published", "license", "licenseUrl", "rightsHolder", "copyrightNotice", "lang", "thumbnailAsset", ...storyTagInputFields]);
 export function validateInput(data) {
   if (storyTagInputFields.some(field => Object.hasOwn(data, field))) readStoryTags(data);
@@ -118,7 +118,10 @@ export function validateInput(data) {
     if (!inputFields.has(key)) throw new Error(`obsolete or unknown frontmatter field: ${key}`);
     if (storyTagInputFields.includes(key)) continue;
     if (key === "libraryKind" && !["text","literature"].includes(value)) throw new Error("Invalid libraryKind");
-    if (key === "tags") {
+    if (key === "seriesIds") {
+      if (!Array.isArray(value) || value.some(id => typeof id !== "string" || !/^[a-z][a-z0-9-]*$/.test(id))
+          || new Set(value).size !== value.length) throw new Error("seriesIds must list distinct series IDs");
+    } else if (key === "tags") {
       if (!Array.isArray(value) || value.some(t => typeof t !== "string" || !t.trim())) throw new Error("tags must be a nonempty string array (or [])");
       if (value.some(t => t.includes("/"))) throw new Error("tags must use plain names without classification prefixes");
     } else if (key === "published") {
@@ -332,6 +335,7 @@ export function normalize(relative, source, registry = readRegistry(), root = PR
   return {
     ...metadata,
     libraryKind,
+    seriesIds: data.seriesIds,
     originalTitle: data.originalTitle?.trim() || undefined,
     originalTitleLang: data.originalTitleLang?.trim() || undefined,
     bibliography: data.bibliography?.trim() || undefined,

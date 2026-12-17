@@ -12,7 +12,7 @@ const doc = reading?.primary;
 const stages = stagesForRule(doc?.rule);
 const procedure = reading ? sameProcedure(reading).filter(e=>!doc?.pilot || e.pilot) : [];
 const timeline = doc?.pilot ? stages.filter(s=>procedure.some(e=>e.stage===s.code)) : stages;
-const modern = doc?.rule==='0.10';
+const modern = doc?.rule==='0.10' || !!doc?.v4;
 const visibleFiles = new Set(['translation.jsonl','alignments.jsonl','checks.json',
   doc?.paragraphs.some(p=>p.notes.length) && 'notes.jsonl',
   doc?.variants.length && 'variants.jsonl', doc?.tokens.length && 'tokens.jsonl',
@@ -103,10 +103,13 @@ const panels = reading ? ['history','help'] : ['help'];
           {doc.pilot && <ReaderPilotProcedure {reading} compact />}
           <details>
             <summary>판 정보와 출처</summary>
-            <p>고정판 {doc.key}<br />{reading.multiWork ? '저본' : '전사'} {reading.transcription}<br />운영 규칙 {doc.rule}<br />저장소 버전 {reading.commit.slice(0,12)}</p>
+            <p>고정판 {doc.key}<br />{reading.multiWork || doc.v4 ? '저본' : '전사'} {reading.transcription}<br />운영 규칙 {doc.rule}<br />저장소 버전 {reading.commit.slice(0,12)}</p>
             {!reading.fixed && <a href={url(editionUrl(href,doc.key))} data-edition-link>이 판의 고정 주소</a>}
             {reading.latestKey !== doc.key && <a href={url(href)} data-edition-link>최신연구본으로 이동</a>}
-            {reading.multiWork
+            {doc.v4 ? <>
+              {doc.v4.sources.map(s=><p>{s.url ? <a href={s.url}>{s.provider??s.title} ↗</a> : s.title} · {s.edition} · {s.lang}<br />{s.rights.notice}</p>)}
+              <p><a href={sourceRoot+'/'+reading.source}>역문과 각주</a> · <a href={reading.receiptUrl}>발행 기록</a></p>
+            </> : reading.multiWork
               ? <p><a href={doc.metadata.source.catalog}>CBETA 원문</a> · <a href={sourceRoot+'/'+reading.source}>역문과 각주</a> · <a href={reading.receiptUrl}>발행 기록</a></p>
               : <p><a href={doc.metadata.source.catalog}>영인본</a> · <a href={data+reading.source}>전사 원문</a> · <a href={reading.receiptUrl}>발행 기록</a></p>}
             <p>이 판의 공통 공개 파일 · JSON</p>
@@ -116,9 +119,9 @@ const panels = reading ? ['history','help'] : ['help'];
               <a href={url(reading.standardRoot+'manifest.json')}>판 명세와 검증값</a>
             </div>
             <p>{doc.metadata.restriction}</p>
-            <a href={sourceRoot+'/RIGHTS.md'}>이용 조건 ↗</a>
+            {!doc.v4 && <a href={sourceRoot+'/RIGHTS.md'}>이용 조건 ↗</a>}
           </details>
-          {!reading.multiWork && <details>
+          {!doc.v4 && !reading.multiWork && <details>
             <summary>연구 자료와 원본 파일</summary>
             <p>이문 {doc.variants.length}건 · 용어 {doc.glossary.length}건 · 어의 후보 {doc.senses.length}건 · 원문 분절 {doc.tokens.length}건 · 역어 용례 {doc.uses.length}건</p>
             <p>{doc.senses.length>0 && '어의는 검토 중인 후보입니다. '}{doc.uses.length>0 && '역어 용례의 위치는 '+doc.usesVersion.split('/')[1]+' 번역을 기준으로 합니다. '}구조 검사는 파일과 연결을 점검합니다.</p>
@@ -147,10 +150,10 @@ const panels = reading ? ['history','help'] : ['help'];
               {procedure.some(e=>e.stage.startsWith('R')) && <><dt>R · 완료본</dt><dd>한 주기의 역경을 마친 판입니다. 숫자는 완료본의 차수를 뜻합니다. 공개할 때는 별도 승인을 받습니다.</dd></>}
               </>}
               <dt>{doc.key}</dt><dd>앞에서부터 번역 주기({cycle}), 번역·승인 단계({reading.stage}), 연구본 번호({doc.key.split('/')[2]})입니다. 정정판은 끝 번호가 달라집니다.</dd>
-              {reading.multiWork ? <><dt>저본 위치</dt><dd>각 구절에 표시된 대장경 번호와 쪽·단·행을 따라 <a href={doc.metadata.source.catalog}>CBETA 원문</a>에서 대조할 수 있습니다.</dd></>
+              {doc.v4 ? <><dt>저본 위치</dt><dd>{doc.v4.hasOriginal ? "원문을 공개할 수 있는 구절에 병기를 제공합니다." : "공개 범위에 따라 저본의 서지와 구절 위치만 안내합니다."}</dd></> : reading.multiWork ? <><dt>저본 위치</dt><dd>각 구절에 표시된 대장경 번호와 쪽·단·행을 따라 <a href={doc.metadata.source.catalog}>CBETA 원문</a>에서 대조할 수 있습니다.</dd></>
                 : <><dt>원문과 전사</dt><dd>원본의 글자를 옮겨 적은 텍스트가 전사입니다. {reading.transcription}은 이 글에 사용한 전사판 번호입니다.</dd></>}
               <dt>각주 번호</dt><dd>본문 위의 작은 숫자는 이 판에서의 각주 순서입니다. 각주 아래의 번호는 각주를 다시 찾기 위한 식별자입니다.</dd>
-              {!reading.groups.length && !reading.multiWork && <><dt>판본 기호</dt><dd>{Object.entries(doc.metadata.sigla).map(([siglum,label]) => <div>{siglum} · {label}{siglum === 'B' && ' (번역 저본)'}</div>)}</dd></>}
+              {!reading.groups.length && !doc.v4 && !reading.multiWork && <><dt>판본 기호</dt><dd>{Object.entries(doc.metadata.sigla).map(([siglum,label]) => <div>{siglum} · {label}{siglum === 'B' && ' (번역 저본)'}</div>)}</dd></>}
               <dt>편집 소제목</dt><dd>번역을 읽기 쉽게 덧붙인 제목입니다. 원전의 표제와 구별하며 판마다 달라질 수 있습니다. 인용에는 판 번호와 구절 번호를 함께 남겨 주세요.</dd>
               <dt>구절 번호와 위치</dt><dd>첫 구절의 고유 번호는 {doc.paragraphs[0].id}입니다. 이 구절의 저본 위치는 {doc.paragraphs[0].address}입니다.</dd>
               <dt>원서주와 역주</dt><dd>원서주는 책에 실린 주석이고, 역주는 번역하면서 덧붙인 설명입니다. 각주 아래에서 출처와 확인 상태를 볼 수 있습니다.</dd>
@@ -161,7 +164,7 @@ const panels = reading ? ['history','help'] : ['help'];
           <p>문헌 목차 옆의 ‘읽기 설정’을 누르면 도구를 펼치거나 접을 수 있습니다. PC에서는 펼친 상태로, 모바일에서는 접힌 상태로 시작합니다.</p>
           <p><b>독서</b>는 본문에 집중할 때, <b>학술</b>은 목차와 각주를 함께 볼 때 사용합니다.</p>
           {reading?.multiWork && <p>병기와 대조 모드에서 저본의 행 위치와 CBETA 열람 링크를 확인할 수 있습니다.</p>}
-          {reading && !reading.multiWork && <p><b>병기</b>는 원문 아래에 번역을 보여 줍니다. <b>대조</b>에서는 원문과 번역 또는 두 번역판을 비교합니다. 첫 칸에는 현재 판이 나옵니다. 여러 판이 있으면 ‘대조판’에서 다른 한 판을 고를 수 있습니다. 좁은 화면에서는 위아래로 이어집니다.</p>}
+          {reading && !reading.multiWork && (!doc?.v4 || doc.v4.hasOriginal) && <p><b>병기</b>는 원문 아래에 번역을 보여 줍니다. <b>대조</b>에서는 원문과 번역 또는 두 번역판을 비교합니다. 첫 칸에는 현재 판이 나옵니다. 여러 판이 있으면 ‘대조판’에서 다른 한 판을 고를 수 있습니다. 좁은 화면에서는 위아래로 이어집니다.</p>}
           <p>각주 번호를 눌러 주석을 열고 주석 본문을 누르면 읽던 자리로 돌아갑니다. 글자 도구로 본문과 각주의 크기를 조절할 수 있습니다.</p>
           <p>문장을 선택한 뒤 복사 메뉴에서 ‘선택문 인용 복사’를 누르세요.{reading && ' 인용할 때는 판 번호와 구절 번호를 함께 남겨 주세요.'}</p>
           {reading && reading.groups.map(group => <section class="abbr-group" data-abbr-group={group.id}>
@@ -171,7 +174,7 @@ const panels = reading ? ['history','help'] : ['help'];
                 <dt>{entry.code} · {entry.label}</dt>
                 <dd>{entry.description}
                   {group.id==='stage' && entry.code==='R' && <div>공개 차수 · {[...new Set(reading.editions.map(item=>item.stage).filter(code=>code.startsWith('R')))].join(' · ')}</div>}
-                  <div class="abbr-example">용례 · {entry.example} <a href={reading.sourceRoot+'/'+entry.source} aria-label={entry.code+' 용례 근거'}>근거 ↗</a></div>
+                  <div class="abbr-example">용례 · {entry.example} <a href={doc?.v4 ? reading.standardRoot+'apparatus.json' : reading.sourceRoot+'/'+entry.source} aria-label={entry.code+' 용례 근거'}>근거 ↗</a></div>
                 </dd>
               </div>)}
             </dl>
