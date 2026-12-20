@@ -13,13 +13,13 @@ const early = stages.map(stage=>stage.code).filter(code=>publishedStages.has(cod
       <div>
         <div class="kicker">03 / TRANSLATION PROCESS</div>
         <h2 id="home-translation-title">{translationGuide.label}</h2>
-        <p>비움은 AI의 초역과 교차감수를 거쳐 사람이 한 편을 두 차례 감수합니다. 먼저 원문의 뜻을 대조하고 다음에는 한국어 표현을 다듬습니다.<br />
+        <p>AI가 초역을 재검토하고 교차감수와 토론을 마치면, 인간 감수자가 한 편을 두 차례 읽습니다. 먼저 원문의 뜻을 대조하고 다음에는 한국어 표현을 다듬습니다.<br />
           문헌정보에서 신역의 공개 단계와 기존 번역의 감수 기록을 구분해 살펴보세요.</p>
       </div>
       <a href={translationGuide.href+'#stage-guide'}>단계와 판 번호 읽는 법 <HomeArrow /></a>
     </div>
     <StageTable />
-    <p class="meta">D(Development)는 번역·감수 진행 단계, R(Release)은 역경완료 차수입니다.
+    <p class="meta">D(Development)는 번역·감수 진행 단계, R(Release)은 역경 완료 차수입니다.
       {hasPilot && ' 『정토십요』 권두 5편의 D1·D2는 인간 전편 감수 전의 시범본으로 예외 공개합니다.'}
       {hasCollectionPilot && ' 『삼론현의』 신역 첫 편의 D1·D2 연구본은 교차감수와 인간 전편 감수를 앞두고 있습니다.'}
       {!hasPilot && !hasCollectionPilot && early.length > 0 && ' '+early.join('·')+' 단계는 인간 전편 감수 전입니다.'}</p>

@@ -299,7 +299,7 @@ for (const project of projects) for (const unit of project.library.units) {
         assert.match(plain(earlier),/D3인간 1차 전편 감수[\s\S]*D4AI 협업감수/);
         assert.equal((plain(earlier).match(/공개 기록 없음/g)??[]).length,4);
         const current=text(plain(reference).split(plain(earlier))[0]);
-        assert.match(current,/v0\.10.*D3에서 다른 계열.*D4에서 원문.*D5에서 일상 한국어.*주모델과 협의.*사람이 최종 결정/);
+        assert.match(current,/v0\.10.*D3에서 주모델과 부모델.*D4에서 원문.*D5에서 일상 한국어.*주모델과 협의를 거쳐 인간 감수자가 최종 판정하고 기명합니다.*인간 감수자가 편집을 마감합니다/);
         assert.doesNotMatch(current,/AI 협업감수/);
       }
       for (const panel of [history,bottom,ids.get('ol-reader-help')]) {
@@ -308,7 +308,7 @@ for (const project of projects) for (const unit of project.library.units) {
       const helpText=plain(ids.get('ol-reader-help'));
       assert.ok(helpText.includes(notice) && helpText.includes('D4에서 인간 전편 감수를 시작합니다.'));
       assert.doesNotMatch(helpText,/전편 감수는 D3에서 시작한다/);
-      if (abbreviations) assert.match(helpText,/당시 첫 인간 전편 감수 단계는 D3였다. 현행 절차\(v0.10\)에서는 D4다/);
+      if (abbreviations) assert.match(helpText,/당시 첫 인간 전편 감수 단계는 D3였다. 현행 절차에서는 D4다/);
       assert.deepEqual(timeline.map(n=>plain(n).trim().split(' ')[0]),['D1','D2']);
     } else {
       assert.equal(timeline.length,7);
@@ -411,7 +411,7 @@ for (const project of projects) for (const unit of project.library.units) {
         const summary=attr(row,'data-research');
         assert.ok(summary.startsWith(editionLabel(doc.key.split('/')[1],doc.key===latest)+' · '));
         assert.equal(summary.includes('인간 전편 감수 전'),/\/D[12]\//.test(doc.key));
-        if (doc.key.includes('/D2/')) assert.ok(summary.includes('동일 계열 AI 재검토본'));
+        if (doc.key.includes('/D2/')) assert.ok(summary.includes('AI 재검토본'));
         assert.equal(attr(row,'hidden')!==undefined,index>1);
         const displayed = walk(row).filter(n=>attr(n,'data-translation-run')!==undefined).flatMap(n=>n.childNodes).map(el=>el.tagName==='sup' ? '['+attr(walk(el).find(n=>n.tagName==='a'),'data-note')+']' : plain(el)).join('');
         const expected = p.parts.filter(piece=>!piece.heading).map(piece=>'text' in piece ? piece.text : '['+piece.noteId+']').join('');

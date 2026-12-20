@@ -96,12 +96,12 @@ test('a saved range gets one reader citation with registered provenance, even fo
     href:'/text/read/93dc581ee7f757/editions/C01/D2/p001/',
     quote:'대승과 소승으로도, 단박에 깨닫게 하는 가르침과 차츰 깨닫게 하는 가르침으로도 나뉜다.',
   };
-  const source = {edition:selected.edition,research:'최신연구본 · 동일 계열 AI 재검토본 · 인간 전편 감수 전',label:'민국기 합본',issued:'2026-12-13',transcription:'B-001/p001',
+  const source = {edition:selected.edition,research:'최신연구본 · AI 재검토본 · 인간 전편 감수 전',label:'민국기 합본',issued:'2026-12-13',transcription:'B-001/p001',
     addresses:{'FRONT-01-002':'3.02–3.03'}};
   const report = markdown([selected,{...selected,id:'copy',time:200}], 'https://biwoom.github.io',
     new Date(2026,11,14), {[selected.href]:source});
   const link = 'https://biwoom.github.io' + selected.href + '#FRONT-01-002';
-  const reference = '정토십요원문발간서 · C01/D2/p001 · 최신연구본 · 동일 계열 AI 재검토본 · 인간 전편 감수 전 · FRONT-01-002 · 민국기 합본 3.02–3.03 · B-001/p001 · 2026-12-13 — BIWOOM · TEXT';
+  const reference = '정토십요원문발간서 · C01/D2/p001 · 최신연구본 · AI 재검토본 · 인간 전편 감수 전 · FRONT-01-002 · 민국기 합본 3.02–3.03 · B-001/p001 · 2026-12-13 — BIWOOM · TEXT';
   assert.ok(report.includes(['```yaml',selected.quote,'',reference,link,'```'].join('\n')));
   for (const text of [selected.quote,link,reference,' · FRONT-01-002 · ','발췌일  ','분류 색상  '])
     assert.equal(report.split(text).length,2,text);

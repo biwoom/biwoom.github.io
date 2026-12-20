@@ -1,5 +1,7 @@
 # 비움 역경 데이터 규격과 개발 검사
 
+[현행 단계와 판본명](translation-terms.md) · D2는 **AI 초역 재검토**, D3는 **AI 교차감수와 토론**이다. 주모델과 부모델은 역할로 구분한다. 역문과 주석의 최종 판정은 인간 감수자가 맡는다.
+
 기술 안내 v1.16 · 공통 발행 4.0.0 · 총서 3.1.0 · 공개 규격 1.0.0, 1.5.0 및 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-17 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 새 프로젝트 연결과 공개판 갱신은 [비움 역경프로젝트 공통 연동 매뉴얼](biwoom-translation-integration-manual.md)을 먼저 읽고 진행한다. 이 문서에는 최초 권두 발행판을 재현하는 명령과 개발용 검사 방법을 정리했다.
@@ -109,7 +111,7 @@ python3 -B -m publication_v4.sandbox "$TRIAL" --recover
 
 `npm run translation -- check`는 등록한 번역판과 선택 약어표를 함께 검증한다. 아래 초기 수집기 단독 검사는 약어표를 검사하지 않는다. 약어 규격 `biwoom.abbreviations/v1`은 번역 계약과 독립적이다. 원본 바이트의 해시와 UTF-8, 고정한 Draft 7 스키마, 대상 잠금 여섯 값, 분류·항목 ID와 분류별 기호 중복, 적용 편과 공개 단계, 판별 `metadata.sigla`, 확인서에 등재된 근거 경로를 검사한다. 외부 스키마를 가져오지 않는다.
 
-D1~R을 모두 연구본으로 관리하고 D2는 ‘동일 계열 AI 재검토본’으로 표시한다. 일반 주소와 검색은 `readingEdition()`으로 편별 최신연구본을 연다. 판과 상태는 `editionSelection()`, 최신연구본 계산은 `latestEdition()`을 사용한다. 고정 주소와 날짜별 특별 발행의 구성은 보존한다. 기존 규격의 `default`는 발행 확인서와 목록의 일치 검사에 사용한다. `npm run translation:test`의 가상 판과 손상 사례는 임시 폴더 또는 메모리에서만 만든다.
+현행 리더는 D0 전사판, D1·D2·D3 연구본, D4·D5·R 검수본을 구분한다. D2는 ‘AI 재검토본’, D3는 ‘AI 교차감수본’으로 표시한다. 일반 주소와 검색은 `readingEdition()`으로 편별 최신 공개판을 연다. 판과 상태는 `editionSelection()`, 최신연구본 계산은 `latestEdition()`을 사용한다. 고정 주소와 날짜별 특별 발행의 구성은 보존한다. 기존 규격의 `default`는 발행 확인서와 목록의 일치 검사에 사용한다. `npm run translation:test`의 가상 판과 손상 사례는 임시 폴더 또는 메모리에서만 만든다.
 
 ## 판별 사용 모델과 운영 규칙
 

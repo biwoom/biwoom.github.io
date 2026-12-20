@@ -1,10 +1,10 @@
 ---
-import { stagesForRule } from '../../lib/translation-stages';
+import { stagesForRule, stageName } from '../../lib/translation-stages';
 interface Props { current?: string; cycle?:string; released?:string[];rule?:string;completed?:string[];compact?:boolean }
 const { current,cycle,released,rule,completed,compact = false } = Astro.props;
 const stages=stagesForRule(rule);
 const release = cycle ? Number(cycle.slice(1)) : 1;
-const displayStages = stages.map(s=>s.code==='R1' && release>1 ? {...s,code:'R'+release,name:'역경완료-'+release+'차본'} : s);
+const displayStages = stages.map(s=>s.code==='R1' && release>1 ? {...s,code:'R'+release,name:stageName('R'+release,rule)} : s);
 ---
 <ol class:list={['stage-list',{compact}]} aria-label="역경 단계">
   {displayStages.map(stage => <li data-stage-code={stage.code} aria-current={current === stage.code ? "step" : undefined}>

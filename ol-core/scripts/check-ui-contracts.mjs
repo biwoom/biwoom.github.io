@@ -508,8 +508,8 @@ for (const section of ["text"]) {
   assert.deepEqual([...guideSection.matchAll(/href="(\/pages\/translation-[^"]+\/)"[^>]*>/g)].map(m=>m[1]),
     ['/pages/translation-plan/','/pages/translation-guide/']);
   for (const [file, title, examples] of [
-    ["plan", "비움 불교문헌 역경기획 v0.8", ["D3 준비와 개시", "biwoom.publication", "인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
-    ["guide", "비움 불교문헌 역경 안내", ["안내서 v1.12", "D3 준비", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
+    ["plan", "비움 불교문헌 역경기획 v0.9", ["D3 준비와 개시", "biwoom.publication", "인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
+    ["guide", "비움 불교문헌 역경 안내", ["안내서 v1.13", "D3 준비", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
     assert.equal(researchUrl, `/pages/translation-${file}/`);
@@ -530,18 +530,19 @@ for (const section of ["text"]) {
     assert.doesNotMatch(markdown, /\]\(\//);
     assert.ok(markdown.includes(SITE_URL + "/text/read/"));
     for (const guideText of [research, markdown]) {
-      assert.ok(guideText.includes('동일 계열 AI 재검토본') && guideText.includes('연구본') && guideText.includes('검수본'), file);
+      assert.ok(guideText.includes('AI 재검토본') && guideText.includes('연구본') && guideText.includes('검수본'), file);
       for (const example of [...examples, '시범본 · 예외 공개 · 인간 전편 감수 전', '시범판 · 인간 전편 감수 전',
-        'D3 타 계열 AI 교차감수와 토론', 'D4 인간 1차 전편 감수', 'D5 인간 2차 전편 감수', 'D3-B1', 'D3-B2',
+        'D3 AI 교차감수와 토론', 'D4 인간 1차 전편 감수', 'D5 인간 2차 전편 감수', 'D3-B1', 'D3-B2',
         'research-0.11.0', '4.0.0', '0.3.2', 'p002', '1.5.0', '0.10', '3.1.0', 'SL13-001-S003-E02', '685편', 'D2-read',
         'edition.json', 'checks.json', 'manifest.json']) assert.ok(guideText.includes(example), `${file}: ${example}`);
+      assert.doesNotMatch(guideText, /(?:동일|타) 계열 AI|(?:같은|다른) 계열의 AI/);
       assert.doesNotMatch(guideText, /\/Users\/|\/staging\/|\/development\//);
     }
   }
   assert.match(guide, /D · Development<\/dt>\s*<dd><strong>번역·감수 진행 단계/);
-  assert.match(guide, /R · Release<\/dt>\s*<dd><strong>역경완료 차수/);
-  const stageLabels = ['원자료','AI 초역','동일 계열 AI 재검토본','타 계열 AI 교차감수와 토론',
-    '인간 1차 전편 감수','인간 2차 전편 감수','역경완료-1차본'];
+  assert.match(guide, /R · Release<\/dt>\s*<dd><strong>역경 완료 차수/);
+  const stageLabels = ['저본 확인과 원문 전사','AI 초역','AI 초역 재검토','AI 교차감수와 토론',
+    '인간 1차 전편 감수 · 원문 대조','인간 2차 전편 감수 · 한국어 윤문','역경 완료 및 편집 마감'];
   const stageCodes = ['D0','D1','D2','D3','D4','D5','R1'];
   assert.equal((guide.match(/<details class="stage-fold"/g) ?? []).length,stageCodes.length);
   for (const [i,code] of stageCodes.entries()) {
@@ -549,9 +550,14 @@ for (const section of ["text"]) {
     assert.ok(row?.includes('>'+stageLabels[i]+'</strong>'), code+' 단계명');
     assert.ok(row.includes('aria-controls="steps-'+code+'"') && row.includes('id="steps-'+code+'"'));
     assert.match(row, /<details [^>]*>\s*<summary[^>]*>[\s\S]*?<\/summary>[\s\S]*?<\/details>/);
-    assert.equal(row.match(/<dt>/g)?.length,['D2','D3'].includes(code) ? 4 : 3,code+' 세부 단계');
+    assert.equal(row.match(/<dt>/g)?.length,code==='D3' ? 6 : code==='D2' ? 4 : 3,code+' 세부 단계');
     if (code==='D2') assert.match(row,/D2-A.*D2-B/s);
-    if (code==='D3') assert.match(row,/D3-A.*자료를 준비.*다른 계열의 AI를 지정.*D3-B1.*D3-B2.*D3-C/s);
+    if (code==='D3') assert.match(row,/D3 준비.*독립 전사와 번역.*부모델을 지정.*최초 전사.*CBETA 전편.*두 최종본.*D3-A.*D3-B1.*전사 네 벌.*D3-B2.*판독·전거·반론 재검토.*D3-C.*쟁점별 토론과 종합/s);
+    if (code==='D5') assert.ok(row.includes('주모델과 협의를 거쳐 인간 감수자가 최종 판정하고 기명합니다.'));
+    if (code==='R1') {
+      assert.match(row,/인간 감수자.*두 차례의 인간 전편 감수.*마감/s);
+      assert.doesNotMatch(row,/책임 편집자/);
+    }
     if (['D3','D4','D5'].includes(code)) for (const part of 'ABC') assert.ok(row.includes(code+'-'+part));
     if (['D4','D5'].includes(code)) assert.match(row,/인간 감수자와 주모델/);
     assert.doesNotMatch(row, /인간 인간/);
