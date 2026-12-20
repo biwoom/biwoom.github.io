@@ -5,7 +5,7 @@ description: Create or revise BIWOOM Markdown and assets in the Obsidian vault u
 
 # BIWOOM Content Authoring
 
-Latest update: 2026-12-17.
+Latest update: 2026-12-20.
 
 BIWOOM is published from `biwoom/biwoom.github.io` at `https://biwoom.github.io/`. Use vault-relative Markdown links in authoring. The registry keeps root routes.
 
@@ -39,9 +39,9 @@ For translation projects, read the [역경프로젝트 공통 연동 매뉴얼](
 12. BLOG series/category index.md holds title/description, optional thumbnailAsset and publication state; metadata is excluded from post counts/RSS. Each category belongs to one series. Optional series `## 읽는 순서` ordered relative post links override oldest-first order; keep TOC/previous-next identical. Preserve the empty essay series until the user adds content.
 13. Follow [Local verification](../../../AGENTS.md#local-verification). For prose edits, review the diff and prepare affected registry metadata. Use `npm run check:content` for paths, metadata, links, assets or publication changes. Build for new routes or generated output that needs verification. Use `npm run typecheck` when the change affects typed code or templates. Do not commit generated output or upload unless requested.
 
-[기본 문서와 블로그 포스트](../../references/biwoom-content-management-manual.md#비움-기본-문서와-블로그-포스트)는 비움의 정체성과 역경 철학, 공부와 실천을 중심으로 쓴다. 문헌명·구절·번역판 비교·공개 현황과 시스템 세부 절차가 설명문, 본문, 링크, 수정 이력에 남지 않았는지 확인한다. 문헌과 역경 절차가 바뀌어도 그대로 읽을 수 있는 글로 다듬는다.
+[기본 문서와 블로그 포스트](../../references/biwoom-content-management-manual.md#비움-기본-문서와-블로그-포스트)는 비움 소개 v1.31과 같은 시점의 기본 문서 네 편을 먼저 읽고 쓴다. 실제 자료와 작업에서 주제를 정하고, 필요한 배경과 전문 용어를 쉬운 한국어로 설명한다. [블로그 포스트 집필 기준](../../references/biwoom-content-management-manual.md#블로그-포스트-문체)
 
-블로그는 일상에서 겪을 만한 상황을 예로 들어 자세하고 친절하게 쓴다. 독자가 처음 읽는다는 전제에서 배경을 짚고, 불교·기술 용어는 처음 나올 때 쉽게 설명한다. 제작일지는 독자의 어려움과 그 과정에서 배운 점을 나눈다. [블로그 포스트 집필 기준](../../references/biwoom-content-management-manual.md#블로그-포스트-문체)
+교정 시 [폐기한 작성 방식](../../references/biwoom-content-management-manual.md#폐기한-작성-방식과-교정-기준)을 대조한다. 가상 일화·대화·제보, 감정을 짐작하는 문답과 실천 과제로 끝맺는 구성을 금지한다. 직접 인용은 원문과 출전을 확인하고, 요약·번역·해석과 구별한다. 제목부터 수정 이력까지 확인하고 근거가 되는 링크를 보존한다.
 
 For 불전문학 documents, use optional `personTags`, `placeTags`, and `topicTags` for canonical names alongside ordinary `tags`. Declare variants under `aliasTags.person`, `aliasTags.place`, or `aliasTags.topic` for a canonical name listed in the same document. See the authoring manual for the example and public index rules.
 
@@ -54,6 +54,10 @@ For 불전문학 documents, use optional `personTags`, `placeTags`, and `topicTa
 - When changing card links or metadata, use `npm run check:content`. When changing card selection, rendered placement, or which assets are published, verify the affected home and card-menu output and article links in a fresh build. Use `npm run check:built` for changes that affect shared generated output.
 
 ## 수정 변경사항
+
+### 2026-12-20 — 비움 소개 v1.31 복구
+
+기본 문서와 블로그에서 가상의 일화와 발언을 금지하고 실제 출전과 풀이를 구별하도록 했다.
 
 ### 2026-12-17 — 이전판 목록
 

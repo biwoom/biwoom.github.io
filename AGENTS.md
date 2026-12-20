@@ -61,7 +61,7 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - Literature starts in 독서 mode with the panels closed. Other texts start in 학술 mode. Only validated parallel texts offer 대조. Preserve the current segment, edition and aid state when switching. Never infer sentence alignment from a Markdown fence.
 - TEXT/STORY right aid docks share ReaderPanelResize and reader-panel-resize: drag the article/panel boundary or use the keyboard separator at >=1360px. Default 300px, range 240–520px with at least 480px for the article; retain the 780px prose cap. Share the saved preferred width across readers, restore it before paint, and retain it through temporary viewport constraints, panel switching, focus and modal transitions. Cancel interrupted drags and hide the handle in modals/print.
 - BLOG uses `content/blog/series/category/post`: each category belongs to exactly one series. 불교의 세계 → 교학; 수행-몸과 마음 돌보기 → 수행; 상상공장 → 디자인·인포그래픽; 비움제작일지 → 비움·일지. 에세이-삶의 쉼표 intentionally has only its introduction until the user adds categories/posts. Keep per-post folders/attachments together; preserve IDs/URLs/dates/rights and rebase relative links when moving.
-- 블로그 포스트의 기본 문체는 **자세하고, 친절하고, 친숙한 용어와 일상어 사용**이다. 처음 읽는 사람도 이해할 수 있도록 배경과 예를 들고, 필요한 전문 용어는 처음 나올 때 쉬운 말로 풀어 쓴다. [블로그 포스트 집필 기준](.agents/references/biwoom-content-management-manual.md#블로그-포스트-문체)
+- 블로그 포스트는 비움 소개 v1.31에 근거해 실제 문헌·연구·번역·운영 경험을 차분한 존댓말로 쓴다. 필요한 배경과 용어는 처음 읽는 사람도 이해할 수 있게 설명한다. [블로그 포스트 집필 기준](.agents/references/biwoom-content-management-manual.md#블로그-포스트-문체)
 - BLOG `/blog/` uses compact post rows; `/blog/series/` randomizes the four non-journal covers and asymmetric sizes once before paint, with a fixed journal section below. Mobile uses one column. Series detail uses an ordered TOC; category detail uses its authored introduction and posts. Keep series and category pages available by their existing URLs. While blogSeries is off, omit series discovery from the post index, readers and site search. Preserve previous posts and their attachments in `content/blog/_drafts/`.
 - BLOG series/category `index.md` supplies title/H1, description/first paragraph, optional thumbnailAsset and published state; classify these as metadata, never posts/RSS/recent-post/statistics. Private intros hide descendants/assets. Optional series `## 읽는 순서` ordered Markdown links override oldest-first reading order; unlisted public posts follow by date. Use that order for the default TOC and previous/next. Reject duplicate category labels across series, duplicate reading-order links and cross-series membership. No tag inheritance.
 - 이야기카드와 블로그의 시리즈 상세는 공통 목차를 사용한다. 모든 상세 목차에 ‘순서대로’와 ‘최신순으로’를 바로 표시한다. 글이 두 편 이상이면 기본 읽는 순서와 그 역순을 전환할 수 있다. 목차 번호, 처음부터 읽기 링크와 개별 글의 이전·다음 링크는 기존 읽는 순서를 따른다.
@@ -69,7 +69,7 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 
 ## Content Rules
 
-- 비움 기본 문서(비움 소개·운영 및 기여·문의 및 제안·CC0 안내)와 블로그 포스트는 비움의 정체성, 역경 철학과 원리, 일상의 독서와 실천을 중심으로 쓴다. 개별 문헌명과 구절, 번역판 비교·공개 현황, 역경시스템의 단계·버전·조작법은 싣지 않는다. 설명문·링크·수정 이력에도 같은 기준을 적용한다. 문헌과 시스템이 바뀌면 해당 문헌정보와 역경 안내를 갱신한다. [기본 문서와 포스트의 집필 기준](.agents/references/biwoom-content-management-manual.md#비움-기본-문서와-블로그-포스트)
+- 비움 기본 문서와 블로그의 기준은 `050c0a4`의 비움 소개 v1.31, 운영 및 기여 v1.11, 문의 및 제안·CC0 안내 각 v1.3이다. 2026-12-17 개정본의 가상 일화·대화·제보, 독자의 감정을 짐작하는 문답, 생활 과제로 끝맺는 구성과 출전 삭제를 금지한다. 원문·번역·해석을 구별하고 인용은 실제 출전과 대조한다. 자료별 현황과 절차는 문헌정보와 역경안내에서 관리한다. 새 글과 수정 원고는 설명문·본문·링크·수정 이력까지 [집필 기준](.agents/references/biwoom-content-management-manual.md#비움-기본-문서와-블로그-포스트)에 따라 검토한다.
 - Authors may write Markdown without YAML. Title priority: optional `title` override → first H1 → descriptive filename.
 - Derive hierarchy and order from folders/files. Parse numeric prefixes such as `001.Name`, hide the prefix in labels, and accept numeric-only filenames when an H1 supplies the title.
 - In literary document display titles, hide compound chapter numbers such as `01-01-2` when the H1 or filename-derived title repeats the filename prefix. Keep explicit `title` overrides and source Markdown.
@@ -123,6 +123,10 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - Upload requests perform only the requested push. Do not automatically add work-log commits, wait for Pages, or inspect Actions unless explicitly requested.
 
 ## 수정 변경사항
+
+### 2026-12-20 — 비움 소개 v1.31 복구
+
+기본 문서와 블로그에서 가상의 일화와 발언을 금지하고 실제 출전과 풀이를 구별하도록 했다.
 
 ### 2026-12-17 — 이전판 목록
 

@@ -1,6 +1,10 @@
 # Current State
 
-Last updated: 2026-12-17
+Last updated: 2026-12-20
+
+## 2026-12-20 — 비움 기본 문서
+
+[비움 소개](../../content/pages/brand.md) v1.31과 같은 시점의 기본 문서 네 편을 복구했다. 공개 블로그는 첫 방문 글 한 편이다. 신설·개정 원고에는 [집필 기준](../references/biwoom-content-management-manual.md#비움-기본-문서와-블로그-포스트)을 적용한다.
 
 ## 2026-12-17 — 이전판 목록
 
