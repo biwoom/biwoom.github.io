@@ -1,3 +1,4 @@
+import { editionTitle } from '../stage-terms.mjs';
 import assert from 'node:assert/strict';
 import {sha} from './contract.mjs';
 import {latestEdition} from '../editions.mjs';
@@ -29,8 +30,7 @@ function view(record,catalog,commit,unitInfo) {
   const citation='editions/'+m.unit+'/'+m.key;
   const folder='publication/works/'+m.work+'/'+citation+'/';
   const manifest={...m,cycle,number,stamp,language:base.lang,citation,date:m.published,
-    label:({D0:'원문 전사',D1:'AI 초역',D2:'동일 계열 AI 재검토본',D3:'타 계열 AI 교차감수와 토론',
-      D4:'인간 1차 전편 감수',D5:'인간 2차 전편 감수'})[stage]??'역경완료-'+stage.slice(1)+'차본',warning:m.warning??'',
+    label:editionTitle(stage),warning:m.warning??'',
     assets:{source:folder+'edition.json',metadata:folder+'manifest.json',glossary:''},
     review:{basis:checks.basis,previous:m.previous},rights:m.rights.notice};
   const metadata={language:base.lang,work:m.work,title:e.title,author:e.author,sigla:{},

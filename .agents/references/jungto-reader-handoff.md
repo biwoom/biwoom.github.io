@@ -1,5 +1,7 @@
 # 『정토십요』 공개 데이터로 비움 리더기 개편하기
 
+> 2026-12-20 · [현행 단계와 판본명](translation-terms.md)을 따른다. 아래의 시점별 단계와 표기는 당시 기록이다.
+
 **개발 인계 v1.1 · 2026-12-15 · BIWOOM (비움) · `biwoom/biwoom.github.io` · Astro / ol-core**
 
 [비움사이트](https://biwoom.github.io/) · [공개판 원자료](https://github.com/biwoom/jungto-studies/tree/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/data) · [발행 확인서](https://github.com/biwoom/jungto-studies/blob/680f3a8f2e37daefb58dfdf65ae6c953fdb4a197/releases/FRONT-C01-p001.json) · [연동 명령과 모의 자료](translation-v1.md) · [사이트 운영 지침](../../AGENTS.md)

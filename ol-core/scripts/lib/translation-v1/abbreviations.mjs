@@ -88,8 +88,9 @@ export function abbreviationsForUnit(table,library,unit,selectedKey=undefined) {
     entry.units.includes(unit) && (group.id!=='stage' || stages.has(entry.code))
   ).map(entry=>group.id==='stage' && entry.code==='D2' ?
     {...entry,label:reviewLabel,example:'D2 '+reviewLabel,
-      description:pilot ? entry.description.replace('인간 감수자의 전편 감수는 D3에서 시작한다.',
-        '이 시범본을 발행할 당시 첫 인간 전편 감수 단계는 D3였다. 현행 절차(v0.10)에서는 D4다.') : entry.description}
+      description:pilot
+        ? 'AI가 원문과 초역을 대조해 고친 판이다. 당시 독립 선독 여부는 확인되지 않았다. 이 시범본을 발행할 당시 첫 인간 전편 감수 단계는 D3였다. 현행 절차에서는 D4다.'
+        : '주모델이 원전 독립 선독 후 초역을 대조하고 역문과 주석을 재검토한 판이다.'}
     : entry)})).filter(group=>group.entries.length);
 }
 

@@ -2366,8 +2366,8 @@
       "url": "/text/library/d82f6271da4518/",
       "date": "2026-11-13",
       "seriesKey": "text/001.중관부/001.삼론현의",
-      "hash": "ad152c6e2cc4ba473cf119f63b0451f9885b42f7f790303208c174805177a37b",
-      "updated": "2026-12-17",
+      "hash": "a3b80ba82cafeaa460778ffb015a03af9715f8038cf61ee28f37d6957e73779e",
+      "updated": "2026-12-18",
       "libraryKind": "text"
     },
     "text/001.중관부/002.대승현론/01.이제의/001.대의를 제시함.md": {
@@ -7165,8 +7165,8 @@
       "url": "/text/library/f921223a9d8139/",
       "date": "2026-12-13",
       "seriesKey": "text/003.정토부/001.정토십요",
-      "hash": "4c13f22dbef80765a232adea27de370c9b1a2febfba7e73dc7edf0cba39c6e2b",
-      "updated": "2026-12-15",
+      "hash": "c25a7e60b39791ed97d88e5a2aa4f66d0905897f2f630cfa38b24e6c4b0c0a82",
+      "updated": "2026-12-20",
       "libraryKind": "text"
     },
     "pages/translation-guide.md": {
@@ -7174,21 +7174,21 @@
       "url": "/pages/translation-guide/",
       "date": "2026-12-13",
       "seriesKey": "pages/standalone",
-      "hash": "269103dec2baaede8a3fdecdb8f45f641ded2c419c7c1bf0522716396350626c"
+      "hash": "0801b4ae58e0fe097eb5a732244eba2871c7488be9e140584ae80153837b9780"
     },
     "pages/translation-philosophy.md": {
       "id": "pages-40f63d44827456",
       "url": "/pages/translation-philosophy/",
       "date": "2026-12-13",
       "seriesKey": "pages/standalone",
-      "hash": "b7fcc6354e4d5e230c17134edb5c8c20c60e481998cb15149997dbc97c82b57d"
+      "hash": "175e72d47e6b1d61bc8455536b8084aba5a7cee268a9b7eae30e1aa4b7eba789"
     },
     "pages/translation-plan.md": {
       "id": "pages-9e09d0f51c35ae",
       "url": "/pages/translation-plan/",
       "date": "2026-12-14",
       "seriesKey": "pages/standalone",
-      "hash": "cfaac4411023838cb807a35aa984956dcc58c08d68c513fcbe2f8d2f339fd2de"
+      "hash": "a4fe5f1501d1bbacc7fde210660bbe179fff803ae51462c2dd7fb0ec27f144ed"
     }
   },
   "folders": {

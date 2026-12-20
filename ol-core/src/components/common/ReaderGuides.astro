@@ -49,7 +49,7 @@ const panels = reading ? ['history','help'] : ['help'];
           <span class="reader-kicker">VERSION / REVIEW</span>
           <h3>감수이력 · {cycle} / {reading.stage}</h3>
           {doc.pilot && <p><strong>{pilotNotice}</strong><br />권두 5편의 첫 발행에서 공개한 두 판과 그 근거입니다.</p>}
-          {modern && <p>D3는 다른 계열 AI의 검토·토론 기록입니다. 인간 감수자가 D4의 정합성과 D5의 한국어 윤문을 맡고 각 단계에서 주모델과 협의한 뒤 최종 결정합니다.</p>}
+          {modern && <p>D3에서는 주모델과 부모델이 각자의 전사와 번역을 교차감수하고 토론합니다. D3 공개판은 D2의 본문과 주석을 유지합니다. 인간 감수자는 D4에서 원문을 대조하고 D5에서 한국어를 다듬습니다. 주모델과 협의를 거쳐 인간 감수자가 최종 판정하고 기명합니다. R에서 두 감수 결과를 확인하고 편집을 마감합니다.</p>}
           {modern && <p>기초 판 · {doc.basis}<br />마감일 · {doc.closed}<br />발행일 · {doc.date}
             {doc.packageApprovedOn && <><br /><a href={reading.receiptUrl}>현재 발행 묶음 공개 승인일 · {doc.packageApprovedOn}</a></>}
             <br />직전 공개판 · {doc.previous
@@ -75,7 +75,7 @@ const panels = reading ? ['history','help'] : ['help'];
                 {steps.length>0 && <details class="step-proof">
                   <summary>세부 절차와 완료일</summary>
                   {steps.map((step,i)=><p><b>{step.stage}</b> · {(code==='D3'
-                    ? ['독립 검토','추가 근거 재검토','쟁점별 토론']
+                    ? ['원전 독립독해','전사·역문 교차감수와 판독·전거·반론 재검토','쟁점별 토론과 종합']
                     : [code==='D4'?'인간 정합성 감수':'인간 한국어 윤문',code==='D4'?'주모델 재검증':'주모델 의미 재검증','협의와 인간 최종 판정'])[i]}
                     <br /><time datetime={step.date}>{step.date}</time></p>)}
                 </details>}
@@ -141,12 +141,12 @@ const panels = reading ? ['history','help'] : ['help'];
           {reading && doc && <>
             <p>지금 읽는 판은 <strong>{reading.stage} · {doc.label}</strong>입니다.</p>
             {doc.pilot && <p><strong>{pilotNotice}</strong><br />이 판의 약어는 {doc.date} 발행 당시 기준입니다.
-              현재는 D3에서 다른 계열 AI가 교차감수하고 D4에서 인간 전편 감수를 시작합니다.
+              현재는 D3에서 주모델과 부모델이 교차감수하고 D4에서 인간 전편 감수를 시작합니다.
               {' '}<a href={translationGuide.href+'#stage-guide'}>현재 역경 단계 자세히 보기 ↗</a></p>}
             <dl>
               {!reading.groups.length && <>
-              <dt>D1 · AI 초역</dt><dd>AI가 원문을 한국어로 처음 옮긴 판입니다. 아직 인간 감수자가 전편을 검토하기 전입니다.</dd>
-              <dt>D2 · 동일 계열 AI 재검토본</dt><dd>같은 계열의 AI가 원문과 초역을 대조하고 문장과 불교 용어를 검토한 판입니다. D2는 인간 감수자가 한 편 전체를 검토하기 전의 판입니다.</dd>
+              <dt>D1 · AI 초역본</dt><dd>AI가 원문을 한국어로 처음 옮긴 판입니다. 아직 인간 감수자가 전편을 검토하기 전입니다.</dd>
+              <dt>D2 · AI 재검토본</dt><dd>AI가 원문과 초역을 대조하고 문장과 불교 용어를 검토한 판입니다. D2는 인간 감수자가 한 편 전체를 검토하기 전의 판입니다.</dd>
               {stages.filter(s=>!['D0','D1','D2','R1'].includes(s.code) && (procedure.some(e=>e.stage===s.code) || doc.steps?.some(step=>step.stage.startsWith(s.code+'-'))))
                 .map(s=><><dt>{s.code} · {s.name}</dt><dd>{s.detail}</dd></>)}
               {procedure.some(e=>e.stage.startsWith('R')) && <><dt>R · 완료본</dt><dd>한 주기의 역경을 마친 판입니다. 숫자는 완료본의 차수를 뜻합니다. 책임자가 지정한 판을 공개합니다.</dd></>}

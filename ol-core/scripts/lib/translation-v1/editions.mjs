@@ -1,3 +1,4 @@
+import { editionTitle } from './stage-terms.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
@@ -48,8 +49,9 @@ export function readingEdition(library,unit) {
   return library.catalog.as_of ? recorded : latestEdition(library,unit);
 }
 
-export const reviewLabel='동일 계열 AI 재검토본';
-export const displayLabel = m => m.stage==='D2' ? reviewLabel : m.label;
+export const reviewLabel=editionTitle('D2');
+export const displayLabel = m => ['D1','D2'].includes(m.stage) || ['0.10','research-0.11.0'].includes(m.rule)
+  ? editionTitle(m.stage) : m.label;
 
 export function editionSelection(library,unit,explicit) {
   const keys=editionKeys(library,unit);

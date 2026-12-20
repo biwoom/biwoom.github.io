@@ -85,7 +85,7 @@ if (compatibility) {
     const fixed=readerDocument(revised,'02',k,null);
     assert.deepEqual(editionModels({pin,library:revised},'02',k),[]);
     assert.equal(fixed.key,k);
-    if (k.includes('/D2/')) assert.equal(fixed.label,'동일 계열 AI 재검토본');
+    if (k.includes('/D2/')) assert.equal(fixed.label,'AI 재검토본');
     if (k.startsWith('C01/')) assert.deepEqual(fixed,docs.get(k));
     else assert.equal(fixed.rule,docs.get(key('D3')).rule);
   }
@@ -193,7 +193,7 @@ const href='/simulation/';
     const html=fs.readFileSync(path.join(tmp,'dist',stage,'index.html'),'utf8');
     assert.ok(!html.includes('[object Object]'));
     if (compatibility) {
-      assert.ok(html.includes('동일 계열 AI 재검토본') && html.includes('최신연구본'));
+      assert.ok(html.includes('AI 재검토본') && html.includes('최신연구본'));
       assert.doesNotMatch(html,/approval_id|question_id|response_id|confirmed_at|translation\/(?:execution|runs|independent)\//);
     }
     const nodes=walk(parse(html));

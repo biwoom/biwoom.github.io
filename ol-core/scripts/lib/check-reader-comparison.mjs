@@ -15,7 +15,8 @@ const moduleUrl=text=>'data:text/javascript;base64,'+Buffer.from(transpile(text)
 
 async function components() {
   const stages=moduleUrl(source('lib/translation-stages.ts').replace(
-    '../../scripts/lib/translation-v1/edition-label.mjs',new URL('./translation-v1/edition-label.mjs',import.meta.url).href));
+    '../../scripts/lib/translation-v1/edition-label.mjs',new URL('./translation-v1/edition-label.mjs',import.meta.url).href).replace(
+    '../../scripts/lib/translation-v1/stage-terms.mjs',new URL('./translation-v1/stage-terms.mjs',import.meta.url).href));
   const lib=moduleUrl(source('lib/translation.ts').replace("'./translation-stages'",JSON.stringify(stages)));
   const url=moduleUrl('export {sitePath as url} from '+JSON.stringify(new URL('../../../site-config.mjs',import.meta.url).href));
   const imports=new Map([
@@ -117,7 +118,7 @@ export async function checkComparison(project) {
   assert.ok(oldGuide.indexOf('해당 판의 변경표')>=0 &&
     oldGuide.indexOf('해당 판의 변경표')<oldGuide.indexOf('비움역경시스템의 공통 절차'));
   for (const panel of [oldGuide,await render('ReaderEdition',pilot)]) {
-    assert.match(panel,/v0\.10[\s\S]*D3에서 다른 계열[\s\S]*D4에서 원문[\s\S]*D5에서 일상 한국어/);
+    assert.match(panel,/v0\.10[\s\S]*D3에서 주모델과 부모델[\s\S]*D4에서 원문[\s\S]*D5에서 일상 한국어/);
     assert.match(panel,/href="\/translation\/#stage-guide"/);
     assert.match(panel,/<details(?![^>]*\bopen\b)[^>]*>\s*<summary[^>]*>[^<]*시범본 발행 당시 절차[\s\S]*?AI 협업감수/);
   }

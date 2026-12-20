@@ -16,6 +16,8 @@
 
 ## 비움을 둘러보기
 
+[역경 단계와 판본명](.agents/references/translation-terms.md) · [독자 안내](content/pages/translation-guide.md) · [역경기획](content/pages/translation-plan.md)
+
 | 읽을거리 | 이곳에서 읽을 수 있는 글 |
 | --- | --- |
 | [**불교문헌 열기 →**](https://biwoom.github.io/text/) | 경전과 논서의 원문·번역을 대조하고, 문헌별 연구에서 개념과 사상적 맥락을 살펴봅니다. |
@@ -98,7 +100,7 @@ content-registry.json    # 문서 식별자·주소·날짜·이력
 
 상단과 모바일 메뉴에는 불교문헌과 역경안내가 있습니다. 블로그는 하단에서 열고, 비움 이름을 누르면 홈으로 돌아갑니다.
 
-[공통 메뉴](ol-core/src/data/nav.ts)에서 두 메뉴의 이름과 주소를 관리합니다. 문헌 목록의 분류와 공개판 단계는 공개된 자료에서 가져옵니다. [역경안내](ol-core/src/pages/translation.astro)와 문헌 목록은 같은 [단계 설명](ol-core/src/lib/translation-stages.ts)을 사용합니다. D(Development)는 번역·감수 진행 단계, R(Release)은 한 주기를 마친 판입니다. 책임자가 공개할 단계를 지정하면 그 지시로 해당 판을 발행합니다. 정토십요 v0.10은 다른 계열 AI의 교차감수와 토론(D3), 본문 정합성 감수(D4), 한국어 윤문(D5)을 거칩니다. 두 차례 모두 인간 감수자가 주모델과 협의해 결정합니다. 원문 공개가 허용된 D0은 전사판으로, D1·D2·D3는 연구본으로, D4·D5·R은 검수본으로 공개합니다. 개별 문헌의 대조 사례와 발행 기록은 해당 문헌정보에서 확인합니다.
+[공통 메뉴](ol-core/src/data/nav.ts)에서 두 메뉴의 이름과 주소를 관리합니다. 문헌 목록의 분류와 공개판 단계는 공개된 자료에서 가져옵니다. [역경안내](ol-core/src/pages/translation.astro)와 문헌 목록은 같은 [단계 설명](ol-core/src/lib/translation-stages.ts)을 사용합니다. D(Development)는 번역·감수 진행 단계, R(Release)은 한 주기를 마친 판입니다. 책임자가 공개할 단계를 지정하면 그 지시로 해당 판을 발행합니다. 주모델은 AI 초역 재검토(D2)를 마치고 부모델과 AI 교차감수와 토론(D3)을 진행합니다. 인간 감수자가 두 차례 전편을 읽고 원문 대조(D4)와 한국어 윤문(D5)을 거쳐 역문과 주석을 확정합니다. 원문 공개가 허용된 D0은 전사판으로, D1·D2·D3는 연구본으로, D4·D5·R은 검수본으로 공개합니다. 개별 문헌의 대조 사례와 발행 기록은 해당 문헌정보에서 확인합니다.
 
 Obsidian에서 `content/`를 보관함으로 엽니다. Vault CMS나 다른 CMS는 필요하지 않습니다.
 
