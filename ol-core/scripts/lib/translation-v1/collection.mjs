@@ -88,9 +88,10 @@ function record(c,e,project,stamp,citation) {
   const file=citation+'/edition.json';
   return {key,manifest:{work,unit,stage,cycle,number,rule:'0.10',language:'lzh',date:day,closed,stamp,citation,
     label:editionTitle(stage),
+    // Reproduce the original public manifest byte for byte. Apply displayWarning only in reader views.
     warning:pilot?(number==='p001'
-      ?'시범판 · AI 교차감수와 인간 전편 감수 전입니다. 사의(四依)가 가리키는 대상은 검토 중입니다.'
-      :'수정 시범판 · AI 교차감수와 인간 전편 감수 전입니다.'):early?'한국어 윤문 전':'',
+      ?'시범판 · 타 계열 AI 교차감수와 인간 전편 감수 전입니다. 사의(四依)가 가리키는 대상은 검토 중입니다.'
+      :'수정 시범판 · 타 계열 AI 교차감수와 인간 전편 감수 전입니다.'):early?'한국어 윤문 전':'',
     rights:'한국어 역문·주석 CC0 1.0',source:hash(JSON.stringify(sources)),
     review:{basis:pilot?'D2 시범판':early?'D4-C':'D5-C',previous:null},
     assets:{source:file,metadata:file,glossary:''},files:{}},

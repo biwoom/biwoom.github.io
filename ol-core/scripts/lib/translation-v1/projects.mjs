@@ -25,7 +25,7 @@ export function readerArchive(library,pin,unit,keys) {
     assert.ok(latest,'현행 단계 누락 '+unit+'/'+key);
     return {key,href:root+commit+'/'+path,reading:reading?root+reading.commit+'/'+reading.path:undefined,
       title:record.metadata.title,published:record.manifest.date,notes:record.notes.length,
-      warning:record.manifest.warning,rights:record.manifest.rights,latest,v4:!!record.v4,
+      warning:displayWarning(record.manifest.warning),rights:record.manifest.rights,latest,v4:!!record.v4,
       download:record.v4?library.v4.records.get(unit+'/'+key).m.rights.download:true,
       sourceHash:source_sha256??record.manifest.stamp??''};
   });
