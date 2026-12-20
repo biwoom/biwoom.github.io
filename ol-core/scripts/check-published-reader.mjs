@@ -25,6 +25,17 @@ let citations=0;
 const projects=loadProjects();
 for (const project of projects) {
   const expected=standardFiles(project);
+  // Match the two original pilot downloads even when reader terminology changes.
+  if (project.id==='samnon-sl13') {
+    const pilotManifests = {
+      p001:'aceae81be3108081742d17e5dd9f0d3da8a5eee30c37fbc23dce67cd0de9821e',
+      p002:'69dfddde8ce052a6ba28e7e4ae142d2429029e652e0ced8649d2cef4fd4abb8d'
+    };
+    for (const [number,digest] of Object.entries(pilotManifests)) {
+      const name='001/C01/D2/'+number+'/manifest.json';
+      assert.equal(createHash('sha256').update(expected.get(name)).digest('hex'),digest,name);
+    }
+  }
   const root=path.join(dist,'translation/standard');
   for(const [name,body] of expected) if(name.startsWith('v2/')) {
     const file=path.join(root,'v2',project.id,name.slice(3));
@@ -102,6 +113,7 @@ for (const project of projects) for (const unit of project.library.units) {
       assert.equal(items.length,1);
       const item=items[0],row=archive.find(r=>r.key===key);
       assert.equal(attr(item,'data-previous-key'),key);
+      assert.doesNotMatch(plain(item),/타 계열 AI 교차감수/);
       const links=walk(item).map(n=>attr(n,'href'));
       assert.ok(links.includes(row.href) && links.includes(fixed(row.latest)));
       if(row.reading) assert.ok(links.includes(row.reading));
