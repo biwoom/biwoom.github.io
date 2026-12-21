@@ -42,8 +42,6 @@ export function initTextWorkspace() {
   const revealDocument = (panel: HTMLElement) => {
     const active = listContent.querySelector<HTMLElement>('[aria-current="page"]');
     if (!active || !panel.clientHeight) return;
-    const part = active.closest('details');
-    if (part) part.open = true;
     const box = panel.getBoundingClientRect();
     const row = active.getBoundingClientRect();
     const header = panel === mobileList ? mobileList.querySelector('header')?.clientHeight ?? 0 : 0;

@@ -23,7 +23,7 @@ import ContentRights from './ContentRights.astro';
 import DocumentTags from './DocumentTags.astro';
 import { categoryUrl, materialLabel, type Entry, type Library } from '../../lib/library';
 import { translationGuide } from '../../data/nav';
-import { textMaterialCatalogUrl, type TextPart } from '../../lib/text-materials';
+import type { TextPart } from '../../lib/text-materials';
 import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { readerTocHeadings } from '../../lib/reader-toc';
 import TextReaderToc from './TextReaderToc.astro';
@@ -55,7 +55,6 @@ const headings = reading ? translationHeadings(reading.primary) : readerTocHeadi
 const order = series.literature ? series.entries : currentPart.entries;
 const position = series.literature ? order.findIndex(e => e.id === entry.id) : index;
 const prev = order[position - 1], next = order[position + 1];
-const listParts = series.literature ? series.parts : [currentPart];
 // Keep direct citations on their own page. Only carry visible editions across units.
 const siblingUrl = (item: Entry) => url(edition && ((item.collection === 'published' && (item.id === entry.id || item.readerEditions.includes(edition))) || (item.data.archived && versionsFor(item.data.url).some(v=>v.key===edition && !v.archiveHash)))
   ? editionUrl(item.data.url, edition) : item.data.url);
@@ -140,34 +139,17 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
     <ReaderTabs {series} {entry} {currentPart} {siblingUrl} />
     <div class="ol-text-workspace-grid" data-reader-resizable-grid>
       <aside class="ol-story-part-sidebar ol-text-document-list" id="text-document-list" aria-label="문헌 자료 목록" data-pagefind-ignore>
-        <div data-text-list-content data-part-catalog={listParts.length > 1 ? url(textMaterialCatalogUrl(series)) : undefined} data-list-edition={edition}>
+        <div data-text-list-content>
           <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
-          {listParts.map((part, partIndex) => {
-            const current = part.key === currentPart.key;
-            const links = current ? (
-              <nav aria-label={part.label+' 자료 목록'} data-text-reader-links={current || undefined}>
-                {part.entries.map((item, i) => (
-                  <a href={siblingUrl(item)} class:list={{ active: item.id === entry.id }}
-                     aria-current={item.id === entry.id ? 'page' : undefined}>
-                    <span>{String(i + 1).padStart(2, '0')}</span><strong>{item.id === entry.id ? readerTitle : item.data.title}</strong>
-                  </a>
-                ))}
-              </nav>
-            ) : (
-              <nav aria-label={part.label+' 자료 목록'} data-load-part={part.key}>
-                <a href={url(series.url)+'#text-group-'+partIndex}>{part.label} 목차 열기 →</a>
-              </nav>
-            );
-            return listParts.length > 1 ? (
-              <details class="reader-list-part" open={current} data-current-part={current || undefined}>
-                <summary>
-                  <span>{String(partIndex + 1).padStart(2, '0')}</span>
-                  <strong>{part.label}</strong><small>{part.entries.length}편</small>
-                </summary>
-                {links}
-              </details>
-            ) : <><p class="ol-text-list-part">{part.label} · {part.entries.length}개 자료</p>{links}</>;
-          })}
+          <p class="ol-text-list-part">{currentPart.label} · {currentPart.entries.length}개 자료</p>
+          <nav aria-label={currentPart.label+' 자료 목록'} data-text-reader-links>
+            {currentPart.entries.map((item, i) => (
+              <a href={siblingUrl(item)} class:list={{ active: item.id === entry.id }}
+                 aria-current={item.id === entry.id ? 'page' : undefined}>
+                <span>{String(i + 1).padStart(2, '0')}</span><strong>{item.id === entry.id ? readerTitle : item.data.title}</strong>
+              </a>
+            ))}
+          </nav>
           <a class="ol-text-all-materials" href={materialUrl}>← 이 자료가 있는 목차</a>
         </div>
       </aside>
@@ -222,8 +204,6 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
 <script>
   import { initDocumentReader } from '../../lib/client/document-reader';
   import { initTextWorkspace } from '../../lib/client/text-workspace';
-  import { initPartCatalog } from '../../lib/client/part-catalog';
-  initPartCatalog();
   import {initPersonalReader} from '../../lib/client/personal-reader';
   initPersonalReader();
   initDocumentReader();

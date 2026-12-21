@@ -9,7 +9,7 @@ function stepsForReader() {
     if (available.length) steps.push({title,tools:available});
   }
   step('리더기에서 글을 찾는 법', [
-    ['[data-text-left-toggle]', '문헌 목차', '도구 모음 왼쪽에서 같은 문헌에 실린 다른 글을 찾아 이동합니다.'],
+    ['[data-text-left-toggle]', '문헌 목차', '현재 파트의 글을 모두 볼 수 있습니다. 다른 파트로 이동하려면 상단 탭을 누르세요.'],
     ['[data-reader-toc-trigger]', '본문 목차', '지금 읽는 글에 소제목이 있으면 원하는 대목으로 바로 이동합니다.'],
     ['[data-reader-footnotes-trigger]', '각주', '각주가 있는 글에서는 본문의 작은 번호를 눌러 설명을 읽고 본문으로 돌아올 수 있습니다.'],
   ]);

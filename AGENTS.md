@@ -34,7 +34,7 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - `BIWOOM_V4_FIXTURES`는 임시 비 Git 사본의 모의 시험에만 사용한다. 운영 등록·캐시·CI에 시험 자료를 섞지 않는다. [0~5단계 결과](.agents/references/publication-v4-verification.md)는 실발행 승인을 뜻하지 않는다.
 
 - 공통 리더의 ‘읽기 설정’은 문헌 목차 옆 아이콘으로 여닫는다. 980px 이하에서는 접고, 더 넓은 화면에서는 펼쳐 시작한다. 편의 기본판과 다른 단계의 현행판을 열 때만 기본판의 단계와 연결 주소를 표시한다. 공개판 미연계 문서는 하단 판별 카드와 단계표를 생략한다.
-- 리더의 상단 탭에는 모든 파트를 표시하고 문헌 목차에서 현재 파트의 문서 수를 제한하지 않는다. 불전문학은 현재 파트 전체와 모든 파트 탭을 HTML로 제공한다. 다른 파트는 펼칠 때 같은 사이트의 공용 목차에서 불러오고 실패 시 해당 문헌 목차로 연결한다. 본문 하단에는 문헌 목차 링크를 중복하지 않고 파트 경계를 넘어 이전·다음 문서로 이동한다.
+- 경론과 불전문학 리더는 상단 탭에 모든 파트를 표시한다. 왼쪽 문헌 목차와 모바일 목차에는 현재 파트에 속한 문서만 빠짐없이 표시한다. 불전문학 본문 하단에서는 목차 링크를 중복하지 않고 파트 경계를 넘어 이전·다음 문서로 이동한다.
 
 ## Current Architecture
 
@@ -124,6 +124,10 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - Upload requests perform only the requested push. Do not automatically add work-log commits, wait for Pages, or inspect Actions unless explicitly requested.
 
 ## 수정 변경사항
+
+### 2026-12-22 — 리더의 문헌 목차
+
+불전문학도 경론과 같이 현재 파트의 글만 문헌 목차에 표시한다.
 
 ### 2026-12-20 — 비움 소개 v1.31 복구
 

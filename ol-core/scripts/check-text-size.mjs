@@ -16,7 +16,7 @@ const expected = new Map(documents.map(entry=>['text-material-'+entry.id,entry.u
 const seen = new Set();
 const books=new Map();
 const kinds=new Map(Object.values(readRegistry().files).map(r=>[r.id,r.libraryKind]));
-const workOf=new Map(documents.map(entry=>[entry.url,entry.workId]));
+const documentByUrl=new Map(documents.map(entry=>[entry.url,entry]));
 const hasClass=(node,name)=>attr(node,'class')?.split(' ').includes(name);
 const attr = (node,key) => node.attrs?.find(a=>a.name===key)?.value;
 const tree = node => [node, ...(node.childNodes ?? []).flatMap(tree)];
@@ -60,15 +60,15 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     }
     const parts=groups.map(group=>tree(group).filter(rows).map(row=>expected.get(attr(row,'id'))));
     const order=parts.flat();
-    const book={parts,order,literature:isLiterature(workOf.get(order[0]),kinds.get(workOf.get(order[0]))),
+    const {workId}=documentByUrl.get(order[0]);
+    const book={parts,order,literature:isLiterature(workId,kinds.get(workId)),
       directory:'/'+path.relative(dist,path.dirname(file)).split(path.sep).join('/')+'/'};
     if (book.literature && parts.length>1) {
       const records=JSON.parse(fs.readFileSync(path.join(path.dirname(file),'materials.json'),'utf8'));
       assert.deepEqual(records.map(entry=>entry.url),order,file);
-      const titles=new Map(documents.map(row=>[row.url,row.title]));
-      assert.ok(records.every(row=>row.title===titles.get(row.url)));
-      book.keys=[...new Set(records.map(entry=>entry.partKey))];
-      assert.deepEqual(book.keys.map(k=>records.filter(row=>row.partKey===k).map(row=>row.url)),parts,file);
+      assert.ok(records.every(row=>row.title===documentByUrl.get(row.url).title));
+      const keys=[...new Set(records.map(entry=>entry.partKey))];
+      assert.deepEqual(keys.map(k=>records.filter(row=>row.partKey===k).map(row=>row.url)),parts,file);
     }
     for (const url of order) books.set(url,book);
     measurements.works.push(measure(html,materialSection,rows));
@@ -84,6 +84,11 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     assert.ok(book,'missing work contents '+route);
     const current=book.parts.find(part=>part.includes(url));
     const list=tree(rail).filter(links);
+    const sidebar=tree(nodes.find(n=>has(n,'data-text-list-content')));
+    assert.equal(sidebar.filter(n=>n.tagName==='nav').length,1,'single part in sidebar '+route);
+    assert.ok(!sidebar.some(n=>n.tagName==='details' || has(n,'data-part-catalog')),route);
+    assert.deepEqual(sidebar.filter(links).map(a=>canonical(attr(a,'href'))),
+      [book.directory,...current,book.directory+'#text-material-'+documentByUrl.get(url).id],'sidebar links '+route);
     assert.deepEqual(list.map(a=>canonical(attr(a,'href'))),current,'complete current part '+route);
     assert.deepEqual(list.filter(a=>has(a,'aria-current','page')).map(a=>attr(a,'href')),[route],route);
     const tabs=nodes.find(n=>hasClass(n,'ol-text-parts'));
@@ -96,21 +101,6 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     assert.equal(nodes.some(n=>has(n,'id','stage-guide')),linked,route);
     if (!linked) assert.ok(!html.includes('href="#stage-guide"'),route);
     if (book.literature) {
-      const groups=nodes.filter(n=>hasClass(n,'reader-list-part'));
-      if (book.parts.length>1) {
-        assert.equal(attr(nodes.find(n=>has(n,'data-part-catalog')),'data-part-catalog'),book.directory+'materials.json');
-        assert.equal(groups.length,book.parts.length);
-        groups.forEach((group,index)=>{
-          const items=tree(group);
-          const lazy=items.find(n=>has(n,'data-load-part'));
-          if(book.parts[index]===current) assert.equal(lazy,undefined);
-          else {
-            assert.equal(attr(lazy,'data-load-part'),book.keys[index]);
-            assert.deepEqual(items.filter(links).map(n=>attr(n,'href')),[book.directory+'#text-group-'+index]);
-          }
-        });
-        assert.deepEqual(groups.map(group=>has(group,'open')),book.parts.map(part=>part===current),route);
-      }
       const i=book.order.indexOf(url);
       const footer=nodes.find(n=>hasClass(n,'ol-text-document-next'));
       const neighbors=[book.order[i-1],book.order[i+1]].filter(Boolean);

@@ -108,24 +108,7 @@ body:has(.ol-text-reader) .ol-header { position: relative; top: auto; }
 .ol-text-reader [data-text-focus][aria-pressed="true"] { background: var(--ol-text-selected); color: var(--ol-accent); font-weight: 600; }
 .ol-text-document-next a { color: var(--ol-accent); text-decoration: none; }
 .ol-text-document-next a[rel="next"]:only-child { margin-inline-start: auto; }
-.ol-text-reader .reader-list-part { border-bottom: 1px solid var(--ol-border); }
-.ol-text-reader .reader-list-part summary {
-  display: grid; grid-template-columns: auto minmax(0,1fr) auto auto; align-items: center; gap: 8px;
-  padding: 14px 8px; font: 500 14px/1.55 var(--ol-font-ui); cursor: pointer; list-style: none;
-}
-.reader-list-part summary::-webkit-details-marker { display: none; }
-.reader-list-part summary :is(span,small) { color: var(--ol-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.reader-list-part summary::after {
-  content: ""; width: 7px; height: 7px; margin: 0 3px 4px 2px;
-  border-inline-end: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
-}
-.reader-list-part[open] > summary::after { transform: rotate(225deg); margin-block: 4px 0; }
-.reader-list-part[data-current-part] > summary, .reader-list-part summary:hover { color: var(--ol-accent); }
-.reader-list-part summary:focus-visible { outline: 2px solid var(--ol-accent); outline-offset: -2px; }
-.ol-text-reader [data-text-list-content] :is(strong,summary) { overflow-wrap: anywhere; }
-.ol-text-reader .reader-list-part nav a { line-height: 1.6; }
-.ol-text-reader .reader-list-part nav a span { font-size: 12px; font-variant-numeric: tabular-nums; }
-.ol-text-reader .reader-list-part nav a:not(.active) strong { font-weight: 450; }
+.ol-text-reader [data-text-list-content] strong { overflow-wrap: anywhere; }
 .ol-text-reader .ol-text-list-dialog .ol-reader-toc-head {
   position: sticky; top: 0; z-index: 2; padding-block: 8px; background: var(--ol-bg);
 }

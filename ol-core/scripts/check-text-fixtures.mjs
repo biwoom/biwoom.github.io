@@ -987,8 +987,7 @@ for(const mobileStart of [true,false]) test('reading drawer supports both layout
 
 test('the desktop and mobile document panels reveal the selected chapter without scrolling the article',()=>{
   const h=workspace({opened:false,wideScreen:false});
-  const active=new El(), part=new El(), strip=new El(), tab=new El();
-  active.closest=q=>q==='details'?part:null;
+  const active=new El(), strip=new El(), tab=new El();
   active.getBoundingClientRect=()=>({top:1220,bottom:1260,height:40});
   h.list.select={'[aria-current="page"]':active};
   for(const container of [h.left,h.mobile]){
@@ -996,7 +995,7 @@ test('the desktop and mobile document panels reveal the selected chapter without
     container.getBoundingClientRect=()=>({top:20,bottom:420});
   }
   h.leftBtn.fire('click');
-  assert.ok(part.open);
+  assert.equal(h.list.parentElement,h.left);
   assert.equal(h.left.scrollTop,1020);
   h.root.select['.ol-text-parts']=strip;
   strip.clientWidth=460;strip.scrollWidth=1880;strip.scrollLeft=0;
@@ -1006,42 +1005,8 @@ test('the desktop and mobile document panels reveal the selected chapter without
   h.narrow.matches=true;
   h.narrow.fire('change');
   assert.equal(strip.scrollLeft,790);
-  part.open=false;
   h.leftBtn.fire('click');
-  assert.ok(h.mobile.open && part.open);
+  assert.ok(h.mobile.open);
+  assert.equal(h.list.parentElement,h.mobileSlot);
   assert.equal(h.mobile.scrollTop,1020);
-});
-
-test('literature opens other parts with one shared request, retries failures and preserves available editions', async () => {
-  const groups=[new El(),new El()];
-  const slots=groups.map((group,i)=>{
-    const slot=new El();
-    slot.dataset.loadPart=String(i);
-    slot.closest=()=>group;
-    slot.children=['fallback'];
-    slot.replaceChildren=(...children)=>{slot.children=children};
-    return slot;
-  });
-  const list=new El();
-  list.dataset={partCatalog:'/text/library/test/materials.json',listEdition:'C01/R1/p001'};
-  list.querySelectorAll=()=>slots;
-  const document={querySelector:()=>list,createElement:()=>new El()};
-  const rows=groups.map((_,i)=>({partKey:String(i),title:'편 '+i,url:'/text/read/'+String(i).repeat(14)+'/',editions:i?[]:[list.dataset.listEdition]}));
-  let calls=0;
-  const fetch=async href=>{
-    assert.equal(href,list.dataset.partCatalog);
-    return {ok:++calls>1,json:async()=>rows};
-  };
-  const api=evaluate('ol-core/src/lib/client/part-catalog.ts',{document,fetch});
-  api.initPartCatalog();
-  assert.equal(calls,0);
-  groups[0].open=true;
-  await groups[0].handlers.toggle[0]();
-  assert.deepEqual(slots[0].children,['fallback']);
-  groups[1].open=true;
-  await Promise.all(groups.map(group=>group.handlers.toggle[0]()));
-  assert.equal(calls,2);
-  assert.equal(slots[0].children[0].href,rows[0].url+'editions/C01/R1/p001/');
-  assert.equal(slots[1].children[0].href,rows[1].url);
-  assert.throws(()=>api.partLinks([{...rows[0],url:'//example.invalid'}],'0'));
 });
