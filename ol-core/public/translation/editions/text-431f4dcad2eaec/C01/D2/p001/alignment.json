@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JGS-U000869-P01"
+    },
+    {
+      "source": "s2",
+      "target": "JGS-U000870-P01"
+    },
+    {
+      "source": "s3",
+      "target": "JGS-U000871-P01"
+    },
+    {
+      "source": "s4",
+      "target": "JGS-U000872-P01"
+    },
+    {
+      "source": "s5",
+      "target": "JGS-U000873-P01"
+    },
+    {
+      "source": "s6",
+      "target": "JGS-U000874-P01"
+    },
+    {
+      "source": "s7",
+      "target": "JGS-U000875-P01"
+    },
+    {
+      "source": "s8",
+      "target": "JGS-U000876-P01"
+    }
+  ]
+}

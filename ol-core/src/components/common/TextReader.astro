@@ -45,7 +45,7 @@ const latest = reading?.editions.find(item => item.latest);
 const active = reading?.editions.find(item => item.current);
 const editionSummary = reading && [reading.primary.key,active?.summary].join(' · ');
 const citeUrl = book ? personalHref(book.item) : reading ? editionUrl(entry.data.url, reading.primary.key) : entry.data.url;
-const alternate = book && !book.item.archiveHash ? await (await createMarkdownProcessor({
+const alternate = book && !book.item.archiveHash && (!book.item.sourceKey || book.item.key !== "C01/D2/p001") ? await (await createMarkdownProcessor({
   remarkPlugins:[...markdownRemarkPlugins,remarkContent],rehypePlugins:[footnotes],syntaxHighlight:false,
   remarkRehype:{footnoteLabel:'각주',footnoteBackLabel:'본문으로 돌아가기'}
 })).render(book.markdown,{fileURL:pathToFileURL(path.resolve('content',entry.data.source))}) : undefined;
@@ -65,7 +65,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
 <BaseLayout pagefindBody={!edition} title={`${readerTitle}${reading ? ' · ' + editionSummary : ''} — ${series.label} · TEXT`} description={reading ? [editionSummary,reading.primary.metadata.author,reading.primary.warning].join(' · ') : entry.data.description} lang={entry.data.lang} academic
   pagefindMeta={{ id: entry.id, title: readerTitle, section: 'TEXT', sectionLabel: 'TEXT', category: entry.data.category, series: series.label, part: entry.data.part, breadcrumb: ['TEXT', entry.data.category, series.label, materialLabel(entry), editionSummary].filter(Boolean).join(' · ') }}>
   <main data-personal-edition={book?.item.key} data-alignment-roles={book && Object.keys(book.exceptions).length?JSON.stringify(book.exceptions):undefined} data-personal-peer={peer && url(personalHref(peer))}
-    style={book ? "--edition-name:'"+book.item.label+"';--peer-name:'"+(peer?.label??'')+"'" : undefined} class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode="study" data-work={series.meta?.id ?? series.key} data-lang="both" data-pair={reading?.primary.v4 && !reading.primary.v4.hasOriginal && reading.peers.length ? 'versions' : 'source'} data-text-workspace>
+    style={book ? "--edition-name:'"+book.item.label+"';--peer-name:'"+(peer?.label??'')+"'" : undefined} class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode="study" data-work={series.meta?.id ?? series.key} data-lang="both" data-pair={(book && !book.original && peer) || (reading?.primary.v4 && !reading.primary.v4.hasOriginal && reading.peers.length) ? 'versions' : 'source'} data-text-workspace>
     <!-- Resolve the initial layout synchronously, before the parser reaches either panel. -->
     <script is:inline data-reader-view-init
       data-published={reading || book ? true : undefined}
@@ -125,10 +125,10 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
             {edition ? <span>{reading.primary.key}</span>
               : <a href={url(citeUrl)} data-edition-link title="이 판의 고정 주소">{reading.primary.key} ↗</a>}
           </div>
-        </div> : book ? <div class="is-active" data-current-edition={book.item.key} data-latest-key={book.list.find(item=>item.archiveHash)?.key}>
+        </div> : book ? <div class="is-active" data-current-edition={book.item.key} data-latest-key={book.list.find(item=>item.archiveHash || item.sourceKey && item.key==='C01/D2/p001')?.key}>
           <span class="reader-kicker">EDITION / 현재 판</span>
           <strong>{book.item.label}</strong>
-          <small>{book.item.key} · 인간 전편 감수 전</small>
+          <small>{book.item.sourceKey && !edition ? <a href={url(citeUrl)} data-edition-link>{book.item.key} ↗</a> : book.item.key} · 인간 전편 감수 전</small>
           {peer && <a href={url(personalHref(peer))} data-edition-link>{peer.label} 읽기 →</a>}
         </div> : <div>
           <strong>문헌정보</strong>
@@ -184,7 +184,8 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           </div>}
           {peer && <p hidden data-personal-message role="status"></p>}<div class="ol-story-chapter active">{reading ? <TranslationBody {reading} href={entry.data.url} /> : entry.collection !== 'published' && <ReaderBody searchOriginals><MaterialBody entry={entry}>{alternate ? <Fragment set:html={alternate.code}/> : Content && <Content />}</MaterialBody></ReaderBody>}</div>
           <div data-text-print-notes></div>
-          <ContentRights data={entry.data} />
+          <ContentRights data={book?.notice ? {...entry.data, copyrightNotice:book.notice.rights,
+            ...(book.notice.license ? {license:"CC BY-NC-SA 4.0", licenseUrl:book.notice.license} : {})} : entry.data} />
           {(prev || next || !series.literature) && <nav class="ol-text-document-next" aria-label="자료 탐색">
             {!series.literature && <a href={url(series.url)}>← 문헌 목차</a>}
             {prev && <a rel="prev" href={siblingUrl(prev)} aria-label={'이전 문서 · '+prev.data.title} title={prev.data.title}>이전 {materialLabel(prev)} 자료</a>}

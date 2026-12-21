@@ -7189,6 +7189,2172 @@
       "date": "2026-12-14",
       "seriesKey": "pages/standalone",
       "hash": "c8b1cec605da5c82f8a78211636dd25c6ec32378a86338b4ab220ff9b6feaa1c"
+    },
+    "text/001.중관부/003.중관론소/index.md": {
+      "id": "text-9058888fb75b3c",
+      "url": "/text/library/e7be21d931fd84/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "7112f939a5db6fde84efaaea33bfd76c9b2222f06d595ea444b728b0e241816f"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/index.md": {
+      "id": "text-0284e68bb30588",
+      "url": "/text/library/9e6197e43a0d8f/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "5ac67e48da099fa29845433795b13121ca4288c21cfbb40fd829d95b61ed65ea"
+    },
+    "text/005.아비달마부/002.아비달마장엄/index.md": {
+      "id": "text-b0f2088e65c9ec",
+      "url": "/text/library/8e89d2c95cb0b3/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "cda024b6c9545722f0536ba37ad5c525b447ad096fc040dcda07dc45f96a8d7c"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/001.제1 분별계품/001.md": {
+      "id": "text-01e2d2acd4e9d9",
+      "url": "/text/read/01e2d2acd4e9d9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "6a5da1bf76a2f8d8825e5f9c05e6ecd27545947688e68acbe3ffde856fc584c4"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/001.제1 분별계품/002.md": {
+      "id": "text-c99c7d21a281c1",
+      "url": "/text/read/c99c7d21a281c1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "a74d599dcd5dca25a6e2dd68fe5aeb864338c6c53330da040ba316c69e5f7218"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/001.제1 분별계품/003.md": {
+      "id": "text-0fee145e9ccd43",
+      "url": "/text/read/0fee145e9ccd43/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "056265e135adfc79e3b622d1eb1d8f7e45acbc9ad39f797085b39695ed761aa8"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/001.제1 분별계품/004.md": {
+      "id": "text-cff1ba10a63d06",
+      "url": "/text/read/cff1ba10a63d06/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "89df2b93fe5ecd016a20da283ae3eaa48eb8a9a7340c82848b67223b245de2ef"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/002.제2 분별근품/001.md": {
+      "id": "text-37272e3670e484",
+      "url": "/text/read/37272e3670e484/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "657b5134b81c2a738a790c7a067d16db2f835777c4656c9fc5358c41d5abfd22"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/002.제2 분별근품/002.md": {
+      "id": "text-84deb74972534c",
+      "url": "/text/read/84deb74972534c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "e84a2f96236518a620190817694ede90ec6ad62f38726399057593873da50393"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/002.제2 분별근품/003.md": {
+      "id": "text-9b0d729e1e676a",
+      "url": "/text/read/9b0d729e1e676a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "cc661cbd6262708bfd6438e9eaf2321a81625286160c4cb2f40b6f4b0be39c41"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/002.제2 분별근품/004.md": {
+      "id": "text-dee9cd576297d8",
+      "url": "/text/read/dee9cd576297d8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "b20399929758ec833d59946f5d60d18a08b57fb29620acf3369c099e03813396"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/002.제2 분별근품/005.md": {
+      "id": "text-4d4f118539c127",
+      "url": "/text/read/4d4f118539c127/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "7a15118aa0811dc6d73c17da5940ffe4355dd8e8b3a739eb72e2439dc5268e53"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/002.제2 분별근품/006.md": {
+      "id": "text-48c4331490ac76",
+      "url": "/text/read/48c4331490ac76/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "ee367ba1e5e1e8db7a0ff46e23a9caacb788d58effa9adc165b0b8a7cb359764"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/002.제2 분별근품/007.md": {
+      "id": "text-cbc21de6b257ea",
+      "url": "/text/read/cbc21de6b257ea/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "e41cacaa863a2760b9d6e59f23e3146378759b8ddda1e01d36fbc594ef85f028"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/003.제3 분별세품/001.md": {
+      "id": "text-142731c1da1686",
+      "url": "/text/read/142731c1da1686/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "6deafec64c3c8bd0144beb8a18dde727c00390c8c783d8e1312ec004f218684e"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/003.제3 분별세품/002.md": {
+      "id": "text-b464f1077b0358",
+      "url": "/text/read/b464f1077b0358/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "fda24c7f5f0fee9bae6d5c4664eea470e51bba294d28d00ad018436cb9b80e04"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/003.제3 분별세품/003.md": {
+      "id": "text-6db6575a44a804",
+      "url": "/text/read/6db6575a44a804/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "2e0b8bd8228f8be8a985770bd38e111b772c2f44e153f4a1a4024e5d9a1bb51e"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/003.제3 분별세품/004.md": {
+      "id": "text-23ea23e008f5a9",
+      "url": "/text/read/23ea23e008f5a9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "1784718a882e0986a21160f23cb23ebea304f046ced1408d93392e7c5eb014ce"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/003.제3 분별세품/005.md": {
+      "id": "text-f9d5fa9b2b1cf6",
+      "url": "/text/read/f9d5fa9b2b1cf6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "a37e10e2642807b8bb7abc6d40495dbf3975d3bfd1c744075fe5c310778670e8"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/003.제3 분별세품/006.md": {
+      "id": "text-9dd9616dc4d6eb",
+      "url": "/text/read/9dd9616dc4d6eb/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "81b1ae7ee6eeaab8edbb9e64b88b0813cb896275c2234bb93799dc7e49667cb1"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/004.제4 분별업품/001.md": {
+      "id": "text-7252668cc5df11",
+      "url": "/text/read/7252668cc5df11/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "f22981b3e8d4c13ad06a940643b6a7a67b0c35c07fdaaccbbc966597855a5a56"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/004.제4 분별업품/002.md": {
+      "id": "text-8e4fb6b071699b",
+      "url": "/text/read/8e4fb6b071699b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "d585b4b66f9e550ad71549de121efa17d2c80808a9d7853e85069931aa5405fa"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/004.제4 분별업품/003.md": {
+      "id": "text-581bc4a858e13a",
+      "url": "/text/read/581bc4a858e13a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "1541075fd566b9b27ee137a905b35ce80448648e8c48d52c6dbd946f3992a470"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/004.제4 분별업품/004.md": {
+      "id": "text-1fb76e78ba8624",
+      "url": "/text/read/1fb76e78ba8624/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "d16c6b7f530dd38b93b4e6ec0d942e0e9205cc142141b325eccdacbe8188142b"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/004.제4 분별업품/005.md": {
+      "id": "text-49f98aa619549a",
+      "url": "/text/read/49f98aa619549a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "eebc7745abb0c36de4ddcc10429840ecc6174b699228b6f64d8b61f3f57322e2"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/004.제4 분별업품/006.md": {
+      "id": "text-08c6e618c86185",
+      "url": "/text/read/08c6e618c86185/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "da563668c04443965ce12f415e6d94b3daafd32b2207e1e17a69ead3f5e779aa"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/004.제4 분별업품/007.md": {
+      "id": "text-d16b6db81f7deb",
+      "url": "/text/read/d16b6db81f7deb/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "21347ac46b8d95d62d59faddf21344ce72adb39292a81c0ab035dbd79335454c"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/004.제4 분별업품/008.md": {
+      "id": "text-aea48156262c4a",
+      "url": "/text/read/aea48156262c4a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "e7c8a3a673babadb2e8104db62d05dc77d6d9fe9913d65c120073f31912eac4c"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/004.제4 분별업품/009.md": {
+      "id": "text-de177ff6c735bf",
+      "url": "/text/read/de177ff6c735bf/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "3fd923e4e8f12e55c6874f26fe2bc74c171e839f7217f9cc947d9ad828ee540e"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/005.제5 분별수면품/001.md": {
+      "id": "text-9d1120cea02cf9",
+      "url": "/text/read/9d1120cea02cf9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "0e450eb5a7b85b05bd1dff1c88d1e333b52f13be14f9f9406ff4db289102529a"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/005.제5 분별수면품/002.md": {
+      "id": "text-6f2117df76f049",
+      "url": "/text/read/6f2117df76f049/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "6b83111fb187526d737232b27cd85de085cbe1dbdaa01894d4ad5d8acdb82149"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/005.제5 분별수면품/003.md": {
+      "id": "text-db1c8c1824c34d",
+      "url": "/text/read/db1c8c1824c34d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "67351b5c440722cc57b5e1a140bda120f867c28977504a26a08d39a32469ca00"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/005.제5 분별수면품/004.md": {
+      "id": "text-a5ad65c0ffc312",
+      "url": "/text/read/a5ad65c0ffc312/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "ebf488870ffdda310e3db53afccbbe0954bdbe2d6adfbab558273c79fefbbcf2"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/005.제5 분별수면품/005.md": {
+      "id": "text-fba33669f321e1",
+      "url": "/text/read/fba33669f321e1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "39568ae236ebfcb21f11b3279ea5dc27303dace7f0af58b1c8d939ce30dbff7f"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/005.제5 분별수면품/006.md": {
+      "id": "text-da7d9b7caea85d",
+      "url": "/text/read/da7d9b7caea85d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "bae7c925ba58639ad4f0a01147299a4b0bd86e6070eef4f4c6d5c4338eea22d6"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/005.제5 분별수면품/007.md": {
+      "id": "text-c9a60f753a34eb",
+      "url": "/text/read/c9a60f753a34eb/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "e9dddf27c1f2afa50c186136a8f440c3a7528b3a096383a7ed1978c57a567fb9"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/006.제6 분별현성품/001.md": {
+      "id": "text-6c64adb0ce095c",
+      "url": "/text/read/6c64adb0ce095c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "4f3953816188d80bf5eacf634e7bef13f80529642f26e1eb7c185654c7e4dc43"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/006.제6 분별현성품/002.md": {
+      "id": "text-e38d5ed47fdc74",
+      "url": "/text/read/e38d5ed47fdc74/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "61950c71cef90a11cfc9f4a94995cee2e48b6702c5fefea22503babafefdc769"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/006.제6 분별현성품/003.md": {
+      "id": "text-690ed5c6c7cfcb",
+      "url": "/text/read/690ed5c6c7cfcb/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "724e1093b016276b189fa3904cee24d8361a3dee79c107c8eb49e37332178fdf"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/006.제6 분별현성품/004.md": {
+      "id": "text-90a23b87e4e491",
+      "url": "/text/read/90a23b87e4e491/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "1815767c4a2ac5fbe61fcc3cf2fe92c924173228f7ff5c6972a5e6fcf5b20ac7"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/006.제6 분별현성품/005.md": {
+      "id": "text-9d852f51aff6eb",
+      "url": "/text/read/9d852f51aff6eb/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "19f6776cac4fb330ea85e6040a469865957ff6e4c94e8aa07fd3376d4aa266a2"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/006.제6 분별현성품/006.md": {
+      "id": "text-f6322817f3c50b",
+      "url": "/text/read/f6322817f3c50b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "cd9b726e027f2a5000a8ff4879e162c7cc04b8782e5307762fd0bd10de837af1"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/006.제6 분별현성품/007.md": {
+      "id": "text-3b3be6fde6fcbb",
+      "url": "/text/read/3b3be6fde6fcbb/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "3e2ee7a3890c256ff821a4c894251c7cb4cadc5cbda037118fb6f17ef0aa663d"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/006.제6 분별현성품/008.md": {
+      "id": "text-459944febaf29d",
+      "url": "/text/read/459944febaf29d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "535a95d9bf4f676c39329fcd3abe6be23da763c1634d8136b5f6c47f5bbc9431"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/006.제6 분별현성품/009.md": {
+      "id": "text-b9f9f2249d0669",
+      "url": "/text/read/b9f9f2249d0669/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "9b1ea4c9db209139f7710505c72fccb8cbf4e78ad75b24f6ab43b21ef1120e77"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/007.제7 분별지품/001.md": {
+      "id": "text-aea40094c45d9e",
+      "url": "/text/read/aea40094c45d9e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "b472102fb5d38052f3e83ac03f056b692ab13494660771c2b31ffb5fe3817578"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/007.제7 분별지품/002.md": {
+      "id": "text-0626cf54095ff0",
+      "url": "/text/read/0626cf54095ff0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "c4e81a7be62a85490b610ec0171b6bd510658749e33fa7022ceb85d04d613a15"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/007.제7 분별지품/003.md": {
+      "id": "text-f0487a811cb8d3",
+      "url": "/text/read/f0487a811cb8d3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "49dd77400276c7a0201885b9a5ec242ae27657d5d53aded0a0133db443431a63"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/007.제7 분별지품/004.md": {
+      "id": "text-fde58a4c5244dc",
+      "url": "/text/read/fde58a4c5244dc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "3b1957ea8d184715825da0e6436dc9ae978ba49796b724a19acfe02efc8bb0b4"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/007.제7 분별지품/005.md": {
+      "id": "text-b2fb00f13d8899",
+      "url": "/text/read/b2fb00f13d8899/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "7f10b54af164744480412b79a495b77e5ede61a47a1af659c99b50cad3b83fe7"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/008.제8 분별정품/001.md": {
+      "id": "text-24fe6d0e603593",
+      "url": "/text/read/24fe6d0e603593/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "2f7a4ec704bdb824ef820f0484f6c9770dd0bf47359de19f045e8b731157e753"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/008.제8 분별정품/002.md": {
+      "id": "text-f1df62baea417b",
+      "url": "/text/read/f1df62baea417b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "7502c11da2a93d3a51ebaae7616089ec06d8c209fb40046c3c9529af0fdb87d6"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/008.제8 분별정품/003.md": {
+      "id": "text-941eef88db1f3b",
+      "url": "/text/read/941eef88db1f3b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "9ab5a844aec2b42448c214c6d4cba5207a3e3e6384ff941a5637555241597a91"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/008.제8 분별정품/004.md": {
+      "id": "text-703d04842e5035",
+      "url": "/text/read/703d04842e5035/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "4ede18bd1457a897808794cd132b32a99bf56024dc5f9c9300f6b2c30bdc40a2"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/009.제9 파집아품/001.md": {
+      "id": "text-3f7b397ea49eca",
+      "url": "/text/read/3f7b397ea49eca/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "20901e93f5e13fa64feea710e719d4d530f3510de56e08bb56d15c6d05faaa39"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/009.제9 파집아품/002.md": {
+      "id": "text-f5b76b8bff254c",
+      "url": "/text/read/f5b76b8bff254c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "db19864ca87a3fb03d1e0fa3b27879cffa2b8ede933cb4e3efe6774e30eef97d"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/009.제9 파집아품/003.md": {
+      "id": "text-3f6051457f5d5e",
+      "url": "/text/read/3f6051457f5d5e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "9ee4ec13de03621e736f554960a663a5f368dfb7947b946757ea1a8dc8acc881"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이/009.제9 파집아품/004.md": {
+      "id": "text-b3c3b23d7a0773",
+      "url": "/text/read/b3c3b23d7a0773/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
+      "hash": "384087dd0c25d47fe147cff7946bed9b8e1bc26f8f10e03069254a43f8709a3d"
+    },
+    "text/005.아비달마부/002.아비달마장엄/001.제1품 계/001.md": {
+      "id": "text-b2195672e5eefa",
+      "url": "/text/read/b2195672e5eefa/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "46743bc3ad6a2fd622ae8f5f4815b098d4fc8e7a893c7c121f6d7e1a5f608f77"
+    },
+    "text/005.아비달마부/002.아비달마장엄/001.제1품 계/002.md": {
+      "id": "text-706a3c19cab731",
+      "url": "/text/read/706a3c19cab731/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "c723dfaaca328dad5e066391a875a46fc1019230eadfadf4cb8a4981ebdbb1d2"
+    },
+    "text/005.아비달마부/002.아비달마장엄/001.제1품 계/003.md": {
+      "id": "text-51a9bd9d4ec932",
+      "url": "/text/read/51a9bd9d4ec932/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "37013c387e3d98db0d3b23734f23d51de6974bf00d53ca9c0e77ce6fe88f631b"
+    },
+    "text/005.아비달마부/002.아비달마장엄/001.제1품 계/004.md": {
+      "id": "text-06f44cdd7c2cb5",
+      "url": "/text/read/06f44cdd7c2cb5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "6f058ffac834d0774d15580066c83e77064e013973c60f351b347fd8ab9e218d"
+    },
+    "text/005.아비달마부/002.아비달마장엄/002.제2품 근/001.md": {
+      "id": "text-43077516d65c2a",
+      "url": "/text/read/43077516d65c2a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "d12ee4e8518e324b4f5ee70cf1aba98edf709bd8631b14f1b4ac20219a464ee7"
+    },
+    "text/005.아비달마부/002.아비달마장엄/002.제2품 근/002.md": {
+      "id": "text-2746d6f2cf9c52",
+      "url": "/text/read/2746d6f2cf9c52/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "089d7832fe19703db32890f31747be324f603cc36df727a409d9474a13c3687d"
+    },
+    "text/005.아비달마부/002.아비달마장엄/002.제2품 근/003.md": {
+      "id": "text-efa6d3278e1591",
+      "url": "/text/read/efa6d3278e1591/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "9eb99ea94064b5f44f6322d961f12b54d48a3ae7789e3c9039c03867121276d8"
+    },
+    "text/005.아비달마부/002.아비달마장엄/002.제2품 근/004.md": {
+      "id": "text-37b7d6e755b8ce",
+      "url": "/text/read/37b7d6e755b8ce/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "43d93d88d9774065600a846ac6c4126c75cf71eb870bcfec061726511bb6cd58"
+    },
+    "text/005.아비달마부/002.아비달마장엄/003.제3품 세간/001.md": {
+      "id": "text-b779b23f6bafb6",
+      "url": "/text/read/b779b23f6bafb6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "30a936e429232bae311f40ff08d8b80077d3cbaa3ee5d44070ec54377eab7aaf"
+    },
+    "text/005.아비달마부/002.아비달마장엄/003.제3품 세간/002.md": {
+      "id": "text-4560dd8aa243de",
+      "url": "/text/read/4560dd8aa243de/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "a3a02fd473e245db453e8edb74218bc0dc59bfebed442188a618bd28ebc477af"
+    },
+    "text/005.아비달마부/002.아비달마장엄/003.제3품 세간/003.md": {
+      "id": "text-ee2f2bb5490d7f",
+      "url": "/text/read/ee2f2bb5490d7f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "1d6da39cc8bc6f9f36efd243ce1a366ac1516c59475d683fdb234a56dd265950"
+    },
+    "text/005.아비달마부/002.아비달마장엄/003.제3품 세간/004.md": {
+      "id": "text-1c6760055153d7",
+      "url": "/text/read/1c6760055153d7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "3fa2e71b318671bd7414cf0a40c0fd4a48a171bcad60e56a63b158a1f950aae8"
+    },
+    "text/005.아비달마부/002.아비달마장엄/004.제4품 업/001.md": {
+      "id": "text-5444c7722988ff",
+      "url": "/text/read/5444c7722988ff/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "44dbdf4af7d0e691f2b1b41860a8f67c65790c54c8574d798cc0b95bef16f120"
+    },
+    "text/005.아비달마부/002.아비달마장엄/004.제4품 업/002.md": {
+      "id": "text-eb7f348faaaff4",
+      "url": "/text/read/eb7f348faaaff4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "97a70b07d0c8ba7e5158bae358708f989d0f74a731b7ce4813195a03142a5c9b"
+    },
+    "text/005.아비달마부/002.아비달마장엄/004.제4품 업/003.md": {
+      "id": "text-bab09c5a21e99a",
+      "url": "/text/read/bab09c5a21e99a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "b0cb4d2bcc162633b293c7d0541cf9c016167e6f48a817c607b0e46c75238dcd"
+    },
+    "text/005.아비달마부/002.아비달마장엄/004.제4품 업/004.md": {
+      "id": "text-f73acf62d3ee9e",
+      "url": "/text/read/f73acf62d3ee9e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "c49f338758699b97ea482d4e74be8faab18b6e65af2e3dd5f63e3a2f6ea242b9"
+    },
+    "text/005.아비달마부/002.아비달마장엄/005.제5품 수면/001.md": {
+      "id": "text-1a6c9142aa9e89",
+      "url": "/text/read/1a6c9142aa9e89/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "a910fd2ac673ac7a6eab7c22dc34c62747a5970cc31e11f289ad5fc09368fdcf"
+    },
+    "text/005.아비달마부/002.아비달마장엄/005.제5품 수면/002.md": {
+      "id": "text-6123d1968048fc",
+      "url": "/text/read/6123d1968048fc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "535651110f88f12fa683a6a618afa76e51109e1360ab0b278922ceaad62f7925"
+    },
+    "text/005.아비달마부/002.아비달마장엄/005.제5품 수면/003.md": {
+      "id": "text-9666586e9b3c0b",
+      "url": "/text/read/9666586e9b3c0b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "7ad7742cc73629a8660f1499a0e34142c60b5b6e1ee061360ca64eee8a0e978d"
+    },
+    "text/005.아비달마부/002.아비달마장엄/005.제5품 수면/004.md": {
+      "id": "text-60c3f79d089fef",
+      "url": "/text/read/60c3f79d089fef/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "a128c68f1ba68c27a1812d689ec1e713689b33e62b3c34ee4e8d2b3787f806be"
+    },
+    "text/005.아비달마부/002.아비달마장엄/006.제6품 도와 보특가라/001.md": {
+      "id": "text-19853b1aede0a7",
+      "url": "/text/read/19853b1aede0a7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "a3c224503b6597996ac77ef51ce73bea6c9f1ae2ea04209bda442f8078ba291d"
+    },
+    "text/005.아비달마부/002.아비달마장엄/006.제6품 도와 보특가라/002.md": {
+      "id": "text-8e086164e9dc70",
+      "url": "/text/read/8e086164e9dc70/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "f6259fd700521e8ee1e9da5f32ac6fbc87340588162d1357a498a2f98956baaf"
+    },
+    "text/005.아비달마부/002.아비달마장엄/006.제6품 도와 보특가라/003.md": {
+      "id": "text-964988c1afced2",
+      "url": "/text/read/964988c1afced2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "6a6cd9c1683cb8894b13373c28ec6f59db5548e8c67e834edb1ff8bcbb21320e"
+    },
+    "text/005.아비달마부/002.아비달마장엄/006.제6품 도와 보특가라/004.md": {
+      "id": "text-64e4dd36d1e37d",
+      "url": "/text/read/64e4dd36d1e37d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "98c683d9a0a783fc7b39f43a1bad5be89bd463b0e7e90f25d806b8c3317d2750"
+    },
+    "text/005.아비달마부/002.아비달마장엄/007.제7품 지혜/001.md": {
+      "id": "text-6e0e9750594625",
+      "url": "/text/read/6e0e9750594625/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "97cc5ad7f0cb0cbcbbfa5693c14a5ce5e1d169a7a511ec1c50b8b07eb5b837cf"
+    },
+    "text/005.아비달마부/002.아비달마장엄/007.제7품 지혜/002.md": {
+      "id": "text-3c6cc725ca5cd7",
+      "url": "/text/read/3c6cc725ca5cd7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "150a2112b9d3770b7d85c6830c4ea4fc8e55394a6dd741640eaea9e9ca1f5222"
+    },
+    "text/005.아비달마부/002.아비달마장엄/007.제7품 지혜/003.md": {
+      "id": "text-d929ea715e4939",
+      "url": "/text/read/d929ea715e4939/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "a7938ee7d6beb5eee6e1d2dd59eb081bb29ed5c23a3429d9497f1ea6b4305856"
+    },
+    "text/005.아비달마부/002.아비달마장엄/007.제7품 지혜/004.md": {
+      "id": "text-1957af87157c00",
+      "url": "/text/read/1957af87157c00/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "f2ab7436062414f24cc025cb5802092ff6691dba63f4ab9befc667e094f1f721"
+    },
+    "text/005.아비달마부/002.아비달마장엄/008.제8품 등지/001.md": {
+      "id": "text-065574989b47f6",
+      "url": "/text/read/065574989b47f6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "d7cce96a343d77615ae98c6f81d24bd4db795058b3d1b8793254b2f6ba890083"
+    },
+    "text/005.아비달마부/002.아비달마장엄/008.제8품 등지/002.md": {
+      "id": "text-e67f30a71b6a32",
+      "url": "/text/read/e67f30a71b6a32/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "315ecf52efc217645b1edf67149c67e35297f7f56ea92acf356bbde0b61b62ba"
+    },
+    "text/005.아비달마부/002.아비달마장엄/008.제8품 등지/003.md": {
+      "id": "text-91d5176f362c7b",
+      "url": "/text/read/91d5176f362c7b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "1fafab449154232c5b23495dd67de3da82e0a563935912ca6c66c912d459cb44"
+    },
+    "text/005.아비달마부/002.아비달마장엄/008.제8품 등지/004.md": {
+      "id": "text-01f96e2656f8df",
+      "url": "/text/read/01f96e2656f8df/",
+      "date": "2026-12-22",
+      "seriesKey": "text/005.아비달마부/002.아비달마장엄",
+      "hash": "0f5df2128968cfa720557bc709b134707e0fb0d9fa95af088278fc2716016133"
+    },
+    "text/001.중관부/003.중관론소/000.권두 중론서소/001.md": {
+      "id": "text-f4692199f0dc16",
+      "url": "/text/read/f4692199f0dc16/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "24410b39b87c9b0502410226fe82d98a872057477615c289443f6e2113ff73e9"
+    },
+    "text/001.중관부/003.중관론소/000.권두 중론서소/002.md": {
+      "id": "text-cd7c7834fe5ebf",
+      "url": "/text/read/cd7c7834fe5ebf/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "696ff1274d66451e6ed7a793b48b521189bb76c61616ecbcca9d170f99764dcc"
+    },
+    "text/001.중관부/003.중관론소/000.권두 중론서소/003.md": {
+      "id": "text-3d7764fe48a0ee",
+      "url": "/text/read/3d7764fe48a0ee/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "37cdc547dff9fe7fdbd8e8facd990d64535c15af308c337021f0f1b185c52da6"
+    },
+    "text/001.중관부/003.중관론소/000.권두 중론서소/004.md": {
+      "id": "text-41ea11e4f35512",
+      "url": "/text/read/41ea11e4f35512/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d2b9d667f601af1f714b993c300d0fcaae29286ad8ec74def8ff04cbe6f54000"
+    },
+    "text/001.중관부/003.중관론소/000.권두 중론서소/005.md": {
+      "id": "text-f7b7ba69218dd4",
+      "url": "/text/read/f7b7ba69218dd4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "81f0a62400c10e014977a52760b999bbf4d05b4a01b5ce4abde95939821c2873"
+    },
+    "text/001.중관부/003.중관론소/001.제1품 인연품/001.md": {
+      "id": "text-6b5676bc9b34d9",
+      "url": "/text/read/6b5676bc9b34d9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "00e43ec48bd89a585edc0968b3f769fd3267c0b1998ee8e9268f8e11847866fb"
+    },
+    "text/001.중관부/003.중관론소/001.제1품 인연품/002.md": {
+      "id": "text-9903fc8d6c9635",
+      "url": "/text/read/9903fc8d6c9635/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "fdd0786d6caaede007e4c51038f5b357b64300451a75cc5ec7ea0738630297ed"
+    },
+    "text/001.중관부/003.중관론소/001.제1품 인연품/003.md": {
+      "id": "text-e5826162f2ecb5",
+      "url": "/text/read/e5826162f2ecb5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "4d3dbd141c18ececaba286c6d414452d245f739e6309d1e1705411cc4a3d08e7"
+    },
+    "text/001.중관부/003.중관론소/001.제1품 인연품/004.md": {
+      "id": "text-a27c6dfe922a90",
+      "url": "/text/read/a27c6dfe922a90/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2cff6faa60cc66a43b4f1faadf5956b28109401149f5aa004906adce155f9ed7"
+    },
+    "text/001.중관부/003.중관론소/001.제1품 인연품/005.md": {
+      "id": "text-63ac7c9afc6c24",
+      "url": "/text/read/63ac7c9afc6c24/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2ccac1380c2365a5de7d62f9311e199bf09d0ee6f4405186fa76548486bcbfca"
+    },
+    "text/001.중관부/003.중관론소/001.제1품 인연품/006.md": {
+      "id": "text-4c2afaaae6636d",
+      "url": "/text/read/4c2afaaae6636d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "ac2f6440fe0a3249ce1d04435963460997800dd4eed026bbb3200100c96b0341"
+    },
+    "text/001.중관부/003.중관론소/001.제1품 인연품/007.md": {
+      "id": "text-f7322dc7b83936",
+      "url": "/text/read/f7322dc7b83936/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "5e5e9cfa4a45e8a5a7e64c3afe5d43c83276def38e5fdfe6b937c1329b1481f6"
+    },
+    "text/001.중관부/003.중관론소/002.제2품 거래품/001.md": {
+      "id": "text-d73b9ca6a70fbc",
+      "url": "/text/read/d73b9ca6a70fbc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "21ab349b161ae602f9631f6dd69fa1c4db9b3f58374570ce53618e419e123fed"
+    },
+    "text/001.중관부/003.중관론소/002.제2품 거래품/002.md": {
+      "id": "text-170fb74af267a0",
+      "url": "/text/read/170fb74af267a0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "55cf3772ffa7836e75978fcb73a38b0b8e798c74bbe4306246c01b16fc48449a"
+    },
+    "text/001.중관부/003.중관론소/002.제2품 거래품/003.md": {
+      "id": "text-5e2907b04c915f",
+      "url": "/text/read/5e2907b04c915f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "dacf89765e1713d06405f937d9561c37799cd5aa9976c49f6b528f8b8d195ad4"
+    },
+    "text/001.중관부/003.중관론소/002.제2품 거래품/004.md": {
+      "id": "text-d82ede32317ecd",
+      "url": "/text/read/d82ede32317ecd/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "055bf04688c9dfa92ab324b3cfb89c31c7f6fcfba8cc38ce89568f32f74c6c5c"
+    },
+    "text/001.중관부/003.중관론소/002.제2품 거래품/005.md": {
+      "id": "text-879bc3b8a5b8c5",
+      "url": "/text/read/879bc3b8a5b8c5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "8c2c7feaa4ab84556ba131a71cbe7aaea34573c95c714172262f2ad9a48d3dbc"
+    },
+    "text/001.중관부/003.중관론소/003.제3품 육정품/001.md": {
+      "id": "text-1159bb46611336",
+      "url": "/text/read/1159bb46611336/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2f1ed1a319bb67ee369704d03fc0212724bd3fa5691239f9d56340377cae307c"
+    },
+    "text/001.중관부/003.중관론소/003.제3품 육정품/002.md": {
+      "id": "text-83da426a160839",
+      "url": "/text/read/83da426a160839/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "4022297b15fed651d8cc812b1a5d9385862804cff56c2cf04ed461f72f945fb2"
+    },
+    "text/001.중관부/003.중관론소/003.제3품 육정품/003.md": {
+      "id": "text-1ebab0f08f19c9",
+      "url": "/text/read/1ebab0f08f19c9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "08f2ef3d91d20adc5652eb50f059e3a2152f3239b7477ded67441ec5ab85dff7"
+    },
+    "text/001.중관부/003.중관론소/004.제4품 오음품/001.md": {
+      "id": "text-9d101c7c68c3fb",
+      "url": "/text/read/9d101c7c68c3fb/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d40115eb656fdcecf9ef3403bd91813ecac3b6a2ee0a056d9ee77cb2c3b811f0"
+    },
+    "text/001.중관부/003.중관론소/004.제4품 오음품/002.md": {
+      "id": "text-4d0eb7b234b366",
+      "url": "/text/read/4d0eb7b234b366/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "e73ac405e294e8bcb7cfbd223f806fc3232e3ba8040621a0221e7098e15bc763"
+    },
+    "text/001.중관부/003.중관론소/004.제4품 오음품/003.md": {
+      "id": "text-a61e9d783e9351",
+      "url": "/text/read/a61e9d783e9351/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "3e91503bca0366e1a7a7795819ded65804f0c5be7acab1136f3255bdbed8e6f2"
+    },
+    "text/001.중관부/003.중관론소/004.제4품 오음품/004.md": {
+      "id": "text-a4809f28c5b35c",
+      "url": "/text/read/a4809f28c5b35c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "658e24dc361cecd9d9f2ea253bb8a618c0ed219849c8914e6ef0b049361e5d2b"
+    },
+    "text/001.중관부/003.중관론소/004.제4품 오음품/005.md": {
+      "id": "text-adf6c3006b34ab",
+      "url": "/text/read/adf6c3006b34ab/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "603d98aec57b7320389ff975402d40eb642bbf979dd32a2cb9a72d22d4be0eb7"
+    },
+    "text/001.중관부/003.중관론소/005.제5품 육종품/001.md": {
+      "id": "text-1c35f7ace8d1b1",
+      "url": "/text/read/1c35f7ace8d1b1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b64c6e9cb9eec4e8c53ea2440e99bc3635a095c7248fcf6c8e75f11ff9243a4a"
+    },
+    "text/001.중관부/003.중관론소/005.제5품 육종품/002.md": {
+      "id": "text-f475a28fca8ffe",
+      "url": "/text/read/f475a28fca8ffe/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "fd447135969b4b1911f4ce15fe53c41f3b6fd96340e0e3b2171fe187e73de4a9"
+    },
+    "text/001.중관부/003.중관론소/005.제5품 육종품/003.md": {
+      "id": "text-b0c8ebd76ac570",
+      "url": "/text/read/b0c8ebd76ac570/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "769768a72a03d5c98bc8baf506a82423b2edbf5d66ffc7e532518726434d7036"
+    },
+    "text/001.중관부/003.중관론소/005.제5품 육종품/004.md": {
+      "id": "text-7bbc779843916e",
+      "url": "/text/read/7bbc779843916e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "050620891d58331edc6ffbb3c8f427d963147823f3aca012afbdda1409878f14"
+    },
+    "text/001.중관부/003.중관론소/006.제6품 염염자품/001.md": {
+      "id": "text-4a406de4d455f2",
+      "url": "/text/read/4a406de4d455f2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "fa002c1dfcd189b22457ba98af5d617a303ffed8370bbeffe7a6ca1a415b7f48"
+    },
+    "text/001.중관부/003.중관론소/006.제6품 염염자품/002.md": {
+      "id": "text-fac68c346747f5",
+      "url": "/text/read/fac68c346747f5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "39d9635b5542f2d75fdd3c595a2eebcaa1233e637424407986f3239d747539a8"
+    },
+    "text/001.중관부/003.중관론소/006.제6품 염염자품/003.md": {
+      "id": "text-38db1f267a09da",
+      "url": "/text/read/38db1f267a09da/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "f81d617b11a4a13cc3c5b33df0ee4ee48baa933e7d6d32910a602cfe111a97be"
+    },
+    "text/001.중관부/003.중관론소/006.제6품 염염자품/004.md": {
+      "id": "text-d6ee38338e4a2d",
+      "url": "/text/read/d6ee38338e4a2d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b94657ea7a3d6e87392229b2c4387fd1d6b1048154cb08ca2b4b12f4b4831104"
+    },
+    "text/001.중관부/003.중관론소/006.제6품 염염자품/005.md": {
+      "id": "text-da4707e6765931",
+      "url": "/text/read/da4707e6765931/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "56e38093be4ca4a02dbcdb819bdb0f7f4e0522fdbcd665891ca220e0305b2b93"
+    },
+    "text/001.중관부/003.중관론소/006.제6품 염염자품/006.md": {
+      "id": "text-20cd905d755cba",
+      "url": "/text/read/20cd905d755cba/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "1124df9647acc9bede17945619c6f321f9e458728256b655f760b72a2d551f94"
+    },
+    "text/001.중관부/003.중관론소/006.제6품 염염자품/007.md": {
+      "id": "text-62df13c726ea3b",
+      "url": "/text/read/62df13c726ea3b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b19b971030d5591729e69f9db6408efc5721ad0cdad9feed66460c8072c6d835"
+    },
+    "text/001.중관부/003.중관론소/006.제6품 염염자품/008.md": {
+      "id": "text-2d3582840eba4f",
+      "url": "/text/read/2d3582840eba4f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "0403075f1f2a80a017ba8c7a50d22710ffe420e611e56efe9af27b04adf152ee"
+    },
+    "text/001.중관부/003.중관론소/006.제6품 염염자품/009.md": {
+      "id": "text-da05c22d457f57",
+      "url": "/text/read/da05c22d457f57/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "bf7156d794efb43a07353c80bc0a9e5d8f6e5858657a687db56a5f27be08bad6"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/001.md": {
+      "id": "text-2c6c2411a32d17",
+      "url": "/text/read/2c6c2411a32d17/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "dff4b94d7f0183c7fb07804c4f5d2bab7a97dc2f0c3798a93cd0a5c306c0c984"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/002.md": {
+      "id": "text-694935bc6ba82d",
+      "url": "/text/read/694935bc6ba82d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "7132cb01943888de94ad143fb6e5d4e878fec1da1c8d688316841b344c9e8281"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/003.md": {
+      "id": "text-cb0e5b381f5e40",
+      "url": "/text/read/cb0e5b381f5e40/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "85926ddfe81756bcffdeb3e809557203c71a671015496f63a23c981dc5d1e81c"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/004.md": {
+      "id": "text-ff04a5f6244885",
+      "url": "/text/read/ff04a5f6244885/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "6a4e323455d27492999782e758b2210f45808cb8e54a751c3081e5ffc14ed599"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/005.md": {
+      "id": "text-aed6138ebbe0d4",
+      "url": "/text/read/aed6138ebbe0d4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d646727bf5de11a1cfe8c9efef965a930f4285190a0e1ffdd3c88ecd9c576a08"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/006.md": {
+      "id": "text-cf6831a3f286d0",
+      "url": "/text/read/cf6831a3f286d0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "aed995d86f8896a3093ed4ca5a58da3101b7970084cd61a547c0a97af419d23b"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/007.md": {
+      "id": "text-54741c2c2eb982",
+      "url": "/text/read/54741c2c2eb982/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2451f997fa0325ec66c34fe43319fe78b14fa3ef40f7556f09805f171543c814"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/008.md": {
+      "id": "text-b975676fb304ec",
+      "url": "/text/read/b975676fb304ec/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b494d0b3a9aca97385d5fc33eef982a7ac75d2bb3a0d8dc48e3bff7455c7f9a1"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/009.md": {
+      "id": "text-6d21875e725413",
+      "url": "/text/read/6d21875e725413/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "e97ae41ca0fbc5e08074858198cafbbfb1c5dab8ff2786038b1dc97aefc077a2"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/010.md": {
+      "id": "text-e13ac6f5b021d3",
+      "url": "/text/read/e13ac6f5b021d3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "29c10a15fcc3227e92691bdff980a24bc653928c0c5f44cdbebaf121fbf38299"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/011.md": {
+      "id": "text-536b4166e505e3",
+      "url": "/text/read/536b4166e505e3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b42028767036a6579901bc6feff009cf597d9165fbae624be4e1714731757d5e"
+    },
+    "text/001.중관부/003.중관론소/007.제7품 삼상품/012.md": {
+      "id": "text-dcc24e1bfe1468",
+      "url": "/text/read/dcc24e1bfe1468/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "7abf54277fdc877d88bf3ab0eb8e2fd7471a96b099bcf20392ab4bc689adfc93"
+    },
+    "text/001.중관부/003.중관론소/008.제8품 작자품/001.md": {
+      "id": "text-8472ac5602d214",
+      "url": "/text/read/8472ac5602d214/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a70f2d13350ffea35c0947dc1df0566b82d0ed207d2ae50d4b08da485c199d18"
+    },
+    "text/001.중관부/003.중관론소/008.제8품 작자품/002.md": {
+      "id": "text-7efb36de02856d",
+      "url": "/text/read/7efb36de02856d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "0f568a8365d555f13e4f9d5dd71b505ab8379ba9ea84ff1c1fb00eeed4882828"
+    },
+    "text/001.중관부/003.중관론소/008.제8품 작자품/003.md": {
+      "id": "text-32c2c29610a09e",
+      "url": "/text/read/32c2c29610a09e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "bddf24bf75c9fac143172c9ccf328daee5b41fec0e4d58d32defca9ebf8eb4b0"
+    },
+    "text/001.중관부/003.중관론소/008.제8품 작자품/004.md": {
+      "id": "text-8443cd8594fc12",
+      "url": "/text/read/8443cd8594fc12/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b414d1d94977988d5a1d5479c72611912a6cd313ee3bd5d354aa8b2b6f3a8584"
+    },
+    "text/001.중관부/003.중관론소/008.제8품 작자품/005.md": {
+      "id": "text-9857ece521986e",
+      "url": "/text/read/9857ece521986e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a08bd55866dee58daa36e37fc8e75a5930ee383d9c791e854e21eb975a2a5a24"
+    },
+    "text/001.중관부/003.중관론소/008.제8품 작자품/006.md": {
+      "id": "text-63281e93d8eda0",
+      "url": "/text/read/63281e93d8eda0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "76d9852894c7a0512c42a4f11663fb4806de3ab75d10712608c76349c9fdc228"
+    },
+    "text/001.중관부/003.중관론소/009.제9품 본주품/001.md": {
+      "id": "text-724fdea66ba95c",
+      "url": "/text/read/724fdea66ba95c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9420f593c21345ca4c14d796340421774276add6bcc08e2594c3df5073da92d3"
+    },
+    "text/001.중관부/003.중관론소/009.제9품 본주품/002.md": {
+      "id": "text-8a913c7de7a457",
+      "url": "/text/read/8a913c7de7a457/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "bc416656e7375f53bf1d4f492a797307dc52915ad5c67a13ec753098161d7d3e"
+    },
+    "text/001.중관부/003.중관론소/009.제9품 본주품/003.md": {
+      "id": "text-9968d786eba9bc",
+      "url": "/text/read/9968d786eba9bc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "e566bd5c0cddd00eb3802447a5643774afe3830697904aceb13ae09fccdcd4bf"
+    },
+    "text/001.중관부/003.중관론소/009.제9품 본주품/004.md": {
+      "id": "text-8606d052df28cb",
+      "url": "/text/read/8606d052df28cb/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2002850fedb4d6a66fd8cd3c6bba61a6e156964c5976e1ab6825adc701308e54"
+    },
+    "text/001.중관부/003.중관론소/009.제9품 본주품/005.md": {
+      "id": "text-c14ce21d8170e5",
+      "url": "/text/read/c14ce21d8170e5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "7593762a04f7dc29ebaa857302e8788cba596b4eca51e295c95313bced0d880f"
+    },
+    "text/001.중관부/003.중관론소/009.제9품 본주품/006.md": {
+      "id": "text-ae273e2d32d928",
+      "url": "/text/read/ae273e2d32d928/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "5954144973d0ef86a37f7ed7bd27d5d292b83514d4232191601b5edc053c56b6"
+    },
+    "text/001.중관부/003.중관론소/009.제9품 본주품/007.md": {
+      "id": "text-2f3d0ebfb18a6d",
+      "url": "/text/read/2f3d0ebfb18a6d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "eaa4b31449377cdb1603b0d9bcba905b33d1d67884d421bcae1c66c5c1995297"
+    },
+    "text/001.중관부/003.중관론소/009.제9품 본주품/008.md": {
+      "id": "text-2516dd669904ce",
+      "url": "/text/read/2516dd669904ce/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "087a948cbc84361a9a6b4a9d32147046316d029b121527b81115fb84b156549c"
+    },
+    "text/001.중관부/003.중관론소/010.제10품 연가연품/001.md": {
+      "id": "text-cd8433ed3e3142",
+      "url": "/text/read/cd8433ed3e3142/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a423a44540b798661ba59ee4d6a4ac049c5aec1f412a583d5e369a59b0f3714d"
+    },
+    "text/001.중관부/003.중관론소/010.제10품 연가연품/002.md": {
+      "id": "text-c04d79d4c6204d",
+      "url": "/text/read/c04d79d4c6204d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "65ce4320da7ed646054badb5e09ce07ccbdd7f0fa8968e884dad79dd42136a54"
+    },
+    "text/001.중관부/003.중관론소/010.제10품 연가연품/003.md": {
+      "id": "text-3267d4c8c1854c",
+      "url": "/text/read/3267d4c8c1854c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2e519358a81a35ba9db7173793b5e5d4c56fc46d6fbb1342a1c71cd359898033"
+    },
+    "text/001.중관부/003.중관론소/010.제10품 연가연품/004.md": {
+      "id": "text-c713c88f5b14c4",
+      "url": "/text/read/c713c88f5b14c4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d522a9b123ce1c982f7137e68f51a89c78e213b385557e7012a0b6fe5d52ad54"
+    },
+    "text/001.중관부/003.중관론소/010.제10품 연가연품/005.md": {
+      "id": "text-df30172681551a",
+      "url": "/text/read/df30172681551a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "836c3d9348247dea2227e289e9c2c6caaa7692326fd667a1c630d2c44a7d74a9"
+    },
+    "text/001.중관부/003.중관론소/010.제10품 연가연품/006.md": {
+      "id": "text-c60916f318af8f",
+      "url": "/text/read/c60916f318af8f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "0e146859d67393403ebcc3d7857e6a713af3255c4e66d0795dd6a4b3de85c853"
+    },
+    "text/001.중관부/003.중관론소/010.제10품 연가연품/007.md": {
+      "id": "text-28518a1691c930",
+      "url": "/text/read/28518a1691c930/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "cdacfea709f3d3c8c59e05866d8f61a49d7195f175e4a27b4806cefc147427b0"
+    },
+    "text/001.중관부/003.중관론소/010.제10품 연가연품/008.md": {
+      "id": "text-d18ac6a558c582",
+      "url": "/text/read/d18ac6a558c582/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2a640c1b8cb0a591af0ce85ce5d00debaf600ff73510636a5c404f89f03d4b7f"
+    },
+    "text/001.중관부/003.중관론소/010.제10품 연가연품/009.md": {
+      "id": "text-73c59f1201aebe",
+      "url": "/text/read/73c59f1201aebe/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b4acde5bedbfb1018bd7d59d90e53aba9764a3c8eb980f22975e5e32f89933dc"
+    },
+    "text/001.중관부/003.중관론소/010.제10품 연가연품/010.md": {
+      "id": "text-15e160b1073263",
+      "url": "/text/read/15e160b1073263/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "dcf36d044ae4b4a68c17f5a010e031500fb09b57a58a7cb35d323d6134f92d8b"
+    },
+    "text/001.중관부/003.중관론소/011.제11품 본제품/001.md": {
+      "id": "text-8843a199e345ee",
+      "url": "/text/read/8843a199e345ee/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "c1a364dde75f51e9ad5ab2b7279c2143565b8f609f963d768a03d2a2af4edc3d"
+    },
+    "text/001.중관부/003.중관론소/011.제11품 본제품/002.md": {
+      "id": "text-2c122cac7bf979",
+      "url": "/text/read/2c122cac7bf979/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "bcf787b9d850f290c800bf1bcfdceb0401b41ebb18ffc1e7bacbe42328b0c374"
+    },
+    "text/001.중관부/003.중관론소/011.제11품 본제품/003.md": {
+      "id": "text-7bea2c302d3d5f",
+      "url": "/text/read/7bea2c302d3d5f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2802de7c73d750f992ca4574b0f20753bf6d7fa99787fdfdc02cdccacdb6050d"
+    },
+    "text/001.중관부/003.중관론소/011.제11품 본제품/004.md": {
+      "id": "text-9495998d8c406d",
+      "url": "/text/read/9495998d8c406d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "41ae6f26e984bd3712a046c0ae909c2ce4fcc89dfc1b918600366f095af39414"
+    },
+    "text/001.중관부/003.중관론소/011.제11품 본제품/005.md": {
+      "id": "text-434ebd4d930b23",
+      "url": "/text/read/434ebd4d930b23/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "1cd47acdfb714964ebd727e9166530adc7b304891270c19b101859a40a1b492e"
+    },
+    "text/001.중관부/003.중관론소/012.제12품 고품/001.md": {
+      "id": "text-2c281ff3aac895",
+      "url": "/text/read/2c281ff3aac895/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "3867e62e8993d8778ecd03a0f6e86f6ef34448dffc84d5a7f3e937edcc5bf1c1"
+    },
+    "text/001.중관부/003.중관론소/012.제12품 고품/002.md": {
+      "id": "text-0a196c63be456c",
+      "url": "/text/read/0a196c63be456c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "50862b06ab44e6152a10f5ef73a892c5f85decb2dcdd498d9174f81d2cd73ee5"
+    },
+    "text/001.중관부/003.중관론소/012.제12품 고품/003.md": {
+      "id": "text-bcb1905924c53f",
+      "url": "/text/read/bcb1905924c53f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "248c26dffb41f8ed9b6b579e7e51273fa84d13d6c1816e43ec39a5dea7440caa"
+    },
+    "text/001.중관부/003.중관론소/012.제12품 고품/004.md": {
+      "id": "text-6d2ee6971fcdbf",
+      "url": "/text/read/6d2ee6971fcdbf/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "1e625f20bc3d62c1f09e62f39d051eb9c7c1a93f8bba2217d1b4b957afe7ecbb"
+    },
+    "text/001.중관부/003.중관론소/012.제12품 고품/005.md": {
+      "id": "text-fae6693b5764b9",
+      "url": "/text/read/fae6693b5764b9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "74480f40bf79c5b1591ffb77ae80e3213295d16c068b6fe26988029ef1b990d9"
+    },
+    "text/001.중관부/003.중관론소/012.제12품 고품/006.md": {
+      "id": "text-1ed37d8887ec3d",
+      "url": "/text/read/1ed37d8887ec3d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "6de1f6f34668834bf618e5306784dd12ebf384d98454dc999af2fc95bad5d448"
+    },
+    "text/001.중관부/003.중관론소/013.제13품 행품/001.md": {
+      "id": "text-3bc00ad55320d2",
+      "url": "/text/read/3bc00ad55320d2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "1825bbf2e45cbd4fcfa657e25d80404a162774fb8e06ed01241c4eee31fbafe8"
+    },
+    "text/001.중관부/003.중관론소/013.제13품 행품/002.md": {
+      "id": "text-c0b2f0db4677de",
+      "url": "/text/read/c0b2f0db4677de/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d40dd54204fed4f2219150278520688ff1f06b792c4df3b0176f5c7fbb5cabdb"
+    },
+    "text/001.중관부/003.중관론소/013.제13품 행품/003.md": {
+      "id": "text-0851470a8ab294",
+      "url": "/text/read/0851470a8ab294/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a0057d9ac8a02ceb3aaec855dce586ab23b5081caae2529ba4afd01b30357b26"
+    },
+    "text/001.중관부/003.중관론소/013.제13품 행품/004.md": {
+      "id": "text-a2a185a8e74cfa",
+      "url": "/text/read/a2a185a8e74cfa/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "e140d05be1170a1750bd4ee40a4cd1f8c1692f9068cf36ef6eea9c8606e4ec17"
+    },
+    "text/001.중관부/003.중관론소/013.제13품 행품/005.md": {
+      "id": "text-a2569dd564a3e7",
+      "url": "/text/read/a2569dd564a3e7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "8bd9392e5a4248fa711e372521de4c129e9a6aa18d1d4a7d7e83ce3a18504779"
+    },
+    "text/001.중관부/003.중관론소/013.제13품 행품/006.md": {
+      "id": "text-96924b99d163c8",
+      "url": "/text/read/96924b99d163c8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a0b155be5becdfcec7852013b699e5326ca85de6e651b03bdc99ac01399f9ad4"
+    },
+    "text/001.중관부/003.중관론소/013.제13품 행품/007.md": {
+      "id": "text-64594404744227",
+      "url": "/text/read/64594404744227/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "93493c2d984de1bb16eda85a94041bbe8e4adec7d32ace35f8fde9dafe82f5b3"
+    },
+    "text/001.중관부/003.중관론소/013.제13품 행품/008.md": {
+      "id": "text-9ecd08b3a2dfad",
+      "url": "/text/read/9ecd08b3a2dfad/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "ff1d60fba99162503060aeede7253532f07a8461ece48a8a8b9a4ab4e8cb3660"
+    },
+    "text/001.중관부/003.중관론소/013.제13품 행품/009.md": {
+      "id": "text-7deacc559f39de",
+      "url": "/text/read/7deacc559f39de/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "349c84b846cb686b79f16fbcd21d3363bd6f948f20244ab239b1d1702c050859"
+    },
+    "text/001.중관부/003.중관론소/013.제13품 행품/010.md": {
+      "id": "text-3deb70b4e1c3eb",
+      "url": "/text/read/3deb70b4e1c3eb/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "0108eb39968a2ae5945128e00e10982411cfb3660989e34f2c2b162f862e3171"
+    },
+    "text/001.중관부/003.중관론소/014.제14품 합품/001.md": {
+      "id": "text-1dcb67762d297b",
+      "url": "/text/read/1dcb67762d297b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "23128dd3dcbc21af951edc2feae38cbc4e7f24af40a49468953d5877563f6d10"
+    },
+    "text/001.중관부/003.중관론소/014.제14품 합품/002.md": {
+      "id": "text-641048b01203ac",
+      "url": "/text/read/641048b01203ac/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "db900cb9f2d1b0135c34645ac29c1f57ecc66b99f278e414d411930412d73578"
+    },
+    "text/001.중관부/003.중관론소/014.제14품 합품/003.md": {
+      "id": "text-b02abd0bd10042",
+      "url": "/text/read/b02abd0bd10042/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "7a1826184965a6d79067123e6693ab4bced9898c58a1da2fc688710277a3d26a"
+    },
+    "text/001.중관부/003.중관론소/014.제14품 합품/004.md": {
+      "id": "text-07d3c7efc028b3",
+      "url": "/text/read/07d3c7efc028b3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d0813325b3b816adcc9f8c1fde35cf407149ddb3f8af6345bbdf8cbe13bff613"
+    },
+    "text/001.중관부/003.중관론소/014.제14품 합품/005.md": {
+      "id": "text-1809a91f422078",
+      "url": "/text/read/1809a91f422078/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9b68538985c56f44788b27616aeb2ec1e2b1e620cc8ff3216d4d4ca78b9296ab"
+    },
+    "text/001.중관부/003.중관론소/014.제14품 합품/006.md": {
+      "id": "text-659bd54b5e3c60",
+      "url": "/text/read/659bd54b5e3c60/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "4806b5b618dd0a3ca6bd658d2e7d1911994c9f676c820c2f6a318c970087cdcf"
+    },
+    "text/001.중관부/003.중관론소/014.제14품 합품/007.md": {
+      "id": "text-214b34bb87a010",
+      "url": "/text/read/214b34bb87a010/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "95b5df957bce45575e4a352244539ac5a05a01354d5762c36739fa8d0a637c70"
+    },
+    "text/001.중관부/003.중관론소/014.제14품 합품/008.md": {
+      "id": "text-0568f8a1deaaea",
+      "url": "/text/read/0568f8a1deaaea/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "85fa13b8e1d66ab99518d9861dd12d2fa56b1be080b88fc6977585961c30dc12"
+    },
+    "text/001.중관부/003.중관론소/015.제15품 유무품/001.md": {
+      "id": "text-30936ceb116384",
+      "url": "/text/read/30936ceb116384/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "c854b74664f39c0f55904e91a150543693f4b869ad20c673a076a47aacfe8b74"
+    },
+    "text/001.중관부/003.중관론소/015.제15품 유무품/002.md": {
+      "id": "text-141346763fd35a",
+      "url": "/text/read/141346763fd35a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9993bb4991bfb15cf4d3b5eda7460148bd418a9a9bd7f4e079e3e9373f9c05e4"
+    },
+    "text/001.중관부/003.중관론소/015.제15품 유무품/003.md": {
+      "id": "text-50d7ff16bf2b0b",
+      "url": "/text/read/50d7ff16bf2b0b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d7bed24efdffa738127a9ada8a86b632f215f6b1cd10691c7495fb142a677b86"
+    },
+    "text/001.중관부/003.중관론소/015.제15품 유무품/004.md": {
+      "id": "text-ee46e89e64db86",
+      "url": "/text/read/ee46e89e64db86/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "c1bf90b4fd398061983012c0340eef8a7b73a0985055faf406fea1cb57bceef9"
+    },
+    "text/001.중관부/003.중관론소/015.제15품 유무품/005.md": {
+      "id": "text-1906cbef14668e",
+      "url": "/text/read/1906cbef14668e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "f99b0919037ab3ea100fee44adac901a658fd7cf4d16e54980cd7846e6437071"
+    },
+    "text/001.중관부/003.중관론소/015.제15품 유무품/006.md": {
+      "id": "text-cfdbc74fd31a16",
+      "url": "/text/read/cfdbc74fd31a16/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "39e07768e658d58011e65b9a928678d51f5bd9f0ef22f0549f8b1421c9f935d8"
+    },
+    "text/001.중관부/003.중관론소/015.제15품 유무품/007.md": {
+      "id": "text-3b87dc9bad62f4",
+      "url": "/text/read/3b87dc9bad62f4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "3da408884ea105703bab2dc6ee8730ff7ad56b0e94b3bfe25abe4698c9f88074"
+    },
+    "text/001.중관부/003.중관론소/016.제16품 박해품/001.md": {
+      "id": "text-113e9b1704aac6",
+      "url": "/text/read/113e9b1704aac6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "271c5714519e02614b2dd4bad35df56e485bb8de958bb1174df5ec87ffd8d395"
+    },
+    "text/001.중관부/003.중관론소/016.제16품 박해품/002.md": {
+      "id": "text-9c36cc0527c952",
+      "url": "/text/read/9c36cc0527c952/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b39d6c330c7e008748c7decfb5c7f6670c1e020c83d574f2e2974ab91d52034f"
+    },
+    "text/001.중관부/003.중관론소/016.제16품 박해품/003.md": {
+      "id": "text-6ebcf3813de372",
+      "url": "/text/read/6ebcf3813de372/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "8e28cfc702b224f431a68149e0223fa8474d2ce1d903cdd20787acc6b5dcf163"
+    },
+    "text/001.중관부/003.중관론소/016.제16품 박해품/004.md": {
+      "id": "text-5c2cd151ed942c",
+      "url": "/text/read/5c2cd151ed942c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "e6fe46a6911a11ccc4c3630bc68ed3204e1ae3a0071db87e4324e57f59eac8d9"
+    },
+    "text/001.중관부/003.중관론소/016.제16품 박해품/005.md": {
+      "id": "text-bb3f4737d2a89a",
+      "url": "/text/read/bb3f4737d2a89a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "68b0e326864ef939c6a7b844fc4987cc5f527446a6b8e086e95c5b578e63eb05"
+    },
+    "text/001.중관부/003.중관론소/016.제16품 박해품/006.md": {
+      "id": "text-c342b2c5760923",
+      "url": "/text/read/c342b2c5760923/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d35f096591f6e31b4b06a8691c32e0d25317feca780cd3dd28d6f6cd1a2a7cb9"
+    },
+    "text/001.중관부/003.중관론소/016.제16품 박해품/007.md": {
+      "id": "text-0416db4cd480ff",
+      "url": "/text/read/0416db4cd480ff/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "7145258640c0cd14a05146ab6e930e93a2ea4e7e21f84f55ddd161e60255177e"
+    },
+    "text/001.중관부/003.중관론소/016.제16품 박해품/008.md": {
+      "id": "text-ff512254f17081",
+      "url": "/text/read/ff512254f17081/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "f683ce521f0958b0fb21e70501f0689c77620d856a384e45baa4189f405e275e"
+    },
+    "text/001.중관부/003.중관론소/016.제16품 박해품/009.md": {
+      "id": "text-0609230fe4e702",
+      "url": "/text/read/0609230fe4e702/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2e427de40bb2b2805236e4b7afe17eb2ebefc0bfa973abeedba15c7bfd4daa09"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/001.md": {
+      "id": "text-88261178819d28",
+      "url": "/text/read/88261178819d28/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "99651394cc559f128a5535d1c27a918ccaa1351614e0830e160ab062a0c38ef5"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/002.md": {
+      "id": "text-cf9bb3acbcdc59",
+      "url": "/text/read/cf9bb3acbcdc59/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "091ffdeb67c26dee8396c62181da3f1dd0cfbabc0e3e3c756f3e62f514d2d23a"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/003.md": {
+      "id": "text-186ec2d3d9c1aa",
+      "url": "/text/read/186ec2d3d9c1aa/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "c1ea678617946e4858fb2f691ecfc1d680ab295032168b9bef44fcf8846d6e29"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/004.md": {
+      "id": "text-2e3c38199e3c22",
+      "url": "/text/read/2e3c38199e3c22/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "483b7eff0d91208d4ecdfdf653c6d9072fab3458455ad09486c551d3eb9835d5"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/005.md": {
+      "id": "text-8c37fbacb863a9",
+      "url": "/text/read/8c37fbacb863a9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "1fe4e8092309e2f417b60c26c5e2fbb178ab967b30310729f58a17773da769e0"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/006.md": {
+      "id": "text-fac7e06175b33c",
+      "url": "/text/read/fac7e06175b33c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "845d32bb2cd4eff4d618e39fa9492fa6b19e1c5a74f302b94d9c6e584a0386af"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/007.md": {
+      "id": "text-c471704373f6cd",
+      "url": "/text/read/c471704373f6cd/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d0c57c003e57fa1b978931455295793daf368b728c7ac95ee537bee71252e96e"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/008.md": {
+      "id": "text-be5cac5697ec34",
+      "url": "/text/read/be5cac5697ec34/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "3bfd4a03376bdd501cc90b7c15618ae2527fe812e878cffcd269453f8ece4824"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/009.md": {
+      "id": "text-1c941e3049685d",
+      "url": "/text/read/1c941e3049685d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "175994214aed3a729c3914ed2b686d3b7b9ddd6f7570c83f8691800a84ef94ee"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/010.md": {
+      "id": "text-a515eef632a1fe",
+      "url": "/text/read/a515eef632a1fe/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "c70b4a13bc55b20da25c9e0d924004645427505c7ecd4566ad89e91e99381c38"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/011.md": {
+      "id": "text-aeb3e9f094334e",
+      "url": "/text/read/aeb3e9f094334e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b14a0a902dd09b65a09f41f10b24e7e259e076d899942fe533177e57f19cd633"
+    },
+    "text/001.중관부/003.중관론소/017.제17품 업품/012.md": {
+      "id": "text-ce4783e85c0b14",
+      "url": "/text/read/ce4783e85c0b14/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "fc5ef57c05f5991966683f0fa5eba8ea95a185f539247869df1e290bfeb23fc2"
+    },
+    "text/001.중관부/003.중관론소/018.제18품 법품/001.md": {
+      "id": "text-f57019450ae026",
+      "url": "/text/read/f57019450ae026/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "cdf8a81b170784638d08c8ad2acc7c9626ddb6b97a657cfc176fd4eb69048542"
+    },
+    "text/001.중관부/003.중관론소/018.제18품 법품/002.md": {
+      "id": "text-40fe0f6aadd728",
+      "url": "/text/read/40fe0f6aadd728/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "3fcae8c6d8aa482ad3909e933ffc3563763b858e8b2c72f81709fefd45b140b2"
+    },
+    "text/001.중관부/003.중관론소/018.제18품 법품/003.md": {
+      "id": "text-6ef84c8e159e6d",
+      "url": "/text/read/6ef84c8e159e6d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d454f43ecf141b10dbc8941fcfa7422801f48f0541c633ba202e1c9f4eafecb2"
+    },
+    "text/001.중관부/003.중관론소/018.제18품 법품/004.md": {
+      "id": "text-a887935f1d7c8f",
+      "url": "/text/read/a887935f1d7c8f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "6110dde0d66b1d245d8e0be69b73fe02cfbd5e76717fc5d3c6300b5562ffaf3f"
+    },
+    "text/001.중관부/003.중관론소/018.제18품 법품/005.md": {
+      "id": "text-d8f1b49b15733d",
+      "url": "/text/read/d8f1b49b15733d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "e4e5fd6dd4c527353dc4b789515fe3e65eadad6420fc5c1fe29c68d2fb8c36b9"
+    },
+    "text/001.중관부/003.중관론소/018.제18품 법품/006.md": {
+      "id": "text-3e4fc00b28aafc",
+      "url": "/text/read/3e4fc00b28aafc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "20ed2fd7225a60f9b9d1db67e727ebdc160d7338a99b9d3ada24dcccd2368433"
+    },
+    "text/001.중관부/003.중관론소/018.제18품 법품/007.md": {
+      "id": "text-15cf4d073c931a",
+      "url": "/text/read/15cf4d073c931a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "534168dc22c1e1dbda2230015e3e2c56f0dfbefa9b8f1d643c367d4b2fcd5133"
+    },
+    "text/001.중관부/003.중관론소/018.제18품 법품/008.md": {
+      "id": "text-4bf44be4188610",
+      "url": "/text/read/4bf44be4188610/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9c19a8b5de6cb69d5d84570861f5302a3d59a4a5681f3b8ec4fa2f47b4f52a03"
+    },
+    "text/001.중관부/003.중관론소/018.제18품 법품/009.md": {
+      "id": "text-ec4ba82de650f2",
+      "url": "/text/read/ec4ba82de650f2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "bb39aff6e769129360ed349f7cc78c2742abefb1c7930d36126d02c63e9c052c"
+    },
+    "text/001.중관부/003.중관론소/018.제18품 법품/010.md": {
+      "id": "text-bf0dabd486277e",
+      "url": "/text/read/bf0dabd486277e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "cd62e68f6ac0414220204874827515dd2502aaa9a5fcea3db692ec26f07bc994"
+    },
+    "text/001.중관부/003.중관론소/019.제19품 시품/001.md": {
+      "id": "text-6aeffb760f73b6",
+      "url": "/text/read/6aeffb760f73b6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "48184d929120b48ce9c6977c5dc7f6bcb7b7b0780b7abca575d73b235f736d2b"
+    },
+    "text/001.중관부/003.중관론소/019.제19품 시품/002.md": {
+      "id": "text-c29f6a37db440c",
+      "url": "/text/read/c29f6a37db440c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "acf957eb365ac7e60b85e9cff0a2ea10a54be19d2da972bd72b881d662e1521c"
+    },
+    "text/001.중관부/003.중관론소/019.제19품 시품/003.md": {
+      "id": "text-b50846f6d9cd5b",
+      "url": "/text/read/b50846f6d9cd5b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "40df8a6555f9ce36702e1a1d2b29c35b6b942f1420be66ff159b4987e96b6955"
+    },
+    "text/001.중관부/003.중관론소/019.제19품 시품/004.md": {
+      "id": "text-236a768feed40f",
+      "url": "/text/read/236a768feed40f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "c63875e6493d84b3d26aee89b98525f6fb15fcea92469e8d91d7233754f47acb"
+    },
+    "text/001.중관부/003.중관론소/019.제19품 시품/005.md": {
+      "id": "text-5f387a3a748198",
+      "url": "/text/read/5f387a3a748198/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "634a841928e816dc46575ca96dc2a9e070e8386e1e94712722419e4c963979ad"
+    },
+    "text/001.중관부/003.중관론소/020.제20품 인과품/001.md": {
+      "id": "text-e087b0b31c29c9",
+      "url": "/text/read/e087b0b31c29c9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "4c0ba2657d9aefede19c09bff3b683d8ebc88e79982aa9230b2492edf6c93244"
+    },
+    "text/001.중관부/003.중관론소/020.제20품 인과품/002.md": {
+      "id": "text-431f4dcad2eaec",
+      "url": "/text/read/431f4dcad2eaec/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b21f2c3b8e8b1449d1d78fb092f7ea49be632dbdf1f4d3e6daae49682f5f393c"
+    },
+    "text/001.중관부/003.중관론소/020.제20품 인과품/003.md": {
+      "id": "text-ff3665b3c7e010",
+      "url": "/text/read/ff3665b3c7e010/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b8d51f06f2ecc759261608de2db4d681894b8771733cadf120d8d0eda6995870"
+    },
+    "text/001.중관부/003.중관론소/020.제20품 인과품/004.md": {
+      "id": "text-af13576ac6d9bf",
+      "url": "/text/read/af13576ac6d9bf/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "f8d6abe3616aa6965934e599a3de446f29de8e5c8fd05adce31b647bd5b1e7f8"
+    },
+    "text/001.중관부/003.중관론소/020.제20품 인과품/005.md": {
+      "id": "text-984026225e3a8a",
+      "url": "/text/read/984026225e3a8a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "fa3c24fe32a867f504fc1d441e259ed4828b009515b4acccb3905a5f151ea16a"
+    },
+    "text/001.중관부/003.중관론소/020.제20품 인과품/006.md": {
+      "id": "text-44031f288a9664",
+      "url": "/text/read/44031f288a9664/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "1ba60568cfd3d3d5400a70c1bb61832572f5c07d2604f65ac9e53d7b22762f5e"
+    },
+    "text/001.중관부/003.중관론소/020.제20품 인과품/007.md": {
+      "id": "text-cbb72407408d2b",
+      "url": "/text/read/cbb72407408d2b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9236ecf8ab110a6df322931fd57f8af0cfc72070384a474616918fe2247f9ea7"
+    },
+    "text/001.중관부/003.중관론소/020.제20품 인과품/008.md": {
+      "id": "text-1ae73ab8577678",
+      "url": "/text/read/1ae73ab8577678/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "97c97b861b54109f2928648a5907d74bef00bba1e6fa6d4dc79dc61ceee696b1"
+    },
+    "text/001.중관부/003.중관론소/021.제21품 성괴품/001.md": {
+      "id": "text-caa5d40d34669c",
+      "url": "/text/read/caa5d40d34669c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "c3725842c77907323405df9f3bde7281f8a0a6ec400dcfda55c3a2686ac28bd2"
+    },
+    "text/001.중관부/003.중관론소/021.제21품 성괴품/002.md": {
+      "id": "text-216eca416844d1",
+      "url": "/text/read/216eca416844d1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a9a879bab6e8019264015a807f66988e03510b338685bdc37abfc6d033260df9"
+    },
+    "text/001.중관부/003.중관론소/021.제21품 성괴품/003.md": {
+      "id": "text-7dac8c69f5a4ab",
+      "url": "/text/read/7dac8c69f5a4ab/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "7991e3825d1dcd820627e6553933b361e1f84817b307547f0f428f3f81768613"
+    },
+    "text/001.중관부/003.중관론소/021.제21품 성괴품/004.md": {
+      "id": "text-68b33ff856bfde",
+      "url": "/text/read/68b33ff856bfde/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "5643cbe2d89dbedca8d784fb9230b69de547cfdd03ab584699ad55c599e6be10"
+    },
+    "text/001.중관부/003.중관론소/021.제21품 성괴품/005.md": {
+      "id": "text-2c7488a45e938f",
+      "url": "/text/read/2c7488a45e938f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "0a245496ac5e5df259a24385d90bc31a2bbfeaf383a559c2af5b2b38a8b7c082"
+    },
+    "text/001.중관부/003.중관론소/021.제21품 성괴품/006.md": {
+      "id": "text-a91ef40391a379",
+      "url": "/text/read/a91ef40391a379/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "6abc3116cb9fc9853f924a64bfb26789bf22f7af80eaadd877337c6ac4574491"
+    },
+    "text/001.중관부/003.중관론소/021.제21품 성괴품/007.md": {
+      "id": "text-ddc98136a74d7d",
+      "url": "/text/read/ddc98136a74d7d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9a6c30e55a321c5e7a3e66085cdef899789013b1512d9ee231c89b40d87532fe"
+    },
+    "text/001.중관부/003.중관론소/022.제22품 여래품/001.md": {
+      "id": "text-6468cc2d37b65c",
+      "url": "/text/read/6468cc2d37b65c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "5e20f7670a182cb02d1013f966e69f2380caccd0906e52864c72c017e5406fc6"
+    },
+    "text/001.중관부/003.중관론소/022.제22품 여래품/002.md": {
+      "id": "text-bac41ef54a1ec1",
+      "url": "/text/read/bac41ef54a1ec1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "ca7a1d1e4eeca099db02da60660dc85ec87c68c55ca56134a62a97d5ee390e3a"
+    },
+    "text/001.중관부/003.중관론소/022.제22품 여래품/003.md": {
+      "id": "text-f08577c8a5d745",
+      "url": "/text/read/f08577c8a5d745/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a9c5890642ad046159d937449e44b3a5bc43aabc9e9d497188f936fee0449bc8"
+    },
+    "text/001.중관부/003.중관론소/022.제22품 여래품/004.md": {
+      "id": "text-5110abcfbbf0f7",
+      "url": "/text/read/5110abcfbbf0f7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "add2fe7bc362aa10f00079e80c1ff285834419be87238aa44316fef4559ae34f"
+    },
+    "text/001.중관부/003.중관론소/022.제22품 여래품/005.md": {
+      "id": "text-bcf009bc43a85f",
+      "url": "/text/read/bcf009bc43a85f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a23c82f6ccee34f93a3480760a95e489d00db9ea1fe87e9bd3ba30cfb2723f57"
+    },
+    "text/001.중관부/003.중관론소/022.제22품 여래품/006.md": {
+      "id": "text-6eab1516098266",
+      "url": "/text/read/6eab1516098266/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "dd03ef5a86172ff57afdfe1b59328056c050569ede44e5d775b4492111087b19"
+    },
+    "text/001.중관부/003.중관론소/022.제22품 여래품/007.md": {
+      "id": "text-397731d2fea356",
+      "url": "/text/read/397731d2fea356/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "7bdf5decd5e38714a27247cac3282017447c49495b502eeeff3917b84013fb81"
+    },
+    "text/001.중관부/003.중관론소/022.제22품 여래품/008.md": {
+      "id": "text-c32cd6a9390664",
+      "url": "/text/read/c32cd6a9390664/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "052edd85252a85e3244a292c44bc73385a87b1237d3ac4b88b40556a1afefb2a"
+    },
+    "text/001.중관부/003.중관론소/022.제22품 여래품/009.md": {
+      "id": "text-9874b0bec95bbd",
+      "url": "/text/read/9874b0bec95bbd/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "ae9fa57bdab329529db165ded1bbb578fba8bf3084468ce384fe5247584215ff"
+    },
+    "text/001.중관부/003.중관론소/023.제23품 관전도품/001.md": {
+      "id": "text-84cae9b706bd4d",
+      "url": "/text/read/84cae9b706bd4d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "ab5397f2cc81417925ec8aa86983dab30e6f25fca35c28c5729d51febfc38c50"
+    },
+    "text/001.중관부/003.중관론소/023.제23품 관전도품/002.md": {
+      "id": "text-4bda7feaf3682d",
+      "url": "/text/read/4bda7feaf3682d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "84dd76f9c626591dec7ff198260525c2974c70f80d780a995fd10ba52fae2d6a"
+    },
+    "text/001.중관부/003.중관론소/023.제23품 관전도품/003.md": {
+      "id": "text-364936690f91aa",
+      "url": "/text/read/364936690f91aa/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "037b475d6e7430801e40e865f60f9561d968785d8aa08edc056aafddbaec89cb"
+    },
+    "text/001.중관부/003.중관론소/023.제23품 관전도품/004.md": {
+      "id": "text-7f2b3eb6ba3255",
+      "url": "/text/read/7f2b3eb6ba3255/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "31985749450db5cad1a06ca639627e1d9c834816dc273cfc0937f6896fc6d1b6"
+    },
+    "text/001.중관부/003.중관론소/023.제23품 관전도품/005.md": {
+      "id": "text-0c745c8bb1c2a3",
+      "url": "/text/read/0c745c8bb1c2a3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "09f56a4b63a94ea636337dd67599c80d2d106f95fb444eaaf6ecb4e37f1c578b"
+    },
+    "text/001.중관부/003.중관론소/023.제23품 관전도품/006.md": {
+      "id": "text-e36c2ddd591269",
+      "url": "/text/read/e36c2ddd591269/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "123ec390bfa3ccee72dade9ae1df21d929cc105be3e223b6f091822465a9ce89"
+    },
+    "text/001.중관부/003.중관론소/023.제23품 관전도품/007.md": {
+      "id": "text-6b6aeee838d56b",
+      "url": "/text/read/6b6aeee838d56b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "e294e9b49cd7c2a041ab030d2fa95585d78fe61e6b77f482dbe7e6d8c6a28cfe"
+    },
+    "text/001.중관부/003.중관론소/023.제23품 관전도품/008.md": {
+      "id": "text-a94c0cbcdcbe50",
+      "url": "/text/read/a94c0cbcdcbe50/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "1964bac7af0b5dec74af8fbd5ae59f31b197ed358490a38fedd84dfb50f7e4bf"
+    },
+    "text/001.중관부/003.중관론소/023.제23품 관전도품/009.md": {
+      "id": "text-ed752a262f034a",
+      "url": "/text/read/ed752a262f034a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "f29b5a12091a5c92cb64b12b5390e912ab212a5464757211d57e784810c34cd9"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/001.md": {
+      "id": "text-3cbab4e1ae8709",
+      "url": "/text/read/3cbab4e1ae8709/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9a59b8db24c84fbc72283d13ddb5168fd32afc1733a02138bd368e3718f137ee"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/002.md": {
+      "id": "text-b445e323a156de",
+      "url": "/text/read/b445e323a156de/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "df2defd71d497370ad9f0d720c1658d50694bff810075417a023821c17062b2e"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/003.md": {
+      "id": "text-c7e80c8b4f7d19",
+      "url": "/text/read/c7e80c8b4f7d19/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "f6c8bb80ccc38b366a0a4cef00ca0a57613b37980cb4b23238c1f8f990a4ca2f"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/004.md": {
+      "id": "text-3cafaed9d2845d",
+      "url": "/text/read/3cafaed9d2845d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "4fdd37322637219c5b00f5e6d2780753507538c316e37d813521d737c918b389"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/005.md": {
+      "id": "text-3abfdb09135f2d",
+      "url": "/text/read/3abfdb09135f2d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "af07b1a2ea9103ddceefac4fb649ccb6108f920a78336d973311f98901bfbbba"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/006.md": {
+      "id": "text-7aae844256a55a",
+      "url": "/text/read/7aae844256a55a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "16c08edb0865aad69165800cf7214f020b1d04f206ecd3aeb75b6ad2f091c072"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/007.md": {
+      "id": "text-07d51577f9c353",
+      "url": "/text/read/07d51577f9c353/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "6c552499d099ef9b2f38e7045fce7cfd3e3c07409291b9ed90980a7694e2c40b"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/008.md": {
+      "id": "text-6da4df4a1246d2",
+      "url": "/text/read/6da4df4a1246d2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "656b7365f2338968b205b8224a0ece9cf43fcb77bdfbbf1b118913aa16da4cc4"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/009.md": {
+      "id": "text-a9026f8e174270",
+      "url": "/text/read/a9026f8e174270/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2b0519945974c28356cf6adb995834d51be6aa72265495193050e5299a3744bd"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/010.md": {
+      "id": "text-72aa0f7d660432",
+      "url": "/text/read/72aa0f7d660432/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "13698eebf784862863e3085fa187094e5d0e4dc32783e4fc8df2f118afe17f94"
+    },
+    "text/001.중관부/003.중관론소/024.제24품 사제품/011.md": {
+      "id": "text-ddfff2e425b032",
+      "url": "/text/read/ddfff2e425b032/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "eb72cb350988dee3c4dbffcfbb887ea09498882e0c04118e4de5e5a83d903ff5"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/001.md": {
+      "id": "text-1fde91c1de7053",
+      "url": "/text/read/1fde91c1de7053/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "7a5aab4da162b0e508ca91873dab2c099b2a5a4bc2623a27ec0c5461a35656a8"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/002.md": {
+      "id": "text-3a21b935694a6c",
+      "url": "/text/read/3a21b935694a6c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "b5ef8a4c3eb34316b6223c006512faa146d6d80543c03a609db7368cd09bb4d8"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/003.md": {
+      "id": "text-82cc26b5a463d2",
+      "url": "/text/read/82cc26b5a463d2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "5c1efb2be6279dbcce98bc6bfd9f843c7d9a2028e2d9b7b4981839a704ef55b5"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/004.md": {
+      "id": "text-9b21dd14a0b631",
+      "url": "/text/read/9b21dd14a0b631/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "0711a26e7e604813c15bb011eb22d7496ffa91ccbd3d08bea35cab8af06cd46a"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/005.md": {
+      "id": "text-1ec9aff3e7006b",
+      "url": "/text/read/1ec9aff3e7006b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "c9ee403730409c99fbc88a4384ab639c602990b20248223047db0001dee4e180"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/006.md": {
+      "id": "text-829c629584cf9c",
+      "url": "/text/read/829c629584cf9c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9c685d9d7d80172b4ae0195d5ec7f74359122d68fa4787f252273e01410d6bfb"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/007.md": {
+      "id": "text-0acd4aef0bbe2f",
+      "url": "/text/read/0acd4aef0bbe2f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a06091d2675dbe68fc27538cdc146b0a79dd3a613bf39316c1e5bc45b7c33a66"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/008.md": {
+      "id": "text-e5721488f23dc6",
+      "url": "/text/read/e5721488f23dc6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "d654a98241b649e8fad9e89ad549c2171d206bf76f016803dc28f6e014abf95d"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/009.md": {
+      "id": "text-0a41cf5c9b8084",
+      "url": "/text/read/0a41cf5c9b8084/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "10f914c9a315faf03a47e36f52da3deb405f9bbd3446676367925209a9080499"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/010.md": {
+      "id": "text-11af486fe05ca7",
+      "url": "/text/read/11af486fe05ca7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "f37d9c6afe3c74ceafbf69551efa91a441e3150c97abecabfff53418bece6a54"
+    },
+    "text/001.중관부/003.중관론소/025.제25품 열반품/011.md": {
+      "id": "text-8ac1ea6fedb02c",
+      "url": "/text/read/8ac1ea6fedb02c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "730579c96bd72ef4e55736ab98e0440281adcf8e8d61b75326ebd5bd901816f2"
+    },
+    "text/001.중관부/003.중관론소/026.제26품 십이인연품/001.md": {
+      "id": "text-61d6d0eb32e03f",
+      "url": "/text/read/61d6d0eb32e03f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "e2b97c599623df7f1d74538e040269d284de67122410994e7814d268f74fc6e0"
+    },
+    "text/001.중관부/003.중관론소/026.제26품 십이인연품/002.md": {
+      "id": "text-6ce61105c88786",
+      "url": "/text/read/6ce61105c88786/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "2edee6f3b7cbe027f86a7f96b96c0f803d868ee1785ab1be7c3c9cc38c19d966"
+    },
+    "text/001.중관부/003.중관론소/026.제26품 십이인연품/003.md": {
+      "id": "text-4905d21220eec6",
+      "url": "/text/read/4905d21220eec6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "511f881d8e58ad8ef867764c2cffc1e87cf8b1ed51430c28cb5626e99cd00f82"
+    },
+    "text/001.중관부/003.중관론소/026.제26품 십이인연품/004.md": {
+      "id": "text-5b9cef93f9a48e",
+      "url": "/text/read/5b9cef93f9a48e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "bf09b1ab40250fd13bbc8c18e93282ff9949b703dc7da68a541c5bae2d545b9a"
+    },
+    "text/001.중관부/003.중관론소/026.제26품 십이인연품/005.md": {
+      "id": "text-6e7502649e52c7",
+      "url": "/text/read/6e7502649e52c7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "ce6f1762a7a7f94d3f0199945c9d3462eda50553aaf7958b174c6a6fc3f3ae54"
+    },
+    "text/001.중관부/003.중관론소/026.제26품 십이인연품/006.md": {
+      "id": "text-fea64220ccd31c",
+      "url": "/text/read/fea64220ccd31c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "bd3306b7d64b378be04d88eef6565035830acf1806bfbae53455dc72c9ad9987"
+    },
+    "text/001.중관부/003.중관론소/026.제26품 십이인연품/007.md": {
+      "id": "text-cadfc7c7a59984",
+      "url": "/text/read/cadfc7c7a59984/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9638f6669cb6d64f7d7ba3453e71f3f766e66f4940c580da5711d2be21b0d502"
+    },
+    "text/001.중관부/003.중관론소/026.제26품 십이인연품/008.md": {
+      "id": "text-fdc21e77e7e761",
+      "url": "/text/read/fdc21e77e7e761/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "8da2235d36b1ec174f589884f1161e478df065b726e6991064aa1bbd8c5f794d"
+    },
+    "text/001.중관부/003.중관론소/026.제26품 십이인연품/009.md": {
+      "id": "text-97aefb7b8a3472",
+      "url": "/text/read/97aefb7b8a3472/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "3b7dd53f982175570ba0d1cb75aea407ef0ec81d3db09d7f3b0cfc9d589a3b9d"
+    },
+    "text/001.중관부/003.중관론소/027.제27품 관사견품/001.md": {
+      "id": "text-258369fcebbdd5",
+      "url": "/text/read/258369fcebbdd5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "04e2bbb4fbb82ce8b2b0ec67a11a2a3464176dc24b6c02c44d65ccc5e247d462"
+    },
+    "text/001.중관부/003.중관론소/027.제27품 관사견품/002.md": {
+      "id": "text-3b6452ab627ed1",
+      "url": "/text/read/3b6452ab627ed1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9aea4ec6205df22c2dd8e94a2a48d2575d89ce8c865b647a29cef73f1e90bc5c"
+    },
+    "text/001.중관부/003.중관론소/027.제27품 관사견품/003.md": {
+      "id": "text-ea986c085e0f1a",
+      "url": "/text/read/ea986c085e0f1a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "9711d1b1029fff5b4cfa3410dd28060f33374096fe82831871219c8855b62868"
+    },
+    "text/001.중관부/003.중관론소/027.제27품 관사견품/004.md": {
+      "id": "text-b9589ead294a85",
+      "url": "/text/read/b9589ead294a85/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "ee1ab038b2c936ad03e22f49c8da06e8d23c33b4ca93ee0ebabf3ab56a25cf71"
+    },
+    "text/001.중관부/003.중관론소/027.제27품 관사견품/005.md": {
+      "id": "text-658cf3d6779032",
+      "url": "/text/read/658cf3d6779032/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "c1891da424074b19e3bd7ad5de3bb7ced0bacd0bc9e095f6aee29651e63146bc"
+    },
+    "text/001.중관부/003.중관론소/027.제27품 관사견품/006.md": {
+      "id": "text-96d6619a10cfa3",
+      "url": "/text/read/96d6619a10cfa3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a09016f7cdafda92f413d9147f4eebee6bf918a3cbc4117947833cba9593b7a4"
+    },
+    "text/001.중관부/003.중관론소/027.제27품 관사견품/007.md": {
+      "id": "text-34772f0f77ef8e",
+      "url": "/text/read/34772f0f77ef8e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "4a9f86a02a53f1c0ca88f19f215ba4880920b97b460cd4f2c1674f864a404ce7"
+    },
+    "text/001.중관부/003.중관론소/027.제27품 관사견품/008.md": {
+      "id": "text-f04ef489a4087c",
+      "url": "/text/read/f04ef489a4087c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "5cc4a3f781b9d001b120c2b993275dd3f7d81c0bc124fa06e5965cddc488f814"
+    },
+    "text/001.중관부/003.중관론소/027.제27품 관사견품/009.md": {
+      "id": "text-ae30d90729aa97",
+      "url": "/text/read/ae30d90729aa97/",
+      "date": "2026-12-22",
+      "seriesKey": "text/001.중관부/003.중관론소",
+      "hash": "a35c41a58d4e14ddf95582431e9b21408c887144d4990ccb0000fdff3b577da2"
     }
   },
   "folders": {
@@ -7472,6 +9638,18 @@
     "text/003.정토부/001.정토십요": {
       "title": "정토십요",
       "url": "/text/library/f921223a9d8139/"
+    },
+    "text/001.중관부/003.중관론소": {
+      "title": "중관론소",
+      "url": "/text/library/e7be21d931fd84/"
+    },
+    "text/005.아비달마부/001.명료한 뜻풀이": {
+      "title": "명료한 뜻풀이",
+      "url": "/text/library/9e6197e43a0d8f/"
+    },
+    "text/005.아비달마부/002.아비달마장엄": {
+      "title": "아비달마장엄",
+      "url": "/text/library/8e89d2c95cb0b3/"
     }
   },
   "redirects": {
@@ -8179,7 +10357,10 @@
     "/story/category/f774fbd23eb35b/": "/text/category/9c4719ed3da2d8/",
     "/story/category/d8d831604f5a96/": "/text/category/3bf790695d536b/",
     "/story/category/ead6de66be8504/": "/text/category/4446c5f0fae390/",
-    "/text/read/6f14593ddc5b97/": "/text/library/f921223a9d8139/"
+    "/text/read/6f14593ddc5b97/": "/text/library/f921223a9d8139/",
+    "/text/read/9058888fb75b3c/": "/text/library/e7be21d931fd84/",
+    "/text/read/0284e68bb30588/": "/text/library/9e6197e43a0d8f/",
+    "/text/read/b0f2088e65c9ec/": "/text/library/8e89d2c95cb0b3/"
   },
   "aliases": {
     "text/body-mind-transformation/index.md": "text/900.기존문헌/040.수행연구/index.md",

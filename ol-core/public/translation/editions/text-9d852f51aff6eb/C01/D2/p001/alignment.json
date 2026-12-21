@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "unit-vi-05-001"
+    },
+    {
+      "source": "s2",
+      "target": "unit-vi-05-002"
+    },
+    {
+      "source": "s3",
+      "target": "unit-vi-05-003"
+    },
+    {
+      "source": "s4",
+      "target": "unit-vi-05-004"
+    },
+    {
+      "source": "s5",
+      "target": "unit-vi-05-005"
+    },
+    {
+      "source": "s6",
+      "target": "unit-vi-05-006"
+    },
+    {
+      "source": "s7",
+      "target": "unit-vi-05-007"
+    },
+    {
+      "source": "s8",
+      "target": "unit-vi-05-008"
+    },
+    {
+      "source": "s9",
+      "target": "unit-vi-05-009"
+    }
+  ]
+}

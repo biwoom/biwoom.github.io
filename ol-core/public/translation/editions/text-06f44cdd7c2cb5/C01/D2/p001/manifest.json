@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-06f44cdd7c2cb5",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제1품 계",
+    "title": "견과 식과 근",
+    "first": "unit-cj-01-150",
+    "last": "unit-cj-01-171"
+  },
+  "url": "/text/read/06f44cdd7c2cb5/",
+  "files": {
+    "edition.json": "97a81cfa600cf55323e4913412a07d29fb698a750225afa53434c6b00cfc417b",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

@@ -5,9 +5,14 @@ import type { Entry, Library } from "./library";
 export const seriesPath = "/text/series/";
 export const authorSeries = [
   {
-    id: "jizang", label: "길장 저술", original: "吉藏",
+    id: "jizang", kind: "저자별 모음", label: "길장 저술", original: "吉藏",
     description: "길장이 지은 것으로 서지에 기록된 문헌을 모았습니다. 문헌별로 찬자 표기와 번역 범위를 확인할 수 있습니다.",
     members: ["text-2232d4ff6b88a8", "text-cf06bceeef0f8e"],
+  },
+  {
+    id: "kosa", kind: "주석서 모음", label: "구사론", original: "俱舍論",
+    description: "세친의 『아비달마구사론』을 야쇼미뜨라는 범어로, 침잠빼양은 티베트어로 풀이했습니다. 두 주석에서 같은 품을 찾아 각 논사가 어떤 질문을 던지는지 비교할 수 있습니다.",
+    members: ["text-0284e68bb30588", "text-b0f2088e65c9ec"],
   },
 ].map(series => ({ ...series, url: seriesPath + series.id + "/" }));
 

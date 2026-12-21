@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-dcc24e1bfe1468",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제7품 삼상품",
+    "title": "환술과 꿈과 건달바성",
+    "first": "JGS-U000360-P01",
+    "last": "JGS-U000365-P01"
+  },
+  "url": "/text/read/dcc24e1bfe1468/",
+  "files": {
+    "edition.json": "649ac40e7d1e1ea965302e00dc7eabfe8f45f03ebecc4360fac344ba6cd015c5",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "d60fb91fc6e353c2a3104a05872238d54a63b36538b741607b596fc90f7a6e49",
+    "alignment.json": "be6f9471cdfc9b9231d6a619ed43f105e6d4942138d205852b6a674ba35f01fa"
+  }
+}

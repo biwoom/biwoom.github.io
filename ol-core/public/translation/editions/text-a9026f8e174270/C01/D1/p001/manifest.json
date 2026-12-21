@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-a9026f8e174270",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제24품 사제품",
+    "title": "보리와 부처의 인과 및 불성",
+    "first": "JGS-U001066-P01",
+    "last": "JGS-U001068-P01"
+  },
+  "url": "/text/read/a9026f8e174270/",
+  "files": {
+    "edition.json": "e96f615c2904ff86da30cd038b94031c7eaf9d3afd49ea9a8d59ccafe464a3ed",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "a20d4e34272a9486cc2694aaecf25c2bfc9e0befdc39adb4f1722c7b3bae4e12",
+    "alignment.json": "80622621f328d99a6bb73f3dd41bb8de82b53de2484c7d625e10e7e75a4d3fd7"
+  }
+}

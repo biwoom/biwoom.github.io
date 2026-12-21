@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-23ea23e008f5a9",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제3 분별세품",
+    "title": "명색·촉·수·사식과 생사의 과정",
+    "first": "unit-iii-04-001",
+    "last": "unit-iii-04-033"
+  },
+  "url": "/text/read/23ea23e008f5a9/",
+  "files": {
+    "edition.json": "a447b7ff30bfe7bf05c2ae880710a480d042e580dad389238fd98a29d99da316",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "e5a71e933c09ba41049fca0c8232a74d3d7639d12fd992f3481a39a41c7fc061",
+    "alignment.json": "77fb38ce489ae60a491c9037b85f893a3577af3cea68a79fa1fca698334cdde6"
+  }
+}

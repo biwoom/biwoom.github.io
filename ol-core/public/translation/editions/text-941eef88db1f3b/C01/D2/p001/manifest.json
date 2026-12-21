@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-941eef88db1f3b",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제8 분별정품",
+    "title": "등지의 획득·전개와 삼삼마지",
+    "first": "unit-viii-03-001",
+    "last": "unit-viii-03-013"
+  },
+  "url": "/text/read/941eef88db1f3b/",
+  "files": {
+    "edition.json": "c4184d14f4d71b7e4d109675954e2ec7419071b3616f62838a9bc5629acfb0bb",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "d2b4070a5a2ea1fe0b5b13989995aa05059e184739ebfa8c2bc11451de2e258d",
+    "alignment.json": "dfe70c1ea6c3432155e48364e67af79fc47a2591954e8c57915b45c6e672dfb7"
+  }
+}

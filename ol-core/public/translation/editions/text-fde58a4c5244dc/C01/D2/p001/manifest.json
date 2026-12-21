@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-fde58a4c5244dc",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제7 분별지품",
+    "title": "불타의 불공덕",
+    "first": "unit-vii-04-001",
+    "last": "unit-vii-04-011"
+  },
+  "url": "/text/read/fde58a4c5244dc/",
+  "files": {
+    "edition.json": "9315cceb61489d87f9bf24db6bdfe37783c6d7200f15813eff6d5f08c9f19963",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "060b30fc4c6797a26e318e18304df9b5f8dacf0b2ec6f8a35abc1fd1f6fd989c",
+    "alignment.json": "9d9d3ca71bcb1ce6c08fc0e8ef0c84ca6638f5606cfad03aee386290a77dbf7b"
+  }
+}

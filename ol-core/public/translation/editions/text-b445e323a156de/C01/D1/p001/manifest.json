@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-b445e323a156de",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제24품 사제품",
+    "title": "유량과 무량의 사제와 두 집착의 논파",
+    "first": "JGS-U001036-P01",
+    "last": "JGS-U001042-P01"
+  },
+  "url": "/text/read/b445e323a156de/",
+  "files": {
+    "edition.json": "b73adc9d15c4a18a917192b2f687f2078e3e678fec734bd67b6c2c50a8dcfcfb",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "f58340be3d66188b818288e005c0730f00daceee5a20d38a259d6f681d0453c6",
+    "alignment.json": "0390e50c16a0cb02b2262123b22dddfdc505fcc16b32c7d02c5bdf72a21edf52"
+  }
+}

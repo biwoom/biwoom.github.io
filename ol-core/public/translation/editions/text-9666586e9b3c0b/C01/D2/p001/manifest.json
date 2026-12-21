@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-9666586e9b3c0b",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제5품 수면",
+    "title": "삼세의 수면과 소연",
+    "first": "unit-cj-05-059",
+    "last": "unit-cj-05-081"
+  },
+  "url": "/text/read/9666586e9b3c0b/",
+  "files": {
+    "edition.json": "1bff2ff0ae636de0cc926fbfa926127d065e1c9ec1f253f34b701115418de6e8",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

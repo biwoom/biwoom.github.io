@@ -33,7 +33,7 @@ export const GET: APIRoute = async () => {
     kind: 'directory', section, context: '시리즈 목록', aliases: ['시리즈'] });
   for (const author of seriesDirectory(text).authors) {
     records.push({ id: 'text-series-'+author.id, title: author.label+' 시리즈', url: author.url,
-      kind: 'series', section, context: '저자별 모음', aliases: [author.label, author.original, author.label.replaceAll(' ', '')] });
+      kind: 'series', section, context: author.kind, aliases: [author.label, author.original, author.label.replaceAll(' ', '')] });
   }
   for (const work of text) {
       const workId = work.meta?.id ?? work.url;

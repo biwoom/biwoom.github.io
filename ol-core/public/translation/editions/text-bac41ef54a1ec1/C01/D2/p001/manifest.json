@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-bac41ef54a1ec1",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제22품 여래품",
+    "title": "여래의 이름과 여러 논사의 불신설",
+    "first": "JGS-U000951-P01",
+    "last": "JGS-U000957-P01"
+  },
+  "url": "/text/read/bac41ef54a1ec1/",
+  "files": {
+    "edition.json": "b69a038f1a1478cb50090a9180825933173acfedf7bfb82dec25dfefaf220d31",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "0877dac89af82062d0f03c9e40e6c6831db396510aef9e1d06eac20c48b9b055",
+    "alignment.json": "23c42b2cd5c1c7a7ac48e5b7528eb62a203bf037294f467974a7f436d7ade081"
+  }
+}

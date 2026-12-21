@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-7aae844256a55a",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제24품 사제품",
+    "title": "공을 잘못 관하는 허물과 공으로 성립하는 법",
+    "first": "JGS-U001055-P01",
+    "last": "JGS-U001057-P01"
+  },
+  "url": "/text/read/7aae844256a55a/",
+  "files": {
+    "edition.json": "e2bcdf8f16464e6fed27378762e9c17773b445c4227252450dd90e08b3981dc1",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "c57919c39bb77d7464ebf2d3933ebed66e0bd29e7c304eff718cd4f2e4a71e58",
+    "alignment.json": "30ef2408f86777ef5b7b34266f1f17a6962c2248f2992edf0b4fd66a1861ead0"
+  }
+}

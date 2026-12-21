@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-4905d21220eec6",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제26품 십이인연품",
+    "title": "제일의에 들기 위한 인연 관찰",
+    "first": "JGS-U001132-P01",
+    "last": "JGS-U001136-P01"
+  },
+  "url": "/text/read/4905d21220eec6/",
+  "files": {
+    "edition.json": "e9b63e26322259f3e0dc30a9c9efab4ea5ae154ecea69560fc3a918044ddcc53",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "30ba0e15c0a13518e0087851184a4b637a2b5eced5c73d298dd0f546c86d9a61",
+    "alignment.json": "f31bdeabf7e478cb5f58d575478fc2e7b6264670a874f5f684f1281ee6483728"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-3b87dc9bad62f4",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제15품 유무품",
+    "title": "단견과 상견의 허물 및 무소득관",
+    "first": "JGS-U000684-P01",
+    "last": "JGS-U000689-P01"
+  },
+  "url": "/text/read/3b87dc9bad62f4/",
+  "files": {
+    "edition.json": "bd6479c5c93df0dfc9ba4966409f5065e657912f0b3310a35ef8df3af152c6dc",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "9016e2627685a67ed3160ad2ab4385dd8869b24ef3c0c5b39a845d79b59d58be",
+    "alignment.json": "e7527f283538b7fbb2605c246d6833d282e157592483c445a3e41e358456c042"
+  }
+}

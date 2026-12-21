@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-eb7f348faaaff4",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제4품 업",
+    "title": "율의의 상실과 업의 과보",
+    "first": "unit-cj-04-071",
+    "last": "unit-cj-04-124"
+  },
+  "url": "/text/read/eb7f348faaaff4/",
+  "files": {
+    "edition.json": "eadc7df49091768259b4eac1cac120b59261a98ec9b80428cc9393dbb7165ec1",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

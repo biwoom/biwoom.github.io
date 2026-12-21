@@ -1,0 +1,132 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "unit-ii-07-001"
+    },
+    {
+      "source": "s2",
+      "target": "unit-ii-07-002"
+    },
+    {
+      "source": "s3",
+      "target": "unit-ii-07-003"
+    },
+    {
+      "source": "s4",
+      "target": "unit-ii-07-004"
+    },
+    {
+      "source": "s5",
+      "target": "unit-ii-07-005"
+    },
+    {
+      "source": "s6",
+      "target": "unit-ii-07-006"
+    },
+    {
+      "source": "s7",
+      "target": "unit-ii-07-007"
+    },
+    {
+      "source": "s8",
+      "target": "unit-ii-07-008"
+    },
+    {
+      "source": "s9",
+      "target": "unit-ii-07-009"
+    },
+    {
+      "source": "s10",
+      "target": "unit-ii-07-010"
+    },
+    {
+      "source": "s11",
+      "target": "unit-ii-07-011"
+    },
+    {
+      "source": "s12",
+      "target": "unit-ii-07-012"
+    },
+    {
+      "source": "s13",
+      "target": "unit-ii-07-013"
+    },
+    {
+      "source": "s14",
+      "target": "unit-ii-07-014"
+    },
+    {
+      "source": "s15",
+      "target": "unit-ii-07-015"
+    },
+    {
+      "source": "s16",
+      "target": "unit-ii-07-016"
+    },
+    {
+      "source": "s17",
+      "target": "unit-ii-07-017"
+    },
+    {
+      "source": "s18",
+      "target": "unit-ii-07-018"
+    },
+    {
+      "source": "s19",
+      "target": "unit-ii-07-019"
+    },
+    {
+      "source": "s20",
+      "target": "unit-ii-07-020"
+    },
+    {
+      "source": "s21",
+      "target": "unit-ii-07-021"
+    },
+    {
+      "source": "s22",
+      "target": "unit-ii-07-022"
+    },
+    {
+      "source": "s23",
+      "target": "unit-ii-07-023"
+    },
+    {
+      "source": "s24",
+      "target": "unit-ii-07-024"
+    },
+    {
+      "source": "s25",
+      "target": "unit-ii-07-025"
+    },
+    {
+      "source": "s26",
+      "target": "unit-ii-07-026"
+    },
+    {
+      "source": "s27",
+      "target": "unit-ii-07-027"
+    },
+    {
+      "source": "s28",
+      "target": "unit-ii-07-028"
+    },
+    {
+      "source": "s29",
+      "target": "unit-ii-07-029"
+    },
+    {
+      "source": "s30",
+      "target": "unit-ii-07-030"
+    },
+    {
+      "source": "s31",
+      "target": "unit-ii-07-031"
+    },
+    {
+      "source": "s32",
+      "target": "unit-ii-07-032"
+    }
+  ]
+}

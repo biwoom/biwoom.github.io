@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-fdc21e77e7e761",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제26품 십이인연품",
+    "title": "육인·사연과 삼성 및 십사의 논파",
+    "first": "JGS-U001159-P01",
+    "last": "JGS-U001162-P01"
+  },
+  "url": "/text/read/fdc21e77e7e761/",
+  "files": {
+    "edition.json": "f57a6bc78251b7c9da2a1435a854d20601c7704784040eeb73c8b9966d28b44a",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "5461079f9174e739bf42721a4a5feb5953bc881fb2b738cb0b069c8f746f7347",
+    "alignment.json": "39bd0fd6929c91f8fc930f52a211b47ff7a54a7176ddbe4ff73bf1a1ce16f308"
+  }
+}

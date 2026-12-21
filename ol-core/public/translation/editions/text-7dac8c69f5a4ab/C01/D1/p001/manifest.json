@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-7dac8c69f5a4ab",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제21품 성괴품",
+    "title": "다함과 다하지 않음 및 체와 상에서 성괴를 논파함",
+    "first": "JGS-U000920-P01",
+    "last": "JGS-U000921-P01"
+  },
+  "url": "/text/read/7dac8c69f5a4ab/",
+  "files": {
+    "edition.json": "7bd505fee01f2ca22c3c84658950148820048187a1a5e77fd66cff2e5e9c3dcb",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "e410365dd90214d5a4c31ebd748a67db5a6b9df9274934d0978bce3286f29cea",
+    "alignment.json": "b8247ccbf4e3e29942e8d921d49f55794cf06253b75a64e7a3d851da9d3b1ce1"
+  }
+}

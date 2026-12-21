@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-fba33669f321e1",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제5 분별수면품",
+    "title": "수면의 소연 관계와 번뇌의 여러 분류",
+    "first": "unit-v-05-001",
+    "last": "unit-v-05-016"
+  },
+  "url": "/text/read/fba33669f321e1/",
+  "files": {
+    "edition.json": "2b4fb410247c467671d1f1d08dce49714aeb14e8466479ff9c3310d20dd80255",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "668c7a508f11f475403b249520ddf5900e230c6743cecad4909cc43a0fd86a73",
+    "alignment.json": "330eb25d0788036e8b0e7d411fcb547c079dd88ca26e5e204ed6a9a092b08612"
+  }
+}

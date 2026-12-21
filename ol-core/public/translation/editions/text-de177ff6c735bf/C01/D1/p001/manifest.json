@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-de177ff6c735bf",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제4 분별업품",
+    "title": "복업사와 보시·계·수의 공덕",
+    "first": "unit-iv-09-001",
+    "last": "unit-iv-09-021"
+  },
+  "url": "/text/read/de177ff6c735bf/",
+  "files": {
+    "edition.json": "7e308e4a1cfd509eb81bd611cce2b3a1ce6bd432555b2e665567da1164b6db87",
+    "checks.json": "5aa2d0f3cc9cd413baafd55d801f6a73e60b1e1bf3f4d0ca4dd3203e476efa25",
+    "source.json": "7d5f55de5e58b1431b787cacfd8897f09b22ea8f493a51145e9f2182ae19aa61",
+    "alignment.json": "dea4676dd93c1fe731ee2e8858b0ce4a653c2e6bf91aec8261ea40323bb84b76"
+  }
+}

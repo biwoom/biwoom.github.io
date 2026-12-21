@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-cbc21de6b257ea",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제2 분별근품",
+    "title": "네 연과 마음의 연속",
+    "first": "unit-ii-07-001",
+    "last": "unit-ii-07-032"
+  },
+  "url": "/text/read/cbc21de6b257ea/",
+  "files": {
+    "edition.json": "9f0c3c3e839685246aaaac605e44f7bc3fb97ee2e45356d1f73e64503dad9bdd",
+    "checks.json": "5aa2d0f3cc9cd413baafd55d801f6a73e60b1e1bf3f4d0ca4dd3203e476efa25",
+    "source.json": "a2a6f5ea494261e95364e6b66464a2234736edf5e1c1f0e986f80c50103de4e1",
+    "alignment.json": "5ba4fd2087e8498275b8b3aa61096a9fa3edd521574edda16bba1ff9500dfa2b"
+  }
+}

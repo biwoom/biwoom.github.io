@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-ec4ba82de650f2",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제18품 법품",
+    "title": "청목이 풀이하는 보살의 방편과 실상",
+    "first": "JGS-U000830-P01",
+    "last": "JGS-U000833-P01"
+  },
+  "url": "/text/read/ec4ba82de650f2/",
+  "files": {
+    "edition.json": "bb7eaeeb9e03fe0857b61f3ed755cc62d7a555a7a2e55004b0eec8d2d348af30",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "11a10d97a26b0273edbc97952e14227d3937891a687a8d663f3dc5eb3db0c197",
+    "alignment.json": "a5fc726f026b106d2d6288c8eb4094a6341c811c1c0aa350718048cdcb789c31"
+  }
+}

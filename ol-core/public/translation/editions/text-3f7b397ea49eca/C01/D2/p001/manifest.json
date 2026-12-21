@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-3f7b397ea49eca",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제9 파집아품",
+    "title": "해탈과 보특가라의 실유 논쟁",
+    "first": "unit-ix-01-001",
+    "last": "unit-ix-01-013"
+  },
+  "url": "/text/read/3f7b397ea49eca/",
+  "files": {
+    "edition.json": "faa98ba87b62cad19e3f16bf447e57a3a105af021cad83ebd6858f705cdc2fb0",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "f9aaa9ddb639136344592d17e69679bbda888bd923f220ca1fa38f87baac0e97",
+    "alignment.json": "17a1e1cc74ddcc17fd3a73853fe9d9a4350d4b652e63eb48a8b91fa8c91b653f"
+  }
+}

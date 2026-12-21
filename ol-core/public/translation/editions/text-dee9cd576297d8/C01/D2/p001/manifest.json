@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-dee9cd576297d8",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제2 분별근품",
+    "title": "동분·두 선정·명근·유위상·명구문",
+    "first": "unit-ii-04-001",
+    "last": "unit-ii-04-049"
+  },
+  "url": "/text/read/dee9cd576297d8/",
+  "files": {
+    "edition.json": "f5c4fd6cc012165722eec0f96958c8959cf1c9c28215da464ec3c5fd8848d451",
+    "checks.json": "0aa87f968754a82adfa1c66cd494cb427b999082409411a660a86e089adcc075",
+    "source.json": "77a45d5f967051ee1a3b053b54a4090375310e06e64b8814b36d3ab544a237d2",
+    "alignment.json": "a9bec178de8d3d916eceeb1856f8e1e87433bd2f7e8e828e0347c6a975a1067f"
+  }
+}

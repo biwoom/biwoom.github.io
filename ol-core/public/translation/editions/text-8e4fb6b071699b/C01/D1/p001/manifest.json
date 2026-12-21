@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-8e4fb6b071699b",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제4 분별업품",
+    "title": "무표업의 실재 논쟁과 업의 분류",
+    "first": "unit-iv-02-001",
+    "last": "unit-iv-02-024"
+  },
+  "url": "/text/read/8e4fb6b071699b/",
+  "files": {
+    "edition.json": "61b3197890f3d28fed80b743d267e60ecc1126c93dd474b6d37904725909f730",
+    "checks.json": "5aa2d0f3cc9cd413baafd55d801f6a73e60b1e1bf3f4d0ca4dd3203e476efa25",
+    "source.json": "d05d63c4b9dd02254f65575333590335267105b99620ea7f56049afa74f5d874",
+    "alignment.json": "8eae2703292578e539ed1c025666fdd040e1956bddfd543fb10205abc9271828"
+  }
+}

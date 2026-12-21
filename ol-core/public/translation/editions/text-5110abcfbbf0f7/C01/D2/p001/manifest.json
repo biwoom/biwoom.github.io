@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-5110abcfbbf0f7",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제22품 여래품",
+    "title": "여래와 오음의 다섯 가지 관계",
+    "first": "JGS-U000961-P01",
+    "last": "JGS-U000964-P01"
+  },
+  "url": "/text/read/5110abcfbbf0f7/",
+  "files": {
+    "edition.json": "343bc6749f5de341fe06752139aac99b6e220e58fd8defd85f66fba98a7ef779",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "7440b838738b2c5ccea17c2869b7dc616ede07c7ed008c4e7294c9e5ada01c7c",
+    "alignment.json": "9356e99534670c42a799df741d83b85ef81672c241c12c7e325d4be86a0b0ec8"
+  }
+}

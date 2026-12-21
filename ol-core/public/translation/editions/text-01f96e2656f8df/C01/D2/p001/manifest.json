@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-01f96e2656f8df",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제8품 등지",
+    "title": "정법의 전승과 맺음",
+    "first": "unit-cj-08-061",
+    "last": "unit-cj-08-069"
+  },
+  "url": "/text/read/01f96e2656f8df/",
+  "files": {
+    "edition.json": "6db9162155f7202985e66d046308fc9efd9009fee43be00e532f81bf8cc8ef92",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-aea40094c45d9e",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제7 분별지품",
+    "title": "지·인·견의 구별과 십지의 정의",
+    "first": "unit-vii-01-001",
+    "last": "unit-vii-01-011"
+  },
+  "url": "/text/read/aea40094c45d9e/",
+  "files": {
+    "edition.json": "43b13cf1506b312946e80fdf3647d38adb5c0b45cba9f9ccf6ac535ccc85e4ac",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "ba2a5542890a70474f444ad361821c9b608954d464d83cac5efcdc1c7d5cb5b0",
+    "alignment.json": "864baced86d7922fa74f1f90fcb22a74ac78cc1c81177bd942c2870ab89f14fe"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-c99c7d21a281c1",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제1 분별계품",
+    "title": "오온·십이처·십팔계",
+    "first": "unit-b001",
+    "last": "unit-b044"
+  },
+  "url": "/text/read/c99c7d21a281c1/",
+  "files": {
+    "edition.json": "205942907a97f8008adc23a71cd4c6543c8c4d53d871e89fbc4680e766e61c59",
+    "checks.json": "0aa87f968754a82adfa1c66cd494cb427b999082409411a660a86e089adcc075",
+    "source.json": "b471efb2f684193ab1150b0cebd025fc403ff290d856b02365ae3d675e92270b",
+    "alignment.json": "99de253aba391bbe6bf89691b61813b2e59c021c6eca93670bb1a7eb6861de0a"
+  }
+}

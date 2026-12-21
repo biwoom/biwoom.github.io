@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-3c6cc725ca5cd7",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제7품 지혜",
+    "title": "행상과 지의 성취 및 수습",
+    "first": "unit-cj-07-013",
+    "last": "unit-cj-07-040"
+  },
+  "url": "/text/read/3c6cc725ca5cd7/",
+  "files": {
+    "edition.json": "72caabc9566516a43347ba51202c52f31c83255492c3df128d2ea61a5af7aea3",
+    "checks.json": "e2f84a47d33f7927a9c40a820d7c74365041fcc39f5b165b658359da4c8f4bd7"
+  }
+}

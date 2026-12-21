@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-d73b9ca6a70fbc",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제2품 거래품",
+    "title": "품의 차례와 거래의 뜻",
+    "first": "JGS-U000085-P01",
+    "last": "JGS-U000092-P01"
+  },
+  "url": "/text/read/d73b9ca6a70fbc/",
+  "files": {
+    "edition.json": "34867b32937950e959d6ed125f322d533fbc66632212e7405940caad71850bbb",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "a2982bf107dadca1284c3980334e830c5eeb50c393f69dc0d8566edaf9111cac",
+    "alignment.json": "349fd0dc97a61785958bc89ca08ed30647e18b78743c1ae83c42adbf2cd7cbc7"
+  }
+}

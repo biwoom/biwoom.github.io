@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-065574989b47f6",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제8품 등지",
+    "title": "정려와 무색정의 본성과 지분",
+    "first": "unit-cj-08-001",
+    "last": "unit-cj-08-023"
+  },
+  "url": "/text/read/065574989b47f6/",
+  "files": {
+    "edition.json": "e9b237fd405311dd13ffa258c8f9cda9ccfb8eb0dfdba48dd5e2ca5ee8eddd84",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

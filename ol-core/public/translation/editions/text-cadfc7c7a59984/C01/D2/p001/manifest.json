@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-cadfc7c7a59984",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제26품 십이인연품",
+    "title": "삼세의 지분과 혹·업·고의 배당",
+    "first": "JGS-U001153-P01",
+    "last": "JGS-U001158-P01"
+  },
+  "url": "/text/read/cadfc7c7a59984/",
+  "files": {
+    "edition.json": "b4a0de7e9c1933b10226f5dfafbdc1615781a2b1fd1b0f37cc7ab0870f003bd2",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "aacda6d6d7aa56cfd42f95c8094eef322e272571355864565956dfad43cf65b5",
+    "alignment.json": "0aa4af2461edf1d09973bcd70a6d6800808845e14878049b17d8ee37fc455b5f"
+  }
+}

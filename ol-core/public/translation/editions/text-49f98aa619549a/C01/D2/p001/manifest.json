@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-49f98aa619549a",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제4 분별업품",
+    "title": "업의 이숙·수보와 여러 업의 분류",
+    "first": "unit-iv-05-001",
+    "last": "unit-iv-05-021"
+  },
+  "url": "/text/read/49f98aa619549a/",
+  "files": {
+    "edition.json": "1654a19114b349ea5c85bf9674c6fe264003a53d0d4df944e34dc93dd1147ac4",
+    "checks.json": "3d2888f4a75d06538a44534ecf23cf6eedc2b8fa5240a46a681bd7c60a5567d0",
+    "source.json": "d240951749505f1ede61aeca292197a8afbe0a98b47325599873d2b950d517d4",
+    "alignment.json": "72b2d57983db2fec891dbbab8a67635f01a0913b8c54315376c66dfdb739680a"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-f0487a811cb8d3",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제7 분별지품",
+    "title": "지의 성취와 수습",
+    "first": "unit-vii-03-001",
+    "last": "unit-vii-03-011"
+  },
+  "url": "/text/read/f0487a811cb8d3/",
+  "files": {
+    "edition.json": "ff3093531039684500e7a2627e02fdbc3563cbfd3eca4ed64c2d67746f354f93",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "c1fcce0c0981a53b65038d60ddaaf7dd480a6600eded589bafba64e0a295e927",
+    "alignment.json": "8571a72551aa1efbbff992dcc3c1c44f1e3ff03f103d47163d8d8fd51a471b73"
+  }
+}

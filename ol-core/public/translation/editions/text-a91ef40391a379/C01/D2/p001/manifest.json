@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-a91ef40391a379",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제21품 성괴품",
+    "title": "단견과 상견 및 인과 상속을 논파함",
+    "first": "JGS-U000931-P01",
+    "last": "JGS-U000936-P01"
+  },
+  "url": "/text/read/a91ef40391a379/",
+  "files": {
+    "edition.json": "a0025dacbafa97ea8e8f9bc99fa815c72eec698ea2b66af272104cd1e07f159a",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "38d3eed03dd0d2ab472cbc357c043a7a3a290c087610e58643aaa31e9a1b441f",
+    "alignment.json": "b083bf53466cef6fee8e5f355d5eb5c58a9939a40caedd6aaf3a00d54720b088"
+  }
+}

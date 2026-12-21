@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-c14ce21d8170e5",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제9품 본주품",
+    "title": "근 안의 본주와 하나 또는 여럿인 신",
+    "first": "JGS-U000420-P01",
+    "last": "JGS-U000425-P01"
+  },
+  "url": "/text/read/c14ce21d8170e5/",
+  "files": {
+    "edition.json": "79de7d3d86c01cb1769d988e15acaa717e0caf45e362265735785d834ae1676d",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "f490bb6580b54ba4c713d0e9c6defd18293f8684aa3afe057604fa5805f4b12f",
+    "alignment.json": "1e9b00a8684edf546b9a7edd6138009c44fe7d636b082f6b305466ba5f2daed2"
+  }
+}

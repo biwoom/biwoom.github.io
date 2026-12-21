@@ -38,6 +38,8 @@ export function normalizeContentPath(value) {
 }
 export function relativeContentPath(file, root = PROJECT_ROOT) {
   const { archives, content } = projectPaths(root);
+  const derived = path.relative(path.join(projectPaths(root).astro,'editions'),file);
+  if (derived.startsWith('text/')) return normalizeContentPath(derived);
   const relative = path.relative(archives, file);
   if (/^[a-f0-9]{40}\/text\//.test(relative)) return normalizeContentPath(relative.slice(41));
   return normalizeContentPath(path.relative(content, file));
@@ -63,6 +65,8 @@ export function contentFile(relative, root = PROJECT_ROOT) {
   if (canonical.startsWith('text/') && canonical.split('/').length === 5 && canonical.endsWith('.md') && !canonical.endsWith('/index.md')) {
     const archive = archivePaths(root);
     if (archive && Object.hasOwn(archive.files, canonical)) return path.join(archive.directory, canonical);
+    const editions = editionPaths(root);
+    if (editions && Object.hasOwn(editions.files,canonical)) return path.join(editions.directory,canonical);
   }
   let current = base;
   for (const segment of within.split(path.sep)) {
@@ -91,4 +95,61 @@ export function archivePaths(root = PROJECT_ROOT) {
     catalogs.set(key, JSON.parse(bytes.toString('utf8')).files);
   }
   return { directory, files: catalogs.get(key) };
+}
+
+// Reconstruct the current Markdown from public edition files, outside the vault.
+// Only the reviewed edition enters the content registry, canonical route and search.
+const editionCache = new Map();
+export function editionPaths(root = PROJECT_ROOT) {
+  const { public: assets, astro } = projectPaths(root);
+  const folder = path.join(assets, 'translation/editions');
+  const catalog = path.join(folder, 'catalog.json');
+  if (!fs.existsSync(catalog)) return;
+  const stat = fs.statSync(catalog);
+  const token = [stat.ino, stat.mtimeMs, stat.size].join(':');
+  if (editionCache.get(folder)?.token === token) return editionCache.get(folder);
+  const directory = path.join(astro, 'editions');
+  const files = Object.create(null);
+  const sha = raw => createHash('sha256').update(raw).digest('hex');
+  const ids = new Set();
+  const stages = new Map();
+  for (const row of JSON.parse(fs.readFileSync(catalog, 'utf8'))) {
+    if (!row.sourceKey) continue;
+    const key = row.sourceKey, id = sha(key).slice(0,14);
+    if (!/^text\/[^/]+\/[^/]+\/\d{3}\.[^/]+\/\d{3}\.md$/.test(key)
+        || key !== key.normalize('NFC') || key.split('/').some(s => /^[._]/.test(s))
+        || row.id !== 'text-'+id || row.url !== '/text/read/'+id+'/'
+        || row.work !== 'text-'+sha(key.split('/').slice(0,3).join('/')+'/index.md').slice(0,14)
+        || row.path !== row.id+'/'+row.key || !/^C01\/D[12]\/p001$/.test(row.key)
+        || ids.has(row.path)) throw Error('Invalid edition route: '+key);
+    ids.add(row.path);
+    const load = (file, expected) => {
+      const bytes = fs.readFileSync(path.join(folder,row.path,file));
+      if (sha(bytes)!==expected) throw Error('Edition hash mismatch: '+row.path+'/'+file);
+      return JSON.parse(bytes.toString());
+    };
+    const manifest = load('manifest.json',row.manifest);
+    const doc = load('edition.json',manifest.files['edition.json']);
+    const sources = manifest.files['source.json'] ? load('source.json',manifest.files['source.json']).rows : [];
+    const markdown = doc.body.replace(/<!-- source:(\d+) -->/g,(_,n)=>'```original\n'+sources[n-1].text+'\n```');
+    if (sha(markdown)!==row.bodyHash || doc.id!==row.id || row.key!==doc.key || doc.work!==row.work)
+      throw Error('Edition content mismatch: '+row.path);
+    const identity = JSON.stringify([doc.anchors,sources]);
+    if (stages.has(key) && stages.get(key)!==identity) throw Error('Unaligned editions: '+key);
+    stages.set(key,identity);
+    if (manifest.stage!=='reviewed') continue;
+    files[key]=row;
+    const target = path.join(directory,key);
+    if (!fs.existsSync(target) || sha(fs.readFileSync(target))!==row.bodyHash) {
+      fs.mkdirSync(path.dirname(target),{recursive:true});
+      const temp = target+'.'+process.pid+'.tmp';
+      fs.writeFileSync(temp,markdown);
+      fs.renameSync(temp,target);
+    }
+  }
+  if (ids.size!==2*stages.size || Object.keys(files).length!==stages.size)
+    throw Error('Missing draft or review');
+  const result = { directory, files, token };
+  editionCache.set(folder,result);
+  return result;
 }

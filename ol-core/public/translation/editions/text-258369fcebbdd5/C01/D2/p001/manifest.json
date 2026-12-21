@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-258369fcebbdd5",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제27품 관사견품",
+    "title": "대승과 소승에서 사견을 깨뜨리는 뜻",
+    "first": "JGS-U001167-P01",
+    "last": "JGS-U001171-P01"
+  },
+  "url": "/text/read/258369fcebbdd5/",
+  "files": {
+    "edition.json": "57ba223e1c9d6ccfa1bf1644dd6d3f5fbc91e1c45e2baa83a8e2025f6905012e",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "137062c874bd24d4c8b6de701f920472ce34c76052602aad4cb5ba5f7f5d2c44",
+    "alignment.json": "10d17fa3b96b12ca662138a65017eec3d18b8e4c352425ae72309657b8829e9c"
+  }
+}

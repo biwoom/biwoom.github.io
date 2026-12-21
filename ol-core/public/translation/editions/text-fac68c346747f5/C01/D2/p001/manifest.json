@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-fac68c346747f5",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제6품 염염자품",
+    "title": "염법과 물드는 자에 관한 여러 학설",
+    "first": "JGS-U000253-P01",
+    "last": "JGS-U000259-P01"
+  },
+  "url": "/text/read/fac68c346747f5/",
+  "files": {
+    "edition.json": "d233a51d3abc80c6b6f1c36111056e1f612a42fa42cb878423fd9a4c7d9163ca",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "278085d1c10c09e010bf2055cefc75ca897f832bb4705cd615a96e6883581343",
+    "alignment.json": "a0e866dd544125b1c4177ee443c42b807eb96ce69f4e34ef25f40b7d182151df"
+  }
+}

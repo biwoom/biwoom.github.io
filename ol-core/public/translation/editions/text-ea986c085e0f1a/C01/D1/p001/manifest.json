@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-ea986c085e0f1a",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제27품 관사견품",
+    "title": "두 세상의 여덟 견해와 논파의 차례",
+    "first": "JGS-U001176-P01",
+    "last": "JGS-U001180-P01"
+  },
+  "url": "/text/read/ea986c085e0f1a/",
+  "files": {
+    "edition.json": "3f08e3847025d087843816eb1a1853eebd5dc58bef6e810f2045aa9a8ef578e2",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "0866ca5ab16eb82ad9f299701a321b2e8de562c3cd5c81d38acbf4290e9f71e7",
+    "alignment.json": "4d7486556b479072e4ec53fbe069f18849822b74ab0a415e455a809f46c1b3db"
+  }
+}

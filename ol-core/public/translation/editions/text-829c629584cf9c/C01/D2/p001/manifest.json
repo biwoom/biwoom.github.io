@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-829c629584cf9c",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제25품 열반품",
+    "title": "유와 무의 집착을 함께 논파함",
+    "first": "JGS-U001097-P01",
+    "last": "JGS-U001099-P01"
+  },
+  "url": "/text/read/829c629584cf9c/",
+  "files": {
+    "edition.json": "7801c74d1c01d750353fbc581d34bb54899a5b2bf81942b1137619f793876a34",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "d0ab9cb4981d6206f47f2fdbadb10d8076b8a52f5f29c71888f601b5d087ddf0",
+    "alignment.json": "a8121dff44f9909d7ac3be31031491b3a9aded0091698580cbdb4b2355305bd9"
+  }
+}

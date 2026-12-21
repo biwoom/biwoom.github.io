@@ -1,4 +1,4 @@
-import { PROJECT_ROOT, projectPaths, isMainModule, relativeContentPath, contentFile } from './lib/paths.mjs';
+import { PROJECT_ROOT, projectPaths, isMainModule, editionPaths, relativeContentPath, contentFile } from './lib/paths.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -37,6 +37,13 @@ export function prepare(root = PROJECT_ROOT) {
   const files = ["text", "story", "blog", "pages"]
     .flatMap((c) => walk(path.join(base, c)))
     .filter((p) => markdownPattern.test(p) || mediaPattern.test(p));
+  const editions = editionPaths(root);
+  if (editions) {
+    for (const key of Object.keys(editions.files)) {
+      if (fs.existsSync(path.join(base,key))) throw Error('Duplicate public source: '+key);
+      files.push(path.join(editions.directory,key));
+    }
+  }
   // Locked documents are existing registry members, never candidates for inferred moves.
   const archived = archiveFiles(registry, root);
   const relativeSet = new Set(
@@ -154,6 +161,9 @@ export function prepare(root = PROJECT_ROOT) {
       if (record.date) record.updated = today;
       else record.date = today;
     }
+    const edition = editions?.files[relative];
+    if (edition && (edition.id!==record.id || edition.url!==record.url || edition.bodyHash!==digest ||
+        registry.files[record.seriesKey+'/index.md']?.id!==edition.work)) throw Error('Edition registry mismatch: '+relative);
     record.hash = digest;
   }
   // Empty public series/categories are authorable even before their first post.

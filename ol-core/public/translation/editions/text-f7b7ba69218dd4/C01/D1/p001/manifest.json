@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-f7b7ba69218dd4",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "권두 중론서소",
+    "title": "청목의 주석과 네 논과 승예의 자겸",
+    "first": "JGS-U000150",
+    "last": "JGS-U000155"
+  },
+  "url": "/text/read/f7b7ba69218dd4/",
+  "files": {
+    "edition.json": "4dcbac37b45be1e81fd38d092b8759bba766651d1b1c7410308599bb4978a048",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "d1cdc96e6e7b4206a8588cb12a64a8d4dde50c91b846531d55a2812af0bfc3a0",
+    "alignment.json": "f091e13e2b25bb1448e01a6c11ac60a34322dd528185c71d97c9404f83fdf220"
+  }
+}

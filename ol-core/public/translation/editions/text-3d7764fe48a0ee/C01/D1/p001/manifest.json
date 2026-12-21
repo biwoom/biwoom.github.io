@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-3d7764fe48a0ee",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "권두 중론서소",
+    "title": "논을 지은 연유",
+    "first": "JGS-U000135",
+    "last": "JGS-U000143"
+  },
+  "url": "/text/read/3d7764fe48a0ee/",
+  "files": {
+    "edition.json": "b25669372e58acc9af52eccde90d106b4e246b0085ab5b788daf58d8db6e8e82",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "f5ee2f54e9f69ca82d45313f2fc36cf767b46b8ffb82c86af08c7c4b2f5c7568",
+    "alignment.json": "cccdc6d5f9b9a55fff45447b104df4dfdd8ee3c913c6dcf3b797e12949c1ee7a"
+  }
+}

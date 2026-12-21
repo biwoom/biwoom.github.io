@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-cff1ba10a63d06",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제1 분별계품",
+    "title": "십팔계의 관계와 인식 작용",
+    "first": "unit-d001",
+    "last": "unit-d038"
+  },
+  "url": "/text/read/cff1ba10a63d06/",
+  "files": {
+    "edition.json": "e3807e19e8eb4824f210e1b1381473d2690bcefc2b0fc9739ba9569eb279800a",
+    "checks.json": "0aa87f968754a82adfa1c66cd494cb427b999082409411a660a86e089adcc075",
+    "source.json": "6661dbebf541ccd1884863c72b4aac02c8101a671924fa3c7e6090ad632cbf5a",
+    "alignment.json": "01b9aeeedd472c342386f715227c1ba7511ecd8d80ed288e80b8c09b4d47360f"
+  }
+}

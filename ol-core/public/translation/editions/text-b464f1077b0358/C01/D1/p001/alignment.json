@@ -1,0 +1,120 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "unit-iii-02-001"
+    },
+    {
+      "source": "s2",
+      "target": "unit-iii-02-002"
+    },
+    {
+      "source": "s3",
+      "target": "unit-iii-02-003"
+    },
+    {
+      "source": "s4",
+      "target": "unit-iii-02-004"
+    },
+    {
+      "source": "s5",
+      "target": "unit-iii-02-005"
+    },
+    {
+      "source": "s6",
+      "target": "unit-iii-02-006"
+    },
+    {
+      "source": "s7",
+      "target": "unit-iii-02-007"
+    },
+    {
+      "source": "s8",
+      "target": "unit-iii-02-008"
+    },
+    {
+      "source": "s9",
+      "target": "unit-iii-02-009"
+    },
+    {
+      "source": "s10",
+      "target": "unit-iii-02-010"
+    },
+    {
+      "source": "s11",
+      "target": "unit-iii-02-011"
+    },
+    {
+      "source": "s12",
+      "target": "unit-iii-02-012"
+    },
+    {
+      "source": "s13",
+      "target": "unit-iii-02-013"
+    },
+    {
+      "source": "s14",
+      "target": "unit-iii-02-014"
+    },
+    {
+      "source": "s15",
+      "target": "unit-iii-02-015"
+    },
+    {
+      "source": "s16",
+      "target": "unit-iii-02-016"
+    },
+    {
+      "source": "s17",
+      "target": "unit-iii-02-017"
+    },
+    {
+      "source": "s18",
+      "target": "unit-iii-02-018"
+    },
+    {
+      "source": "s19",
+      "target": "unit-iii-02-019"
+    },
+    {
+      "source": "s20",
+      "target": "unit-iii-02-020"
+    },
+    {
+      "source": "s21",
+      "target": "unit-iii-02-021"
+    },
+    {
+      "source": "s22",
+      "target": "unit-iii-02-022"
+    },
+    {
+      "source": "s23",
+      "target": "unit-iii-02-023"
+    },
+    {
+      "source": "s24",
+      "target": "unit-iii-02-024"
+    },
+    {
+      "source": "s25",
+      "target": "unit-iii-02-025"
+    },
+    {
+      "source": "s26",
+      "target": "unit-iii-02-026"
+    },
+    {
+      "source": "s27",
+      "target": "unit-iii-02-027"
+    },
+    {
+      "source": "s28",
+      "target": "unit-iii-02-028"
+    },
+    {
+      "source": "s29",
+      "target": "unit-iii-02-029"
+    }
+  ]
+}

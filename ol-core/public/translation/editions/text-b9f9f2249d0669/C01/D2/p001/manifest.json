@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-b9f9f2249d0669",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제6 분별현성품",
+    "title": "도의 분류·보리분법·증정·해탈",
+    "first": "unit-vi-09-001",
+    "last": "unit-vi-09-015"
+  },
+  "url": "/text/read/b9f9f2249d0669/",
+  "files": {
+    "edition.json": "6393def08b49020653ccc225daaf18c923abe959451b511ec905260bcf00f8e3",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "860502f37ead0cb8c83b69884cfb84ba715b8a0b9a6d495d85e495b1e3758804",
+    "alignment.json": "9ed3465a2687b2af71609e1fb56378e0882fee9d14e53babeeb7cba7420a6fed"
+  }
+}

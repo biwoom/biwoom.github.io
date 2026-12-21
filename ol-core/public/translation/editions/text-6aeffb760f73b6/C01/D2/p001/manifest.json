@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-6aeffb760f73b6",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제19품 시품",
+    "title": "시품을 설하는 뜻과 앞 품의 관법",
+    "first": "JGS-U000838-P01",
+    "last": "JGS-U000843-P01"
+  },
+  "url": "/text/read/6aeffb760f73b6/",
+  "files": {
+    "edition.json": "8e6edd3b8fd4f43064dc2646c04108ef01cf56b39e1ba6db7083298380426b7b",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "9117e14de94c13d84edbb29e121fd7d075ded03dc5f8d524051554b85cad9bf0",
+    "alignment.json": "b01707c2a1df580d6a3ed0d78136dfc9a770e78e0966058b7e315cab49b9651a"
+  }
+}

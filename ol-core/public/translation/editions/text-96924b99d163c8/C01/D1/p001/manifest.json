@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-96924b99d163c8",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제13품 행품",
+    "title": "십이인연의 이제와 번뇌를 끊는 뜻",
+    "first": "JGS-U000592-P01",
+    "last": "JGS-U000597-P01"
+  },
+  "url": "/text/read/96924b99d163c8/",
+  "files": {
+    "edition.json": "9340c93bf2c8c9a38775b2c04232078e5fd26d4f1975e266fe279df757453436",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "c847e421a526d171e1c3797308466c99aef9e6d8114a5c669faff178dfb35c7e",
+    "alignment.json": "38d7144e4213d91d1d41d7dc7755e1803f5904d12de6dfc6c4357018ca6fcb54"
+  }
+}

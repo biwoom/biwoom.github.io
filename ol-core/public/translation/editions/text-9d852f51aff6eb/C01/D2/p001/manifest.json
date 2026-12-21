@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-9d852f51aff6eb",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제6 분별현성품",
+    "title": "예류·일래와 재생의 한계",
+    "first": "unit-vi-05-001",
+    "last": "unit-vi-05-009"
+  },
+  "url": "/text/read/9d852f51aff6eb/",
+  "files": {
+    "edition.json": "8cbfc67775fb948b5e35ac9563082420a93108ba5a433500b12926a927582be9",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "69a11d531679ade748e0b1a3bc3f75c5511e2e323302830a5ec660116c895ddc",
+    "alignment.json": "3e27874597065bb3b9877d42a5fe47a4a66748e78f19f9fe4c6aa206adccfb36"
+  }
+}

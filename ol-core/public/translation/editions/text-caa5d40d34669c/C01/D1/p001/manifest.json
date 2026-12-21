@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-caa5d40d34669c",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제21품 성괴품",
+    "title": "성괴품을 설하는 뜻과 성괴의 뜻",
+    "first": "JGS-U000910-P01",
+    "last": "JGS-U000913-P01"
+  },
+  "url": "/text/read/caa5d40d34669c/",
+  "files": {
+    "edition.json": "0548e2a0d1d0d17956795cb638275511f08f19a5a431efae575d63ac2f073754",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "6304fa9f786dd83404be417a358ab3a6de5990dc9b2a18ea5d48261bdb27e814",
+    "alignment.json": "8d75fe0eb58d4166aaebf8c7d64e9040a204fccebdd3720c82beb08b6f4bab32"
+  }
+}

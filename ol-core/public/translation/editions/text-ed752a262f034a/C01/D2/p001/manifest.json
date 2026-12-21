@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-ed752a262f034a",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제23품 관전도품",
+    "title": "전도의 소멸과 번뇌를 끊음에 대한 논파",
+    "first": "JGS-U001026-P01",
+    "last": "JGS-U001029-P01"
+  },
+  "url": "/text/read/ed752a262f034a/",
+  "files": {
+    "edition.json": "f8ff21868143083902ddf34563d3c91fa55465d93b8b4061dd00e239dff07132",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "feb572371b34e537f9bfd840846b03df80af73bf5b026be1c7eafdc139e12d76",
+    "alignment.json": "8773c8fa682f900fed3bee1e93dea6ce2d15973f3c6a424d2f20b4b00cf5277a"
+  }
+}

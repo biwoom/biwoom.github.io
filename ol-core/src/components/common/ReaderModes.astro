@@ -37,12 +37,12 @@ const parallel=sourceAvailable || !!reading?.peers.length || !!book?.peer;
       <button type="button" data-view="study" title="학술 · 목차와 주석을 함께 읽기"><ReaderIcon name="study" />학술</button>
       {parallel && <button type="button" data-view="compare" title={sourceAvailable ? "대조 · 원문이나 다른 판과 비교" : "대조 · 두 번역판을 구절별로 비교"}><ReaderIcon name="compare" />대조</button>}
     </div>
-    {book?.original && <>
-      <div class="reading-switch" role="group" aria-label="본문 언어" data-languages>
+    {book && (book.original || book.peer) && <>
+      {book.original && <div class="reading-switch" role="group" aria-label="본문 언어" data-languages>
         <button type="button" data-language="ko">한국어</button><button type="button" data-language="zh">원문</button><button type="button" data-language="both">병기</button>
-      </div>
+      </div>}
       <div class="reading-switch" role="group" aria-label="대조 방식" data-comparisons>
-        <button type="button" data-compare="source">원문과 번역</button>
+        {book.original && <button type="button" data-compare="source">원문과 번역</button>}
         {book.peer && <button type="button" data-compare="versions">두 번역판</button>}
       </div>
       {book.peer && <details class="edition-choice peer-choice" data-peer-choice>

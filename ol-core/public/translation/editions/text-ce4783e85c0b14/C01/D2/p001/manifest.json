@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-ce4783e85c0b14",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제17품 업품",
+    "title": "두 화인과 눈앞에 보이는 업 및 권말제",
+    "first": "JGS-U000783-P01",
+    "last": "JGS-U000788-P01"
+  },
+  "url": "/text/read/ce4783e85c0b14/",
+  "files": {
+    "edition.json": "6ac123b8b560ee33847340a2344778776909edf83ed76fde07253a98cdbda6b2",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "47a770cf4d6de51b0bc6f9e3c439be5fe037976d12e5a33d9ace78c185a40cf7",
+    "alignment.json": "59b796eff1ba518e7ca4dd54ea1a3d46598994f80d13a1d4da6b3a2701863419"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-64e4dd36d1e37d",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제6품 도와 보특가라",
+    "title": "아라한의 종성과 보리분법",
+    "first": "unit-cj-06-101",
+    "last": "unit-cj-06-136"
+  },
+  "url": "/text/read/64e4dd36d1e37d/",
+  "files": {
+    "edition.json": "e70cb280da42dee4625a88aef6e1ec056eac80b9d93b2d5e7e2433a820479619",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-141346763fd35a",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제15품 유무품",
+    "title": "유무의 세 분류와 견해가 일어나는 까닭",
+    "first": "JGS-U000664-P01",
+    "last": "JGS-U000668-P01"
+  },
+  "url": "/text/read/141346763fd35a/",
+  "files": {
+    "edition.json": "f360dc6b5194881c1640dad39cc290f35e5a378ccf50551a802b5d4a55df4ffa",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "b1b710372fe036c1671cf6d2b68447896ec42da878cb25ebdfa3d1573a67574e",
+    "alignment.json": "cad60968fdbee1d153f86d22d639986a7b5b961270a535bc6dc27f6d1d1644e8"
+  }
+}

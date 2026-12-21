@@ -1,0 +1,12 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JGS-U000654-P01"
+    },
+    {
+      "source": "s2",
+      "target": "JGS-U000655-P01"
+    }
+  ]
+}

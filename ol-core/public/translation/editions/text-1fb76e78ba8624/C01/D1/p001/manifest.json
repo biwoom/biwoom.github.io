@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-1fb76e78ba8624",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제4 분별업품",
+    "title": "율의의 수득·상실과 성취 범위",
+    "first": "unit-iv-04-001",
+    "last": "unit-iv-04-030"
+  },
+  "url": "/text/read/1fb76e78ba8624/",
+  "files": {
+    "edition.json": "e61f49e2e18e9773a26f81e12a363e5c6a3f9e7d8726a9ec104a2d5c888f71df",
+    "checks.json": "5aa2d0f3cc9cd413baafd55d801f6a73e60b1e1bf3f4d0ca4dd3203e476efa25",
+    "source.json": "55c3d3b3223334600ac6b153981ef9c0a5af275b601c93e86c9b41e33f1b297f",
+    "alignment.json": "4261c1580f0b54430b65ccb8597b5f1a043329e8e8a9e298ebcf6b27a5690ee0"
+  }
+}

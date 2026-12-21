@@ -1,0 +1,240 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JGS-U000024-P01"
+    },
+    {
+      "source": "s2",
+      "target": "JGS-U000025-P01"
+    },
+    {
+      "source": "s3",
+      "target": "JGS-U000026-P01"
+    },
+    {
+      "source": "s4",
+      "target": "JGS-U000026-P02"
+    },
+    {
+      "source": "s5",
+      "target": "JGS-U000026-P03"
+    },
+    {
+      "source": "s6",
+      "target": "JGS-U000026-P04"
+    },
+    {
+      "source": "s7",
+      "target": "JGS-U000027-P01"
+    },
+    {
+      "source": "s8",
+      "target": "JGS-U000028-P01"
+    },
+    {
+      "source": "s9",
+      "target": "JGS-U000028-P02"
+    },
+    {
+      "source": "s10",
+      "target": "JGS-U000028-P03"
+    },
+    {
+      "source": "s11",
+      "target": "JGS-U000028-P04"
+    },
+    {
+      "source": "s12",
+      "target": "JGS-U000029-P01"
+    },
+    {
+      "source": "s13",
+      "target": "JGS-U000029-P02"
+    },
+    {
+      "source": "s14",
+      "target": "JGS-U000029-P03"
+    },
+    {
+      "source": "s15",
+      "target": "JGS-U000029-P04"
+    },
+    {
+      "source": "s16",
+      "target": "JGS-U000029-P05"
+    },
+    {
+      "source": "s17",
+      "target": "JGS-U000029-P06"
+    },
+    {
+      "source": "s18",
+      "target": "JGS-U000030-P01"
+    },
+    {
+      "source": "s19",
+      "target": "JGS-U000031-P01"
+    },
+    {
+      "source": "s20",
+      "target": "JGS-U000031-P02"
+    },
+    {
+      "source": "s21",
+      "target": "JGS-U000031-P03"
+    },
+    {
+      "source": "s22",
+      "target": "JGS-U000031-P04"
+    },
+    {
+      "source": "s23",
+      "target": "JGS-U000031-P05"
+    },
+    {
+      "source": "s24",
+      "target": "JGS-U000031-P06"
+    },
+    {
+      "source": "s25",
+      "target": "JGS-U000032-P01"
+    },
+    {
+      "source": "s26",
+      "target": "JGS-U000033-P01"
+    },
+    {
+      "source": "s27",
+      "target": "JGS-U000033-P02"
+    },
+    {
+      "source": "s28",
+      "target": "JGS-U000034-P01"
+    },
+    {
+      "source": "s29",
+      "target": "JGS-U000035-P01"
+    },
+    {
+      "source": "s30",
+      "target": "JGS-U000035-P02"
+    },
+    {
+      "source": "s31",
+      "target": "JGS-U000035-P03"
+    },
+    {
+      "source": "s32",
+      "target": "JGS-U000036-P01"
+    },
+    {
+      "source": "s33",
+      "target": "JGS-U000036-P02"
+    },
+    {
+      "source": "s34",
+      "target": "JGS-U000036-P03"
+    },
+    {
+      "source": "s35",
+      "target": "JGS-U000036-P04"
+    },
+    {
+      "source": "s36",
+      "target": "JGS-U000036-P05"
+    },
+    {
+      "source": "s37",
+      "target": "JGS-U000037-P01"
+    },
+    {
+      "source": "s38",
+      "target": "JGS-U000037-P02"
+    },
+    {
+      "source": "s39",
+      "target": "JGS-U000037-P03"
+    },
+    {
+      "source": "s40",
+      "target": "JGS-U000039-P01"
+    },
+    {
+      "source": "s41",
+      "target": "JGS-U000040-P01"
+    },
+    {
+      "source": "s42",
+      "target": "JGS-U000041-P01"
+    },
+    {
+      "source": "s43",
+      "target": "JGS-U000042-P01"
+    },
+    {
+      "source": "s44",
+      "target": "JGS-U000043-P01"
+    },
+    {
+      "source": "s45",
+      "target": "JGS-U000044-P01"
+    },
+    {
+      "source": "s46",
+      "target": "JGS-U000045-P01"
+    },
+    {
+      "source": "s47",
+      "target": "JGS-U000046-P01"
+    },
+    {
+      "source": "s48",
+      "target": "JGS-U000047-P01"
+    },
+    {
+      "source": "s49",
+      "target": "JGS-U000048-P01"
+    },
+    {
+      "source": "s50",
+      "target": "JGS-U000048-P02"
+    },
+    {
+      "source": "s51",
+      "target": "JGS-U000048-P03"
+    },
+    {
+      "source": "s52",
+      "target": "JGS-U000049-P01"
+    },
+    {
+      "source": "s53",
+      "target": "JGS-U000050-P01"
+    },
+    {
+      "source": "s54",
+      "target": "JGS-U000050-P02"
+    },
+    {
+      "source": "s55",
+      "target": "JGS-U000050-P03"
+    },
+    {
+      "source": "s56",
+      "target": "JGS-U000051-P01"
+    },
+    {
+      "source": "s57",
+      "target": "JGS-U000051-P02"
+    },
+    {
+      "source": "s58",
+      "target": "JGS-U000051-P03"
+    },
+    {
+      "source": "s59",
+      "target": "JGS-U000051-P04"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-658cf3d6779032",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제27품 관사견품",
+    "title": "청목 장행에서 과거와 현재의 나를 논파함",
+    "first": "JGS-U001186-P01",
+    "last": "JGS-U001192-P01"
+  },
+  "url": "/text/read/658cf3d6779032/",
+  "files": {
+    "edition.json": "9033ee6d0d407971e94b6e2665e6ba76c33d9b77d06a4c44f1e3feb5da6c93d7",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "b23f2e991a702af616e3be17cc1025bbc55ea028e6d460aad11715a8b2896937",
+    "alignment.json": "2f8668599f1fdc591ec406f409e83142092fe1983504f8223c5891c3d20b135e"
+  }
+}

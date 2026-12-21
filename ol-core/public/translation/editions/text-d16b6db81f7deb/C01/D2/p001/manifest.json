@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-d16b6db81f7deb",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제4 분별업품",
+    "title": "단선근·업도의 성취와 업과 과의 관계",
+    "first": "unit-iv-07-001",
+    "last": "unit-iv-07-027"
+  },
+  "url": "/text/read/d16b6db81f7deb/",
+  "files": {
+    "edition.json": "f43b3bf582b6be22893ac68a7f41c9bf5c3aa7eb897305892103fa022dad4ad6",
+    "checks.json": "3d2888f4a75d06538a44534ecf23cf6eedc2b8fa5240a46a681bd7c60a5567d0",
+    "source.json": "2cd9ce4c5c03928eca95fb60112f53218c6766b396198277f222135bf7d80ff2",
+    "alignment.json": "3b90175535699fcc1903e92261b93b4d55685162041f98d1ca305d8806b65f79"
+  }
+}

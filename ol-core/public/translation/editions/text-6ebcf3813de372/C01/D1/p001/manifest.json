@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-6ebcf3813de372",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제16품 박해품",
+    "title": "박해의 두 근본과 첫째·둘째 게의 상무상·오구",
+    "first": "JGS-U000700-P01",
+    "last": "JGS-U000704-P01"
+  },
+  "url": "/text/read/6ebcf3813de372/",
+  "files": {
+    "edition.json": "161040c927e9a1477ec029e110a78106015c3ab816fc31d266af881c57297405",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "1c6563a906613f0abe8b0c41253f20181924560b64a9ec151a7c45352c5a91fe",
+    "alignment.json": "6db6f9e46c1be9182fdef5ec42617d7eff063fb0810a5295c5caa21be74ba15d"
+  }
+}

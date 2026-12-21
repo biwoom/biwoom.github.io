@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-4bda7feaf3682d",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제23품 관전도품",
+    "title": "세 가지 전도와 네 가지 전도의 성립 조건",
+    "first": "JGS-U000993-P01",
+    "last": "JGS-U000996-P01"
+  },
+  "url": "/text/read/4bda7feaf3682d/",
+  "files": {
+    "edition.json": "4438aac2b09f32c1e0e46a01005e8202a61deed831d3684d19ff465c579edaf7",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "33517312b5679d51c24e82afa5a2e23b1a190031dd900f2d6217bcf6f8b0d5fc",
+    "alignment.json": "c3ed2531ea9bd7d0a7f5a1b7b91ca5f5bcf5b6270e2e0c57dd0159d4c3a70b7a"
+  }
+}

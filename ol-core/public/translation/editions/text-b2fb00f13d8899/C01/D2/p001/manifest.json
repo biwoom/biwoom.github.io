@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-b2fb00f13d8899",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제7 분별지품",
+    "title": "무쟁·원지·무애해와 신통",
+    "first": "unit-vii-05-001",
+    "last": "unit-vii-05-017"
+  },
+  "url": "/text/read/b2fb00f13d8899/",
+  "files": {
+    "edition.json": "b35ee586832cb483f7188ff6d664aa2c03076e56de62e6f95f8ae2810c8ecb68",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "3403f91ae820b3a1e55c3bc3f5c16e9a382be41224b6d569a19e6ff2d8df52ee",
+    "alignment.json": "1ec26ab5d24810ae097884664e474f53b1e46f8c62525580cd6804e70cb0844f"
+  }
+}

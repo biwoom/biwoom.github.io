@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-f04ef489a4087c",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제27품 관사견품",
+    "title": "미래 세상의 유변·무변 사구를 논파함",
+    "first": "JGS-U001203-P01",
+    "last": "JGS-U001207-P01"
+  },
+  "url": "/text/read/f04ef489a4087c/",
+  "files": {
+    "edition.json": "aee52ed0fbf94ef703d5283573942ce0a77e87e3a576e12dde8de29752cd14be",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "520e67a136a033a8ccbbe25335512f940fcd2d703dd5cf22b0336936549a5119",
+    "alignment.json": "586c1cfda70ce7ea97bb2c1b8f7a1f9e41983a2bd64f7a5daf18407c98457f9d"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-5444c7722988ff",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제4품 업",
+    "title": "표업과 무표업 및 율의의 획득",
+    "first": "unit-cj-04-001",
+    "last": "unit-cj-04-070"
+  },
+  "url": "/text/read/5444c7722988ff/",
+  "files": {
+    "edition.json": "afe6cb9806a097d77d6e4c479691aeb137a779777933e862a5456cb6a2ec365b",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

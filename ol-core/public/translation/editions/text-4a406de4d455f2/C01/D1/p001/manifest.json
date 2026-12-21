@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-4a406de4d455f2",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제6품 염염자품",
+    "title": "품을 세운 여덟 이유",
+    "first": "JGS-U000242-P01",
+    "last": "JGS-U000252-P01"
+  },
+  "url": "/text/read/4a406de4d455f2/",
+  "files": {
+    "edition.json": "c4cdd730d799cd16f65aca07184ae343087cae9bd85bb36dcdd98d81749a4a15",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "7478c2bd290e68ecb996f88cb922324020d11c8bf609a76e8815015dedf912b8",
+    "alignment.json": "7f565eb844b9c15280c2ab2a9c4657bb9ac108ad3bc8766c35e91b6a56033a5a"
+  }
+}

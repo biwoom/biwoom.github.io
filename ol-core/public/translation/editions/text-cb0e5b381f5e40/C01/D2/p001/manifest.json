@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-cb0e5b381f5e40",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제7품 삼상품",
+    "title": "서른다섯 게의 과문과 첫째 총파",
+    "first": "JGS-U000300-P01",
+    "last": "JGS-U000305-P01"
+  },
+  "url": "/text/read/cb0e5b381f5e40/",
+  "files": {
+    "edition.json": "6b8dd309d2fe0f3d3572070231a511b7b1be20397e16a206dab420772a2f1aaf",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "b0b2c5f6abcecce824d884522bf7043a95bb9b73da033a0cb4569e7fbe87b0b7",
+    "alignment.json": "8b4c3983e2495d61a209ad318f5c8fe8e17fbc00d7bf384ababc6a2951cfa78e"
+  }
+}

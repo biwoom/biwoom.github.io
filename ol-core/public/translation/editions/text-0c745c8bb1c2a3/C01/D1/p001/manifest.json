@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-0c745c8bb1c2a3",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제23품 관전도품",
+    "title": "삼독의 입론과 번뇌의 귀속에 대한 논파",
+    "first": "JGS-U001006-P01",
+    "last": "JGS-U001013-P01"
+  },
+  "url": "/text/read/0c745c8bb1c2a3/",
+  "files": {
+    "edition.json": "658dd15d073ae061e79da5d753455b5e395425f4223674a37181081e71578580",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "772da245be50520da387d625a5d6cc4e4f0fd3af141f9f55b6a8717b1dd7bfdb",
+    "alignment.json": "e04f16baf0c0069f0c9fac7f139e32fe9e4d7f51635eb62b54293e177f94d9d0"
+  }
+}

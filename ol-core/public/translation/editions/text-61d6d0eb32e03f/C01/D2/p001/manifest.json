@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-61d6d0eb32e03f",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제26품 십이인연품",
+    "title": "십이인연품을 설하는 뜻과 이승의 관행",
+    "first": "JGS-U001124-P01",
+    "last": "JGS-U001127-P01"
+  },
+  "url": "/text/read/61d6d0eb32e03f/",
+  "files": {
+    "edition.json": "73e2fdf87b8e4178705689beda3e8f34142baed8bcf4b6a5e91d4251d0241331",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "3257003acb277565b2bc1a801250b19d78fcba27652406ee122235fe1e33d010",
+    "alignment.json": "9d55882fa41ac06379c2782903c8bb1ae29604cc2070dbe6a836cd06229747a4"
+  }
+}

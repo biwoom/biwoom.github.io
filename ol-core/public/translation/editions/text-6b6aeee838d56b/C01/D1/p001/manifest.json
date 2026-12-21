@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-6b6aeee838d56b",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제23품 관전도품",
+    "title": "전도와 비전도 및 집착을 논파하다",
+    "first": "JGS-U001018-P01",
+    "last": "JGS-U001022-P01"
+  },
+  "url": "/text/read/6b6aeee838d56b/",
+  "files": {
+    "edition.json": "f5519b3953abd09c6dec139764febff822b6aa1e5f0a3ab63decd13a8a9d9907",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "0335b99ad391068bec80031af4c5debe482217c17361c95f16589ff1b1943e00",
+    "alignment.json": "5e53541b10ec05878fe32b83fb094e7cb1f3dfcb71c000e536584ad1329ce284"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "rows": [
+    {
+      "id": "s1",
+      "text": "[길장, 『중관론소』 제7권 말 「합품」, T42, no. 1824, 108c19]\n中觀論疏卷第七(末)",
+      "lang": "lzh"
+    },
+    {
+      "id": "s2",
+      "text": "[길장, 『중관론소』 제7권 말 「합품」, T42, no. 1824, 108c21]\n釋吉藏撰",
+      "lang": "lzh"
+    },
+    {
+      "id": "s3",
+      "text": "[길장, 『중관론소』 제7권 말 「합품」, T42, no. 1824, 108c22]\n合品第十四",
+      "lang": "lzh"
+    },
+    {
+      "id": "s4",
+      "text": "[길장, 『중관론소』 제7권 말 「합품」, T42, no. 1824, 108c23–109a1]\n所以有此品來者，具於六義：一者論主上明\n諸法無待無絕，外人信之云：若言有待有\n絕不得，應於波若心會實相；今若能無待無\n絕，空有俱淨始得與實相合。故今更破之，明\n既無待絕，豈有合散？故《大品》云「菩薩習波若\n時，不見合與不合，亦不見應與不應，乃名與\n波若相應」也。攝論師立應身佛與法身相應，\n亦作此責之。",
+      "lang": "lzh"
+    },
+    {
+      "id": "s5",
+      "text": "[길장, 『중관론소』 제7권 말 「합품」, T42, no. 1824, 109a1–109a4]\n二者上來有四種著者，皆由有\n心作解，所以故破著。是故此品更復就事求\n撿身心及以人我竟不可得，誰作解耶？復以\n何物生於著耶？",
+      "lang": "lzh"
+    },
+    {
+      "id": "s6",
+      "text": "[길장, 『중관론소』 제7권 말 「합품」, T42, no. 1824, 109a4–109a8]\n三者諸行名五陰，〈五陰品〉\n雖觀五陰空，義猶未盡，更就行門而觀撿之。\n合義唯是六情，上〈六情品〉雖觀六情不可得，\n義亦未盡，更就根塵和合求撿無從，故有此\n品。",
+      "lang": "lzh"
+    },
+    {
+      "id": "s7",
+      "text": "[길장, 『중관론소』 제7권 말 「합품」, T42, no. 1824, 109a8–109a13]\n四者〈行品〉破無性五陰，今破緣合根塵，\n故上來已破其實有，今破其假有。問：何故觀\n六根不與六塵合耶？答：顛倒眾生謂根塵為\n二，故根與塵合，則生三毒煩惱，煩惱故業\n業則有苦果；今觀根塵本自無合，則煩惱不\n生，故無業苦。",
+      "lang": "lzh"
+    },
+    {
+      "id": "s8",
+      "text": "[길장, 『중관론소』 제7권 말 「합품」, T42, no. 1824, 109a13–109a16]\n五者上〈行品〉雖破異義，但是略\n破，義猶未盡；此品中廣破一切諸法異義。所\n以破異者，合起於異，無異故則無合，故破\n異也。",
+      "lang": "lzh"
+    },
+    {
+      "id": "s9",
+      "text": "[길장, 『중관론소』 제7권 말 「합품」, T42, no. 1824, 109a16–109a18]\n六者含識之流皆謂萬像為異，起於惑\n障，不得解脫；今此品求一切法異義無從，則\n煩惱不起，故有此品。",
+      "lang": "lzh"
+    }
+  ],
+  "notice": {
+    "rights": "CBETA T42n1824 · 비영리 이용. 각 원문 파일에 전자본의 TEI 머리말을 그대로 수록했습니다.",
+    "teiHeader": "<teiHeader>\n\t<fileDesc>\n\t\t<titleStmt>\n\t\t\t<title level=\"s\">Taishō Tripiṭaka</title>\n\t\t\t<title level=\"s\" xml:lang=\"zh-Hant\">大正新脩大藏經</title>\n\t\t\t<title level=\"m\" xml:lang=\"zh-Hant\">中觀論疏</title>\n\t\t\t<title>Taishō Tripiṭaka, Electronic version, No. 1824 中觀論疏</title>\n\t\t\t<title xml:lang=\"zh-Hant\">大正新脩大藏經數位版, No. 1824 中觀論疏</title>\n\t\t\t<author>隋 吉藏撰</author>\n\t\t\t<respStmt>\n\t\t\t\t<resp>Electronic Version by</resp>\n\t\t\t\t<name>CBETA</name>\n\t\t\t</respStmt>\n\t\t</titleStmt>\n\t\t<editionStmt>\n\t\t\t<edition>XML TEI P5</edition>\n\t\t\t<respStmt xml:id=\"resp1\"><resp>corrections</resp><name>CBETA</name></respStmt>\n\t\t\t<respStmt xml:id=\"resp2\"><resp>corrections</resp><name>Taisho</name></respStmt>\n\t\t\t<respStmt xml:id=\"resp3\"><resp>corrections</resp><name>CBETA.maha</name></respStmt>\n\t\t\t<respStmt xml:id=\"resp4\"><resp>corrections</resp><name>CBETA.march</name></respStmt>\n\t\t\t<respStmt xml:id=\"resp5\"><resp>corrections</resp><name>CBETA.shin</name></respStmt>\n\t\t</editionStmt>\n\t\t<extent>10卷</extent>\n\t\t<publicationStmt>\n\t\t\t<idno type=\"CBETA\">\n\t\t\t\t<idno type=\"canon\">T</idno>.<idno type=\"vol\">42</idno>.<idno type=\"no\">1824</idno>\n\t\t\t</idno>\n\t\t\t<distributor>\n\t\t\t\t<name>財團法人佛教電子佛典基金會 (CBETA)</name>\n\t\t\t\t<address>\n\t\t\t\t\t<addrLine><email>service@cbeta.org</email></addrLine>\n\t\t\t\t</address>\n\t\t\t</distributor>\n\t\t\t<availability>\n\t\t\t\t<p>Available for non-commercial use when distributed with this header intact.</p>\n\t\t\t</availability>\n\t\t\t<date>2025-01-30 01:37:50 +0800</date>\n\t\t</publicationStmt>\n\t\t<sourceDesc>\n\t\t\t<bibl>大正新脩大藏經</bibl>\n\t\t</sourceDesc>\n\t</fileDesc>\n\t<encodingDesc>\n\t\t<projectDesc>\n\t\t\t<p xml:lang=\"en\" cb:type=\"ly\">Text as provided by Mr. Hsiao Chen-Kuo, Text as provided by Anonymous from USA, Punctuated text as provided by CBETA</p>\n\t\t\t<p xml:lang=\"zh-Hant\" cb:type=\"ly\">蕭鎮國大德提供，北美某大德提供，CBETA 提供新式標點</p>\n\t\t</projectDesc>\n\t\t<editorialDecl>\n\t\t\t<punctuation resp=\"#resp1\"><p>新式標點</p></punctuation>\n\t\t</editorialDecl>\n\t\t<tagsDecl>\n\t\t\t<namespace name=\"http://www.tei-c.org/ns/1.0\">\n\t\t\t\t<tagUsage gi=\"rdg\">\n\t\t\t\t\t<listWit>\n\t\t\t\t\t\t<witness xml:id=\"wit.cbeta\">【CB】</witness>\n\t\t\t\t\t\t<witness xml:id=\"wit.orig\">【大】</witness>\n\t\t\t\t\t</listWit>\n\t\t\t\t</tagUsage>\n\t\t\t</namespace>\n\t\t</tagsDecl>\n\t\t<charDecl>\n\t\t\t<char xml:id=\"CB00178\">\n\t\t\t\t<charName>CBETA CHARACTER CB00178</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[木*奈]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"unicode\">U+3B88</mapping>\n\t\t\t\t<mapping cb:dec=\"983218\" type=\"PUA\">U+F00B2</mapping>\n\t\t\t</char>\n\t\t\t<char xml:id=\"CB00211\">\n\t\t\t\t<charName>CBETA CHARACTER CB00211</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[牛*句]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"unicode\">U+2463D</mapping>\n\t\t\t\t<mapping cb:dec=\"983251\" type=\"PUA\">U+F00D3</mapping>\n\t\t\t</char>\n\t\t\t<char xml:id=\"CB00249\">\n\t\t\t\t<charName>CBETA CHARACTER CB00249</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[打-丁+屑]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"unicode\">U+3A1D</mapping>\n\t\t\t\t<mapping cb:dec=\"983289\" type=\"PUA\">U+F00F9</mapping>\n\t\t\t</char>\n\t\t\t<char xml:id=\"CB01520\">\n\t\t\t\t<charName>CBETA CHARACTER CB01520</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[仁-二+鳥]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>normalized form</localName>\n\t\t\t\t\t<value>褭</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"unicode\">U+20335</mapping>\n\t\t\t\t<mapping cb:dec=\"984560\" type=\"PUA\">U+F05F0</mapping>\n\t\t\t</char>\n\t\t\t<char xml:id=\"CB01601\">\n\t\t\t\t<charName>CBETA CHARACTER CB01601</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[病-丙+付]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"unicode\">U+3F88</mapping>\n\t\t\t\t<mapping cb:dec=\"984641\" type=\"PUA\">U+F0641</mapping>\n\t\t\t</char>\n\t\t\t<char xml:id=\"CB02146\">\n\t\t\t\t<charName>CBETA CHARACTER CB02146</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[奇*皮]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>normalized form</localName>\n\t\t\t\t\t<value>欹</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"unicode\">U+3FF2</mapping>\n\t\t\t\t<mapping cb:dec=\"985186\" type=\"PUA\">U+F0862</mapping>\n\t\t\t</char>\n\t\t\t<char xml:id=\"CB02321\">\n\t\t\t\t<charName>CBETA CHARACTER CB02321</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[敲-高+尃]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>normalized form</localName>\n\t\t\t\t\t<value>敷</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"normal_unicode\">U+22FAD</mapping>\n\t\t\t\t<mapping cb:dec=\"985361\" type=\"PUA\">U+F0911</mapping>\n\t\t\t</char>\n\t\t\t<char xml:id=\"CB04080\">\n\t\t\t\t<charName>CBETA CHARACTER CB04080</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[目*隻]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"unicode\">U+2C460</mapping>\n\t\t\t\t<mapping cb:dec=\"987120\" type=\"PUA\">U+F0FF0</mapping>\n\t\t\t</char>\n\t\t\t<char xml:id=\"CB04285\">\n\t\t\t\t<charName>CBETA CHARACTER CB04285</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[卄/剌]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"unicode\">U+44F6</mapping>\n\t\t\t\t<mapping cb:dec=\"987325\" type=\"PUA\">U+F10BD</mapping>\n\t\t\t</char>\n\t\t\t<char xml:id=\"CB05032\">\n\t\t\t\t<charName>CBETA CHARACTER CB05032</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[貝*奈]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"unicode\">U+2E68E</mapping>\n\t\t\t\t<mapping cb:dec=\"988072\" type=\"PUA\">U+F13A8</mapping>\n\t\t\t</char>\n\t\t\t<char xml:id=\"CB05034\">\n\t\t\t\t<charName>CBETA CHARACTER CB05034</charName>\n\t\t\t\t<charProp>\n\t\t\t\t\t<localName>composition</localName>\n\t\t\t\t\t<value>[紙/巾]</value>\n\t\t\t\t</charProp>\n\t\t\t\t<mapping type=\"normal_unicode\">U+26026</mapping>\n\t\t\t\t<mapping cb:dec=\"988074\" type=\"PUA\">U+F13AA</mapping>\n\t\t\t</char>\n\t\t</charDecl>\n\t</encodingDesc>\n\t<profileDesc>\n\t\t<langUsage>\n\t\t\t<language ident=\"en\">English</language>\n\t\t\t<language ident=\"zh-Hant\">Chinese (Traditional)</language>\n\t\t</langUsage>\n\t</profileDesc>\n\t<revisionDesc>\n\t\t<change when=\"2013-05-20\">\n\t\t\t<name>CW</name><name>Ray Chou 周邦信</name>P4 to P5 conversion by p4top5a.py, intended for publication\n\t\t</change>\n\t\t<change when=\"2000-06-27T15:26:05\">\n\t\t\tCW (ed.) Created initial TEI XML version with BASICX.BAT (00/01/24)\n\t\t</change>\n\t</revisionDesc>\n</teiHeader>"
+  }
+}

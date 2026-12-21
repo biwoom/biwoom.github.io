@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-1159bb46611336",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제3품 육정품",
+    "title": "품의 뜻과 여섯 감관",
+    "first": "JGS-U000156-P01",
+    "last": "JGS-U000163-P01"
+  },
+  "url": "/text/read/1159bb46611336/",
+  "files": {
+    "edition.json": "478468f5dfb281395454cabd04e563d6e78c9ae2cb74e2b41453bd6509a8d42c",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "3f66735b679eedd4df7c00ae1d251c2372027f9b6474b597be88c57b50cef346",
+    "alignment.json": "d91ecc27b4e7948515ec81906792c872bc80076ae33f4c8d85cd9bfbe5ba0413"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-e38d5ed47fdc74",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제6 분별현성품",
+    "title": "수행의 준비·부정관·입출식념·염주",
+    "first": "unit-vi-02-001",
+    "last": "unit-vi-02-012"
+  },
+  "url": "/text/read/e38d5ed47fdc74/",
+  "files": {
+    "edition.json": "9c94daa5f20a1f587b9b2fdcdca333d3c05fd8283e9bab07b001cbcda6d21446",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "e55ce8dacda324704a18ce5b2cadf756a1e669f4aa901f973ff240d24d0e03c6",
+    "alignment.json": "9aeacc5ee74750492e49671dba5121fb51fbee799ce4ebb3215c1f8b5caee4f6"
+  }
+}

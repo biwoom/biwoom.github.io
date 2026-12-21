@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-459944febaf29d",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제6 분별현성품",
+    "title": "아라한의 종성·퇴실 논쟁과 성자의 분류",
+    "first": "unit-vi-08-001",
+    "last": "unit-vi-08-017"
+  },
+  "url": "/text/read/459944febaf29d/",
+  "files": {
+    "edition.json": "8505843bd40808423ef32f8bb1ae7380713351829e2efe557533c613e2e3ecac",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "55b27d270ccf6b6977b94d222da073795cd2763b43ec68b76c009f2c3cc5faa7",
+    "alignment.json": "98c031e102ee451f8c00ded0bb602af1b8e304f53b829592bfeba655f91947a8"
+  }
+}

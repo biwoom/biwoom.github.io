@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-c9a60f753a34eb",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제5 분별수면품",
+    "title": "변지의 성립·성취·획득과 상실",
+    "first": "unit-v-07-001",
+    "last": "unit-v-07-013"
+  },
+  "url": "/text/read/c9a60f753a34eb/",
+  "files": {
+    "edition.json": "bf172a87f90288cdd8c59a6862b72187507eab6f194d5ed25e7688a089d04c4f",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "3fa8c23e786ef5379dd9ee3c1940559a4ebc567c081c5c570ae3427739df44a2",
+    "alignment.json": "c60b61ed43608e92495dba3ede1a78b86e5f04d81656389e1798bcb017a82438"
+  }
+}

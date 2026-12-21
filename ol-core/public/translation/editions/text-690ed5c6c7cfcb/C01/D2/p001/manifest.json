@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-690ed5c6c7cfcb",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제6 분별현성품",
+    "title": "순결택분과 순해탈분",
+    "first": "unit-vi-03-001",
+    "last": "unit-vi-03-011"
+  },
+  "url": "/text/read/690ed5c6c7cfcb/",
+  "files": {
+    "edition.json": "800ef608d8f4a1306ff9279eb9fb66793362fbe3492b2010fbcc1aba9a67186f",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "b7f5e08420933a97177e7874268a8959619f372c639996c36e61b0a4a88130ee",
+    "alignment.json": "d935dfee1213b35df7c04ce4570c1abbdd8796ecf019bc9f881e8ad7c67a4a78"
+  }
+}

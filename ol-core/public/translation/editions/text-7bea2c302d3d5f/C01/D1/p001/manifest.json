@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-7bea2c302d3d5f",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제11품 본제품",
+    "title": "생사의 처음과 끝과 중간이 성립하지 않음",
+    "first": "JGS-U000515-P01",
+    "last": "JGS-U000520-P01"
+  },
+  "url": "/text/read/7bea2c302d3d5f/",
+  "files": {
+    "edition.json": "c605c1ca207faa4721ceaa702ec8488ae38eb3bfe92253c1f8472bbd8d56fa8d",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "1f44865b132eb72a69b959702a772dcbcdd125f382f8751df5d464a76fc04df4",
+    "alignment.json": "8baa6811b455b00fb35665605a640afd4a9888748d9f7ecafa60509b12666b25"
+  }
+}

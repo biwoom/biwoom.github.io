@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-f9d5fa9b2b1cf6",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제3 분별세품",
+    "title": "기세간의 구조와 크기·수명·시간의 척도",
+    "first": "unit-iii-05-001",
+    "last": "unit-iii-05-022"
+  },
+  "url": "/text/read/f9d5fa9b2b1cf6/",
+  "files": {
+    "edition.json": "a53b1b16310bdc4fb91642ad1e21ffcd4aebf1768d5c8486629c9700b6101768",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "59fc50ffd1baa23b36122f8cb42dbef27eb9012810809314ba4f96f1f55ba2ab",
+    "alignment.json": "26f0b0fd6f7d4bdc35850351f6db3d3bbc53f275e1a23f7de7056181e247ab85"
+  }
+}

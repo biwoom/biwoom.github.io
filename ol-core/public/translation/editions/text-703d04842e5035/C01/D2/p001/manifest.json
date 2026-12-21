@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-703d04842e5035",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제8 분별정품",
+    "title": "사무량·해탈·승처·변처와 정법의 전승",
+    "first": "unit-viii-04-001",
+    "last": "unit-viii-04-017"
+  },
+  "url": "/text/read/703d04842e5035/",
+  "files": {
+    "edition.json": "210fd5dcd9876fffb74a7db024c3c2b2e5b8f905a4fd5d7aacc3ef275f3ef5d5",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "faf80be1f73148b72cf3b7edb510f69e0702c470fee85ad8d59770e3ec5d9657",
+    "alignment.json": "0cd18b6c3997200182e9c4d443af80f3caa00a6e2068ea100bfe213cba764da2"
+  }
+}

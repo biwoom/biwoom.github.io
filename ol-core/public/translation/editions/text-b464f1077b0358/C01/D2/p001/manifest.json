@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-b464f1077b0358",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제3 분별세품",
+    "title": "사생·중유·입태와 생사의 상속",
+    "first": "unit-iii-02-001",
+    "last": "unit-iii-02-029"
+  },
+  "url": "/text/read/b464f1077b0358/",
+  "files": {
+    "edition.json": "83e402fff6ae4e654c2718b40f43d2c7a6f0cb826a0ac398f2b3c2b7fffccf67",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "ec3cadca57b28f4b9fc3a4a389150a7a64f41b02e3d7c5f067f93f06a1cb4092",
+    "alignment.json": "6dda352bebf11697313f039b0010dd860b93d0a7d1aba496d259ba5927e7add2"
+  }
+}

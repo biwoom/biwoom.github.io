@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {archivePaths,projectPaths} from './lib/paths.mjs';
+import {archivePaths,projectPaths,editionPaths} from './lib/paths.mjs';
 import definitions from './lib/translation-v1/edition-stages.json' with {type:'json'};
 
 const {dist}=projectPaths();
@@ -28,6 +28,10 @@ assert.ok(renewed.includes('신역본 · 초역본') && renewed.includes('신역
 assert.ok(renewed.includes('data-current-edition="C01/D2/p003"'));
 assert.doesNotMatch(renewed,/기존 번역|2차학술본|단계 미연계|AI 재검토본/);
 const records=load('catalog.json');
+const current=editionPaths().files;
+const search=JSON.parse(fs.readFileSync(path.join(dist,'search/catalog.json'),'utf8'));
+const added=new Map();
+const totals={};
 const frozen=new Map(Object.values(archivePaths().files).map(row=>[row.id,row]));
 const books=new Map(),paths=new Set(),unmatched=new Set(Object.keys(roles));
 const expected=['대승현론','삼론현의','담마빠다이야기','마하붓다왐사'];
@@ -38,7 +42,7 @@ for(const item of records){
   const {id,key,url,archiveHash}=item;
   assert.ok(!paths.has(item.path) && item.path===id+'/'+key && /^C\d{2,}\/D[12]\/p\d{3,}$/.test(key));
   paths.add(item.path);
-  const original=frozen.get(id);
+  const original=item.sourceKey?current[item.sourceKey]:frozen.get(id);
   assert.equal(original?.url,url);
   const manifest=load(item.path+'/manifest.json',item.manifest);
   const file=name=>{
@@ -52,17 +56,20 @@ for(const item of records){
   const def=definitions.find(row=>row.code===key.split('/')[1]);
   assert.deepEqual([manifest.id,manifest.key,doc.id,doc.key,doc.work,manifest.stage,info.label,info.detail,info.human],
     [id,key,id,key,item.work,def.key,def.label,def.detail,false]);
-  const source=doc.title!=='마하붓다왐사';
+  const source=!['마하붓다왐사','아비달마장엄'].includes(doc.title);
   assert.deepEqual(Object.keys(manifest.files).sort(),source?['alignment.json','checks.json','edition.json','source.json']:['checks.json','edition.json']);
   const rows=source?file('source.json').rows:[];
   const groups=source?file('alignment.json').groups:[];
   const route=archiveHash?url:url+'editions/'+key+'/';
   const html=fs.readFileSync(path.join(dist,route,'index.html'),'utf8');
   for(const token of ['data-personal-edition="'+key+'"','data-aid-trigger="history"','data-aid-trigger="help"',def.detail,def.label,'인간 전편 감수 전','/translation/editions/'+item.path+'/manifest.json']) assert.ok(html.includes(token),route+' '+token);
-  assert.doesNotMatch(html,/단계 미연계|2차학술본|기존 번역|주모델|부모델/);
-  for (const attr of ['data-original-toggle','data-compare="source"','data-view="compare"'])
+  // A note in Yaśomitra refers to the earlier translation of IV-08-013.
+  const labels=doc.title==='명료한 뜻풀이' ? html.replace('해당 기존 번역의 실제 본문과 기록을 확인하였다.','') : html;
+  assert.doesNotMatch(labels,/단계 미연계|2차학술본|기존 번역|주모델|부모델/,route);
+  for (const attr of ['data-original-toggle','data-compare="source"'])
     assert.equal(html.includes(attr),source,route+' '+attr);
-  const two=expected.slice(0,2).includes(doc.title);
+  const two=!!item.sourceKey || expected.slice(0,2).includes(doc.title);
+  assert.equal(html.includes('data-view="compare"'),two || source,route);
   assert.equal(html.includes('data-compare="versions"'),two,route);
   assert.equal(groups.length,rows.length);
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
@@ -80,7 +87,32 @@ for(const item of records){
   });
   assert.equal(sources.length,rows.length);
   assert.equal((html.match(/<div data-reader-original=/g)??[]).length,rows.length,route);
-  if(archiveHash){
+  if (item.sourceKey) {
+    assert.equal(digest(normalized),item.bodyHash);
+    assert.doesNotMatch(normalized,/3rd-public|윤문본|biwoom-translation|project_sources|\.\.\/|(?:1st-draft|2nd-reader|2nd-academic)\//);
+    const match=JSON.stringify([doc.anchors,sources]);
+    if (added.has(id)) assert.equal(added.get(id),match,route);
+    added.set(id,match);
+    const counts=totals[doc.title]??=[0,0,0];
+    counts[0]++;
+    if (source) {
+      const notice=file('source.json').notice;
+      if (doc.title==='중관론소') assert.match(notice.teiHeader,/^<teiHeader>[\s\S]+<\/teiHeader>$/);
+      else assert.ok(notice.license.endsWith('/by-nc-sa/4.0/') && html.includes(notice.license));
+    } else assert.equal((normalized.match(/\[CJ-\d+-\d+ · SJRB-/g)??[]).length,doc.anchors.length);
+    assert.ok(!html.includes('data-pagefind-body'));
+    const calls=[...doc.body.matchAll(/\[\^[^\]\s]+\](?!:)/g)];
+    assert.equal((html.match(/data-footnote-ref=/g)??[]).length,calls.length,route);
+    if (manifest.stage==='reviewed') {
+      counts[1]++; counts[2]+=doc.anchors.length;
+      assert.equal(original.path,item.path);
+      const main=fs.readFileSync(path.join(dist,url,'index.html'),'utf8');
+      assert.ok(main.includes('data-personal-edition="'+key+'"') && main.includes('data-pagefind-body'),url);
+      assert.ok(main.includes('href="'+route+'"') && main.includes('href="'+url+'editions/C01/D1/p001/"'));
+      assert.deepEqual(search.filter(r=>r.id===id||r.url.startsWith(url)).map(r=>r.url),[url]);
+      assert.ok(search.find(r=>r.id===id).context.includes('검토본'));
+    }
+  } else if(archiveHash){
     assert.ok(!seen.has(id));
     seen.add(id);
     assert.equal(archiveHash,original.hash);
@@ -95,6 +127,9 @@ for(const item of records){
     dual++;
   }
 }
+assert.equal(added.size,306);
+assert.deepEqual(totals,{'명료한 뜻풀이':[110,55,1153],'아비달마장엄':[64,32,1435],'중관론소':[438,219,1357]});
+console.log('추가 문헌 · 판, 편, 구절',totals);
 assert.equal(seen.size,frozen.size);
 assert.equal(dual,72);
 assert.deepEqual(Object.values(stats),[[53,53,731,731,46,0],[19,19,162,162,27,0],[374,374,5730,6823,1672,3066],[239,0,0,0,4942,2001]]);

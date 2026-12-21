@@ -32,7 +32,7 @@ const listed = directory ? getCategories("text", works).map(group=>({
 })).filter(group=>group.rows.length) : [];
 const count = totals.documents;
 const title = category?.label ?? author?.label ?? (collections ? '시리즈' : directory ? '카테고리' : literary ? literatureIndex.label : textIndex.label);
-const description = author?.description || category?.description || (collections ? '편찬 총서와 저자별 모음에서 읽을 문헌을 찾습니다.' : literary ? '문헌을 선택하면 작품 소개와 전체 목차를 볼 수 있습니다.' : directory ? '분류별로 문헌의 주제와 공개된 자료를 살펴봅니다.' :
+const description = author?.description || category?.description || (collections ? '편찬 총서와 저자별 모음, 주석서 모음에서 읽을 문헌을 찾습니다.' : literary ? '문헌을 선택하면 작품 소개와 전체 목차를 볼 수 있습니다.' : directory ? '분류별로 문헌의 주제와 공개된 자료를 살펴봅니다.' :
   '경론과 불전문학의 문헌 목록에서 원전, 한국어 번역과 연구를 찾아 읽습니다.');
 const categoriesUrl = url('/text/categories/');
 const displayDay = (date:Date) => publicationDay.format(date).replaceAll('-','.');

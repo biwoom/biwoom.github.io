@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-8e086164e9dc70",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제6품 도와 보특가라",
+    "title": "가행도와 견도 및 성자의 구별",
+    "first": "unit-cj-06-029",
+    "last": "unit-cj-06-061"
+  },
+  "url": "/text/read/8e086164e9dc70/",
+  "files": {
+    "edition.json": "45865902ebd279b893537c3ce39d08ece5c25baf835f3f1ee2595cb8ab7a6ccd",
+    "checks.json": "e2f84a47d33f7927a9c40a820d7c74365041fcc39f5b165b658359da4c8f4bd7"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-0626cf54095ff0",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제7 분별지품",
+    "title": "타심지의 논쟁·십육행상·지의 분류와 소연",
+    "first": "unit-vii-02-001",
+    "last": "unit-vii-02-018"
+  },
+  "url": "/text/read/0626cf54095ff0/",
+  "files": {
+    "edition.json": "b5683decb74cb9921b18dacdd823b448b7e52de66bd62d22d0ffa4819d0bfc95",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "d4f931a4d9a07f80d7e2b6af4220d6d2d0b0371e9261582ca0396b466939b0f0",
+    "alignment.json": "d9efd0b056bf7484a3f0ba6476e34890759f2f1d46bd3be1aaf598f200741bdc"
+  }
+}

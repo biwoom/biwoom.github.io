@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-3b6452ab627ed1",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제27품 관사견품",
+    "title": "오견과 육십이견의 분류",
+    "first": "JGS-U001172-P01",
+    "last": "JGS-U001175-P01"
+  },
+  "url": "/text/read/3b6452ab627ed1/",
+  "files": {
+    "edition.json": "d575c6c6281f900f88bbec8910a63382515dd103d7fe860d67257670327351cc",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "fbaa7e65956b7404d445cc3d4fbd54fbba97f6ff0b5b7114f46377957819337c",
+    "alignment.json": "35cda4bde2ebc30b84e0c2bd3251924d54d7394d7abb95822653e0ba5c26db2b"
+  }
+}

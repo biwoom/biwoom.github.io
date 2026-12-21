@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-984026225e3a8a",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제20품 인과품",
+    "title": "인의 변화와 소멸 및 감응",
+    "first": "JGS-U000888-P01",
+    "last": "JGS-U000897-P01"
+  },
+  "url": "/text/read/984026225e3a8a/",
+  "files": {
+    "edition.json": "9078a0fd5f6421aee9fc82c49e57796e941b4f8daecd7e62808ffb5b2ea6f9a0",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "fe97e6034a2c9ba167923ae882768b3976350d18e7a3e3123b41c4afef07d63a",
+    "alignment.json": "8c06cf4c51016c5f5d7d5bbb2c48651e15ccffe4bb16391c89707848ae774115"
+  }
+}

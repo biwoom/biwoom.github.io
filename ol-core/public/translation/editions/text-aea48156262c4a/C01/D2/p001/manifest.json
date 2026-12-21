@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-aea48156262c4a",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제4 분별업품",
+    "title": "업장·무간업과 보살의 수행",
+    "first": "unit-iv-08-001",
+    "last": "unit-iv-08-017"
+  },
+  "url": "/text/read/aea48156262c4a/",
+  "files": {
+    "edition.json": "4ba49531fd221b9e84e11e80fd734387a00c74b72e62439b82acf1df1a32310d",
+    "checks.json": "3d2888f4a75d06538a44534ecf23cf6eedc2b8fa5240a46a681bd7c60a5567d0",
+    "source.json": "0df8c3c5f8568cf7ac92ad251c65d7ffd9997b554931eed73fda0f016722004f",
+    "alignment.json": "78b215c8bccf5c2e82650520c5dcc2fc77191654656a283b9fac44d35cd0b0d8"
+  }
+}

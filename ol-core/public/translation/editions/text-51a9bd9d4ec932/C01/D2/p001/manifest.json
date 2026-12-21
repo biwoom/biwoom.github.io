@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-51a9bd9d4ec932",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제1품 계",
+    "title": "십팔계의 분별",
+    "first": "unit-cj-01-108",
+    "last": "unit-cj-01-149"
+  },
+  "url": "/text/read/51a9bd9d4ec932/",
+  "files": {
+    "edition.json": "e5bbe232229a60003c368583f45fa925627b7bad8e5e0c148623ca2524f10c29",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

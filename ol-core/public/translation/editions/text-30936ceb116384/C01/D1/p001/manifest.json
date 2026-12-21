@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-30936ceb116384",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제15품 유무품",
+    "title": "유무품을 설하는 뜻과 중도",
+    "first": "JGS-U000656-P01",
+    "last": "JGS-U000663-P01"
+  },
+  "url": "/text/read/30936ceb116384/",
+  "files": {
+    "edition.json": "cae2492c4d0b0088d1e17b9c8f502b9e1fe01d315ecc56a33c0fbd3a318befe0",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "1d699069b508869bbc1babe22d41818479766696491d9c1bcedf46d473afec26",
+    "alignment.json": "48c8f769eadf499600389494c04745e379ff5e54b7f014d4c54d47942b1e1350"
+  }
+}

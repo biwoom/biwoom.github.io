@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-1906cbef14668e",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제15품 유무품",
+    "title": "네 가지 견해의 꾸짖음과 유무를 버리라는 권유",
+    "first": "JGS-U000678-P01",
+    "last": "JGS-U000681-P01"
+  },
+  "url": "/text/read/1906cbef14668e/",
+  "files": {
+    "edition.json": "ff15918a06e6c0a779ba24b896f0ebff53055ccf1c55cb0d3bf2888a46597e6b",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "5906031db306c2a5db7d38d5adffaa5c2f2a248fc0b2abaf19e031815f297253",
+    "alignment.json": "c8f2e70dad76d8003ec2cdc74e559edbdeceebde6869f42424d4a1332d015aba"
+  }
+}

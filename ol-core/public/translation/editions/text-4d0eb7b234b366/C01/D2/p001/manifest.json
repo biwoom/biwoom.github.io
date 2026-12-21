@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-4d0eb7b234b366",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제4품 오음품",
+    "title": "색인과 색과의 불상리",
+    "first": "JGS-U000189-P01",
+    "last": "JGS-U000197-P01"
+  },
+  "url": "/text/read/4d0eb7b234b366/",
+  "files": {
+    "edition.json": "b4b408b4461daec3b70cc6e61b5cc9faea233168017d90e19d704c6d1f837408",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "335a8942c1726aa552f73ede5f23f3b81195f31236edec46ecc0625eb0bb7b4f",
+    "alignment.json": "fd1e4b2a5639da7f7d8fdc485393102accafd964166adea6602a93ec670dae0f"
+  }
+}

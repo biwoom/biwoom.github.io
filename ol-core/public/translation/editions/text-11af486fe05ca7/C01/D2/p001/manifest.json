@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-11af486fe05ca7",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제25품 열반품",
+    "title": "제10권 말에 이어지는 여러 견해와 열반의 평등",
+    "first": "JGS-U001112-P01",
+    "last": "JGS-U001118-P01"
+  },
+  "url": "/text/read/11af486fe05ca7/",
+  "files": {
+    "edition.json": "f236ce5a6324a27b82015e5a4bdb4fe844839597927057ab91356b68243215dd",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "f7872f09a6539427a810e23404f2939553a6377f499749fb521f67653c677c1c",
+    "alignment.json": "ba7691008af2f2e99874b517a251f915a46e19d2eb5ade07654dee1b4d96ea12"
+  }
+}

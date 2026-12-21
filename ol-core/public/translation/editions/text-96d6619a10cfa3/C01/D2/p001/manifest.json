@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-96d6619a10cfa3",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제27품 관사견품",
+    "title": "과거의 나가 지금의 나가 되지 않는다는 사구를 논파함",
+    "first": "JGS-U001193-P01",
+    "last": "JGS-U001196-P01"
+  },
+  "url": "/text/read/96d6619a10cfa3/",
+  "files": {
+    "edition.json": "3a13d55e094c6a46a61de8e79d2f020237ce1bb71a375c06a19ef7f1b16b8f3f",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "08ad41b75cc221db79c6ab91ed3c7b4191aed0c1067749e91f569cf2ae08d4a0",
+    "alignment.json": "995168cc37aec67b5ac80916e65661aa1cca15da0a24025797ca02cd581335df"
+  }
+}

@@ -7,7 +7,7 @@ import { readBlogCatalog } from "./lib/blog.mjs";
 import { readHomeArticles, readHomeSeries } from "./lib/home-articles.mjs";
 import { readHomeHtmlCards } from "./lib/home-html-cards.mjs";
 import { newsIssuePath, readNewsEditions } from "./lib/news.mjs";
-import { archivePaths } from "./lib/paths.mjs";
+import { archivePaths, editionPaths } from "./lib/paths.mjs";
 import { prepare } from "./prepare-content.mjs";
 import { indexStoryTags, storyTagPath, storyTagsPath } from "./lib/story-tags.mjs";
 import { walk, normalize, parse, markdownPattern, mediaPattern, isIntroduction, markdownTree, referenceTarget, isPublicSource, categoryFolders } from "./lib/content.mjs";
@@ -27,6 +27,7 @@ export function validate(root = PROJECT_ROOT) {
     urls.set(url, source);
   };
   const files = ["text", "story", "blog", "pages"].flatMap(c => walk(path.join(base,c))).filter(p => markdownPattern.test(p) || mediaPattern.test(p));
+  for (const key of Object.keys(editionPaths(root)?.files ?? {})) files.push(contentFile(key, root));
   for (const key of Object.keys(archivePaths(root)?.files ?? {})) files.push(contentFile(key, root));
   for (const file of files) {
     const relative = relativeContentPath(file, root);

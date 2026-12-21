@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-7f2b3eb6ba3255",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제23품 관전도품",
+    "title": "번뇌와 전도의 생멸을 논파하는 차례",
+    "first": "JGS-U001002-P01",
+    "last": "JGS-U001005-P01"
+  },
+  "url": "/text/read/7f2b3eb6ba3255/",
+  "files": {
+    "edition.json": "b3acc1082fb97437bcff721a5c93c3c2ef5a1547339d167c0746e272bd9c3cc1",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "ea615c3bfb4f3768b3ccace2bd0984c2d106d88cc5dc191677117b60a9f854c3",
+    "alignment.json": "a738bcc4f723ebeaa80526539e53d97b10cf4b6296e95f91306b365e45515173"
+  }
+}

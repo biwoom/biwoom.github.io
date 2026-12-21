@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-1c6760055153d7",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제3품 세간",
+    "title": "크기와 수명과 겁",
+    "first": "unit-cj-03-228",
+    "last": "unit-cj-03-269"
+  },
+  "url": "/text/read/1c6760055153d7/",
+  "files": {
+    "edition.json": "04a2d440bb817847c9eda6665942726e9a25c9bf53d25d8bbabb8adc81ace302",
+    "checks.json": "e2f84a47d33f7927a9c40a820d7c74365041fcc39f5b165b658359da4c8f4bd7"
+  }
+}

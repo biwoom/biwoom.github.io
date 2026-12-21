@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-6ef84c8e159e6d",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제18품 법품",
+    "title": "성문의 두 무아와 두 열반",
+    "first": "JGS-U000801-P01",
+    "last": "JGS-U000806-P01"
+  },
+  "url": "/text/read/6ef84c8e159e6d/",
+  "files": {
+    "edition.json": "8e17f56f7af1cb92c6f06ed7c56e9d7d116c7c682f5b35ad80e99770f6936f22",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "9f708f372d2f5e0df77e96257235931ecf36af99e3b176fe78084f7c77dffe3a",
+    "alignment.json": "65ac632f181c2df99e123868849b56bab21c2743e8963e3b6cd0e7ec85aa0d1a"
+  }
+}

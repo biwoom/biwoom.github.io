@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-54741c2c2eb982",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제7품 삼상품",
+    "title": "이미 생긴 것, 아직 생기지 않은 것, 생기는 때",
+    "first": "JGS-U000332-P01",
+    "last": "JGS-U000338-P01"
+  },
+  "url": "/text/read/54741c2c2eb982/",
+  "files": {
+    "edition.json": "8b0b9d12b7202837010b20dcdad4c031b986653f0304e5b4b68d08b02deb5c79",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "5438ed0a5bbe103dd98b11fc7e07f2b865ec57715cbf1b733fa19b05a9570df7",
+    "alignment.json": "a58d4ea2a19ba0e46f92d50526ce90d7cd320162a3870d0ed82283fade6f41d4"
+  }
+}

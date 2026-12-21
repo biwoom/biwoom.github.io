@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-da05c22d457f57",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제6품 염염자품",
+    "title": "염의 논증을 모든 법으로 넓힘",
+    "first": "JGS-U000288-P01",
+    "last": "JGS-U000288-P01"
+  },
+  "url": "/text/read/da05c22d457f57/",
+  "files": {
+    "edition.json": "da4f15fffa119a98244522d13d0c66dafabc2b10dfa98a8c03acfefb45c3657f",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "1b04557a7a8b46428c5fb429beb8c725e7c38e691369a8ccf0f8652d5a50fb45",
+    "alignment.json": "9cff771ae00174e5215ae4853b6651118cc58505d9124e0f1e7bc6b0bc5bc1e4"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-f5b76b8bff254c",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제9 파집아품",
+    "title": "경증과 무기 및 윤회의 상속",
+    "first": "unit-ix-02-001",
+    "last": "unit-ix-02-012"
+  },
+  "url": "/text/read/f5b76b8bff254c/",
+  "files": {
+    "edition.json": "c00edc703a621201b6ea4a53be91de160052eb3be91d9f3f419d65ea41692b92",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "6e17feb8c3730ff106098bb60392e0d7ce5a3278ef0d06c1fb50284730124368",
+    "alignment.json": "34b8b144bcbe7d7dcb6763939405fc8a07f4870be726e6a22c05b531f08250e3"
+  }
+}

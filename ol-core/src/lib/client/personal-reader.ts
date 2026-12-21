@@ -4,7 +4,7 @@ function group(prose: HTMLElement) {
   for (const node of Array.from(prose.childNodes)) {
     const anchor = node instanceof HTMLElement && (node.matches('a[id]') ? node :
       node.querySelector(':scope > a[id]:not([href])'));
-    if (anchor && /^(SLX-|DXL-|cscd-)/.test(anchor.id)) {
+    if (anchor && /^(SLX-|DXL-|cscd-|JGS-|unit-)/.test(anchor.id)) {
       current=document.createElement('section');
       current.className='aligned-passage';
       current.dataset.segment=anchor.id;
@@ -32,7 +32,7 @@ export function initPersonalReader(){
   const reader=document.querySelector<HTMLElement>('[data-personal-edition]');
   const prose=reader?.querySelector<HTMLElement>('.ol-story-chapter > .ol-prose');
   if(!reader || !prose) return;
-  if(prose.querySelector('[data-reader-original]')) group(prose);
+  if(reader.dataset.personalPeer || prose.querySelector('[data-reader-original]')) group(prose);
   const roles=JSON.parse(reader.dataset.alignmentRoles || '{}');
   for (const row of prose.querySelectorAll<HTMLElement>('.aligned-passage')) {
     const role=roles[row.dataset.segment!];

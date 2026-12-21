@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-4d4f118539c127",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제2 분별근품",
+    "title": "여섯 원인의 정의와 관계",
+    "first": "unit-ii-05-001",
+    "last": "unit-ii-05-044"
+  },
+  "url": "/text/read/4d4f118539c127/",
+  "files": {
+    "edition.json": "2c426d8fd439185e86397e2ce0eb34e5dc50dac010250bc35747a1d37f945459",
+    "checks.json": "0aa87f968754a82adfa1c66cd494cb427b999082409411a660a86e089adcc075",
+    "source.json": "ca850cd1b72b28a459d899078cc558d3fb628509a297a89ce3770aa65dc3b436",
+    "alignment.json": "627c800a50d5dca40432716b00390f35622e73942f5582965f1a00ab7b17085d"
+  }
+}

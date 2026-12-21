@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-113e9b1704aac6",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제16품 박해품",
+    "title": "박해품을 설하는 뜻과 결박의 여러 설",
+    "first": "JGS-U000690-P01",
+    "last": "JGS-U000694-P01"
+  },
+  "url": "/text/read/113e9b1704aac6/",
+  "files": {
+    "edition.json": "fef50d4c4fced20f665740c65c233a1f1661c13339be97c4f2bbcb0efcf3c597",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "d7c8dfe3cc3b95847c9f0d7684f857f0a14a75f8afdb5d5a0957b57753f7ea50",
+    "alignment.json": "2bf98a3e46aa9ea7be4a566c0160812e9005d12ff6b5434b9d148622b2f1e83f"
+  }
+}

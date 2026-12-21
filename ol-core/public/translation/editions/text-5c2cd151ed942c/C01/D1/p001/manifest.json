@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-5c2cd151ed942c",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제16품 박해품",
+    "title": "셋째 게의 유신·무신과 사람 몸에서 하늘 몸으로의 이행",
+    "first": "JGS-U000705-P01",
+    "last": "JGS-U000708-P01"
+  },
+  "url": "/text/read/5c2cd151ed942c/",
+  "files": {
+    "edition.json": "9a70f884c8a2e3c7439aa3dc7ab58efe56e0ad4026924fb5fe5ccdab0f55b421",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "6bad9ffaba3e0b932bb8443ff90a127efdb530677b02c7cc026d14844d914351",
+    "alignment.json": "40f97289bc171b2fc70c16c03aa7cd98a2eff7e04e1a13ca8c6d0e2a65dbc576"
+  }
+}

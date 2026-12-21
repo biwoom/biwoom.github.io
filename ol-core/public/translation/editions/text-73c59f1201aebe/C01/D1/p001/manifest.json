@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-73c59f1201aebe",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제10품 연가연품",
+    "title": "오음과 사람 및 모든 법에 비유를 적용함",
+    "first": "JGS-U000490-P01",
+    "last": "JGS-U000491-P01"
+  },
+  "url": "/text/read/73c59f1201aebe/",
+  "files": {
+    "edition.json": "633acdc0d084f69fb33afe974268f4aa09c87bb36e52566a22f0ab8733f2505a",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "9c01ff78298bfe0fa285a1ed7862d2a23d3af12d361d7a6b940ee88061b8ee3a",
+    "alignment.json": "f991638f55f8a462eb5e3796742b69dddcc418ce6dcc44bc0f25dabdb070e06e"
+  }
+}

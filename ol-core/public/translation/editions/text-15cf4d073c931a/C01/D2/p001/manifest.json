@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-15cf4d073c931a",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제18품 법품",
+    "title": "연각이 얻는 이익과 벽지불의 유형",
+    "first": "JGS-U000822-P01",
+    "last": "JGS-U000824-P01"
+  },
+  "url": "/text/read/15cf4d073c931a/",
+  "files": {
+    "edition.json": "75994686c9ef5009ec6191a1713224c7da46ff4d0f7c4047c278d6c728d3c60d",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "837b69c06c00d4329ffdf3f6399c1b160f27228eec1f661f642f88257795bfaa",
+    "alignment.json": "9afc889cf0c34b88aff59ea761f679fe26eb16c91fcd9e6645dd14ceb6250bdf"
+  }
+}

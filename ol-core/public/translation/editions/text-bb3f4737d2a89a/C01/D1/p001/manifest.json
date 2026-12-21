@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-bb3f4737d2a89a",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제16품 박해품",
+    "title": "넷째·다섯째 게의 해탈의 근본과 박해의 총파",
+    "first": "JGS-U000709-P01",
+    "last": "JGS-U000712-P01"
+  },
+  "url": "/text/read/bb3f4737d2a89a/",
+  "files": {
+    "edition.json": "1fd1e576440320a4009708b2a90a4d7dad4a8f4b62b288450c6a675a0418db39",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "5bbb83589a6b4cb2cd15c052aa173597ee1fa3478fa78ae2f6938440d4aea6bb",
+    "alignment.json": "3f91e4425c9b1c73e9b3a93f0d064b1cf88f5b045f9d4bd1378e224e10e8fbff"
+  }
+}

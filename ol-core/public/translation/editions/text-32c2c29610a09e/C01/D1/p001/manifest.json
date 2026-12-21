@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-32c2c29610a09e",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제8품 작자품",
+    "title": "실유와 실무에서 비롯되는 무인의 과실",
+    "first": "JGS-U000380-P01",
+    "last": "JGS-U000388-P01"
+  },
+  "url": "/text/read/32c2c29610a09e/",
+  "files": {
+    "edition.json": "597d5111367cc649325e7d3fd322f5c16eeb2b8b826be4b5b6583e495c5a47d0",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "e474b323918cb064b591ecd0aea8b35a8783d577f6f4e908d984928f307f054e",
+    "alignment.json": "b81fb6fdd5392f7070cf757cc530d02435d11ce7ebc338b2f9a75976fb966e4c"
+  }
+}

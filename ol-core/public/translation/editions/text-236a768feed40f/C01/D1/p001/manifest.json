@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-236a768feed40f",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제19품 시품",
+    "title": "나머지 두 때와 법의 논파 및 시간 단위의 물음",
+    "first": "JGS-U000852-P01",
+    "last": "JGS-U000856-P01"
+  },
+  "url": "/text/read/236a768feed40f/",
+  "files": {
+    "edition.json": "6e9b22c420fee280104985c9894d0c68eea61dfd0b58969ba4ac8ef7a3ba1720",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "058d723e890dce9509c984607b2182dcd7ce1a2b27c0c99c36867dfb84d40e67",
+    "alignment.json": "667579665250503115e8a1b27eddf4e40ca7fe5995f30c20c0b5dae1604410d1"
+  }
+}

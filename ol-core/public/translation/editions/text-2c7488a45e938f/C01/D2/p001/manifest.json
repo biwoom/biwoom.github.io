@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-2c7488a45e938f",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제21품 성괴품",
+    "title": "눈에 보이는 생멸과 법의 발생을 논파함",
+    "first": "JGS-U000924-P01",
+    "last": "JGS-U000930-P01"
+  },
+  "url": "/text/read/2c7488a45e938f/",
+  "files": {
+    "edition.json": "2bdea1ef8032dee782ba1dccb05400d0f3a9a47c17af81d5bb9402bcc9a486fe",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "d1c953f4468dafdc7d8de05414dce25ab122264b89a7985233d13ff79d179077",
+    "alignment.json": "435cce7a3152c2ca60931fe054d38ec476fa34da4bc85424068a5eeeb577bed5"
+  }
+}

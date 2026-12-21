@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-72aa0f7d660432",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제24품 사제품",
+    "title": "죄복 인과와 세속법이 무너지는 허물",
+    "first": "JGS-U001069-P01",
+    "last": "JGS-U001071-P01"
+  },
+  "url": "/text/read/72aa0f7d660432/",
+  "files": {
+    "edition.json": "d00ffa8528824de6c11006100f301f83fa84de9234149b62c6d84db0bfee3fd8",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "e6229969de927089d2cea17066092547dce29464d5344f1bf31777367a7a4110",
+    "alignment.json": "33cbf7acd74870fcef77af0ca6408cb8334a4880af0c6ff05e4f116c4811d8f7"
+  }
+}

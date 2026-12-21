@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-b3c3b23d7a0773",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제9 파집아품",
+    "title": "행위·업과보와 무아 논증의 결구",
+    "first": "unit-ix-04-001",
+    "last": "unit-ix-04-010"
+  },
+  "url": "/text/read/b3c3b23d7a0773/",
+  "files": {
+    "edition.json": "4b34c0969d065fa64416ed1b2a7b2d687ac33b5dadb6fa323bfdbf71b25d1ae9",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "1ab107f0e5f5bb04753911cd155bcb8d0e4863cda337c28b4f69710c16606c27",
+    "alignment.json": "4e9bc5cdbaa457895e72bc81dcabd8b4b9c1d72efeff243107c6f305e4c3b58b"
+  }
+}

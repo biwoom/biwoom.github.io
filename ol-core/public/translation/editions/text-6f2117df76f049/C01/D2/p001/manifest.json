@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-6f2117df76f049",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제5 분별수면품",
+    "title": "오견·전도·만의 해설",
+    "first": "unit-v-02-001",
+    "last": "unit-v-02-010"
+  },
+  "url": "/text/read/6f2117df76f049/",
+  "files": {
+    "edition.json": "3011661d20fd612010a0b1a054ecc99938eb700a3d559158ad8fc2be8fa1ada7",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "7e0aa2a20424e0e7da5f01e653876559dc133fd3467713e9ee4a3451348d6e98",
+    "alignment.json": "27010887ab7227c9bd849429949e77420b72e2c9a5a75a854ffd07561e30a74a"
+  }
+}

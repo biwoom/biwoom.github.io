@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-24fe6d0e603593",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제8 분별정품",
+    "title": "정려·삼마지의 정의와 무색정",
+    "first": "unit-viii-01-001",
+    "last": "unit-viii-01-015"
+  },
+  "url": "/text/read/24fe6d0e603593/",
+  "files": {
+    "edition.json": "6215f19020e9aae438877d14c96e75de8e36e2e4aaeb6c2f09d0125b4b38580b",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "ddf141664f4f14c7f9934012a028588b91df79856d373219d6f5bd9aa6027979",
+    "alignment.json": "ed182acec95618ce21b1bfb386571b54e2ddadd0570d70194d6d0df8c3d8361b"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-2516dd669904ce",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제9품 본주품",
+    "title": "세 때의 본주와 유무 분별에 대한 가책",
+    "first": "JGS-U000431-P01",
+    "last": "JGS-U000433-P01"
+  },
+  "url": "/text/read/2516dd669904ce/",
+  "files": {
+    "edition.json": "89dbb6c1176d33f2f8bd66f1955b25d6de2543e764e42d17193786df67397e43",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "8cdebfae0cb260179211edf3caa5f7ad5aa5145eb8bb717bf7f92d44480d9519",
+    "alignment.json": "b933462d2f47d22e241cfab1f6e9362218ff8531d42c71e13765f81bb4939027"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-659bd54b5e3c60",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제14품 합품",
+    "title": "여섯째 게의 주먹과 병 및 비인",
+    "first": "JGS-U000646-P01",
+    "last": "JGS-U000647-P01"
+  },
+  "url": "/text/read/659bd54b5e3c60/",
+  "files": {
+    "edition.json": "e21cec0f0acceb061dbe58b0053487c61bd2711b6ae088d56ab31effc376d0d5",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "7a5f87de41c4e6425e3615c306cd1093b1dd295c51db02824631584a0d123e84",
+    "alignment.json": "c34f8d06afda161653bac0ac189f4fe2392af698b797d9a580f342c1dde821f1"
+  }
+}

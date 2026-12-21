@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { glob, type Loader } from "astro/loaders";
-import { projectPaths, normalizeContentPath, relativeContentPath, archivePaths } from "../../scripts/lib/paths.mjs";
+import { projectPaths, normalizeContentPath, relativeContentPath, archivePaths, editionPaths } from "../../scripts/lib/paths.mjs";
 import { normalize, mediaEntries, readRegistry, parse, isPublicSource, hash } from "../../scripts/lib/content.mjs";
 import { watchContent } from "../../scripts/lib/watch-content.mjs";
 import { acceptsCollectionChange, isDocumentEdit, isNewsContentChange, registryPolicy, refreshMode } from "../../scripts/lib/content-refresh.mjs";
@@ -15,8 +15,8 @@ import { prepare } from "../../scripts/prepare-content.mjs";
 // Archive files share the text collection, schema and Markdown processor. The
 // ordinary glob may delete old IDs, so always attach the verified snapshot last.
 async function loadArchive(context: Parameters<Loader["load"]>[0], registry: ReturnType<typeof prepare>) {
-  const archive = archivePaths();
-  if (!archive) return;
+  for (const archive of [archivePaths(),editionPaths()]) {
+  if (!archive) continue;
   const cache = resultCache("bodies", projectPaths().root);
   const rules = markdownRules(projectPaths().root);
   for (const key of Object.keys(archive.files)) {
@@ -48,6 +48,7 @@ async function loadArchive(context: Parameters<Loader["load"]>[0], registry: Ret
       filePath:path.relative(projectPaths().root,filePath)});
   }
   cache.report();
+  }
 }
 
 export function markdownLoader(name: string): Loader {

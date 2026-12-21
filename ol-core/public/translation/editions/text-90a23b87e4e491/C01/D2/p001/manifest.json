@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-90a23b87e4e491",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제6 분별현성품",
+    "title": "사성제의 현관과 견도의 성자",
+    "first": "unit-vi-04-001",
+    "last": "unit-vi-04-012"
+  },
+  "url": "/text/read/90a23b87e4e491/",
+  "files": {
+    "edition.json": "b159513e8d6cf7352237ec72cde0682aac456ad09a0e630627fae56a617a9f77",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "55362c115793b59b883234cce6923659bcbcd6e8276d618f336acc4c29f41bd2",
+    "alignment.json": "355f37c82dc767683ab1f89d6b895b2a0d219ecae689c075304b365cd6c5d5c8"
+  }
+}

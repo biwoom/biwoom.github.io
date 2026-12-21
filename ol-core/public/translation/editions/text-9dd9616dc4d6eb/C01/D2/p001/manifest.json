@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-9dd9616dc4d6eb",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제3 분별세품",
+    "title": "겁과 세계의 성괴 및 물질론 논쟁",
+    "first": "unit-iii-06-001",
+    "last": "unit-iii-06-018"
+  },
+  "url": "/text/read/9dd9616dc4d6eb/",
+  "files": {
+    "edition.json": "b91ce57ef35c82916ea97d9b26a23617a9ac7d10b6ab545119b421dfe34e4187",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "5d850968a73c83964374803eaf0bdd6beac43aefb8557fd0977c980a954123bb",
+    "alignment.json": "1a7b62abf77fe47641afbcce3cf146a015c1ce6dbf6d4462f244c9107e375fe1"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-7bbc779843916e",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제5품 육종품",
+    "title": "유무를 보는 견해와 방편",
+    "first": "JGS-U000238-P01",
+    "last": "JGS-U000241-P01"
+  },
+  "url": "/text/read/7bbc779843916e/",
+  "files": {
+    "edition.json": "015b43649693af139c33465a6637c201382144240420ace0563f4e858c004b73",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "65a62dd8a2e9da3e86a9fad5ae18190135ca6728313973df5d4ceaa38aed0d7a",
+    "alignment.json": "ecc716d5286145515abd11fd5d4e233d0a36748ec0e8a0110784475dc16c6be8"
+  }
+}

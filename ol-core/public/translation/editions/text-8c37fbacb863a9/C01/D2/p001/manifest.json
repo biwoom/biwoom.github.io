@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-8c37fbacb863a9",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제17품 업품",
+    "title": "불실법을 세우는 서두와 채권 문서의 비유",
+    "first": "JGS-U000751-P01",
+    "last": "JGS-U000754-P01"
+  },
+  "url": "/text/read/8c37fbacb863a9/",
+  "files": {
+    "edition.json": "2d965da511876d70cf7fdf16d743d6b94a0aaae558e593ddbca6540c2325381b",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "d90c83f95b154ddf14bb9fd507ef266540f107146a436419551cabdab036b465",
+    "alignment.json": "af090806d87f8e7db856d9ff6639806c3ef5ae04ade21ab57336e87e01464da6"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-cbb72407408d2b",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제20품 인과품",
+    "title": "삼세 인과의 화합과 불화합",
+    "first": "JGS-U000901-P01",
+    "last": "JGS-U000905-P01"
+  },
+  "url": "/text/read/cbb72407408d2b/",
+  "files": {
+    "edition.json": "a1a6b8d9e9e1cdfab1be792e5b5242cb9d5385f730f52c92d36a721d54d89429",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "b37de105ffcf57c604066d9a257f94c2cf65c53fb3ab0a1be6fc4f6e3e4f68a2",
+    "alignment.json": "0cd3ea1ab8c75ef5741b414d8b3da3640807614cfbd5d8a17c6386abd3e6f8ea"
+  }
+}

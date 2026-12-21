@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-6da4df4a1246d2",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제24품 사제품",
+    "title": "자성의 유에 돌려주는 사제와 삼보의 허물",
+    "first": "JGS-U001062-P01",
+    "last": "JGS-U001065-P01"
+  },
+  "url": "/text/read/6da4df4a1246d2/",
+  "files": {
+    "edition.json": "abdef372e2e6a3c5e2af97bf669022edfcea4fb0ed37ab643c94556ab3129b52",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "c289f3e140220366ecc92c10b217284bbe7ab2c9ba251abbeab1eef08506cec9",
+    "alignment.json": "9cda5b830483a95da5c0a72681c88964ebbc6340358194bdf28e9f8168691944"
+  }
+}

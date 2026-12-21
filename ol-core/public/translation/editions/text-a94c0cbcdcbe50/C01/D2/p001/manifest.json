@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-a94c0cbcdcbe50",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제23품 관전도품",
+    "title": "삼시와 명칭에 의거해 전도와 비전도를 논파하다",
+    "first": "JGS-U001023-P01",
+    "last": "JGS-U001025-P01"
+  },
+  "url": "/text/read/a94c0cbcdcbe50/",
+  "files": {
+    "edition.json": "d67afa588c58096510fde372ddfa4149dc47eeb076677842174ba8f0f14d55af",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "8f5c8a7afdcc6da194900ee70ea5e6324be5b1c9f97ed3403dbad8c24fa5b581",
+    "alignment.json": "5d54981f340dea620113e26d71133ac80203a1cb5e8e1dd31746978f7c373b8d"
+  }
+}

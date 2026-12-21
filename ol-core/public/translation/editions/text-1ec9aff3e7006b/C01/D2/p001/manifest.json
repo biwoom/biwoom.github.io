@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-1ec9aff3e7006b",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제25품 열반품",
+    "title": "유와 무가 열반이라는 주장의 개별 논파",
+    "first": "JGS-U001092-P01",
+    "last": "JGS-U001096-P01"
+  },
+  "url": "/text/read/1ec9aff3e7006b/",
+  "files": {
+    "edition.json": "378405f7c6f7267394b3fc207767f1602f71ce4950e202448dd41adc0de5ad00",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "c960ef92cca467e8fb5860fb17c2c05f57aab646b13867abb0160d42a7a58c45",
+    "alignment.json": "9b8990d7f1f54e526adddfed2eac48212fb886625ca097bb8ee6e3f113c9c7f5"
+  }
+}

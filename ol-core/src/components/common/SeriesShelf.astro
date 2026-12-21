@@ -63,7 +63,7 @@ const filters = [
   <section class="section series-shelf" aria-labelledby="collection-title">
     <div class="heading">
       <div><div class="kicker">01 / SERIES</div><h2 id="collection-title">시리즈</h2>
-        <p>한데 엮인 문헌은 책의 차례를 따라, 한 저자의 여러 저술은 문헌별로 살펴봅니다.</p>
+        <p>한데 엮인 총서와 한 저자의 여러 저술, 같은 논서를 풀이한 주석들을 모아 읽습니다.</p>
       </div>
     </div>
     <div class="categories" aria-label="불교문헌 시리즈 목록">
@@ -75,7 +75,7 @@ const filters = [
         <div class="meta"><span>{catalogSummary(hostRows).label}</span><strong>전체 목차 →</strong></div>
       </a>}
       {authors.map(item => <a class="cat series-card" data-series={item.id} href={url(item.url)}>
-        <div class="kicker">저자별 모음　/　문헌별 목차</div>
+        <div class="kicker">{item.kind}　/　문헌별 목차</div>
         <h3>{item.label} 시리즈</h3>
         <p>{item.description}</p>
         <p class="range">{item.works.map(work => work.label).join(" · ")}</p>

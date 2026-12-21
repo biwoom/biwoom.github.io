@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-0fee145e9ccd43",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제1 분별계품",
+    "title": "분류의 배열과 십팔계의 속성",
+    "first": "unit-c001",
+    "last": "unit-c042"
+  },
+  "url": "/text/read/0fee145e9ccd43/",
+  "files": {
+    "edition.json": "47411c6ef90fd3b889f51e7e3309f356418c66bc49a9802b13863ac7c65d1b45",
+    "checks.json": "0aa87f968754a82adfa1c66cd494cb427b999082409411a660a86e089adcc075",
+    "source.json": "da827cbe0b189f18690a51cf079db49b9608f7ad5240cf735ca8641a67fd61e5",
+    "alignment.json": "b961e92f521419f53276ba698869a7c47689037694cc44329594b93d69d794d0"
+  }
+}

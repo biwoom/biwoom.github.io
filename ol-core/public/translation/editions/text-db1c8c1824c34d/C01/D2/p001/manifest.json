@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-db1c8c1824c34d",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제5 분별수면품",
+    "title": "변행수면·소연·선악성과 계박",
+    "first": "unit-v-03-001",
+    "last": "unit-v-03-012"
+  },
+  "url": "/text/read/db1c8c1824c34d/",
+  "files": {
+    "edition.json": "98ce55956bbba9c90292004749496e4a24f01b671e0e677fccef686448f8266c",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "6f9a48623e159e7be5e660670808f5a9a63170f19c67be2f2b26dad36b4ab4b3",
+    "alignment.json": "45f2741df734adef1c3c8c870d4eb35e1c1406aa91409e6b34da8301e0baeb1b"
+  }
+}

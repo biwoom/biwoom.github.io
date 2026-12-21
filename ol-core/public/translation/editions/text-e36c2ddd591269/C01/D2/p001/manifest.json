@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-e36c2ddd591269",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제23품 관전도품",
+    "title": "육진과 정·부정 및 삼독을 논파하다",
+    "first": "JGS-U001014-P01",
+    "last": "JGS-U001017-P01"
+  },
+  "url": "/text/read/e36c2ddd591269/",
+  "files": {
+    "edition.json": "3a8f5706c27cac71627a70b905172a2b796bf7bf5bea959c6f546411556744d3",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "1eb40a2c9067a762eb27e95833ba6cc35c3926d132fbe97d1448d9b13d11c902",
+    "alignment.json": "78c4bef018b9c8610a85f6232b00020139debf0027ee4dd125dc4296cb0c512c"
+  }
+}

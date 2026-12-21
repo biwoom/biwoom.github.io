@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-08c6e618c86185",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제4 분별업품",
+    "title": "십업도의 체성과 성립 조건",
+    "first": "unit-iv-06-001",
+    "last": "unit-iv-06-020"
+  },
+  "url": "/text/read/08c6e618c86185/",
+  "files": {
+    "edition.json": "bcf6394e33c89da71a54b88a8a9e8505b29a10b73a79df875859436db2bd086f",
+    "checks.json": "3d2888f4a75d06538a44534ecf23cf6eedc2b8fa5240a46a681bd7c60a5567d0",
+    "source.json": "720a4e8c6316b0f4265361d553dfcbc8c06c3d22d4e7ae9d4d5040f422bc5d06",
+    "alignment.json": "b250b65d98c9a8b92765e4a93748ed3b0279eade501e2c194e255e7cafd9bfe4"
+  }
+}

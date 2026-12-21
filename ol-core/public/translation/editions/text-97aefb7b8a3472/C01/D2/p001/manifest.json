@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-97aefb7b8a3472",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제26품 십이인연품",
+    "title": "연기와 연생의 사구 및 역관의 정멸",
+    "first": "JGS-U001163-P01",
+    "last": "JGS-U001166-P01"
+  },
+  "url": "/text/read/97aefb7b8a3472/",
+  "files": {
+    "edition.json": "51f2e704b436d26d92869c7f2bd705f6085ca91c2792983aee9d7c1917b6a04e",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "33f28507f1edfb1550e1efe5fd31cbe37c0d456de9c4f11a427ba69d5597472a",
+    "alignment.json": "da27c3b01d697da7bfc548af35846f4a062c174eb218ba09edc2db4ae96b7bad"
+  }
+}

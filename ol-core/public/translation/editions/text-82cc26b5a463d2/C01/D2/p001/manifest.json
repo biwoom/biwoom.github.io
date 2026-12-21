@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-82cc26b5a463d2",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제25품 열반품",
+    "title": "열반을 논파하는 네 이유와 품의 과문",
+    "first": "JGS-U001083-P01",
+    "last": "JGS-U001085-P01"
+  },
+  "url": "/text/read/82cc26b5a463d2/",
+  "files": {
+    "edition.json": "6958d85c2258bfd45f70f78328b5a7089bdff3f49ea42d080d4d055aa85174d2",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "98972910f0bec6d6b886e3357fdcf3aae7bd970aebe9b5acdb70be2b147ef93d",
+    "alignment.json": "40d0ce6abfee7dc544afab65fdfd4347a78f34ff6b0e50768d8c96e2e196749f"
+  }
+}

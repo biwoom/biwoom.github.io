@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-07d51577f9c353",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제24품 사제품",
+    "title": "제18게의 네 독법과 인연의 포섭",
+    "first": "JGS-U001058-P01",
+    "last": "JGS-U001061-P01"
+  },
+  "url": "/text/read/07d51577f9c353/",
+  "files": {
+    "edition.json": "b805583e4238d7c66ced791a3e823b8b1eb586afef21134a47ca6b2bfdf2cc98",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "32092ce356ffda932ea1e44b76c41619c8e2495fa303dd4a8f0ff1cdc9f15911",
+    "alignment.json": "42a7b350c1d6f32863650196a362f6650efbb3d63c61696a4bc77de020e66ad6"
+  }
+}

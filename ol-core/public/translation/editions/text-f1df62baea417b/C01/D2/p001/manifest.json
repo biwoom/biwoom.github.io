@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-f1df62baea417b",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제8 분별정품",
+    "title": "정려지와 낙수의 해석",
+    "first": "unit-viii-02-001",
+    "last": "unit-viii-02-011"
+  },
+  "url": "/text/read/f1df62baea417b/",
+  "files": {
+    "edition.json": "faa2c9ec3e46adfd987d112434e200de9f1a03ee8b41a44d50731d5e76c911d1",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "a7b5e20e484cc2d6226df025b9314e6b7cd5769be43d6fd324f0cc296bbe2f16",
+    "alignment.json": "2e2681020077e054b64dbf1feacc388c18105213aa114028f4d15a6447c08b9c"
+  }
+}

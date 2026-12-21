@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-c7e80c8b4f7d19",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제24품 사제품",
+    "title": "논적이 공에 돌리는 출세간과 세간의 허물",
+    "first": "JGS-U001043-P01",
+    "last": "JGS-U001045-P01"
+  },
+  "url": "/text/read/c7e80c8b4f7d19/",
+  "files": {
+    "edition.json": "5a450ee14978575d13ab2f8443ab2069edc4f642597b73d55b4be18512a241ba",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "dfba5025851c3e0c5426b496f41d7b25c4a606e6c37a055fc74b82a8d6e9ec71",
+    "alignment.json": "42f8ad063241a506d69d5cf32942d96667c7f09772791c34642fec740e3fe66f"
+  }
+}

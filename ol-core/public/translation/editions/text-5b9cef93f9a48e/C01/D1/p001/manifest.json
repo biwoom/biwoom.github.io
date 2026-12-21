@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-5b9cef93f9a48e",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제26품 십이인연품",
+    "title": "무명과 행이 생사의 인이 되는 방식",
+    "first": "JGS-U001137-P01",
+    "last": "JGS-U001141-P01"
+  },
+  "url": "/text/read/5b9cef93f9a48e/",
+  "files": {
+    "edition.json": "9729de7ac04c5ea9a5888b15e84874cf3249d053e18287ae0ec34eb24f690b38",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "99f8ab00ad1dff9599af8f0d03dc17e74965081186b9c7622057f1adb29abf9c",
+    "alignment.json": "ad7fef7601ed8a04c2adb7b7d206c52101e91254fdd5bedfdea53c9ee153dd41"
+  }
+}

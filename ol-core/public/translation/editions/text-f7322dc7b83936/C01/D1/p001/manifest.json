@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-f7322dc7b83936",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제1품 인연품",
+    "title": "네 가지 연과 결과의 생겨남",
+    "first": "JGS-U000071-P01",
+    "last": "JGS-U000084-P03"
+  },
+  "url": "/text/read/f7322dc7b83936/",
+  "files": {
+    "edition.json": "fc191920f87921dcea1c4cebc036d7f63103ece2f80732f1b6a517c510d21764",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "d87d37edba00dda2b41cb17b73bb34a0afebeca9ca79af270b15a52a9119d617",
+    "alignment.json": "e1081dc418e0e158575d765e8d245a9b13db2303188709d1ed6b50413c5405cd"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-9ecd08b3a2dfad",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제13품 행품",
+    "title": "자성과 변이를 둘러싼 제4게부터 제7게",
+    "first": "JGS-U000602-P01",
+    "last": "JGS-U000607-P01"
+  },
+  "url": "/text/read/9ecd08b3a2dfad/",
+  "files": {
+    "edition.json": "0d3c7b18cac2e1576ec24fc7ebb78a9a7edf33e521fceb483d55e52619a2d254",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "474190fe59139b0c4c7f4c76bcceef6fa403bb79ffa3d1486a1d5a4084d73f3f",
+    "alignment.json": "2cab123d38f978723594e541d158c8df95e7de78b3c3e6e71c0ad5eef18d3d48"
+  }
+}

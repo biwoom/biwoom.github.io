@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-34772f0f77ef8e",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제27품 관사견품",
+    "title": "하늘 존재와 인간의 상속 및 생사무시를 논파함",
+    "first": "JGS-U001197-P01",
+    "last": "JGS-U001202-P01"
+  },
+  "url": "/text/read/34772f0f77ef8e/",
+  "files": {
+    "edition.json": "c803e47a7dc99c9031b5a80e915c84c1729e6d7bdacedf5317038377b2e98df4",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "88f83b8002c9fe786ed34f87e251a25298f557fd336acd66beb404a98bc322e4",
+    "alignment.json": "80675bde028a151a50ae87e14a795c3e7e742c7d7cbf6db6d9ee8b1197442451"
+  }
+}

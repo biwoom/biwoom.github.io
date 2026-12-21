@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-a2a185a8e74cfa",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제13품 행품",
+    "title": "색의 상속을 둘러싼 논박",
+    "first": "JGS-U000581-P01",
+    "last": "JGS-U000585-P01"
+  },
+  "url": "/text/read/a2a185a8e74cfa/",
+  "files": {
+    "edition.json": "e658a7b1800e6afffe4be4c6d098a63e2d62e7160695ab889a05844b6461b2a0",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "4eecdb99cd9a7fd76d20c1fe20842d56d30b1226cb4de77469ae2ca1eb32cd62",
+    "alignment.json": "ef038cec361f50d16bff4d7dafaaa431c29f0bff21256c38456cf5dba6c4aca3"
+  }
+}

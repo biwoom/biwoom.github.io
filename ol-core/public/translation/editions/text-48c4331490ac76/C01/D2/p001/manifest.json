@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-48c4331490ac76",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제2 분별근품",
+    "title": "다섯 결과와 원인의 작용",
+    "first": "unit-ii-06-001",
+    "last": "unit-ii-06-024"
+  },
+  "url": "/text/read/48c4331490ac76/",
+  "files": {
+    "edition.json": "fc6f0bb7ca930b7b6818882aaec8aac128ef50f9f4b8ff11b137be6d1404fb45",
+    "checks.json": "0aa87f968754a82adfa1c66cd494cb427b999082409411a660a86e089adcc075",
+    "source.json": "d3c7fb66b62f6cec644eec05cdd8ca13e12d26c900362e6dfd6fb93d410c2f19",
+    "alignment.json": "22292526b8ec43084c4f6e092961e0d74a1879b45abb7bc0079ef49f65a26c48"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-142731c1da1686",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제3 분별세품",
+    "title": "삼계·오취·식주와 유정의 분류",
+    "first": "unit-iii-01-001",
+    "last": "unit-iii-01-019"
+  },
+  "url": "/text/read/142731c1da1686/",
+  "files": {
+    "edition.json": "f4a19abe3193fe01aa25ca77b5d8d85fa9052c45c496eca1f325c5c21e8f3193",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "d3e7c2d04fba3c2415fdabbcbc0971738ed5a9f45fe22badf1d37effdf296540",
+    "alignment.json": "4931c07baf9d1cc9bea10dfc59b8c78dc1f183f62e725f2bfed2cdda0a2bdd5d"
+  }
+}

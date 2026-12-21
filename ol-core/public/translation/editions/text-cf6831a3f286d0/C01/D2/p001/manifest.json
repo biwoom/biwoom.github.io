@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-cf6831a3f286d0",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제7품 삼상품",
+    "title": "등불과 어둠, 스스로 낳음과 남을 낳음",
+    "first": "JGS-U000325-P01",
+    "last": "JGS-U000331-P01"
+  },
+  "url": "/text/read/cf6831a3f286d0/",
+  "files": {
+    "edition.json": "7c45e711df84a11feceace3b6ece69e7b3b0e3909435d918a0e028107eb15525",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "d916d1d7aaae39cad87fc30f56d9e64a96ba68b1f79a0864d619c8a3f7fa1705",
+    "alignment.json": "5a030bfb90a483b48172a7df4283e3230fdb06476b9c71afe437a76800bbe4f0"
+  }
+}

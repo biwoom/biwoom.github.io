@@ -18,6 +18,7 @@ const base='/translation/editions/'+item.path+'/';
       <p>{item.key} · {checks.human?'인간 감수 완료':'인간 전편 감수 전'}</p>
       {panel==='history'?<>
         <p>{checks.summary}</p>
+        {Astro.props.edition.notice?.source && <a href={Astro.props.edition.notice.source}>GRETIL 전자본 ↗</a>}
         <ol class="review-timeline">{list.map(v=><li aria-current={v===item?'step':undefined} data-released>
           <strong>{v.label}</strong><a href={url(personalHref(v))} data-edition-link>{v.key} · 이 판 읽기 →</a>
         </li>)}</ol>

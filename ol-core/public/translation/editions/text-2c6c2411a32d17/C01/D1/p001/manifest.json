@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-2c6c2411a32d17",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제7품 삼상품",
+    "title": "삼상을 논하는 이유",
+    "first": "JGS-U000289-P01",
+    "last": "JGS-U000293-P01"
+  },
+  "url": "/text/read/2c6c2411a32d17/",
+  "files": {
+    "edition.json": "75d5df99cd92c6727bc3a1084bc9166c3253eb5a318c1d6086c4245235d3658a",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "38868f2348562981b877b1f322362fd3b65a2564045ff2d6d8a38874ddb465c7",
+    "alignment.json": "9417b5c4e47807321b249ab6279c11bd0358dcb5f444de97d0a248a7a69f6a10"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-ee2f2bb5490d7f",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제3품 세간",
+    "title": "기세간과 유정의 거처",
+    "first": "unit-cj-03-124",
+    "last": "unit-cj-03-227"
+  },
+  "url": "/text/read/ee2f2bb5490d7f/",
+  "files": {
+    "edition.json": "fb7688e555ef78e6fc460f664f6d0862f092494088b2cfd221882b4eecfcf8ba",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

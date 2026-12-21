@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-e67f30a71b6a32",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제8품 등지",
+    "title": "등지의 득과 이행 및 삼매",
+    "first": "unit-cj-08-024",
+    "last": "unit-cj-08-045"
+  },
+  "url": "/text/read/e67f30a71b6a32/",
+  "files": {
+    "edition.json": "0577bc6646f90d097228dfbb5920b1469e71fefeae4b7f420fe50c386a857618",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

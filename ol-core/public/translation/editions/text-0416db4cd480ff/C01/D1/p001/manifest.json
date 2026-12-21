@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-0416db4cd480ff",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제16품 박해품",
+    "title": "여덟째 게의 유위해탈과 삼시",
+    "first": "JGS-U000719-P01",
+    "last": "JGS-U000721-P01"
+  },
+  "url": "/text/read/0416db4cd480ff/",
+  "files": {
+    "edition.json": "b6be938c635ba79b0251d629017944cc5b0c77c84fd0cc0ac0537caee7f9f486",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "b8ef0034ece97f1cb6a5716e54ad0cc50bc2cce00cba3b50a1e09e198317eea8",
+    "alignment.json": "0e39b4d7c88accd3f9045439592639545e57d1f70f6973ef3a80fbf3b61e9f19"
+  }
+}

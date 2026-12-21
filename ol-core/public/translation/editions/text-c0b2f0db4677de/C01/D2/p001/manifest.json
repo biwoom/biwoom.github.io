@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-c0b2f0db4677de",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제13품 행품",
+    "title": "허광과 망취에서 공을 드러냄",
+    "first": "JGS-U000572-P01",
+    "last": "JGS-U000576-P01"
+  },
+  "url": "/text/read/c0b2f0db4677de/",
+  "files": {
+    "edition.json": "cd2935c610ca5b89feec82a3c483a7d617ed431978311e279335f7a42ad7f51d",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "2c4bd56212652ea4a91f9ad551d98ec7a363eeea3f06ef6bdf19c42e02e32191",
+    "alignment.json": "f71096922f8818373ea0f137f1a74b4292a3504be6729c49656a81ca62f0681a"
+  }
+}

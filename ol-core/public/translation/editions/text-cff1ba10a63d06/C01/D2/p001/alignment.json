@@ -1,0 +1,156 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "unit-d001"
+    },
+    {
+      "source": "s2",
+      "target": "unit-d002"
+    },
+    {
+      "source": "s3",
+      "target": "unit-d003"
+    },
+    {
+      "source": "s4",
+      "target": "unit-d004"
+    },
+    {
+      "source": "s5",
+      "target": "unit-d005"
+    },
+    {
+      "source": "s6",
+      "target": "unit-d006"
+    },
+    {
+      "source": "s7",
+      "target": "unit-d007"
+    },
+    {
+      "source": "s8",
+      "target": "unit-d008"
+    },
+    {
+      "source": "s9",
+      "target": "unit-d009"
+    },
+    {
+      "source": "s10",
+      "target": "unit-d010"
+    },
+    {
+      "source": "s11",
+      "target": "unit-d011"
+    },
+    {
+      "source": "s12",
+      "target": "unit-d012"
+    },
+    {
+      "source": "s13",
+      "target": "unit-d013"
+    },
+    {
+      "source": "s14",
+      "target": "unit-d014"
+    },
+    {
+      "source": "s15",
+      "target": "unit-d015"
+    },
+    {
+      "source": "s16",
+      "target": "unit-d016"
+    },
+    {
+      "source": "s17",
+      "target": "unit-d017"
+    },
+    {
+      "source": "s18",
+      "target": "unit-d018"
+    },
+    {
+      "source": "s19",
+      "target": "unit-d019"
+    },
+    {
+      "source": "s20",
+      "target": "unit-d020"
+    },
+    {
+      "source": "s21",
+      "target": "unit-d021"
+    },
+    {
+      "source": "s22",
+      "target": "unit-d022"
+    },
+    {
+      "source": "s23",
+      "target": "unit-d023"
+    },
+    {
+      "source": "s24",
+      "target": "unit-d024"
+    },
+    {
+      "source": "s25",
+      "target": "unit-d025"
+    },
+    {
+      "source": "s26",
+      "target": "unit-d026"
+    },
+    {
+      "source": "s27",
+      "target": "unit-d027"
+    },
+    {
+      "source": "s28",
+      "target": "unit-d028"
+    },
+    {
+      "source": "s29",
+      "target": "unit-d029"
+    },
+    {
+      "source": "s30",
+      "target": "unit-d030"
+    },
+    {
+      "source": "s31",
+      "target": "unit-d031"
+    },
+    {
+      "source": "s32",
+      "target": "unit-d032"
+    },
+    {
+      "source": "s33",
+      "target": "unit-d033"
+    },
+    {
+      "source": "s34",
+      "target": "unit-d034"
+    },
+    {
+      "source": "s35",
+      "target": "unit-d035"
+    },
+    {
+      "source": "s36",
+      "target": "unit-d036"
+    },
+    {
+      "source": "s37",
+      "target": "unit-d037"
+    },
+    {
+      "source": "s38",
+      "target": "unit-d038"
+    }
+  ]
+}

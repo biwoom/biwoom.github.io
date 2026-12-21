@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-3b3be6fde6fcbb",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제6 분별현성품",
+    "title": "아라한의 성립·수도·사문과·법륜",
+    "first": "unit-vi-07-001",
+    "last": "unit-vi-07-015"
+  },
+  "url": "/text/read/3b3be6fde6fcbb/",
+  "files": {
+    "edition.json": "fba56423426e8bba6d782b44fb5b8ea61ac4b0e80ee92445f5ad6788c3f7068a",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "d71d82f3eb992ce9a6cac2c585e9161430f463be02b0a690e6fb6163047e6796",
+    "alignment.json": "88e18f3b476f7a629b6f525924132b1ecf6facd1d64bcb3b5ed673e061ae4030"
+  }
+}

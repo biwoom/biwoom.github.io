@@ -11,7 +11,7 @@ const load=(name:string,sha?:string)=>{
   return JSON.parse(bytes.toString());
 };
 const roles=load('pali-roles.json');
-interface Version { id:string;key:string;url:string;path:string;label:string;work:string;manifest:string;archiveHash?:string }
+interface Version { id:string;key:string;url:string;path:string;label:string;work:string;manifest:string;archiveHash?:string;sourceKey?:string }
 const index=new Map<string,Version[]>();
 for (const item of load('catalog.json') as Version[]) {
   const list=index.get(item.url)??[];
@@ -23,7 +23,7 @@ export const versionsFor=(href:string)=>index.get(href)??[];
 export const personalHref=(row:Version)=>row.archiveHash?row.url:row.url+'editions/'+row.key+'/';
 export function personalEdition(href:string,key?:string){
   const list=versionsFor(href);
-  const item=list.find(r=>key?r.key===key:!!r.archiveHash);
+  const item=list.find(r=>key?r.key===key:r.sourceKey?r.key==='C01/D2/p001':!!r.archiveHash);
   if(!item) throw Error('판 미등록 '+href);
   const manifest=load(item.path+'/manifest.json',item.manifest);
   if (manifest.id!==item.id || manifest.key!==item.key || manifest.url!==href || manifest.schema!=='biwoom.edition/2') throw Error('판 명세 불일치');
@@ -37,7 +37,8 @@ export function personalEdition(href:string,key?:string){
     throw Error('인계한 판의 계열과 단계 확인 '+item.path);
   const original=!!manifest.files['source.json'];
   if (original!==!!manifest.files['alignment.json']) throw Error('대응 자료 확인');
-  const rows=original?file('source.json').rows:[];
+  const source=original?file('source.json'):undefined;
+  const rows=source?.rows??[];
   const pairs=original?file('alignment.json').groups:[];
   if (rows.length!==pairs.length || pairs.some((g:{source:string;target:string},n:number)=>
     rows[n].id!==g.source||!doc.anchors.includes(g.target))) throw Error('대응 범위 오류');
@@ -45,7 +46,7 @@ export function personalEdition(href:string,key?:string){
     '```original\n'+rows[+n-1].text+'\n```');
   const exceptions=Object.fromEntries(pairs.filter((g:{target:string})=>roles[g.target])
     .map((g:{target:string})=>[g.target,roles[g.target]]));
-  return {item,list,checks,doc,original,markdown,exceptions,peer:list.find(row=>row!==item),
+  return {item,list,checks,doc,original,markdown,exceptions,notice:source?.notice,peer:list.find(row=>row!==item),
     files:Object.keys(manifest.files).concat('manifest.json')};
 }
 export type Personal = ReturnType<typeof personalEdition>;

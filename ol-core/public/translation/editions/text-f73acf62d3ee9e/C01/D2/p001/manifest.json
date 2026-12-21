@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-f73acf62d3ee9e",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제4품 업",
+    "title": "보살의 행과 세 가지 복업사",
+    "first": "unit-cj-04-204",
+    "last": "unit-cj-04-262"
+  },
+  "url": "/text/read/f73acf62d3ee9e/",
+  "files": {
+    "edition.json": "a1dc13ae543572c6cb799ed0d0f15c411f9f0cabda0a93f03c9dc72d66941026",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

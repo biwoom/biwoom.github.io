@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-60c3f79d089fef",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제5품 수면",
+    "title": "번뇌의 이름과 단절 및 변지",
+    "first": "unit-cj-05-082",
+    "last": "unit-cj-05-133"
+  },
+  "url": "/text/read/60c3f79d089fef/",
+  "files": {
+    "edition.json": "2c75d8bfdb643b64be9db200b9abf0223d6e49115f7abb39497271074cb0791e",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

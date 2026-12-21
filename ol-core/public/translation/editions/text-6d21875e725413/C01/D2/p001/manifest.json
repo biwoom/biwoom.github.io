@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-6d21875e725413",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제7품 삼상품",
+    "title": "삼세와 자타 및 유무에 따른 생의 논파",
+    "first": "JGS-U000346-P01",
+    "last": "JGS-U000350-P01"
+  },
+  "url": "/text/read/6d21875e725413/",
+  "files": {
+    "edition.json": "9a0a8e1ab8a1df257498e0991eec1b609e8c4022f1219e0424f478381d4253ab",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "65e231b25179adbbbc30230f36562558de5ffa28529533ab7d8b57670cade5df",
+    "alignment.json": "6250d4a3ba6e426380997469d56a3a9c2cf90925efc91f4a5638f95a099ac04b"
+  }
+}

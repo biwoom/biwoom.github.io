@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-b2195672e5eefa",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제1품 계",
+    "title": "유위법과 색온",
+    "first": "unit-cj-01-001",
+    "last": "unit-cj-01-042"
+  },
+  "url": "/text/read/b2195672e5eefa/",
+  "files": {
+    "edition.json": "757a75b01837d819d95a1f059cbf50f4184cdabf780fe859d4dd3dc4d8da7a1c",
+    "checks.json": "e2f84a47d33f7927a9c40a820d7c74365041fcc39f5b165b658359da4c8f4bd7"
+  }
+}

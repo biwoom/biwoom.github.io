@@ -1,5 +1,5 @@
 import {editionLabel} from './lib/translation-v1/edition-label.mjs';
-import { projectPaths, contentFile } from './lib/paths.mjs';
+import { projectPaths, contentFile, editionPaths } from './lib/paths.mjs';
 import { frontIdentity, isLiterature, jungtoWorkId, summarizeEditions } from './lib/library-works.mjs';
 import { loadProjects, projectDocuments, readerDocument } from './lib/translation-v1/projects.mjs';
 const projects=loadProjects(), publications=projectDocuments(projects);
@@ -286,7 +286,7 @@ for (const [source, record] of Object.entries(registry.files)) {
     const init = html.indexOf('data-reader-view-init');
     assert.ok(init > html.indexOf(main) && init < html.indexOf('data-reader-resizable-grid'), record.url);
     assert.ok(html.includes('data-view="read"') && html.includes('data-view="study"'), record.url);
-    assert.equal(html.includes('data-view="compare"'), html.includes('data-personal-edition=') && hasOriginalBlocks(fs.readFileSync(file,'utf8')), record.url);
+    assert.equal(html.includes('data-view="compare"'), html.includes('data-personal-edition=') && (!!editionPaths()?.files[source] || hasOriginalBlocks(fs.readFileSync(file,'utf8'))), record.url);
     assert.equal((html.match(/data-text-list-content/g) ?? []).length, 1);
     assert.equal((html.match(/data-text-panel-slot/g) ?? []).length, 1);
     assert.match(html, /data-text-panel="toc"/);
@@ -618,6 +618,20 @@ for (const section of ["text"]) {
     const row = [...index.matchAll(/<tr data-library-item[^>]*>[\s\S]*?<\/tr>/g)].map(m=>m[0]).find(item=>item.includes('data-work-link href="'+href+'"'));
     assert.ok(row?.includes('href="/text/series/jizang/"'),href);
   }
+  const kosa = fs.readFileSync(path.join(dist,'text/series/kosa/index.html'),'utf8');
+  assert.ok(collectionIndex.includes('data-series="kosa" href="/text/series/kosa/"'));
+  for (const [seriesId,shelf,ids,category] of [
+    ['kosa',kosa,['text-0284e68bb30588','text-b0f2088e65c9ec'],'아비달마부'],
+    ['jizang',author,['text-2232d4ff6b88a8','text-cf06bceeef0f8e','text-9058888fb75b3c'],'중관부'],
+  ]) {
+    assert.deepEqual([...shelf.matchAll(/data-member="([^"]+)"/g)].map(m=>m[1]),ids);
+    for(const id of ids) {
+      const book=Object.values(registry.files).find(r=>r.id===id);
+      assert.ok(book.seriesKey.includes(category));
+      assert.ok(shelf.includes('href="'+book.url+'"'));
+      assert.ok(fs.readFileSync(path.join(dist,book.url,'index.html'),'utf8').includes('href="/text/series/'+seriesId+'/"'));
+    }
+  }
   const workLinks = [...index.matchAll(/<a data-work-link[^>]*href="([^"]+)"/g)].map(([, href]) => href);
   assert.deepEqual(workLinks.sort(), rows.sort(), `${section}: menu must list all public works`);
   for (const url of series.values()) {
@@ -692,7 +706,7 @@ for (const section of ["text"]) {
     } else {
       assert.match(overview,/검토본/);
       assert.doesNotMatch(overview,/단계 미연계/);
-      assert.equal(overview.includes('compare=source'),!detail.includes('미얀마어 원문은 싣지 않습니다'));
+      assert.equal(overview.includes('compare=source'),!detail.includes('미얀마어 원문은 싣지 않습니다') && !detail.includes('티베트어 전문은 싣지 않았다'));
       assert.equal(overview.includes('compare=versions'),overview.includes('초역본·검토본'));
       const targets = [...overview.matchAll(/href="#(text-group-\d+)"/g)].map(m => m[1]);
       const groups = [...detail.matchAll(/<details [^>]*id="(text-group-\d+)"[^>]*data-text-material-group[^>]*>/g)].map(m => m[1]);

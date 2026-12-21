@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-f6322817f3c50b",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제6 분별현성품",
+    "title": "불환의 여러 유형과 잡수정려",
+    "first": "unit-vi-06-001",
+    "last": "unit-vi-06-014"
+  },
+  "url": "/text/read/f6322817f3c50b/",
+  "files": {
+    "edition.json": "cded3b773916856b30dbaac91deebd2539bfeb84ba8d183ad7a48457f4cd03b9",
+    "checks.json": "5aa2d0f3cc9cd413baafd55d801f6a73e60b1e1bf3f4d0ca4dd3203e476efa25",
+    "source.json": "74df494c3d445aed3e606561bcad8c44d3f20abe6f10e04be3c1ecad49d7d63b",
+    "alignment.json": "2ab0217eb417c8ee29bad7e6a77ad04df90c73c044499995bfa5aa165cac692f"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-d929ea715e4939",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "침잠빼양, 아비달마장엄 · 세라제 릭죄 첸모 2020년 재편집본 SJRB-0205·0206",
+    "part": "제7품 지혜",
+    "title": "부처만의 공덕",
+    "first": "unit-cj-07-041",
+    "last": "unit-cj-07-053"
+  },
+  "url": "/text/read/d929ea715e4939/",
+  "files": {
+    "edition.json": "1ed4522ec65ceab816bc7a343eebfc5c742c1acc9f8d649e9873c06f5d5d969f",
+    "checks.json": "162036cde20aa5e1a36191df39566d4d7619f7c8edd53fd010c851e891eae392"
+  }
+}

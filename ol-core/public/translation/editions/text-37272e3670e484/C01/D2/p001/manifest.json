@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-37272e3670e484",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제2 분별근품",
+    "title": "이십이근의 뜻과 분류",
+    "first": "unit-ii-01-001",
+    "last": "unit-ii-01-044"
+  },
+  "url": "/text/read/37272e3670e484/",
+  "files": {
+    "edition.json": "f0c0b5ce10b751e2f9850294496e7a0356537bb64bc114d496d0c2a339e50e89",
+    "checks.json": "0aa87f968754a82adfa1c66cd494cb427b999082409411a660a86e089adcc075",
+    "source.json": "a80ddddc9d47f2405d9c91175c48bab19e37dc643d9fe183985469d13c39d08d",
+    "alignment.json": "55f71ac4dae1800752f2488671733810312e673ae6863a4a9d673a479a7b2e4c"
+  }
+}

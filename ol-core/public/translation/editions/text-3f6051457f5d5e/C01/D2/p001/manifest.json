@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-3f6051457f5d5e",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제9 파집아품",
+    "title": "기억·인식과 승론의 자아 비판",
+    "first": "unit-ix-03-001",
+    "last": "unit-ix-03-012"
+  },
+  "url": "/text/read/3f6051457f5d5e/",
+  "files": {
+    "edition.json": "e92ce5e356fbb969885168e52cb674d7257ae3b952127dcad6d0f32a27a64c43",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "5d7e79f1354c64b17f323cc49b7e67d4e36f957d0497f7b9aa4b9690ee79c3f5",
+    "alignment.json": "6d1359a886ddadd33eaa60c33cac475580291f1a77d47156dd0d0e998d6fbdd2"
+  }
+}

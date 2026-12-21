@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-e5721488f23dc6",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제25품 열반품",
+    "title": "유도 무도 아니라는 열반설의 논파",
+    "first": "JGS-U001104-P01",
+    "last": "JGS-U001106-P01"
+  },
+  "url": "/text/read/e5721488f23dc6/",
+  "files": {
+    "edition.json": "112d9be1ed21902ab132202c7bc5e81bfaf87d378b79e0ba336a646eae4ac0fb",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "b168bfd5adf9f3ba85910b52835ad7618a44feb4d1da459b5a6c0021ec1e8caa",
+    "alignment.json": "0ab17f9038abd2a6c4dfe9b900e4547281610e153bf37b71a45b3f912af797af"
+  }
+}

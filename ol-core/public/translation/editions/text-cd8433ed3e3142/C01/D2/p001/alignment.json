@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JGS-U000434-P01"
+    },
+    {
+      "source": "s2",
+      "target": "JGS-U000435-P01"
+    },
+    {
+      "source": "s3",
+      "target": "JGS-U000436-P01"
+    },
+    {
+      "source": "s4",
+      "target": "JGS-U000437-P01"
+    },
+    {
+      "source": "s5",
+      "target": "JGS-U000438-P01"
+    },
+    {
+      "source": "s6",
+      "target": "JGS-U000439-P01"
+    },
+    {
+      "source": "s7",
+      "target": "JGS-U000440-P01"
+    }
+  ]
+}

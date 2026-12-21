@@ -1,0 +1,72 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "unit-vi-08-001"
+    },
+    {
+      "source": "s2",
+      "target": "unit-vi-08-002"
+    },
+    {
+      "source": "s3",
+      "target": "unit-vi-08-003"
+    },
+    {
+      "source": "s4",
+      "target": "unit-vi-08-004"
+    },
+    {
+      "source": "s5",
+      "target": "unit-vi-08-005"
+    },
+    {
+      "source": "s6",
+      "target": "unit-vi-08-006"
+    },
+    {
+      "source": "s7",
+      "target": "unit-vi-08-007"
+    },
+    {
+      "source": "s8",
+      "target": "unit-vi-08-008"
+    },
+    {
+      "source": "s9",
+      "target": "unit-vi-08-009"
+    },
+    {
+      "source": "s10",
+      "target": "unit-vi-08-010"
+    },
+    {
+      "source": "s11",
+      "target": "unit-vi-08-011"
+    },
+    {
+      "source": "s12",
+      "target": "unit-vi-08-012"
+    },
+    {
+      "source": "s13",
+      "target": "unit-vi-08-013"
+    },
+    {
+      "source": "s14",
+      "target": "unit-vi-08-014"
+    },
+    {
+      "source": "s15",
+      "target": "unit-vi-08-015"
+    },
+    {
+      "source": "s16",
+      "target": "unit-vi-08-016"
+    },
+    {
+      "source": "s17",
+      "target": "unit-vi-08-017"
+    }
+  ]
+}

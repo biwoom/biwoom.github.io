@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-3cafaed9d2845d",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제24품 사제품",
+    "title": "논주의 답변과 공의 세 뜻",
+    "first": "JGS-U001046-P01",
+    "last": "JGS-U001048-P01"
+  },
+  "url": "/text/read/3cafaed9d2845d/",
+  "files": {
+    "edition.json": "eb543cb8f82a73e82c0d0df523912ebe0eae46334c06fa9c9210e923a1a1614a",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "0fa972fffdebf8f1b8379a9970d48269aec7e0ec96d180a6e1493e9d2bf07513",
+    "alignment.json": "6e667eb241d6fe9a21a0079b6c513f0596c2b25497b2bce49afafda3567304a1"
+  }
+}

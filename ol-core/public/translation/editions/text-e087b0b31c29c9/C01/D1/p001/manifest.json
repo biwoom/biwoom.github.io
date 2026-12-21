@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-e087b0b31c29c9",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제20품 인과품",
+    "title": "제9권 본의 권두와 인과품을 설하는 뜻",
+    "first": "JGS-U000863-P01",
+    "last": "JGS-U000868-P01"
+  },
+  "url": "/text/read/e087b0b31c29c9/",
+  "files": {
+    "edition.json": "1d0db321c12f0a22a6c6c48a1a0bcb387c717af42717c4efe86b3f39e826c255",
+    "checks.json": "84559e130163b519d1894df585ebf6ffcadbfe313e705900ff157f050e75fefb",
+    "source.json": "b8156d000f69d5ce2f4f3877942f6b851bc563e01a0cde2a02d5dabd7a1812ae",
+    "alignment.json": "758dc984c38b6ced6f80f0f33e1e8bffd2c6b40d1b1d8fba7dc33cc71be343d6"
+  }
+}

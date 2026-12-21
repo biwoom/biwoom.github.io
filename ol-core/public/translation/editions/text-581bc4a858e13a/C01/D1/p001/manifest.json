@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-581bc4a858e13a",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제4 분별업품",
+    "title": "율의의 종류와 표·무표의 성취",
+    "first": "unit-iv-03-001",
+    "last": "unit-iv-03-016"
+  },
+  "url": "/text/read/581bc4a858e13a/",
+  "files": {
+    "edition.json": "e8ab79a649e01fcecb12dea9a82eaee43847c00f7f7ae274b88c63ca7518e2bb",
+    "checks.json": "5aa2d0f3cc9cd413baafd55d801f6a73e60b1e1bf3f4d0ca4dd3203e476efa25",
+    "source.json": "abe9764c37f896e30888eb8cfb489179365c53e16ca4e126bae6d01026dc6071",
+    "alignment.json": "31f0c07d3590a51ea51c0e7281cfb25cb4150e3b6ef3197e5434bed896d9f7b8"
+  }
+}

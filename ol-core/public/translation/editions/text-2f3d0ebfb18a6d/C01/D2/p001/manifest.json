@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-2f3d0ebfb18a6d",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "길장, 中觀論疏 · CBETA T42n1824, XML TEI P5 (2025-01-30)",
+    "part": "제9품 본주품",
+    "title": "제근의 공과 불성·생사의 의존",
+    "first": "JGS-U000428-P01",
+    "last": "JGS-U000430-P01"
+  },
+  "url": "/text/read/2f3d0ebfb18a6d/",
+  "files": {
+    "edition.json": "224b421ec890e667f6c0b9401403bcd5ae35089a87d9ed2073e2d1c3cc98b260",
+    "checks.json": "5472eea611f41a1d6382e6400eb10f1db428ed73673fd8edf49d40ea1fc70988",
+    "source.json": "57bb9c59766b49b10693047061fa5695b65abe5a5ada1f107bd63bbea15d87de",
+    "alignment.json": "2722f83b6cea756b8107c248fd8745219a39cf837d1068635bc32b78924a107f"
+  }
+}

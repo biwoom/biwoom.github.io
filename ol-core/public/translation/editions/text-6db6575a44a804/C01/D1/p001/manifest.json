@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-6db6575a44a804",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제3 분별세품",
+    "title": "십이연기의 해석과 무명",
+    "first": "unit-iii-03-001",
+    "last": "unit-iii-03-029"
+  },
+  "url": "/text/read/6db6575a44a804/",
+  "files": {
+    "edition.json": "5e0b0686d9dc9847893f55e148de3540aecb5cd9b46ef15001cd3b056c2fc964",
+    "checks.json": "5aa2d0f3cc9cd413baafd55d801f6a73e60b1e1bf3f4d0ca4dd3203e476efa25",
+    "source.json": "bca51df405620074e52f1457cb09e6cc75dddbe42e4afd25db328608be0b10cd",
+    "alignment.json": "6e050d0f482734694ce90d2b46aa9fa0931b4842994a291e1073aea3d9f97896"
+  }
+}

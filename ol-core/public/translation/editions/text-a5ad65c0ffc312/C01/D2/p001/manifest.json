@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-a5ad65c0ffc312",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "야쇼미뜨라, Sphuṭārthā Abhidharmakośavyākhyā · 오기하라 편(1932–1936), GRETIL",
+    "part": "제5 분별수면품",
+    "title": "삼세실유에 관한 논쟁",
+    "first": "unit-v-04-001",
+    "last": "unit-v-04-012"
+  },
+  "url": "/text/read/a5ad65c0ffc312/",
+  "files": {
+    "edition.json": "b56f0ab2c57e4a77c242d7bad2e78625cf32c7fcc362cf50b73c5deaac748c54",
+    "checks.json": "70ea3f34b346b941c5fd9d8881d4b70f09313df5e3738225d48e041a879b844a",
+    "source.json": "ccbc08199ac993070c086f67cd7ebcf73e5a47e2739c19a582659a844df82ce7",
+    "alignment.json": "a8457b93340c025b0d91010a00e6789a35d23cab490c7f962e4cf718436eff9c"
+  }
+}
