@@ -27,7 +27,22 @@ const renewed=fs.readFileSync(path.join(dist,'text/read/71f95d9ec38d65/index.htm
 assert.ok(renewed.includes('신역본 · 초역본') && renewed.includes('신역본 · 검토본'));
 assert.ok(renewed.includes('data-current-edition="C01/D2/p003"'));
 assert.doesNotMatch(renewed,/기존 번역|2차학술본|단계 미연계|AI 재검토본/);
+assert.doesNotMatch(renewed,/data-edition-model|data-translation-models/);
 const records=load('catalog.json');
+const models=load('models.json');
+assert.equal(models.schema,'biwoom.edition-models/1');
+assert.deepEqual(new Set(Object.keys(models.works)),new Set(records.map(r=>r.work)));
+const registry=JSON.parse(fs.readFileSync(projectPaths().registry,'utf8'));
+for (const [work,info] of Object.entries(models.works)) {
+  const subset=records.filter(r=>r.work===work);
+  assert.equal(digest(subset.map(r=>r.manifest).sort().join('\n')),info.editionsHash);
+  const {url}=Object.values(registry.files).find(r=>r.id===work);
+  const page=fs.readFileSync(path.join(dist,url,'index.html'),'utf8');
+  for (const field of ['draft','reviewed']) {
+    assert.ok(page.includes('data-'+field+'-model>'+info[field]+'</dd>'),info.title+' '+field);
+  }
+  assert.ok(page.includes('/translation/editions/models.json') && page.includes(info.basis));
+}
 const current=editionPaths().files;
 const search=JSON.parse(fs.readFileSync(path.join(dist,'search/catalog.json'),'utf8'));
 const added=new Map();
@@ -62,6 +77,13 @@ for(const item of records){
   const groups=source?file('alignment.json').groups:[];
   const route=archiveHash?url:url+'editions/'+key+'/';
   const html=fs.readFileSync(path.join(dist,route,'index.html'),'utf8');
+  const name=models.works[item.work];
+  const pair=name.parts?name.parts[item.sourceKey.split('/')[3]]:name;
+  const model=pair[manifest.stage];
+  assert.equal(name.title,doc.title);
+  if (name.parts) assert.equal(info.summary.split(' · ')[1],model,route);
+  assert.ok(html.includes('data-edition-model>'+model+'</small>') && html.includes('data-translation-models'),route);
+  assert.ok(html.includes('<dd>'+pair.draft+'</dd>') && html.includes('<dd>'+pair.reviewed+'</dd>'),route);
   for(const token of ['data-personal-edition="'+key+'"','data-aid-trigger="history"','data-aid-trigger="help"',def.detail,def.label,'인간 전편 감수 전','/translation/editions/'+item.path+'/manifest.json']) assert.ok(html.includes(token),route+' '+token);
   // A note in Yaśomitra refers to the earlier translation of IV-08-013.
   const labels=doc.title==='명료한 뜻풀이' ? html.replace('해당 기존 번역의 실제 본문과 기록을 확인하였다.','') : html;
@@ -107,6 +129,7 @@ for(const item of records){
       counts[1]++; counts[2]+=doc.anchors.length;
       assert.equal(original.path,item.path);
       const main=fs.readFileSync(path.join(dist,url,'index.html'),'utf8');
+      assert.ok(main.includes('data-edition-model>'+model+'</small>'),url);
       assert.ok(main.includes('data-personal-edition="'+key+'"') && main.includes('data-pagefind-body'),url);
       assert.ok(main.includes('href="'+route+'"') && main.includes('href="'+url+'editions/C01/D1/p001/"'));
       assert.deepEqual(search.filter(r=>r.id===id||r.url.startsWith(url)).map(r=>r.url),[url]);

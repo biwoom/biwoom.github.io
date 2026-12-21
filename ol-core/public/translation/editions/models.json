@@ -1,0 +1,126 @@
+{
+  "schema": "biwoom.edition-models/1",
+  "works": {
+    "story-79331fa2225569": {
+      "title": "마하붓다왐사",
+      "editionsHash": "6629b03fcb60f3c31d458f080c5ebd27685f737ede640a57829226999bf372f2",
+      "basis": "책임자 확인",
+      "draft": "GPT-6.2 Sol",
+      "reviewed": "GPT-6.2 Sol"
+    },
+    "story-0c9c534969dce6": {
+      "title": "담마빠다이야기",
+      "editionsHash": "1db0539845de8ca40ce5874f20f29ff6cb9035b169aea1c1c88300076bd2c8b7",
+      "basis": "책임자 확인",
+      "draft": "GPT-6.2 Sol",
+      "reviewed": "GPT-6.2 Sol"
+    },
+    "text-2232d4ff6b88a8": {
+      "title": "삼론현의",
+      "editionsHash": "47fa2c2727bd7e0b8401f6722202761e65454b9a66d58a45ce632113248e8453",
+      "basis": "책임자 확인",
+      "draft": "GPT-6.1 Sol",
+      "reviewed": "GPT-6.2 Astra"
+    },
+    "text-cf06bceeef0f8e": {
+      "title": "대승현론",
+      "editionsHash": "08fc4386b894e993b425fe8c70050b2bdb448f6fb6d35d7966e8f6ad6c1f84c0",
+      "basis": "책임자 확인",
+      "draft": "GPT-6.1 Sol",
+      "reviewed": "GPT-6.2 Astra"
+    },
+    "text-9058888fb75b3c": {
+      "title": "중관론소",
+      "editionsHash": "7a830296e2147bbb39e835752ec2b47d02624d496d28ba3cea8b32d79a25f736",
+      "basis": "책임자 확인",
+      "draft": "GPT-6.2 Astra",
+      "reviewed": "GPT-6.2 Astra"
+    },
+    "text-0284e68bb30588": {
+      "title": "명료한 뜻풀이",
+      "editionsHash": "f002aada1483e6a025d7397297558a20841ade5767b06dd6e7380d170f01d9c2",
+      "basis": "발행 당시 기록",
+      "draft": "OpenAI GPT-6 Astra Pro",
+      "reviewed": "제1–2품 GPT-6.2 ASTRA MAX / 제3품·제5–9품 OpenAI Codex (GPT-6 계열) / 제4품 OpenAI Codex (GPT-6.2 Sol)",
+      "parts": {
+        "001.제1 분별계품": {
+          "draft": "OpenAI GPT-6 Astra Pro",
+          "reviewed": "GPT-6.2 ASTRA MAX"
+        },
+        "002.제2 분별근품": {
+          "draft": "OpenAI GPT-6 Astra Pro",
+          "reviewed": "GPT-6.2 ASTRA MAX"
+        },
+        "003.제3 분별세품": {
+          "draft": "OpenAI GPT-6 Astra Pro",
+          "reviewed": "OpenAI Codex (GPT-6 계열)"
+        },
+        "004.제4 분별업품": {
+          "draft": "OpenAI GPT-6 Astra Pro",
+          "reviewed": "OpenAI Codex (GPT-6.2 Sol)"
+        },
+        "005.제5 분별수면품": {
+          "draft": "OpenAI GPT-6 Astra Pro",
+          "reviewed": "OpenAI Codex (GPT-6 계열)"
+        },
+        "006.제6 분별현성품": {
+          "draft": "OpenAI GPT-6 Astra Pro",
+          "reviewed": "OpenAI Codex (GPT-6 계열)"
+        },
+        "007.제7 분별지품": {
+          "draft": "OpenAI GPT-6 Astra Pro",
+          "reviewed": "OpenAI Codex (GPT-6 계열)"
+        },
+        "008.제8 분별정품": {
+          "draft": "OpenAI GPT-6 Astra Pro",
+          "reviewed": "OpenAI Codex (GPT-6 계열)"
+        },
+        "009.제9 파집아품": {
+          "draft": "OpenAI GPT-6 Astra Pro",
+          "reviewed": "OpenAI Codex (GPT-6 계열)"
+        }
+      }
+    },
+    "text-b0f2088e65c9ec": {
+      "title": "아비달마장엄",
+      "editionsHash": "1741cc5cd0dc5ea28c382da827f7b6fb3f37eb81a02fdb78344cffffac90f229",
+      "basis": "발행 당시 기록",
+      "draft": "OpenAI Codex (GPT-6)",
+      "reviewed": "OpenAI Codex (GPT-6)",
+      "parts": {
+        "001.제1품 계": {
+          "draft": "OpenAI Codex (GPT-6)",
+          "reviewed": "OpenAI Codex (GPT-6)"
+        },
+        "002.제2품 근": {
+          "draft": "OpenAI Codex (GPT-6)",
+          "reviewed": "OpenAI Codex (GPT-6)"
+        },
+        "003.제3품 세간": {
+          "draft": "OpenAI Codex (GPT-6)",
+          "reviewed": "OpenAI Codex (GPT-6)"
+        },
+        "004.제4품 업": {
+          "draft": "OpenAI Codex (GPT-6)",
+          "reviewed": "OpenAI Codex (GPT-6)"
+        },
+        "005.제5품 수면": {
+          "draft": "OpenAI Codex (GPT-6)",
+          "reviewed": "OpenAI Codex (GPT-6)"
+        },
+        "006.제6품 도와 보특가라": {
+          "draft": "OpenAI Codex (GPT-6)",
+          "reviewed": "OpenAI Codex (GPT-6)"
+        },
+        "007.제7품 지혜": {
+          "draft": "OpenAI Codex (GPT-6)",
+          "reviewed": "OpenAI Codex (GPT-6)"
+        },
+        "008.제8품 등지": {
+          "draft": "OpenAI Codex (GPT-6)",
+          "reviewed": "OpenAI Codex (GPT-6)"
+        }
+      }
+    }
+  }
+}

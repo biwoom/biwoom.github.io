@@ -1,5 +1,5 @@
 ---
-import { versionsFor } from "../../lib/personal-editions";
+import { modelsFor, versionsFor } from "../../lib/personal-editions";
 import { editionLabel } from "../../lib/translation-stages";
 import { memberships, isCompilation } from '../../lib/library-series';
 import { textSeriesIndex } from '../../data/nav';
@@ -16,6 +16,7 @@ interface Props { series: Library; hasIntro: boolean }
 const { series, hasIntro } = Astro.props;
 const { units, codes, publication, editions, hasPilot } = getWorkEditions(series);
 const early = editions.filter(item => item.rules.every(rule => beforeHumanReview(item.code, rule))).map(item => item.code);
+const models = modelsFor(series.meta?.id);
 const archiveLabel = series.literature ? '검토본' : '초역본·검토본';
 const archiveCount = series.entries.filter(entry => entry.data.archived).length;
 const first = units.length ? units[0] : series.entries[0];
@@ -64,6 +65,11 @@ const heading = series.literature ? literatureIndex : textIndex;
         {archiveCount > 0 && <>
           <dt>{archiveLabel}</dt>
           <dd><a href={added ? '/translation/editions/catalog.json' : 'https://github.com/biwoom/translation-archive'}>{archiveCount}편 · 출처</a></dd>
+          {models && <>
+            <dt>초역본 모델</dt><dd data-draft-model>{models.draft}</dd>
+            <dt>검토본 모델</dt><dd data-reviewed-model>{models.reviewed}</dd>
+            <dt>모델 출처</dt><dd><a href={url('/translation/editions/models.json')}>{models.basis}</a>{units.length>0 && ' · 신역본은 해당 편의 감수이력 참조'}</dd>
+          </>}
           {units.length > 0 && <><dt>신역본</dt><dd>{units.length}편 공개</dd></>}
         </>}
         {reading && <><dt>첫 편 최신 공개판</dt><dd>{reading.primary.key} · {reading.date} 발행</dd></>}

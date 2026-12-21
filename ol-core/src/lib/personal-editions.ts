@@ -12,8 +12,21 @@ const load=(name:string,sha?:string)=>{
 };
 const roles=load('pali-roles.json');
 interface Version { id:string;key:string;url:string;path:string;label:string;work:string;manifest:string;archiveHash?:string;sourceKey?:string }
+interface ModelPair {draft:string;reviewed:string}
+interface WorkModels extends ModelPair {
+  title:string; basis:string; editionsHash:string; parts?:Record<string, ModelPair>;
+}
+const models=load('models.json') as {schema:string; works:Record<string,WorkModels>};
+if (models.schema!=='biwoom.edition-models/1') throw Error('모델 정보 형식 확인');
+export const modelsFor=(id?:string)=>id ? models.works[id] : undefined;
+const catalog=load('catalog.json') as Version[];
+for (const [id,model] of Object.entries(models.works)) {
+  const manifests=catalog.filter(v=>v.work===id).map(v=>v.manifest).sort();
+  if (!manifests.length || createHash('sha256').update(manifests.join('\n')).digest('hex')!==model.editionsHash)
+    throw Error('번역 모델의 해당 판 확인 '+id);
+}
 const index=new Map<string,Version[]>();
-for (const item of load('catalog.json') as Version[]) {
+for (const item of catalog) {
   const list=index.get(item.url)??[];
   if (list.some(v=>v.key===item.key)) throw Error('판 중복 '+item.url);
   list.push(item);
@@ -35,6 +48,11 @@ export function personalEdition(href:string,key?:string){
   if (checks.label!==item.label || doc.id!==item.id || doc.work!==item.work || doc.key!==item.key) throw Error('판 정보 불일치');
   if (checks.stage!==manifest.stage || manifest.newTranslation)
     throw Error('인계한 판의 계열과 단계 확인 '+item.path);
+  const work=modelsFor(item.work);
+  const pair=work?.parts ? work.parts[item.sourceKey?.split('/')[3] ?? ''] : work;
+  if (!work || work.title!==doc.title || !pair?.draft || !pair.reviewed) throw Error('번역 모델 누락 '+item.path);
+  const model=manifest.stage==='draft' ? pair.draft : pair.reviewed;
+  if (work.parts && checks.summary.split(' · ')[1]!==model) throw Error('발행 모델 불일치 '+item.path);
   const original=!!manifest.files['source.json'];
   if (original!==!!manifest.files['alignment.json']) throw Error('대응 자료 확인');
   const source=original?file('source.json'):undefined;
@@ -46,7 +64,7 @@ export function personalEdition(href:string,key?:string){
     '```original\n'+rows[+n-1].text+'\n```');
   const exceptions=Object.fromEntries(pairs.filter((g:{target:string})=>roles[g.target])
     .map((g:{target:string})=>[g.target,roles[g.target]]));
-  return {item,list,checks,doc,original,markdown,exceptions,notice:source?.notice,peer:list.find(row=>row!==item),
+  return {item,list,checks,doc,original,markdown,exceptions,model,pair,basis:work.basis,notice:source?.notice,peer:list.find(row=>row!==item),
     files:Object.keys(manifest.files).concat('manifest.json')};
 }
 export type Personal = ReturnType<typeof personalEdition>;

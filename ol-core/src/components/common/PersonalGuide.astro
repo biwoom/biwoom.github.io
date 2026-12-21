@@ -4,7 +4,7 @@ import {stages} from '../../lib/translation-stages';
 import {url} from '../../lib/url';
 import ReaderIcon from './ReaderIcon.astro';
 interface Props {edition:Personal}
-const {item,list,checks,files,original,peer}=Astro.props.edition;
+const {item,list,checks,files,original,peer,pair,basis,model}=Astro.props.edition;
 const base='/translation/editions/'+item.path+'/';
 ---
 {['history','help'].map(panel=><dialog class="ol-reader-toc reader-guide" id={'ol-reader-'+panel} aria-labelledby={'guide-'+panel} data-pagefind-ignore>
@@ -17,7 +17,12 @@ const base='/translation/editions/'+item.path+'/';
       <h3>{item.label} · {checks.detail}</h3>
       <p>{item.key} · {checks.human?'인간 감수 완료':'인간 전편 감수 전'}</p>
       {panel==='history'?<>
-        <p>{checks.summary}</p>
+        <dl data-translation-models>
+          <dt>초역본 모델</dt><dd>{pair.draft}</dd>
+          <dt>검토본 모델</dt><dd>{pair.reviewed}</dd>
+        </dl>
+        <p><a href={url('/translation/editions/models.json')}>모델 정보 · {basis}</a></p>
+        <p>{checks.summary.replace(checks.detail+' · '+model+' · ','')}</p>
         {Astro.props.edition.notice?.source && <a href={Astro.props.edition.notice.source}>GRETIL 전자본 ↗</a>}
         <ol class="review-timeline">{list.map(v=><li aria-current={v===item?'step':undefined} data-released>
           <strong>{v.label}</strong><a href={url(personalHref(v))} data-edition-link>{v.key} · 이 판 읽기 →</a>

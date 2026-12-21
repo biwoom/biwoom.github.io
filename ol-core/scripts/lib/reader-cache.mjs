@@ -31,7 +31,7 @@ function createCache(footer) {
   const rules = sourceDigest(root, [
     'ol-core/src','ol-core/scripts/lib','ol-core/scripts/remark-content.mjs',
     'ol-core/scripts/rehype-reader-footnotes.mjs','astro.config.mjs','site-config.mjs',
-    'package-lock.json','ol-core/public/fonts','dist/_astro'
+    'package-lock.json','ol-core/public/fonts','ol-core/public/translation/editions/models.json','dist/_astro'
   ], file => !file.startsWith('ol-core/scripts/lib/') || !file.endsWith('.json') || file.endsWith('.schema.json'));
   const shared = digest([rules,footer,new Date().getFullYear()]);
   const projects = new Map(registry().map(project => [project.id,digest(project)]));

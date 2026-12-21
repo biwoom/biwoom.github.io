@@ -128,6 +128,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
         </div> : book ? <div class="is-active" data-current-edition={book.item.key} data-latest-key={book.list.find(item=>item.archiveHash || item.sourceKey && item.key==='C01/D2/p001')?.key}>
           <span class="reader-kicker">EDITION / 현재 판</span>
           <strong>{book.item.label}</strong>
+          <small data-edition-model>{book.model}</small>
           <small>{book.item.sourceKey && !edition ? <a href={url(citeUrl)} data-edition-link>{book.item.key} ↗</a> : book.item.key} · 인간 전편 감수 전</small>
           {peer && <a href={url(personalHref(peer))} data-edition-link>{peer.label} 읽기 →</a>}
         </div> : <div>
