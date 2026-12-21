@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-8cbf5d61bd3d5a",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Mahā Buddha vaṅʻ Anudīpanī (마하붓다왐사 추가 해설) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제1권 제1부, 별도 해설 PDF 283–388쪽 (제6장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「지계바라밀 · 계행의 네 영역」을 옮겼다.",
+  "url": "/text/read/8cbf5d61bd3d5a/",
+  "files": {
+    "edition.json": "fcf0dffa69dd976b4cb3499dd066fa05d6ea70792a42b9c5b2ee1d52a774f5b8",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

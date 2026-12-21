@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "cscd-preface-u001-e001"
+    },
+    {
+      "source": "s2",
+      "target": "cscd-preface-u001-m001"
+    },
+    {
+      "source": "s3",
+      "target": "cscd-preface-u001-m002"
+    },
+    {
+      "source": "s4",
+      "target": "cscd-preface-u002-m001"
+    },
+    {
+      "source": "s5",
+      "target": "cscd-preface-u003-m001"
+    },
+    {
+      "source": "s6",
+      "target": "cscd-preface-u003-m002"
+    }
+  ]
+}

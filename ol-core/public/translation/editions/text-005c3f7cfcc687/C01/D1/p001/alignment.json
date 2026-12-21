@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "DXL-U000006-P01"
+    },
+    {
+      "source": "s2",
+      "target": "DXL-U000006-P02"
+    },
+    {
+      "source": "s3",
+      "target": "DXL-U000006-P03"
+    },
+    {
+      "source": "s4",
+      "target": "DXL-U000006-P04"
+    },
+    {
+      "source": "s5",
+      "target": "DXL-U000006-P05"
+    },
+    {
+      "source": "s6",
+      "target": "DXL-U000006-P06"
+    },
+    {
+      "source": "s7",
+      "target": "DXL-U000006-P07"
+    },
+    {
+      "source": "s8",
+      "target": "DXL-U000006-P08"
+    },
+    {
+      "source": "s9",
+      "target": "DXL-U000006-P09"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "cscd-02-01-u012-p001"
+    },
+    {
+      "source": "s2",
+      "target": "cscd-02-01-u012-p002"
+    },
+    {
+      "source": "s3",
+      "target": "cscd-02-01-u012-p003"
+    },
+    {
+      "source": "s4",
+      "target": "cscd-02-01-u012-p004"
+    },
+    {
+      "source": "s5",
+      "target": "cscd-02-01-u012-p005"
+    },
+    {
+      "source": "s6",
+      "target": "cscd-02-01-u012-p006"
+    },
+    {
+      "source": "s7",
+      "target": "cscd-02-01-u012-p007"
+    },
+    {
+      "source": "s8",
+      "target": "cscd-02-01-u012-p008"
+    },
+    {
+      "source": "s9",
+      "target": "cscd-02-01-u012-p009"
+    },
+    {
+      "source": "s10",
+      "target": "cscd-02-01-u012-p010"
+    },
+    {
+      "source": "s11",
+      "target": "cscd-02-01-u012-p011"
+    },
+    {
+      "source": "s12",
+      "target": "cscd-02-01-u012-p012"
+    },
+    {
+      "source": "s13",
+      "target": "cscd-02-01-u012-p013"
+    },
+    {
+      "source": "s14",
+      "target": "cscd-02-01-u012-p014"
+    },
+    {
+      "source": "s15",
+      "target": "cscd-02-01-u012-p015"
+    },
+    {
+      "source": "s16",
+      "target": "cscd-02-01-u013-p001"
+    },
+    {
+      "source": "s17",
+      "target": "cscd-02-01-u013-p002"
+    },
+    {
+      "source": "s18",
+      "target": "cscd-02-01-u013-p003"
+    },
+    {
+      "source": "s19",
+      "target": "cscd-02-01-u013-p004"
+    },
+    {
+      "source": "s20",
+      "target": "cscd-02-01-u013-p005"
+    },
+    {
+      "source": "s21",
+      "target": "cscd-02-01-u013-p006"
+    },
+    {
+      "source": "s22",
+      "target": "cscd-02-01-u013-v001"
+    },
+    {
+      "source": "s23",
+      "target": "cscd-02-01-u013-v002"
+    },
+    {
+      "source": "s24",
+      "target": "cscd-02-01-u013-p007"
+    },
+    {
+      "source": "s25",
+      "target": "cscd-02-01-u013-p008"
+    },
+    {
+      "source": "s26",
+      "target": "cscd-02-01-u013-p009"
+    },
+    {
+      "source": "s27",
+      "target": "cscd-02-01-u013-p010"
+    },
+    {
+      "source": "s28",
+      "target": "cscd-02-01-u013-p011"
+    }
+  ]
+}

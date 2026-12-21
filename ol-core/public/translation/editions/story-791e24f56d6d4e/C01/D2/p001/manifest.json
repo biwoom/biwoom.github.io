@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-791e24f56d6d4e",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마 인쇄본 제5책 제42장, 인쇄 553–793쪽(프로젝트 PDF 6권 592–832쪽) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「부처님의 지혜와 고유한 덕」을 옮겼다.",
+  "url": "/text/read/791e24f56d6d4e/",
+  "files": {
+    "edition.json": "704e73267743754bde44b2dc35cc16fd3f49a1adffc601452c412308548c0c91",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

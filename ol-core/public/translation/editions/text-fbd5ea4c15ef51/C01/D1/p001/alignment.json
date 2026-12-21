@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "SLX-U000020"
+    },
+    {
+      "source": "s2",
+      "target": "SLX-U000021"
+    },
+    {
+      "source": "s3",
+      "target": "SLX-U000022"
+    },
+    {
+      "source": "s4",
+      "target": "SLX-U000023"
+    },
+    {
+      "source": "s5",
+      "target": "SLX-U000024"
+    },
+    {
+      "source": "s6",
+      "target": "SLX-U000025"
+    },
+    {
+      "source": "s7",
+      "target": "SLX-U000026"
+    },
+    {
+      "source": "s8",
+      "target": "SLX-U000027"
+    },
+    {
+      "source": "s9",
+      "target": "SLX-U000028"
+    },
+    {
+      "source": "s10",
+      "target": "SLX-U000029"
+    },
+    {
+      "source": "s11",
+      "target": "SLX-U000030"
+    },
+    {
+      "source": "s12",
+      "target": "SLX-U000031"
+    },
+    {
+      "source": "s13",
+      "target": "SLX-U000032"
+    }
+  ]
+}

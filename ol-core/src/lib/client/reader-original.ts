@@ -13,6 +13,12 @@ export function initOriginalToggle() {
   let hidden = false;
   button.addEventListener('click', () => {
     hidden = !hidden;
+    if (reader.dataset.personalEdition && reader.dataset.mode!=='compare') {
+      reader.dataset.lang=hidden?'ko':'both';
+      for (const option of reader.querySelectorAll<HTMLElement>('[data-language]')) {
+        option.setAttribute('aria-pressed',String(option.dataset.language===reader.dataset.lang));
+      }
+    }
     blocks.forEach(block => { block.hidden = hidden; });
     const action = hidden ? '원문 보기' : '원문 숨기기';
     button.setAttribute('aria-pressed', String(hidden));

@@ -175,7 +175,8 @@ export function projectDocuments(projects,claimed=new Set()) {
         const work=library.get(unit,key).manifest.review?.work;
         if(first || work?.startsWith('W001-')) assert.ok(first && work===jungtoUnits[unit],'정토십요 편 번호와 내부 편명 불일치');
       }
-      const section=v4?[part,...v4.path.map(x=>x.label)].join(' · '):first?'제1요 · 불설아미타경요해':part;
+      const partName=part==='신역'?'신역본':part;
+      const section=v4?[partName,...v4.path.map(x=>x.label)].join(' · '):first?'제1요 · 불설아미타경요해':partName;
       const group=v4?v4.path.map(p=>String(p.order).padStart(16,'0')+'-'+p.id).join('/') : section;
       const rank=first?2:order;
       /** @type {Record<string,{rule:string,pilot:boolean,collectionPilot?:boolean}>} */

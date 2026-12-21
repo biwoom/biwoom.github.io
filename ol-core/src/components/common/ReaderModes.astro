@@ -3,20 +3,25 @@ import type { Reading } from '../../lib/translation';
 import { editionUrl } from '../../lib/translation';
 import { url } from '../../lib/url';
 import ReaderIcon from './ReaderIcon.astro';
-interface Props { reading?: Reading; href: string }
-const { reading, href } = Astro.props;
-const sourceAvailable=reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal);
-const parallel=sourceAvailable || !!reading?.peers.length;
+import {personalHref,type Personal} from '../../lib/personal-editions';
+interface Props { book?:Personal; reading?: Reading; href: string }
+const { reading, href, book } = Astro.props;
+const sourceAvailable=book?.original || reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal);
+const parallel=sourceAvailable || !!reading?.peers.length || !!book?.peer;
 ---
 <div id="ol-reading-options" class="reading-options" role="group" aria-label="읽기 설정" data-pagefind-ignore>
+  {book && <details class="edition-choice" data-edition-choice>
+    <summary title="단계별 판본 선택"><span>판 선택</span><strong>{book.item.label}</strong><ReaderIcon name="down"/></summary>
+    <div class="edition-menu">{book.list.map(v=><a href={url(personalHref(v))} data-edition-link aria-current={v===book.item?'page':undefined}>{v.label}<small>{v.key}</small></a>)}</div>
+  </details>}
   {reading && <details class="edition-choice" data-edition-choice>
     <summary title="단계별 판본 선택">
-      <span>판 선택</span><strong>{reading.primary.key} · {reading.primary.label}</strong><ReaderIcon name="down" />
+      <span>판 선택</span><strong>{reading.newTranslation && '신역본 · '}{reading.primary.label} · {reading.primary.key}</strong><ReaderIcon name="down" />
     </summary>
     <div class="edition-menu">
       <strong>이 문서의 공개판</strong>
       {reading.editions.map(item => <a href={url(editionUrl(href, item.key))} data-edition-link aria-current={item.current ? 'true' : undefined}>
-        <span>{item.display} · {item.label}</span>
+        <span>{reading.newTranslation && '신역본 · '}{item.label} · {item.display}</span>
         <small>{item.date} 공개{item.status && ' · '+item.status}{item.current && ' · 읽는 중'}</small>
         {item.pilot && <small>시범본 · 예외 공개 · 인간 전편 감수 전</small>}
         {item.collectionPilot && <small>시범판 · 인간 전편 감수 전</small>}
@@ -32,6 +37,19 @@ const parallel=sourceAvailable || !!reading?.peers.length;
       <button type="button" data-view="study" title="학술 · 목차와 주석을 함께 읽기"><ReaderIcon name="study" />학술</button>
       {parallel && <button type="button" data-view="compare" title={sourceAvailable ? "대조 · 원문이나 다른 판과 비교" : "대조 · 두 번역판을 구절별로 비교"}><ReaderIcon name="compare" />대조</button>}
     </div>
+    {book?.original && <>
+      <div class="reading-switch" role="group" aria-label="본문 언어" data-languages>
+        <button type="button" data-language="ko">한국어</button><button type="button" data-language="zh">원문</button><button type="button" data-language="both">병기</button>
+      </div>
+      <div class="reading-switch" role="group" aria-label="대조 방식" data-comparisons>
+        <button type="button" data-compare="source">원문과 번역</button>
+        {book.peer && <button type="button" data-compare="versions">두 번역판</button>}
+      </div>
+      {book.peer && <details class="edition-choice peer-choice" data-peer-choice>
+        <summary>대조판 <strong data-peer-label>{book.peer.label}</strong><ReaderIcon name="down"/></summary>
+        <div class="edition-menu"><button type="button" data-against={book.peer.key} data-code={book.peer.label}>{book.peer.label} · {book.peer.key}</button></div>
+      </details>}
+    </>}
     {reading && parallel && <>
       {sourceAvailable && <div class="reading-switch" role="group" aria-label="본문 언어" data-languages>
         <button type="button" data-language="ko">{reading.primary.v4?.targetLang.startsWith("ko")??true ? "한국어" : "역문"}</button>
@@ -63,8 +81,8 @@ const parallel=sourceAvailable || !!reading?.peers.length;
     </>}
   </div>
   <div class="reader-aids">
-    {reading && <button type="button" data-aid-trigger="history" aria-expanded="false" aria-controls="ol-reader-history" title="판별 감수이력과 근거 자료"><ReaderIcon name="history" />감수이력</button>}
-    <button type="button" data-aid-trigger="help" aria-expanded="false" aria-controls="ol-reader-help" title="약어와 읽기 도구 안내"><ReaderIcon name="help" />{reading ? '약어·도움말' : '도움말'}</button>
+    {(reading || book) && <button type="button" data-aid-trigger="history" aria-expanded="false" aria-controls="ol-reader-history" title="판별 감수이력과 근거 자료"><ReaderIcon name="history" />감수이력</button>}
+    <button type="button" data-aid-trigger="help" aria-expanded="false" aria-controls="ol-reader-help" title="약어와 읽기 도구 안내"><ReaderIcon name="help" />{reading || book ? '약어·도움말' : '도움말'}</button>
   </div>
 </div>
 <noscript>

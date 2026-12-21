@@ -1,0 +1,112 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "cscd-05-15-u007-p001"
+    },
+    {
+      "source": "s2",
+      "target": "cscd-05-15-u007-p002"
+    },
+    {
+      "source": "s3",
+      "target": "cscd-05-15-u007-v001"
+    },
+    {
+      "source": "s4",
+      "target": "cscd-05-15-u007-v002"
+    },
+    {
+      "source": "s5",
+      "target": "cscd-05-15-u007-p003"
+    },
+    {
+      "source": "s6",
+      "target": "cscd-05-15-u007-p004"
+    },
+    {
+      "source": "s7",
+      "target": "cscd-05-15-u007-p005"
+    },
+    {
+      "source": "s8",
+      "target": "cscd-05-15-u007-p006"
+    },
+    {
+      "source": "s9",
+      "target": "cscd-05-15-u007-p007"
+    },
+    {
+      "source": "s10",
+      "target": "cscd-05-15-u007-p008"
+    },
+    {
+      "source": "s11",
+      "target": "cscd-05-15-u008-p001"
+    },
+    {
+      "source": "s12",
+      "target": "cscd-05-15-u008-p002"
+    },
+    {
+      "source": "s13",
+      "target": "cscd-05-15-u008-p003"
+    },
+    {
+      "source": "s14",
+      "target": "cscd-05-15-u008-p004"
+    },
+    {
+      "source": "s15",
+      "target": "cscd-05-15-u008-p005"
+    },
+    {
+      "source": "s16",
+      "target": "cscd-05-15-u008-p006"
+    },
+    {
+      "source": "s17",
+      "target": "cscd-05-15-u009-v001"
+    },
+    {
+      "source": "s18",
+      "target": "cscd-05-15-u009-p001"
+    },
+    {
+      "source": "s19",
+      "target": "cscd-05-15-u009-p002"
+    },
+    {
+      "source": "s20",
+      "target": "cscd-05-15-u009-p003"
+    },
+    {
+      "source": "s21",
+      "target": "cscd-05-15-u009-p004"
+    },
+    {
+      "source": "s22",
+      "target": "cscd-05-15-u009-p005"
+    },
+    {
+      "source": "s23",
+      "target": "cscd-05-15-u009-p006"
+    },
+    {
+      "source": "s24",
+      "target": "cscd-05-15-u009-p007"
+    },
+    {
+      "source": "s25",
+      "target": "cscd-05-15-u010-e001"
+    },
+    {
+      "source": "s26",
+      "target": "cscd-05-15-u010-e002"
+    },
+    {
+      "source": "s27",
+      "target": "cscd-05-15-u010-e003"
+    }
+  ]
+}

@@ -286,7 +286,7 @@ for (const [source, record] of Object.entries(registry.files)) {
     const init = html.indexOf('data-reader-view-init');
     assert.ok(init > html.indexOf(main) && init < html.indexOf('data-reader-resizable-grid'), record.url);
     assert.ok(html.includes('data-view="read"') && html.includes('data-view="study"'), record.url);
-    assert.ok(!html.includes('data-view="compare"'), record.url);
+    assert.equal(html.includes('data-view="compare"'), html.includes('data-personal-edition=') && hasOriginalBlocks(fs.readFileSync(file,'utf8')), record.url);
     assert.equal((html.match(/data-text-list-content/g) ?? []).length, 1);
     assert.equal((html.match(/data-text-panel-slot/g) ?? []).length, 1);
     assert.match(html, /data-text-panel="toc"/);
@@ -483,8 +483,8 @@ for (const section of ["text"]) {
   classes(guide, ["layout-a", "hero-art", "work-grid", "guide-definitions"], "translation guide");
   for (const page of [index, categoryIndex, guide]) {
     assert.match(page, /<section class="stage-guide" id="stage-guide"/);
-    assert.match(page, /역경 단계 안내 · D0–D5 \/ R1/);
-    assert.deepEqual([...page.matchAll(/data-stage-code="(\w+)"/g)].map(m => m[1]), ["D0","D1","D2","D3","D4","D5","R1"]);
+    assert.match(page, /역경 단계 안내/);
+    assert.deepEqual([...page.matchAll(/data-stage-code="(\w+)"/g)].map(m => m[1]), ["D1","D2","D5","R1"]);
     assert.doesNotMatch(page, /<details[^>]*stage-guide|demo-work|시안 1종/);
   }
   const filters = index.match(/<form class="filterbar"[\s\S]*?<\/form>/)?.[0] ?? "";
@@ -494,22 +494,21 @@ for (const section of ["text"]) {
   assert.doesNotMatch(filters, /<select\b/);
   assert.equal(filters.match(/role="listbox"/g)?.length, 2);
   assert.equal(filters.match(/aria-haspopup="listbox"/g)?.length, 2);
-  assert.deepEqual([...filters.matchAll(/data-value="(legacy|[DR]\d+)"/g)].map(m=>m[1]), ["legacy", ...new Set(publications.flatMap(x=>x.readerEditions.map(k=>k.split("/")[1])).sort((a,b)=>a.localeCompare(b,"en",{numeric:true})))]);
+  assert.deepEqual([...filters.matchAll(/data-value="(legacy|[DR]\d+)"/g)].map(m=>m[1]), [...new Set(publications.flatMap(x=>x.readerEditions.map(k=>k.split("/")[1])).sort((a,b)=>a.localeCompare(b,"en",{numeric:true})))]);
   assert.match(index, /비움 번역과정 안내[\s\S]+?href="\/translation\/">역경안내/);
   classes(guide, ["stage-history", "stage-timeline", "edition-key"], "edition history");
-  assert.match(guide, /권두 5편의 D1·D2는 시범본으로 예외 공개/);
-  assert.match(guide, /D1·D2·D3는 연구본, D4·D5·R은 검수본/);
+  assert.match(guide, /초역본과 검토본도 연구와 대조/);
+  assert.match(guide, /사람이 감수를 마친 뒤 편집까지 끝내면 공개본/);
   assert.doesNotMatch(guide, /연구논문|translation-philosophy|philosophy\.md/);
-  for (const asset of ['pages/translation-philosophy/index.html','translation/philosophy.md']) {
+  for (const asset of ['pages/translation-philosophy/index.html','translation/philosophy.md','pages/translation-guide/index.html','translation/guide.md']) {
     assert.ok(!fs.existsSync(path.join(dist,asset)), '숨김 논문 경로 제외 '+asset);
   }
   const guideSection = guide.match(/<section[^>]+id="research-guide"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.ok(guide.includes('href="#research-guide"') && guideSection.includes("04 / RESEARCH GUIDE"));
   assert.deepEqual([...guideSection.matchAll(/href="(\/pages\/translation-[^"]+\/)"[^>]*>/g)].map(m=>m[1]),
-    ['/pages/translation-plan/','/pages/translation-guide/']);
+    ['/pages/translation-plan/']);
   for (const [file, title, examples] of [
-    ["plan", "비움 불교문헌 역경기획 v0.9", ["D3 준비와 개시", "biwoom.publication", "인간 감수자", "FRONT-02-P30", "제7부. GitHub", "데이터 계약 1.0.0", "제9부. 공통 리더기", "異本·各踈", "字部·字聲", "수정 변경사항"]],
-    ["guide", "비움 불교문헌 역경 안내", ["안내서 v1.13", "D3 준비", "FRONT-01-010", "偏", "徧", "ko_spans", "FRONT-02-038", "FRONT-02-P30", "인간 전편 감수 전"]],
+    ["plan", "비움 불교문헌 역경기획 v1.0", ["비움역경시스템 2.0","AI-초역본","AI-검토본","인간-감수본","공개본","신역본","異本·各踈","字部·字聲","수정 변경사항"]],
   ]) {
     const researchUrl = registry.files[`pages/translation-${file}.md`].url;
     assert.equal(researchUrl, `/pages/translation-${file}/`);
@@ -524,45 +523,31 @@ for (const section of ["text"]) {
     const markdown = fs.readFileSync(path.join(dist, download), "utf8");
     assert.ok(markdown.split("\n").includes("# " + title));
     if (file === "plan") {
-      assert.equal((markdown.match(/^## 제[1-9]부\./gm) ?? []).length, 9);
+      assert.equal((markdown.match(/^## 제[1-9]부\./gm) ?? []).length, 2);
       assert.doesNotMatch(markdown, /전문가 [12]차(?: 전편 )?감수|전문가 전편 감수 전|D3 전문가 표본감수|D4 전문가 전수감수|R\/D3|AGENTS\.md|\bmermaid\b/);
     }
     assert.doesNotMatch(markdown, /\]\(\//);
     assert.ok(markdown.includes(SITE_URL + "/text/read/"));
     for (const guideText of [research, markdown]) {
-      assert.ok(guideText.includes('AI 재검토본') && guideText.includes('연구본') && guideText.includes('검수본'), file);
-      for (const example of [...examples, '시범본 · 예외 공개 · 인간 전편 감수 전', '시범판 · 인간 전편 감수 전',
-        'D3 AI 교차감수와 토론', 'D4 인간 1차 전편 감수', 'D5 인간 2차 전편 감수', 'D3-B1', 'D3-B2',
-        'research-0.11.0', '4.0.0', '0.3.2', 'p002', '1.5.0', '0.10', '3.1.0', 'SL13-001-S003-E02', '685편', 'D2-read',
-        'edition.json', 'checks.json', 'manifest.json']) assert.ok(guideText.includes(example), `${file}: ${example}`);
+      for (const word of examples) assert.ok(guideText.includes(word),file+' / '+word);
+      assert.doesNotMatch(guideText,/주모델|부모델|단계 미연계/);
       assert.doesNotMatch(guideText, /(?:동일|타) 계열 AI|(?:같은|다른) 계열의 AI/);
       assert.doesNotMatch(guideText, /\/Users\/|\/staging\/|\/development\//);
     }
   }
-  assert.match(guide, /D · Development<\/dt>\s*<dd><strong>번역·감수 진행 단계/);
-  assert.match(guide, /R · Release<\/dt>\s*<dd><strong>역경 완료 차수/);
-  const stageLabels = ['저본 확인과 원문 전사','AI 초역','AI 초역 재검토','AI 교차감수와 토론',
-    '인간 1차 전편 감수 · 원문 대조','인간 2차 전편 감수 · 한국어 윤문','역경 완료 및 편집 마감'];
-  const stageCodes = ['D0','D1','D2','D3','D4','D5','R1'];
+  assert.doesNotMatch(guide,/주모델|부모델|비움 불교문헌 역경 안내|translation-guide\//);
+  const stageLabels = ['초역본','검토본','감수본','공개본'];
+  const stageCodes = ['D1','D2','D5','R1'];
   assert.equal((guide.match(/<details class="stage-fold"/g) ?? []).length,stageCodes.length);
   for (const [i,code] of stageCodes.entries()) {
     const row = guide.split('id="stage-'+code+'"')[1]?.split('</li>')[0];
     assert.ok(row?.includes('>'+stageLabels[i]+'</strong>'), code+' 단계명');
     assert.ok(row.includes('aria-controls="steps-'+code+'"') && row.includes('id="steps-'+code+'"'));
     assert.match(row, /<details [^>]*>\s*<summary[^>]*>[\s\S]*?<\/summary>[\s\S]*?<\/details>/);
-    assert.equal(row.match(/<dt>/g)?.length,code==='D3' ? 6 : code==='D2' ? 4 : 3,code+' 세부 단계');
-    if (code==='D2') assert.match(row,/D2-A.*D2-B/s);
-    if (code==='D3') assert.match(row,/D3 준비.*독립 전사와 번역.*부모델을 지정.*최초 전사.*CBETA 전편.*두 최종본.*D3-A.*D3-B1.*전사 네 벌.*D3-B2.*판독·전거·반론 재검토.*D3-C.*쟁점별 토론과 종합/s);
-    if (code==='D5') assert.ok(row.includes('주모델과 협의를 거쳐 인간 감수자가 최종 판정하고 기명합니다.'));
-    if (code==='R1') {
-      assert.match(row,/인간 감수자.*두 차례의 인간 전편 감수.*마감/s);
-      assert.doesNotMatch(row,/책임 편집자/);
-    }
-    if (['D3','D4','D5'].includes(code)) for (const part of 'ABC') assert.ok(row.includes(code+'-'+part));
-    if (['D4','D5'].includes(code)) assert.match(row,/인간 감수자와 주모델/);
-    assert.doesNotMatch(row, /인간 인간/);
+    assert.equal(row.match(/<dt>/g)?.length,2,code+' 세부 단계');
+    assert.ok(row.includes(['AI-초역본','AI-검토본','인간-감수본','편집 마감'][i]));
   }
-  assert.match(guide, /D1의 1은 작업 순서를, R1의 1은 완료본의 차수/);
+  assert.match(guide, /D1은 초역본, D2는 검토본/);
   assert.match(guide, /href="https:\/\/github.com\/biwoom\/"/);
   for (const html of [index, categoryIndex, literature]) assert.match(html, /href="\/text\/literature\/"[^>]*>불전문학<\/a>/);
   assert.match(literature, /href="\/text\/literature\/" aria-current="page">불전문학/);
@@ -705,8 +690,10 @@ for (const section of ["text"]) {
       const links = matched.flatMap(item=>item.readerEditions.map(key=>item.url+'editions/'+key+'/'));
       assert.deepEqual([...overview.matchAll(/href="(\/text\/read\/[^"]+\/editions\/[^"]+)"/g)].map(m=>m[1]).sort(),links.sort());
     } else {
-      assert.match(overview,/단계 미연계/);
-      assert.doesNotMatch(overview, /\/editions\/|view=compare|chip stage/);
+      assert.match(overview,/검토본/);
+      assert.doesNotMatch(overview,/단계 미연계/);
+      assert.equal(overview.includes('compare=source'),!detail.includes('미얀마어 원문은 싣지 않습니다'));
+      assert.equal(overview.includes('compare=versions'),overview.includes('초역본·검토본'));
       const targets = [...overview.matchAll(/href="#(text-group-\d+)"/g)].map(m => m[1]);
       const groups = [...detail.matchAll(/<details [^>]*id="(text-group-\d+)"[^>]*data-text-material-group[^>]*>/g)].map(m => m[1]);
       assert.ok(groups.length > 0, url);
@@ -884,15 +871,11 @@ assert.ok(channels[0][3].includes(`<b>${countedWorks.length}</b>종 문헌`));
 const seriesCards = fs.readFileSync(path.join(dist,'text/series/index.html'),'utf8').match(/data-series="/g) ?? [];
 assert.ok(channels[0][3].includes(`시리즈 <b>${seriesCards.length}</b>개`));
 assert.ok(channels[0][3].includes(`<b>${[...documentCounts.values()].reduce((a,b)=>a+b,0)}</b>개 문서`));
-assert.deepEqual([...homeHtml.matchAll(/data-stage-code="(\w+)"/g)].map(m=>m[1]),["D0","D1","D2","D3","D4","D5","R1"]);
+assert.deepEqual([...homeHtml.matchAll(/data-stage-code="(\w+)"/g)].map(m=>m[1]),["D1","D2","D5","R1"]);
 assert.match(homeHtml, /02 \/ RECENT LIBRARY[\s\S]+03 \/ TRANSLATION PROCESS[\s\S]+04 \/ JOURNAL[\s\S]+05 \/ OUR PRINCIPLES/);
 assert.match(homeHtml, /href="\/translation\/#stage-guide"/);
-if (publications.some(unit=>Object.values(unit.editionMeta).some(meta=>meta.pilot))) {
-  assert.ok(homeHtml.includes('인간 전편 감수 전의 시범본으로 예외 공개'));
-}
-if (publications.some(unit=>Object.values(unit.editionMeta).some(meta=>meta.collectionPilot))) {
-  assert.ok(homeHtml.includes('『삼론현의』 신역 첫 편의 D1·D2 연구본'));
-}
+assert.ok(homeHtml.includes('초역본과 검토본도 먼저 읽을 수 있습니다.'));
+assert.ok(homeHtml.includes('인간-감수본'));
 const recent = homeHtml.match(/<section[^>]*aria-labelledby="ol-home-recent-title"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.equal(Boolean(recent), latestPublicWorks.size > 0);
 if (recent) {

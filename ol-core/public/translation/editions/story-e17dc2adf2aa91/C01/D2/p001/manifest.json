@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-e17dc2adf2aa91",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제2권 아누디빠니, PDF 641쪽부터 (제1장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「보살의 탄생과 깔라데윌라」을 옮겼다.",
+  "url": "/text/read/e17dc2adf2aa91/",
+  "files": {
+    "edition.json": "1cbc6a5ca8b5e73332496d26134b285ebe9764391164601036043e011c45baf9",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

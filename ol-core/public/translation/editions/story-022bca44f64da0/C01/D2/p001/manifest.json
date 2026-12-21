@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-022bca44f64da0",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Mahā Buddha vaṅʻ Anudīpanī (마하붓다왐사 추가 해설) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제1권 제1부, 별도 해설 PDF 199쪽부터 (제6장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「보시바라밀의 뜻과 분류」을 옮겼다.",
+  "url": "/text/read/022bca44f64da0/",
+  "files": {
+    "edition.json": "e31c1b895995b0d9a848daf5732f050e0dc2a896ada5bdd3bf24a47022ec1304",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

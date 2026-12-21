@@ -32,12 +32,8 @@ const completed=current.steps?.filter(step=>step.stage.endsWith('-C')).map(step=
   {reading.archive.length>0 && historyHref && <a href={url(historyHref)}>이전판 목록 · {reading.archive.length}판 →</a>}
   <div id="stage-guide">
     {current.pilot ? <ReaderPilotProcedure {reading} /> : <>
-      <h3>역경 단계 안내 · D0–D5 / R{Number(current.key.split('/')[0].slice(1))}</h3>
-      <p>{reading.multiWork && !current.v4 && reading.stage==='D2'
-        ? '이 판은 삼론현의 첫 편의 D2 시범판입니다. AI 교차감수와 인간의 전편 감수는 아직 거치지 않았습니다.'
-        : ['0.10','research-0.11.0'].includes(current.rule)
-        ? 'D3에서는 주모델과 부모델이 교차감수하고 토론합니다. 인간 감수자가 D4에서 원문을 대조하고 D5에서 한국어를 다듬습니다. 주모델과 협의를 거쳐 인간 감수자가 최종 판정하고 기명합니다. R에서는 인간 감수자가 편집을 마감합니다. D1·D2·D3는 연구본, D4·D5·R은 검수본입니다. D3는 교차감수를 거친 D2 문안을 유지합니다.'
-        : '아래는 이 판을 발행할 때 적용한 절차입니다. 판별 검토 범위는 감수이력에서 확인할 수 있습니다.'}</p>
+      <h3>역경 단계 안내</h3>
+      <p>상단의 판 선택에서 같은 편의 다른 판을 읽을 수 있습니다. 감수이력에는 실제로 확인한 범위가 표시됩니다.</p>
       <StageTable rule={current.rule} released={procedure.map(e=>e.stage)} {completed} current={reading.stage} cycle={current.key.split('/')[0]} />
       <a href={translationGuide.href+'#stage-guide'}>역경 과정과 판 번호 자세히 보기 ↗</a>
     </>}

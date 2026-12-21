@@ -292,7 +292,7 @@ for (const project of projects) for (const unit of project.library.units) {
     assert.equal(nodes.filter(n=>attr(n,'data-close-aid')!==undefined).length,1);
     const history=ids.get('ol-reader-history'),bottom=ids.get('stage-guide');
     const stages = walk(bottom).filter(n=>attr(n,'data-stage-code'));
-    assert.deepEqual(stages.map(n=>attr(n,'data-stage-code')),['D0','D1','D2','D3','D4','D5','R'+Number(cycle.slice(1))]);
+    assert.deepEqual(stages.map(n=>attr(n,'data-stage-code')),['D1','D2','D5','R'+Number(cycle.slice(1))]);
     assert.equal(attr(stages.find(n=>attr(n,'aria-current')==='step'),'data-stage-code'),primary.key.split('/')[1]);
     const timeline = walk(history).filter(n=>attr(n,'data-released')!==undefined);
     if (primary.pilot) {
@@ -308,22 +308,22 @@ for (const project of projects) for (const unit of project.library.units) {
         const earlier=walk(reference).find(n=>n.tagName==='details');
         assert.ok(earlier && attr(earlier,'open')===undefined,route+' 발행 당시 절차는 접어 두기');
         assert.ok(plain(earlier).includes(primary.date+' 시범본 발행 당시 절차 · 규칙 '+primary.rule));
-        assert.match(plain(earlier),/D3인간 1차 전편 감수[\s\S]*D4AI 협업감수/);
-        assert.equal((plain(earlier).match(/공개 기록 없음/g)??[]).length,4);
+        assert.match(plain(earlier),/AI-초역본[\s\S]*AI-검토본/);
+        assert.equal((plain(earlier).match(/공개 기록 없음/g)??[]).length,2);
         const current=text(plain(reference).split(plain(earlier))[0]);
-        assert.match(current,/v0\.10.*D3에서 주모델과 부모델.*D4에서 원문.*D5에서 일상 한국어.*주모델과 협의를 거쳐 인간 감수자가 최종 판정하고 기명합니다.*인간 감수자가 편집을 마감합니다/);
+        assert.match(current,/비움역경시스템 2\.0.*인간 전편 감수 전/);
         assert.doesNotMatch(current,/AI 협업감수/);
       }
       for (const panel of [history,bottom,ids.get('ol-reader-help')]) {
         assert.ok(walk(panel).some(n=>attr(n,'href')==='/translation/#stage-guide'),route+' 현행 절차 연결');
       }
       const helpText=plain(ids.get('ol-reader-help'));
-      assert.ok(helpText.includes(notice) && helpText.includes('D4에서 인간 전편 감수를 시작합니다.'));
+      assert.ok(helpText.includes(notice) && helpText.includes('이 시범본에서는 초역본과 검토본을 대조할 수 있습니다.'));
       assert.doesNotMatch(helpText,/전편 감수는 D3에서 시작한다/);
-      if (abbreviations) assert.match(helpText,/당시 첫 인간 전편 감수 단계는 D3였다. 현행 절차에서는 D4다/);
+      if (abbreviations) assert.match(helpText,/AI-초역본|AI-검토본/);
       assert.deepEqual(timeline.map(n=>plain(n).trim().split(' ')[0]),['D1','D2']);
     } else {
-      assert.equal(timeline.length,7);
+      assert.equal(timeline.length,4);
       assert.ok(!nodes.some(n=>hasClass(n,'pilot-procedure')));
     }
     assert.deepEqual(timeline.filter(n=>attr(n,'data-released')==='true').map(n=>plain(n).trim().split(' ')[0]),
@@ -423,7 +423,7 @@ for (const project of projects) for (const unit of project.library.units) {
         const summary=attr(row,'data-research');
         assert.ok(summary.startsWith(editionLabel(doc.key.split('/')[1],doc.key===latest)+' · '));
         assert.equal(summary.includes('인간 전편 감수 전'),/\/D[12]\//.test(doc.key));
-        if (doc.key.includes('/D2/')) assert.ok(summary.includes('AI 재검토본'));
+        if (doc.key.includes('/D2/')) assert.ok(summary.includes('검토본'));
         assert.equal(attr(row,'hidden')!==undefined,index>1);
         const displayed = walk(row).filter(n=>attr(n,'data-translation-run')!==undefined).flatMap(n=>n.childNodes).map(el=>el.tagName==='sup' ? '['+attr(walk(el).find(n=>n.tagName==='a'),'data-note')+']' : plain(el)).join('');
         const expected = p.parts.filter(piece=>!piece.heading).map(piece=>'text' in piece ? piece.text : '['+piece.noteId+']').join('');

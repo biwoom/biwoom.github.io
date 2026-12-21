@@ -1,0 +1,15 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-1cde376d7bec63",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "원문서명: 『삼론현의』(三論玄義) | 저자: 길장(吉藏) 찬 | 출처: [CBETA XML, T45, no. 1852, 7c04–7c22](https://cbetaonline.dila.edu.tw/T45n1852_p0007c04)",
+  "url": "/text/read/1cde376d7bec63/",
+  "files": {
+    "edition.json": "1b6e76d4f7adaaf2407f81b5ba3ca43a1e37c99d10477d6851b2f071c653090f",
+    "checks.json": "b775db12143e5cf010c990735827cd2011a3de75c5f6d30458bce740e816a126",
+    "source.json": "7b67c6c93ed7ce1047300fb5c11ac25afeedabc4e21471f7ee38cc7c8a2d74af",
+    "alignment.json": "df62b95a0746c3d0f1abee50037c96dae2eb1b3d9a67112b64658534d13cff10"
+  }
+}

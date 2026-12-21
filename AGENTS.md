@@ -20,15 +20,16 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 
 ## 작업 기준과 역경프로젝트 연동
 
-- [역경 단계와 판본명](.agents/references/translation-terms.md)을 적용한다. D0 저본 확인과 원문 전사, D1 AI 초역, D2 AI 초역 재검토, D3 AI 교차감수와 토론, D4 인간 1차 전편 감수 · 원문 대조, D5 인간 2차 전편 감수 · 한국어 윤문, R 역경 완료 및 편집 마감 순이다. 판 선택에는 AI 초역본·AI 재검토본·AI 교차감수본 등 판본명을 쓴다. 인간 감수자가 D4와 D5에서 주모델과 협의해 역문과 주석을 최종 판정한다.
+- [역경 단계와 판본명](.agents/references/translation-terms.md)을 적용한다. 초역본, 검토본, 감수본, 공개본 순이며 세부 설명은 AI-초역본, AI-검토본, 인간-감수본이다. 신역본은 별도 계열이다. 교차감수는 이력으로 남긴다. 사람의 기명과 편집 마감 범위를 확인하고 게시 여부와 구분한다.
 - 인간책임자가 문헌·편과 단계를 지정한 공개 지시가 곧 승인이다. 현재와 향후 모든 문헌의 편마다 단계별 최신판만 문헌 목록·판 선택·대조에 표시한다. 같은 단계에서는 주기와 공개 번호를 숫자로 비교하고 R은 가장 최근 마감 차수를 따른다. 주기·단계·공개 번호를 생략하지 않는다. 공개판을 만들 때 문헌별 이전판 목록도 생성한다. 판 선택에는 비움의 단계별 최신판 링크만 둔다. 이전판 고정 주소와 구절·각주 링크는 상단 ‘이전판 목록’의 해당 판으로 이동한다. 이전판 본문과 각주는 GitHub 고정 커밋에서 제공하며 리더 본문은 생성하지 않는다. 추가 결재 없이 해당 판을 만들어 공개 저장소에 저장하고 비움사이트에 연결한다. 역경·준비·시험 지시만으로는 공개하지 않는다. D0은 원문 표시·재배포가 허용된 전사판이다. D1·D2·D3는 연구본, D4·D5·R은 검수본이다. D3는 교차감수와 토론을 마친 D2 문안이다. D4·D5 기명 확정과 R 편집 마감을 유지하고 D4에는 ‘한국어 윤문 전’을 표시한다. 기존 정토십요 권두 01~05편의 C01 D1·D2 p001 10판은 ‘시범본 · 예외 공개 · 인간 전편 감수 전’을 명시하고 명세, 고정 주소와 당시 규칙을 보존한다. 다른 편·주기·정정판에 예외를 확대하지 않는다.
 - 삼론학 총서는 `biwoom/samnom-studies` 한 곳에서 문헌 코드별로 등록한다. 삼론현의 SL13 첫 편 001은 4.0.0의 D1 p001과 D2 p003 연구본을 등록했다. 일반 주소와 검색은 D2 p003을 연다. 3.1.0의 C01/D2/p001과 C01/D2/p002는 각각의 지문과 고정 주소, ‘시범판 · 인간 전편 감수 전’ 표시를 보존한다. 신규 판은 4.0.0으로 등록한다. CBETA 저본은 위치와 제공처 링크로 안내한다.
 - 편별로 공개된 판 중 주기, 단계(D0~D5, R), 공개 번호가 가장 앞선 한 판을 일반 주소와 검색에 연결한다. 이전 판의 태그와 고정 주소, 발행 당시의 설명을 보존한다.
 
 - 별도 요청이 없으면 이 저장소의 `main`에서 작업한다. 작업 전 브랜치, 미커밋 변경과 원격 상태를 확인하고 기존 작업을 보존한다. GitHub 전송은 사용자가 요청할 때 수행한다.
 - **새 역경프로젝트 연결, 기존 공개판 추가·갱신·복구 작업을 시작하기 전에 반드시 [비움 역경프로젝트 공통 연동 매뉴얼](.agents/references/biwoom-translation-integration-manual.md)을 읽고 따른다.** 해당 문서가 사이트 연동 절차의 기준이다. [데이터 규격과 개발 검사](.agents/references/translation-v1.md)는 기술 검증에 사용한다.
-- 중앙의 최초 역경 지시와 모델 이용 권한, 공개 지시의 범위를 구분한다. 기본 종료점인 D3 준비는 실제 교차감수로 집계하지 않는다. 세 곳을 함께 검토할 때는 [3자 대조 기록](.agents/references/publication-alignment.md)을 따르고 공개 CI와 비공개 검사를 분리한다.
-- 신규 공개판은 `biwoom.publication` 4.0.0을 사용한다. 문헌 소개 `index.md`에 `libraryKind: text` 또는 `libraryKind: literature`를 명시하고 필요 시 기존 저술 모음의 `seriesIds`를 쓴다. 소개와 함께 준비한 주소 대장의 영구 ID를 사용한다. `npm run translation -- publication inspect`로 승인된 커밋을 확인한 뒤 `register`로 [projects.json](ol-core/scripts/lib/translation-v1/projects.json)에 한 행만 추가한다. 후속 발행은 `updates`와 `upgrade`로 해당 행만 갱신한다.
+- 종전 중앙 작업실의 최초 역경 지시와 모델 이용 권한, 공개 지시의 범위를 구분한다. 기본 종료점인 D3 준비는 실제 교차감수로 집계하지 않는다. 세 곳을 함께 검토할 때는 [3자 대조 기록](.agents/references/publication-alignment.md)을 따르고 공개 CI와 비공개 검사를 분리한다.
+- 개인 역경실에서 인계한 네 문헌은 `biwoom.edition/2`와 [공통 연동 매뉴얼](.agents/references/biwoom-translation-integration-manual.md)의 v1.17을 적용한다. 원고 지문, 대조 범위와 인용 주소는 `ol-core/scripts/check-personal-editions.mjs`로 확인한다.
+- 중앙 발행 프로젝트의 신규 공개판은 `biwoom.publication` 4.0.0을 사용한다. 문헌 소개 `index.md`에 `libraryKind: text` 또는 `libraryKind: literature`를 명시하고 필요 시 기존 저술 모음의 `seriesIds`를 쓴다. 소개와 함께 준비한 주소 대장의 영구 ID를 사용한다. `npm run translation -- publication inspect`로 승인된 커밋을 확인한 뒤 `register`로 [projects.json](ol-core/scripts/lib/translation-v1/projects.json)에 한 행만 추가한다. 후속 발행은 `updates`와 `upgrade`로 해당 행만 갱신한다.
 - [기술 검사](.agents/references/translation-v1.md)에 따라 엔진과 사이트의 스키마·검증기 바이트를 맞춘다. 신규 판은 지정된 단계의 완료 기록과 태그를 확인한다. 구판의 고정 주소, 최초 출전, 승인 당시 경고, 공통 공개 파일 1과 기존 번역을 지킨다. 원문·대조·검색·다운로드는 검증된 대응과 권리 범위에서만 제공한다. 승인·지문·권리·원본 오류는 등록과 배포를 중단한다.
 - `BIWOOM_V4_FIXTURES`는 임시 비 Git 사본의 모의 시험에만 사용한다. 운영 등록·캐시·CI에 시험 자료를 섞지 않는다. [0~5단계 결과](.agents/references/publication-v4-verification.md)는 실발행 승인을 뜻하지 않는다.
 

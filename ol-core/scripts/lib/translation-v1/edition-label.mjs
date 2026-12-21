@@ -1,7 +1,6 @@
 // Kept independent of the server-only Git and contract readers.
-export function editionLabel(stage, latest=false) {
-  const label=stage==='D0'?'전사판':/^D[1-3]$/.test(stage)?'연구본':'검수본';
-  return (latest?'최신':'')+label;
+export function editionLabel(_stage, latest=false) {
+  return latest ? '최신 발행판' : '발행판';
 }
 
 // Group only within a single work and unit. The registry retains all fixed citations.

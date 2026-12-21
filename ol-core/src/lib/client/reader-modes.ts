@@ -84,7 +84,7 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
   const translated = buttons('compare').length > 0 || !!root.querySelector('.reading-translation');
   const position = () => {
     const limit = (root.querySelector('.ol-reader-toolbar') ?? options).getBoundingClientRect().bottom + 42;
-    const rows = [...root.querySelectorAll<HTMLElement>(translated ? '.reading-translation [data-segment]' : '.ol-story-chapter :is(h2,h3,h4,h5)')];
+    const rows = [...root.querySelectorAll<HTMLElement>(root.dataset.personalEdition ? '.aligned-passage[data-segment]' : translated ? '.reading-translation [data-segment]' : '.ol-story-chapter :is(h2,h3,h4,h5)')];
     return rows.filter(el=>el.getBoundingClientRect().top <= limit && el.getClientRects().length).at(-1);
   };
   const peerMenu = root.querySelector<HTMLDetailsElement>('[data-peer-choice]');
@@ -110,7 +110,7 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
     address.searchParams.set('view','compare');
     address.searchParams.set('compare','versions');
     address.searchParams.set('against',button.dataset.against!);
-    if (current) address.hash=current.id;
+    if (current) address.hash=current.id || current.dataset.segment || location.hash;
     else address.hash='';
     history.replaceState(history.state,'',address);
     peerMenu!.open=false;
@@ -122,9 +122,18 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
       for (const button of buttons(key)) button.setAttribute('aria-pressed', String(root.dataset[attr] === button.dataset[key]));
     }
     showPeer();
-    if (modeChange || initial) {
+    if (modeChange || initial || root.dataset.personalEdition) {
       const original = root.querySelector<HTMLButtonElement>('[data-original-toggle]');
-      if (original && (original.getAttribute('aria-pressed') === 'true') !== (root.dataset.mode === 'read')) original.click();
+      const hideOriginal = root.dataset.personalEdition
+        ? root.dataset.mode!=='compare' && root.dataset.lang==='ko' : root.dataset.mode==='read';
+      if (original && (original.getAttribute('aria-pressed') === 'true') !== hideOriginal) {
+        const lang=root.dataset.lang;
+        original.click();
+        if(root.dataset.personalEdition && lang) {
+          root.dataset.lang=lang;
+          for(const b of buttons('language')) b.setAttribute('aria-pressed',String(b.dataset.language===lang));
+        }
+      }
     }
     if (modeChange) root.dispatchEvent(new Event('reader:view'));
   };
@@ -149,7 +158,7 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
       }
       if (against && root.dataset.mode==='compare' && root.dataset.pair==='versions') address.searchParams.set('against',against.dataset.against!);
       else address.searchParams.delete('against');
-      if (current?.id) address.hash = current.id;
+      if (current?.id || current?.dataset.segment) address.hash = current.id || current.dataset.segment!;
       history.replaceState(history.state,'',address);
       try { localStorage.setItem(storage,state.toString()); } catch {}
       if (current && top !== undefined) window.scrollBy(0,current.getBoundingClientRect().top-top);
@@ -185,7 +194,7 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
         address.searchParams.set('panels',(root.hasAttribute('data-text-left-hidden')?'closed':'open')+'-'+right);
       }
       const segment = position() ?? document.getElementById(location.hash.slice(1))?.closest('[data-segment]');
-      address.hash = segment?.id ?? '';
+      address.hash = segment?.id || (segment as HTMLElement)?.dataset.segment || location.hash;
       if (against && root.dataset.mode==='compare' && root.dataset.pair==='versions') {
         const peer = against.dataset.against!;
         const target = address.pathname.split('/editions/')[1]?.replace(/\/$/,'') ?? edition?.latestKey;

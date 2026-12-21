@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {projectPaths} from '../paths.mjs';
 import {checkPin,withRelease,replaceVerified} from './front-release.mjs';
-import {editionKeys,isPilot,reviewLabel} from './editions.mjs';
+import {editionKeys} from './editions.mjs';
 
 const format='biwoom.abbreviations/v1';
 const Ajv=createRequire(import.meta.url)('ajv');
@@ -83,15 +83,14 @@ export function validateTable(table,schema,pin,library) {
 export function abbreviationsForUnit(table,library,unit,selectedKey=undefined) {
   if (!table) return [];
   const stages=stageCodes(library,unit,selectedKey);
-  const pilot=selectedKey && isPilot(library,unit,selectedKey);
   return table.groups.map(group=>({...group,entries:group.entries.filter(entry=>
     entry.units.includes(unit) && (group.id!=='stage' || stages.has(entry.code))
-  ).map(entry=>group.id==='stage' && entry.code==='D2' ?
-    {...entry,label:reviewLabel,example:'D2 '+reviewLabel,
-      description:pilot
-        ? 'AI가 원문과 초역을 대조해 고친 판이다. 당시 독립 선독 여부는 확인되지 않았다. 이 시범본을 발행할 당시 첫 인간 전편 감수 단계는 D3였다. 현행 절차에서는 D4다.'
-        : '주모델이 원전 독립 선독 후 초역을 대조하고 역문과 주석을 재검토한 판이다.'}
-    : entry)})).filter(group=>group.entries.length);
+  ).map(entry=>{
+    if(group.id!=='stage'||!['D1','D2'].includes(entry.code))return entry;
+    const label=entry.code==='D1'?'AI-초역본':'AI-검토본';
+    return {...entry,label,example:entry.code+' '+label,
+      description:entry.code==='D1'?'AI가 본문과 원서주를 처음 옮긴 판입니다.':'AI가 원문과 초역을 대조한 판입니다. 인간 감수 전입니다.'};
+  })})).filter(group=>group.entries.length);
 }
 
 export const abbreviationsCache=lock=>path.join(projectPaths().astro,'translation-abbreviations',

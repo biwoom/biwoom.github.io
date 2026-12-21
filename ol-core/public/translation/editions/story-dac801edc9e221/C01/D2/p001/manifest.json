@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-dac801edc9e221",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제2권, 인쇄 1쪽·PDF 20쪽부터 (제1장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「보살의 탄생 · 대인상과 어린 시절」을 옮겼다.",
+  "url": "/text/read/dac801edc9e221/",
+  "files": {
+    "edition.json": "4b495fcd1858c09dff27f4d2a972c4be9ea7c0d2bb61e018aa6c8a51f5966fcc",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

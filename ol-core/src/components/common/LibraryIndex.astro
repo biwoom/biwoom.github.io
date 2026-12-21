@@ -41,23 +41,24 @@ const cards = (literary || directory || collections ? [] : rows).map(work => {
   const { units, codes, primary, editions, publication, sharedScope } = getWorkEditions(work);
   const date = work.meta?.data.date ?? work.entries[0].data.date;
   const front = work.rowKind === "front";
+  const archiveStages=work.entries.some(e=>e.data.archived) ? (work.literature?['D2']:['D1','D2']) : [];
   const search = [work.originalTitle,work.category,work.bibliography, ...series.map(s=>s.label+' 시리즈'),
     work.literature ? '불전문학' : '경론', front ? '권두 자료' : [work.label,work.description,...codes,
       ...editions.flatMap(e=>[...e.rules.map(rule=>stageName(e.code,rule)),e.hasPilot && '시범본 예외 공개']),
-      work.entries.some(e=>e.data.archived) && '기존 번역',...units.flatMap(e=>[e.data.part,e.data.title,e.data.description])].filter(Boolean).join(' ')].filter(Boolean).join(' ');
+      ...archiveStages.map(code=>stageName(code)),...units.flatMap(e=>[e.data.part,e.data.title,e.data.description])].filter(Boolean).join(' ')].filter(Boolean).join(' ');
   const sharedCodes = sharedScope ? codes.join('·') : undefined;
-  const legacy = work.entries.some(e=>e.collection !== 'published');
+  const legacy = archiveStages.length>0;
   return {work,date,editions,publication,sharedCodes,search,series,front,units,legacy,
-    filter:[...codes,...(legacy || !codes.length ? ['legacy'] : [])].join(' '),primary};
+    archiveStages,filter:[...new Set([...codes,...archiveStages])].join(' '),primary:codes.length?primary:archiveStages.at(-1)};
 });
-const choices = [...new Set(cards.flatMap(c=>c.editions.map(e=>e.code)))]
+const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.archiveStages]))]
   .sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
   .map(value=>{
     const names = cards.flatMap(card => card.editions.filter(item=>item.code===value)
       .flatMap(item=>item.rules.map(rule=>stageName(value,rule))));
-    return {value, label:value+' · '+[...new Set(names)].join(' / ')};
+    return {value, label:[...new Set(names)].join(' / ') || stageName(value)};
   });
-if (cards.some(card=>card.filter.includes('legacy'))) choices.unshift({value:'legacy',label:'단계 미연계'});
+
 ---
 <BaseLayout title={home ? '불교문헌 · TEXT' : title + ' · 불교문헌'} description={description} pagefindBody={false}>
 <main class="edition-archive layout-c" data-archive-frame data-library-index data-library-view={collections ? "collections" : directory ? "categories" : literary ? "literature" : "series"}>
@@ -80,7 +81,7 @@ if (cards.some(card=>card.filter.includes('legacy'))) choices.unshift({value:'le
       {collections ? <div class="c-note">
         <div class="kicker">TEXT / SERIES</div>
         <h2>{author ? '저술별로 읽기' : '함께 읽는 문헌'}</h2>
-        <p>{author ? '문헌 목차에서 기존 번역과 신역의 공개 범위를 확인하세요.' : '시리즈에서 읽을 책을 고르거나 문헌 목록에서 원하는 자료를 바로 열 수 있습니다.'}</p>
+        <p>{author ? '문헌 목차에서 초역본과 검토본, 신역본의 공개 범위를 확인하세요.' : '시리즈에서 읽을 책을 고르거나 문헌 목록에서 원하는 자료를 바로 열 수 있습니다.'}</p>
         <a class="small" href={author ? textSeriesIndex.href : textIndex.href}>{author ? '시리즈 전체' : '문헌 목록'} →</a>
       </div> : literary ? <div class="c-note">
         <div class="kicker">BUDDHIST LITERATURE</div>
@@ -169,7 +170,7 @@ if (cards.some(card=>card.filter.includes('legacy'))) choices.unshift({value:'le
                 <th scope="col"><button type="button" data-sort="date">자료 / 등록일</button></th><th scope="col">열람</th>
               </tr></thead>
               <tbody>
-                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search,front,units,series,legacy})=>(
+                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search,front,units,series,legacy,archiveStages})=>(
                   <tr data-library-item data-work-row data-row-kind={work.rowKind} data-category={work.category} data-stage={filter} data-latest-stage={primary}
                     data-search={search} data-name={work.label} data-date={date.toISOString()}>
                     <td>
@@ -187,8 +188,8 @@ if (cards.some(card=>card.filter.includes('legacy'))) choices.unshift({value:'le
                     </td>
                     <td>{work.bibliography || '—'}</td>
                     <td>
-                      {legacy && editions.length > 0 && <div data-edition="legacy" hidden>
-                        <span class="chip">단계 미연계</span><span class="scope">기존 번역 {work.entries.filter(e=>e.data.archived).length}편</span>
+                      {legacy && editions.length > 0 && <div>
+                        <span class="chip">{work.literature?'검토본':'초역본·검토본'}</span><span class="scope">{work.entries.filter(e=>e.data.archived).length}편</span>
                       </div>}
                       {primary === 'mixed' && <div data-edition="mixed">
                         <span class="chip stage">편별 최신 공개판</span>
@@ -197,7 +198,10 @@ if (cards.some(card=>card.filter.includes('legacy'))) choices.unshift({value:'le
                       {editions.length ? editions.map(edition=><div data-edition={edition.code} hidden={primary !== edition.code}>
                         <span class="chip stage">{editionLabel(edition.code,primary===edition.code)} · {edition.code} · {[...new Set(edition.rules.map(rule=>stageName(edition.code,rule)))].join(" / ")}</span>
                         <span class="scope">{edition.scope} · {sharedCodes ?? edition.code} 공개{edition.hasPilot && <><br/>{edition.pilot ? '시범본' : '권두 시범본'} · 예외 공개</>}{edition.rules.every(rule=>beforeHumanReview(edition.code,rule)) && <> · 인간 전편 감수 전</>}{edition.collectionPilot && <> · 시범판</>}{edition.code==='D4' && edition.rules.includes('0.10') && <> · 한국어 윤문 전</>}</span>
-                      </div>) : <><span class="chip">단계 미연계</span><span class="scope">기존 기록 참조</span></>}
+                      </div>) : archiveStages.length ? archiveStages.map(code=><div data-edition={code} hidden={code!==primary}>
+                        <span class="chip">{stageName(code)}</span>
+                        <span class="scope">{work.count}편{code===primary && archiveStages.length>1?' · 초역본 대조 가능':''}</span>
+                      </div>) : <span class="chip">문헌정보</span>}
                     </td>
                     <td>{work.count}개<br/><time class="meta" datetime={date.toISOString()}>{displayDay(date)}</time></td>
                     <td><a class="tablelink" href={url(work.url)} aria-label={work.label+' 목차'}>{front ? work.count+'편 목차' : '목차'} →</a></td>

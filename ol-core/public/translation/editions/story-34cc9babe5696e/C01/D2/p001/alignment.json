@@ -1,0 +1,132 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "cscd-14-02-u010-p001"
+    },
+    {
+      "source": "s2",
+      "target": "cscd-14-02-u010-p002"
+    },
+    {
+      "source": "s3",
+      "target": "cscd-14-02-u010-p003"
+    },
+    {
+      "source": "s4",
+      "target": "cscd-14-02-u010-v001"
+    },
+    {
+      "source": "s5",
+      "target": "cscd-14-02-u010-p004"
+    },
+    {
+      "source": "s6",
+      "target": "cscd-14-02-u010-v002"
+    },
+    {
+      "source": "s7",
+      "target": "cscd-14-02-u011-p001"
+    },
+    {
+      "source": "s8",
+      "target": "cscd-14-02-u011-p002"
+    },
+    {
+      "source": "s9",
+      "target": "cscd-14-02-u011-v001"
+    },
+    {
+      "source": "s10",
+      "target": "cscd-14-02-u011-v002"
+    },
+    {
+      "source": "s11",
+      "target": "cscd-14-02-u011-v003"
+    },
+    {
+      "source": "s12",
+      "target": "cscd-14-02-u012-p001"
+    },
+    {
+      "source": "s13",
+      "target": "cscd-14-02-u012-v001"
+    },
+    {
+      "source": "s14",
+      "target": "cscd-14-02-u012-v002"
+    },
+    {
+      "source": "s15",
+      "target": "cscd-14-02-u012-p002"
+    },
+    {
+      "source": "s16",
+      "target": "cscd-14-02-u012-v003"
+    },
+    {
+      "source": "s17",
+      "target": "cscd-14-02-u012-v004"
+    },
+    {
+      "source": "s18",
+      "target": "cscd-14-02-u012-p003"
+    },
+    {
+      "source": "s19",
+      "target": "cscd-14-02-u013-v001"
+    },
+    {
+      "source": "s20",
+      "target": "cscd-14-02-u013-v002"
+    },
+    {
+      "source": "s21",
+      "target": "cscd-14-02-u013-v003"
+    },
+    {
+      "source": "s22",
+      "target": "cscd-14-02-u013-v004"
+    },
+    {
+      "source": "s23",
+      "target": "cscd-14-02-u013-p001"
+    },
+    {
+      "source": "s24",
+      "target": "cscd-14-02-u014-p001"
+    },
+    {
+      "source": "s25",
+      "target": "cscd-14-02-u014-p002"
+    },
+    {
+      "source": "s26",
+      "target": "cscd-14-02-u014-v001"
+    },
+    {
+      "source": "s27",
+      "target": "cscd-14-02-u014-p003"
+    },
+    {
+      "source": "s28",
+      "target": "cscd-14-02-u015-v001"
+    },
+    {
+      "source": "s29",
+      "target": "cscd-14-02-u015-v002"
+    },
+    {
+      "source": "s30",
+      "target": "cscd-14-02-u015-v003"
+    },
+    {
+      "source": "s31",
+      "target": "cscd-14-02-u015-v004"
+    },
+    {
+      "source": "s32",
+      "target": "cscd-14-02-u015-p001"
+    }
+  ]
+}

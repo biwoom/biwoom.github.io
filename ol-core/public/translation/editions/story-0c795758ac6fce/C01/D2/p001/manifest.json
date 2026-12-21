@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-0c795758ac6fce",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제2권, 인쇄 121쪽·PDF 140쪽부터 (제2장)",
+  "url": "/text/read/0c795758ac6fce/",
+  "files": {
+    "edition.json": "0d22f9a87cfa82b2aad4dee142aeca85a6fb5944a6175c81ec1801913d34fc38",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

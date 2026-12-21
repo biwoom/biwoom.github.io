@@ -12,7 +12,10 @@ const doc = reading?.primary;
 const archivedPrevious = reading?.archive.find(item=>item.key===doc?.previous);
 const stages = stagesForRule(doc?.rule);
 const procedure = reading ? sameProcedure(reading).filter(e=>!doc?.pilot || e.pilot) : [];
-const timeline = doc?.pilot ? stages.filter(s=>procedure.some(e=>e.stage===s.code)) : stages;
+const previous = ['D0','D3','D4'].filter(code=>procedure.some(e=>e.stage===code)||doc?.steps?.some(s=>s.stage.startsWith(code+'-')))
+  .map(code=>({code,short:'발행 당시 이력'}));
+const timeline = doc?.pilot ? stages.filter(s=>procedure.some(e=>e.stage===s.code))
+  : [...stages,...previous].sort((a,b)=>a.code.localeCompare(b.code));
 const modern = doc?.rule==='0.10' || !!doc?.v4;
 const visibleFiles = new Set(['translation.jsonl','alignments.jsonl','checks.json',
   doc?.paragraphs.some(p=>p.notes.length) && 'notes.jsonl',
@@ -47,9 +50,9 @@ const panels = reading ? ['history','help'] : ['help'];
       <div class="reader-guide-body" tabindex="0" role="region" aria-label={title}>
         {id === 'history' && reading && doc ? <>
           <span class="reader-kicker">VERSION / REVIEW</span>
-          <h3>감수이력 · {cycle} / {reading.stage}</h3>
+          <h3>감수이력 · {reading.newTranslation && '신역본 · '}{doc.label} · {cycle} / {reading.stage}</h3>
           {doc.pilot && <p><strong>{pilotNotice}</strong><br />권두 5편의 첫 발행에서 공개한 두 판과 그 근거입니다.</p>}
-          {modern && <p>D3에서는 주모델과 부모델이 각자의 전사와 번역을 교차감수하고 토론합니다. D3 공개판은 D2의 본문과 주석을 유지합니다. 인간 감수자는 D4에서 원문을 대조하고 D5에서 한국어를 다듬습니다. 주모델과 협의를 거쳐 인간 감수자가 최종 판정하고 기명합니다. R에서 두 감수 결과를 확인하고 편집을 마감합니다.</p>}
+          <p>{stageName(reading.stage,doc.rule)} · {stages.find(s=>s.code===reading.stage)?.actor} · 해당 판에서 확인한 이력입니다.</p>
           {modern && <p>기초 판 · {doc.basis}<br />마감일 · {doc.closed}<br />발행일 · {doc.date}
             {doc.packageApprovedOn && <><br /><a href={reading.receiptUrl}>현재 발행 묶음 공개 승인일 · {doc.packageApprovedOn}</a></>}
             <br />직전 공개판 · {doc.previous
@@ -76,7 +79,7 @@ const panels = reading ? ['history','help'] : ['help'];
                   <summary>세부 절차와 완료일</summary>
                   {steps.map((step,i)=><p><b>{step.stage}</b> · {(code==='D3'
                     ? ['원전 독립독해','전사·역문 교차감수와 판독·전거·반론 재검토','쟁점별 토론과 종합']
-                    : [code==='D4'?'인간 정합성 감수':'인간 한국어 윤문',code==='D4'?'주모델 재검증':'주모델 의미 재검증','협의와 인간 최종 판정'])[i]}
+                    : [code==='D4'?'인간 정합성 감수':'인간 한국어 윤문',code==='D4'?'AI 재검증':'AI 의미 재검증','협의와 인간 최종 판정'])[i]}
                     <br /><time datetime={step.date}>{step.date}</time></p>)}
                 </details>}
                 {evidence && models.length>0 && <EditionModels edition={{...evidence,models}} />}
@@ -89,9 +92,9 @@ const panels = reading ? ['history','help'] : ['help'];
             })}
           </ol>
           {procedure.some(e=>e.models?.some(m=>m.origin==='plan')) &&
-            <p class="edition-model-note">기획안에 표시된 모델명은 연구책임자가 작업 후 확인한 정보입니다. 최초 연구본에는 모델 실행 기록이 없습니다. Extra High는 추론 강도입니다.</p>}
+            <p class="edition-model-note">기획안에 표시된 모델명은 연구책임자가 작업 후 확인한 정보입니다. 처음 발행한 판에는 모델 실행 기록이 없습니다. Extra High는 추론 강도입니다.</p>}
           {procedure.some(e=>e.current && e.models.some(m=>m.origin==='receipt')) &&
-            <p class="edition-model-note">초역과 재검토 모델은 각각 D1 초역과 D2 독립 선독의 실행 기록에서 확인했습니다. 재검토 모델 표시는 독립 선독에 한정됩니다.</p>}
+            <p class="edition-model-note">이 판의 AI 표기는 초역과 별도의 원전 독해에 남아 있는 작업 기록을 따릅니다.</p>}
           <p>{doc.warning}</p>
           {modern && <p>{doc.history?.length
             ? '공개한 판단 근거 '+doc.history.length+'건은 학술·대조 모드에서 해당 구절 아래 ‘감수이력’을 펼쳐 확인할 수 있습니다. 일부 항목만 공개하므로 모든 제안의 처리 결과를 뜻하지 않습니다.'
@@ -117,7 +120,7 @@ const panels = reading ? ['history','help'] : ['help'];
             <p>이 판의 공통 공개 파일 · JSON</p>
             <div class="guide-files" data-public-files>
               <a href={url(reading.standardRoot+'edition.json')}>역문과 주석</a>
-              <a href={url(reading.standardRoot+'checks.json')}>감수 단계와 모델</a>
+              <a href={url(reading.standardRoot+'checks.json')}>감수이력과 근거</a>
               <a href={url(reading.standardRoot+'manifest.json')}>판 명세와 검증값</a>
             </div>
             <p>{doc.metadata.restriction}</p>
@@ -139,18 +142,14 @@ const panels = reading ? ['history','help'] : ['help'];
           <span class="reader-kicker">READER / GUIDE</span>
           <h3>{reading ? '약어와 판 번호' : '읽기 도움말'}</h3>
           {reading && doc && <>
-            <p>지금 읽는 판은 <strong>{reading.stage} · {doc.label}</strong>입니다.</p>
+            <p><a href={url('/translation/editions/stages.md')}>판 이름과 감수 범위 내려받기</a> · <a href={url('/translation/editions/stages.json')}>단계표 JSON</a></p>
+            <p>지금 읽는 판은 <strong>{doc.label} · {stages.find(s=>s.code===reading.stage)?.actor}</strong>입니다.</p>
             {doc.pilot && <p><strong>{pilotNotice}</strong><br />이 판의 약어는 {doc.date} 발행 당시 기준입니다.
-              현재는 D3에서 주모델과 부모델이 교차감수하고 D4에서 인간 전편 감수를 시작합니다.
+              이 시범본에서는 초역본과 검토본을 대조할 수 있습니다.
               {' '}<a href={translationGuide.href+'#stage-guide'}>현재 역경 단계 자세히 보기 ↗</a></p>}
             <dl>
-              {!reading.groups.length && <>
-              <dt>D1 · AI 초역본</dt><dd>AI가 원문을 한국어로 처음 옮긴 판입니다. 아직 인간 감수자가 전편을 검토하기 전입니다.</dd>
-              <dt>D2 · AI 재검토본</dt><dd>AI가 원문과 초역을 대조하고 문장과 불교 용어를 검토한 판입니다. D2는 인간 감수자가 한 편 전체를 검토하기 전의 판입니다.</dd>
-              {stages.filter(s=>!['D0','D1','D2','R1'].includes(s.code) && (procedure.some(e=>e.stage===s.code) || doc.steps?.some(step=>step.stage.startsWith(s.code+'-'))))
-                .map(s=><><dt>{s.code} · {s.name}</dt><dd>{s.detail}</dd></>)}
-              {procedure.some(e=>e.stage.startsWith('R')) && <><dt>R · 완료본</dt><dd>한 주기의 역경을 마친 판입니다. 숫자는 완료본의 차수를 뜻합니다. 책임자가 지정한 판을 공개합니다.</dd></>}
-              </>}
+               {stages.map(s=><><dt>{s.name} · {s.actor}</dt><dd>{s.detail}</dd></>)}
+              <dt>신역본</dt><dd>같은 문헌을 별도로 새로 옮긴 판입니다.</dd>
               <dt>{doc.key}</dt><dd>앞에서부터 번역 주기({cycle}), 역경 단계({reading.stage}), 공개 번호({doc.key.split('/')[2]})입니다. 정정판은 끝 번호가 달라집니다.</dd>
               {doc.v4 ? <><dt>저본 위치</dt><dd>{reading.stage==='D0' ? "저본을 옮겨 적은 전사판입니다." : doc.v4.hasOriginal ? "원문을 공개할 수 있는 구절에 병기를 제공합니다." : "공개 범위에 따라 저본의 서지와 구절 위치만 안내합니다."}</dd></> : reading.multiWork ? <><dt>저본 위치</dt><dd>각 구절에 표시된 대장경 번호와 쪽·단·행을 따라 <a href={doc.metadata.source.catalog}>CBETA 원문</a>에서 대조할 수 있습니다.</dd></>
                 : <><dt>원문과 전사</dt><dd>원본의 글자를 옮겨 적은 텍스트가 전사입니다. {reading.transcription}은 이 글에 사용한 전사판 번호입니다.</dd></>}

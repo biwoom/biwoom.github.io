@@ -1,0 +1,12 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "SLX-U000139"
+    },
+    {
+      "source": "s2",
+      "target": "SLX-U000140"
+    }
+  ]
+}

@@ -15,10 +15,11 @@ interface Props { series: Library; hasIntro: boolean }
 const { series, hasIntro } = Astro.props;
 const { units, codes, publication, editions, hasPilot } = getWorkEditions(series);
 const early = editions.filter(item => item.rules.every(rule => beforeHumanReview(item.code, rule))).map(item => item.code);
+const archiveLabel = series.literature ? '검토본' : '초역본·검토본';
 const archiveCount = series.entries.filter(entry => entry.data.archived).length;
 const first = units.length ? units[0] : series.entries[0];
 const reading = first?.collection === 'published' && await openReading(first);
-const withOriginal = first && 'body' in first && hasOriginalBlocks(first.body ?? '');
+const withOriginal = first?.data.hasOriginal ?? (first && 'body' in first && hasOriginalBlocks(first.body ?? ''));
 const noteLink = reading && reading.primary.paragraphs.some(p => p.notes.length);
 const date = series.meta?.data.date ?? first?.data.date;
 const collections = memberships(series);
@@ -55,18 +56,22 @@ const heading = series.literature ? literatureIndex : textIndex;
         <dd class="edition-status">
           {codes.length ? editions.map(({ code, rules, pilot }) =>
             <span class="chip stage">{code} · {[...new Set(rules.map(rule => stageName(code,rule)))].join(' / ')}{pilot && ' · 시범본'}</span>
-          ) : <span class="chip">단계 미연계</span>}
+          ) : <span class="chip">{archiveCount ? archiveLabel : '문헌정보'}</span>}
         </dd>
         {archiveCount > 0 && <>
-          <dt>기존 번역</dt>
-          <dd><a href="https://github.com/biwoom/translation-archive">{archiveCount}편 · 보존 원고</a> · 단계 미연계</dd>
-          {units.length > 0 && <><dt>신역</dt><dd>{units.length}편 공개</dd></>}
+          <dt>{archiveLabel}</dt>
+          <dd><a href="https://github.com/biwoom/translation-archive">{archiveCount}편 · 출처</a></dd>
+          {units.length > 0 && <><dt>신역본</dt><dd>{units.length}편 공개</dd></>}
         </>}
         {reading && <><dt>첫 편 최신 공개판</dt><dd>{reading.primary.key} · {reading.date} 발행</dd></>}
       </dl>
       {first && <div class="row reading-links" role="group" aria-label="첫 자료 열람">
         <a class="button-link primary" href={url(first.data.url)+'?view=study&language=both'}>{withOriginal ? '원문과 번역 읽기' : '학술 보기'} →</a>
         <a class="button-link" href={url(first.data.url)+'?view=read&language=ko'}>한국어 읽기 →</a>
+        {first.data.archived && withOriginal && <>
+          <a class="button-link" href={url(first.data.url)+'?view=compare&compare=source'}>원문 대조 →</a>
+          {!series.literature && <a class="button-link" href={url(first.data.url)+'?view=compare&compare=versions&against=C01%2FD2%2Fp001'}>초역본과 검토본 대조 →</a>}
+        </>}
         {reading && <>
           {(!reading.primary.v4 || reading.primary.v4.hasOriginal) && <><a class="button-link" href={url(first.data.url)+'?view=study&language=zh'}>원문 읽기 →</a>
           <a class="button-link" href={url(first.data.url)+'?view=compare&compare=source'}>대조 읽기 →</a></>}
@@ -107,7 +112,7 @@ const heading = series.literature ? literatureIndex : textIndex;
         ))}
       </nav>
       {publication ? <p class="note">{publication} · 제목을 누르면 해당 편의 최신 공개판이 열립니다. {hasPilot && '권두의 시범본은 모두 인간 전편 감수 전입니다.'}{!hasPilot && early.length > 0 && early.join('·')+' 단계는 인간 전편 감수 전입니다.'}</p>
-        : <p class="note">기존 감수 기록을 D·R 단계에 연결하지 않은 문헌입니다. 자료 구분을 누르면 아래 목차에서 해당 구분이 펼쳐집니다.</p>}
+        : <p class="note">각 편에서 판 선택과 감수이력을 확인할 수 있습니다. 자료 구분을 누르면 아래 목차에서 해당 구분이 펼쳐집니다.</p>}
     </section>
   </div>
 </section>

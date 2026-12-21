@@ -1,0 +1,212 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "cscd-01-02-u003-p001"
+    },
+    {
+      "source": "s2",
+      "target": "cscd-01-02-u003-v001"
+    },
+    {
+      "source": "s3",
+      "target": "cscd-01-02-u003-p002"
+    },
+    {
+      "source": "s4",
+      "target": "cscd-01-02-u003-v002"
+    },
+    {
+      "source": "s5",
+      "target": "cscd-01-02-u003-p003"
+    },
+    {
+      "source": "s6",
+      "target": "cscd-01-02-u003-v003"
+    },
+    {
+      "source": "s7",
+      "target": "cscd-01-02-u004-p001"
+    },
+    {
+      "source": "s8",
+      "target": "cscd-01-02-u004-v001"
+    },
+    {
+      "source": "s9",
+      "target": "cscd-01-02-u004-p002"
+    },
+    {
+      "source": "s10",
+      "target": "cscd-01-02-u004-v002"
+    },
+    {
+      "source": "s11",
+      "target": "cscd-01-02-u004-p003"
+    },
+    {
+      "source": "s12",
+      "target": "cscd-01-02-u004-v003"
+    },
+    {
+      "source": "s13",
+      "target": "cscd-01-02-u004-p004"
+    },
+    {
+      "source": "s14",
+      "target": "cscd-01-02-u004-v004"
+    },
+    {
+      "source": "s15",
+      "target": "cscd-01-02-u004-p005"
+    },
+    {
+      "source": "s16",
+      "target": "cscd-01-02-u004-v005"
+    },
+    {
+      "source": "s17",
+      "target": "cscd-01-02-u004-v006"
+    },
+    {
+      "source": "s18",
+      "target": "cscd-01-02-u004-v007"
+    },
+    {
+      "source": "s19",
+      "target": "cscd-01-02-u005-p001"
+    },
+    {
+      "source": "s20",
+      "target": "cscd-01-02-u005-v001"
+    },
+    {
+      "source": "s21",
+      "target": "cscd-01-02-u005-p002"
+    },
+    {
+      "source": "s22",
+      "target": "cscd-01-02-u005-v002"
+    },
+    {
+      "source": "s23",
+      "target": "cscd-01-02-u005-p003"
+    },
+    {
+      "source": "s24",
+      "target": "cscd-01-02-u005-v003"
+    },
+    {
+      "source": "s25",
+      "target": "cscd-01-02-u005-p004"
+    },
+    {
+      "source": "s26",
+      "target": "cscd-01-02-u005-v004"
+    },
+    {
+      "source": "s27",
+      "target": "cscd-01-02-u005-v005"
+    },
+    {
+      "source": "s28",
+      "target": "cscd-01-02-u006-p001"
+    },
+    {
+      "source": "s29",
+      "target": "cscd-01-02-u006-v001"
+    },
+    {
+      "source": "s30",
+      "target": "cscd-01-02-u006-p002"
+    },
+    {
+      "source": "s31",
+      "target": "cscd-01-02-u006-v002"
+    },
+    {
+      "source": "s32",
+      "target": "cscd-01-02-u006-v003"
+    },
+    {
+      "source": "s33",
+      "target": "cscd-01-02-u006-p003"
+    },
+    {
+      "source": "s34",
+      "target": "cscd-01-02-u006-v004"
+    },
+    {
+      "source": "s35",
+      "target": "cscd-01-02-u006-v005"
+    },
+    {
+      "source": "s36",
+      "target": "cscd-01-02-u006-v006"
+    },
+    {
+      "source": "s37",
+      "target": "cscd-01-02-u006-p004"
+    },
+    {
+      "source": "s38",
+      "target": "cscd-01-02-u007-p001"
+    },
+    {
+      "source": "s39",
+      "target": "cscd-01-02-u007-p002"
+    },
+    {
+      "source": "s40",
+      "target": "cscd-01-02-u007-p003"
+    },
+    {
+      "source": "s41",
+      "target": "cscd-01-02-u007-v001"
+    },
+    {
+      "source": "s42",
+      "target": "cscd-01-02-u007-p004"
+    },
+    {
+      "source": "s43",
+      "target": "cscd-01-02-u008-p001"
+    },
+    {
+      "source": "s44",
+      "target": "cscd-01-02-u008-v001"
+    },
+    {
+      "source": "s45",
+      "target": "cscd-01-02-u009-p001"
+    },
+    {
+      "source": "s46",
+      "target": "cscd-01-02-u009-p002"
+    },
+    {
+      "source": "s47",
+      "target": "cscd-01-02-u009-p003"
+    },
+    {
+      "source": "s48",
+      "target": "cscd-01-02-u010-p001"
+    },
+    {
+      "source": "s49",
+      "target": "cscd-01-02-u010-p002"
+    },
+    {
+      "source": "s50",
+      "target": "cscd-01-02-u010-p003"
+    },
+    {
+      "source": "s51",
+      "target": "cscd-01-02-u010-p004"
+    },
+    {
+      "source": "s52",
+      "target": "cscd-01-02-u010-e001"
+    }
+  ]
+}

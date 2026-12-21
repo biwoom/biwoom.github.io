@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-39599dec3f7a50",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제4권, 인쇄 308쪽·PDF 325쪽부터 (제34장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「스무 번째 안거 · 아난다가 시자가 되다」을 옮겼다.",
+  "url": "/text/read/39599dec3f7a50/",
+  "files": {
+    "edition.json": "3803b7c46003d9127499ad021b3e4e6530105d4d41cbc17ccb91a50d754aaa86",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

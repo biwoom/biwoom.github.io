@@ -15,6 +15,7 @@ const moduleUrl=text=>'data:text/javascript;base64,'+Buffer.from(transpile(text)
 
 async function components() {
   const stages=moduleUrl(source('lib/translation-stages.ts').replace(
+    "import terms from '../../scripts/lib/translation-v1/edition-stages.json';", "const terms="+source('../scripts/lib/translation-v1/edition-stages.json')+";").replace(
     '../../scripts/lib/translation-v1/edition-label.mjs',new URL('./translation-v1/edition-label.mjs',import.meta.url).href).replace(
     '../../scripts/lib/translation-v1/stage-terms.mjs',new URL('./translation-v1/stage-terms.mjs',import.meta.url).href));
   const lib=moduleUrl(source('lib/translation.ts').replace("'./translation-stages'",JSON.stringify(stages)));
@@ -23,6 +24,7 @@ async function components() {
     ['../../lib/translation-stages',stages],
     ['../../lib/translation',lib],
     ['../../lib/url',url],
+    ['../../lib/personal-editions',moduleUrl("export function personalHref(){throw Error('Unexpected archive link')}")],
     ['../../data/nav',moduleUrl(source('data/nav.ts').replace('"../lib/url"',JSON.stringify(url)))],
   ]);
   const container=await AstroContainer.create();
@@ -116,11 +118,11 @@ export async function checkComparison(project) {
   assert.equal((timeline.match(/data-released="true"/g)??[]).length,2);
   assert.doesNotMatch(timeline,/D3|D4|D5|R1/);
   assert.ok(oldGuide.indexOf('해당 판의 변경표')>=0 &&
-    oldGuide.indexOf('해당 판의 변경표')<oldGuide.indexOf('비움역경시스템의 공통 절차'));
+    oldGuide.indexOf('해당 판의 변경표')<oldGuide.indexOf('비움역경시스템 2.0'));
   for (const panel of [oldGuide,await render('ReaderEdition',pilot)]) {
-    assert.match(panel,/v0\.10[\s\S]*D3에서 주모델과 부모델[\s\S]*D4에서 원문[\s\S]*D5에서 일상 한국어/);
+    assert.match(panel,/비움역경시스템 2\.0[\s\S]*인간 전편 감수 전[\s\S]*AI-검토본/);
     assert.match(panel,/href="\/translation\/#stage-guide"/);
-    assert.match(panel,/<details(?![^>]*\bopen\b)[^>]*>\s*<summary[^>]*>[^<]*시범본 발행 당시 절차[\s\S]*?AI 협업감수/);
+    assert.match(panel,/<details(?![^>]*\bopen\b)[^>]*>\s*<summary[^>]*>[^<]*시범본 발행 당시 절차[\s\S]*?AI-검토본/);
   }
   assert.doesNotMatch(oldGuide,/전편 감수는 D3에서 시작한다/);
   assert.doesNotMatch(oldGuide,/D3-A/);

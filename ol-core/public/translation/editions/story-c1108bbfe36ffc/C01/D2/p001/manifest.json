@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-c1108bbfe36ffc",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제3권, 인쇄 693쪽·PDF 711쪽부터 (제27장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「꼬삼비 승가의 쟁사와 디가우 이야기」을 옮겼다.",
+  "url": "/text/read/c1108bbfe36ffc/",
+  "files": {
+    "edition.json": "4c6fdc8937a376c4b0c0a2f8b73679b0bb0c408e369451cb735e9b56bd39040f",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

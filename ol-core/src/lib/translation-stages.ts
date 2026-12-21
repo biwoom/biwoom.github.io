@@ -1,166 +1,25 @@
-import { stageNames, editionTitle } from '../../scripts/lib/translation-v1/stage-terms.mjs';
-import { editionLabel } from '../../scripts/lib/translation-v1/edition-label.mjs';
-export { editionLabel };
-const legacyStages = [
-  {
-    code: "D0",
-    name: "원자료",
-    short: "저본·출전·이용 조건 확인",
-    actor: "자료 준비",
-    heading: "어느 판본을 읽을까요?",
-    detail:
-      "번역의 바탕으로 삼을 판본을 정하고 글자를 확인합니다. 구절마다 원전에서 찾을 수 있는 위치를 붙이고, 자료를 어디까지 이용할 수 있는지 살핍니다.",
-  },
-  {
-    code: "D1",
-    beforeHumanReview: true,
-    name: "AI 초역",
-    short: "원문에서 시작한 첫 번역",
-    actor: "AI",
-    heading: "첫 번역을 만듭니다",
-    detail:
-      "AI가 원문과 앞뒤 문맥을 읽고 처음으로 한국어 문장을 만듭니다. 인용한 말과 저자의 말을 구별하고, 두 가지 이상으로 읽히는 대목은 따로 표시합니다. 이 초역은 인간 감수자가 한 편 전체를 검토하기 전의 판입니다.",
-  },
-  {
-    code: "D2",
-    beforeHumanReview: true,
-    name: "AI 초역 재검토",
-    short: "원전과 초역 대조",
-    actor: "AI",
-    heading: "빠지거나 달라진 뜻을 찾습니다",
-    detail:
-      "AI가 원문과 초역을 대조합니다. 당시 시범본의 독립 선독 여부는 확인되지 않았습니다. 빠진 말, 잘못 읽은 문장, 불교 용어의 쓰임을 살피고 수정한 이유를 남깁니다. 당시 절차에서는 D3에서 인간 감수자가 처음 전편을 대조합니다.",
-  },
-  {
-    code: "D3",
-    name: "인간 1차 전편 감수",
-    short: "전편 독해와 수정",
-    actor: "인간 감수자",
-    heading: "원문과 번역을 처음부터 끝까지 읽습니다",
-    detail:
-      "인간 감수자가 한 편의 원문과 번역, 주석을 모두 대조합니다. 문맥과 불교 교리에 비추어 역문과 주석을 고치고, 판단을 유보한 곳에는 이유를 적습니다.",
-  },
-  {
-    code: "D4",
-    name: "AI 협업감수",
-    short: "AI의 검토와 협의",
-    actor: "AI와 인간 감수자",
-    heading: "다른 해석의 근거를 비교합니다",
-    detail:
-      "감수를 맡은 AI가 원문과 역문을 독립적으로 대조한 뒤 앞선 판단의 근거를 살핍니다. 인간 감수자는 초역에 참여한 AI와 협의하고 제안마다 어떤 수정을 받아들일지 결정합니다.",
-  },
-  {
-    code: "D5",
-    name: "인간 2차 전편 감수",
-    short: "협의 반영본 전체 재검토",
-    actor: "인간 감수자",
-    heading: "협의를 마친 뒤 한 편을 다시 읽습니다",
-    detail:
-      "인간 감수자가 협의 결과를 반영한 원고 전체를 원문과 다시 대조합니다. 고치지 않은 대목까지 읽으며 번역과 각주가 서로 맞는지 확인합니다. 끝내 의견이 갈리는 곳은 독자가 그 이유를 알 수 있도록 정리합니다.",
-  },
-  {
-    code: "R1",
-    name: "역경완료-1차본",
-    short: "첫 완료본 출판·공개 승인",
-    actor: "인간 감수자",
-    heading: "첫 완료본의 출판과 공개를 승인합니다",
-    detail:
-      "인간 감수자가 두 차례의 전편 감수와 협의 결과를 원고와 대조하고 남은 쟁점을 확인합니다. 첫 완료본을 승인한 뒤에도 개정은 이어질 수 있습니다. 새 주기에 전편을 다시 감수하고 승인하면 R2가 됩니다.",
-  },
-] as const;
-
-// 공통 연구 절차(research-0.11.0). 개별 판의 규칙 번호는 원 발행 자료를 따른다.
-export const stages = [
-  {
-    code:"D0", name:stageNames.D0, actor:"원전 담당자",
-    short:"저본·판면·원문 위치와 이문 확인", heading:"원문의 글자와 판본을 확인합니다",
-    detail:"저본과 출전, 이용 조건을 확인합니다. 한문 영인본은 먼저 판면만 보고 전사합니다. 최초 전사를 보존한 뒤 CBETA 전편과 대조하고, 글자가 다른 곳마다 판면을 다시 살펴 판본별로 원문을 확정합니다.",
-  },
-  {...legacyStages[1], name:stageNames.D1, actor:"주모델", heading:"원전에서 첫 한국어 번역을 만듭니다"},
-  {
-    code:"D2", name:stageNames.D2, actor:"주모델", beforeHumanReview:true,
-    short:"원전 독립 선독과 초역 대조", heading:"초역을 가리고 원전부터 다시 읽습니다",
-    detail:"초역을 맡은 주모델이 이전 대화와 분리된 환경에서 원전을 다시 읽습니다. 독법을 먼저 기록한 뒤 초역과 대조합니다. 사전·용어집·이본과 용례를 살펴 빠진 말과 잘못 읽은 대목을 찾고, 역문과 주석을 함께 검토합니다.",
-  },
-  {
-    code:"D3", name:stageNames.D3, actor:"주모델과 부모델", beforeHumanReview:true,
-    short:"독립 전사·번역과 쟁점별 토론", heading:"두 AI의 독립적인 판독과 번역을 대조합니다",
-    detail:"주모델과 교차감수를 맡은 부모델은 서로의 결과를 보지 않고 각각 전사하고 번역합니다. 같은 모델도 분리된 환경에서 두 역할을 맡을 수 있습니다. 두 독법이 일치해도 같은 오류를 범했을 가능성을 살핍니다. AI 교차감수본은 D2의 본문과 주석을 유지합니다.",
-  },
-  {
-    code:"D4", name:stageNames.D4, actor:"인간 감수자와 주모델",
-    short:"원문 정합성 검토와 협의", heading:"원문과 번역이 같은 뜻인지 확인합니다",
-    detail:"인간 감수자가 앞선 번역과 검토 기록을 바탕으로 한 편의 원문과 역문, 주석을 끝까지 대조합니다. 문장의 주체와 조건, 논증의 흐름, 교학 용어와 인용의 경계를 살핍니다.",
-  },
-  {
-    code:"D5", name:stageNames.D5, actor:"인간 감수자와 주모델",
-    short:"일상 한국어 윤문과 의미 재검증", heading:"오늘 쓰는 말로 다듬고 뜻을 다시 살핍니다",
-    detail:"인간 감수자가 역문 전체를 다시 읽고 자연스럽고 정확한 한국어로 다듬습니다. 원문의 의미와 교학적 정밀성이 유지되는지 확인합니다. 주모델과 협의를 거쳐 인간 감수자가 최종 판정하고 기명합니다. 의미가 달라진 경우에는 D4로 돌아가 재심합니다.",
-  },
-  {
-    code:"R1", name:stageNames.R, actor:"인간 감수자",
-    short:"D5 확정 문안과 마감 기록 대조", heading:"두 차례 감수와 협의의 결과를 확인합니다",
-    detail:"인간 감수자가 두 차례의 인간 전편 감수와 협의 결과, 미해결 문제의 처리 상태, 본문과 주석의 일치 여부를 확인하고 해당 역경 주기를 마감합니다. 첫 완료본은 R1, 다음 개정 완료본은 R2로 표시합니다. 마감과 발행은 구분합니다.",
-  },
-] as const;
-
-export const stageSteps = {
-  D0: [
-    ["저본 선정", "번역의 바탕이 되는 책과 대조할 이본을 정하고 소장처와 이용 조건을 확인합니다."],
-    ["판독과 전사", "원서의 지면과 옮겨 적은 글자를 대조하고, 표제와 작은 글씨로 쓴 주석을 구별합니다."],
-    ["구절 연결", "구절마다 번호와 원전의 위치를 붙입니다. 다른 판본의 글자와 판독이 어려운 곳을 기록합니다."],
-  ],
-  D1: [
-    ["독립 초역 준비", "이전 대화, 용어집, 다른 번역을 보지 않고 원전만 읽습니다. 앞뒤 문맥에서 화자와 인용한 사람을 가립니다."],
-    ["초역 작성", "부정, 수량, 조건과 반복을 살려 본문과 원서주를 옮깁니다."],
-    ["근거 기록", "다르게 읽을 수 있는 어휘와 구문, 결정을 미룬 이유를 남기고 첫 번역을 보존합니다."],
-  ],
-  D2: [
-    ["독립독해", "D1과 이전 판단을 보지 않고 표제와 주석까지 읽어 독법과 의문을 먼저 기록합니다."],
-    ["D2-A · 첫 판단", "선독 기록을 확정한 다음 D1을 열어 한 편 전체를 구절별로 대조하고 첫 판단을 남깁니다."],
-    ["D2-B · 참고역 대조", "저본과 위치, 원문이 일치하고 허가받은 구절만 내부에서 대조합니다. 원문에 근거해 무엇을 반영했는지, 대조하지 않았다면 그 이유를 적습니다."],
-    ["통독과 인계", "한국어 본문을 통독하고 각주와 함께 다시 읽습니다. 수정한 이유와 남은 쟁점을 기록하고 D2를 고정합니다."],
-  ],
-  D3: [
-    ["D3 준비 · 교차감수 준비", "주모델이 인계 자료를 준비합니다. 이때는 아직 교차감수를 시작하지 않았습니다."],
-    ["독립 전사와 번역", "책임자가 부모델을 지정하면 양쪽이 영인본만 보고 최초 전사를 각각 고정합니다. 두 최초본을 모두 보존한 뒤 각자 CBETA 전편과 교감주를 대조해 이문을 판정합니다. 두 최종본을 따로 보존하고 각자 자기 최종본으로 D1과 D2를 수행합니다."],
-    ["D3-A · 원전 독립독해", "두 모델이 각각 새 문맥에서 등록된 원전만 읽고 구절별 독법과 의문을 적습니다. 대상 전체의 독해를 마친 뒤 결과를 교환합니다."],
-    ["D3-B1 · 전사·역문 교차감수", "최초·최종 전사 네 벌과 이문 판정, 독법, 양쪽 D2 역문과 주석을 익명으로 대조합니다. 정정 후 일치한 글자도 처음에 다르게 읽은 이유를 확인합니다."],
-    ["D3-B2 · 판독·전거·반론 재검토", "판면을 확대해 글자를 다시 읽고 관련 전거와 반론을 검토합니다. 처음 의견을 유지하거나 수정하거나 철회한 이유를 남깁니다."],
-    ["D3-C · 쟁점별 토론과 종합", "주모델이 양쪽의 근거와 대안, 남은 질문을 구절별로 정리합니다. D2 원고와 검토 기록을 인간 감수자에게 넘깁니다."],
-  ],
-  D4: [
-    ["D4-A · 전편 대조", "인간 감수자가 D2 원고 전체를 원문과 대조합니다. 난해한 구절은 먼저 직접 읽고 앞선 토론을 살핀 뒤 수정안을 작성합니다."],
-    ["D4-B · 주모델 재검증", "주모델이 감수자가 기명한 원고 전체를 원문과 다시 비교해 빠진 근거나 다른 독법을 제시합니다."],
-    ["D4-C · 협의와 판정", "인간 감수자가 협의 후 문안을 결정하고 이름을 남깁니다. D4 판을 공개할 때는 ‘한국어 윤문 전’이라고 밝힙니다."],
-  ],
-  D5: [
-    ["D5-A · 한국어 윤문", "D4에서 확정한 글을 한국어로 읽으며 어순, 문장의 호흡, 주어와 지시어를 다듬고 원문과 각주를 재대조합니다."],
-    ["D5-B · 의미 재검증", "주모델이 윤문한 원고 전체를 다시 읽고 조건과 부정의 범위, 뜻의 강도까지 원문과 비교합니다."],
-    ["D5-C · 협의와 확정", "감수자는 협의한 결과를 문안과 주석에 반영하고 기명합니다. 뜻이 달라졌다면 확정을 미루고 D4-A부터 재심한 뒤 D5에서 전편을 다시 확인합니다."],
-  ],
-  R1: [
-    ["마감 검사", "두 차례 전편 감수와 협의를 확인합니다. 중대한 미결은 해소하고, 판단을 유보한 곳은 독자에게 알리는 주석과 재검토 조건을 남깁니다."],
-    ["완료본 확정", "D5-C의 문장·소제목·각주와 전사판을 그대로 이어받습니다. D5의 판단과 변경 이유는 감수이력에 남깁니다."],
-    ["발행과 개정", "책임자가 공개할 판을 지정하면 자료별 이용 조건을 대조하고 발행합니다. R2를 내면 R1의 고정 주소는 이전판 목록의 R1 항목으로 연결됩니다."],
-  ],
-} as const;
-
-export const stagesForRule = (rule?: string) =>
-  rule && !['0.10','research-0.11.0'].includes(rule) ? legacyStages : stages;
-
-export const stageName = (code: string, rule?: string) => {
-  const stage = stagesForRule(rule).find(item => item.code === code);
-  if (stage) return stage.name;
-  return /^R[1-9]\d*$/.test(code) ? (stagesForRule(rule) === stages ? stageNames.R : editionTitle(code)) : code;
+import {editionLabel} from '../../scripts/lib/translation-v1/edition-label.mjs';
+import terms from '../../scripts/lib/translation-v1/edition-stages.json';
+export {editionLabel};
+const headings = ['어느 판의 어떤 대목인가요?', '해석을 바꿀 단서는 무엇인가요?', '사람이 확정한 범위는 어디까지인가요?', '어느 문안을 인용하면 될까요?'];
+export const stages = terms.map((t,i)=>({
+  code:t.code==='R'?'R1':t.code, name:t.label, actor:t.detail, heading:headings[i],
+  short:t.text,detail:t.text,beforeHumanReview:i<2
+}));
+export const stageSteps:Record<string,string[][]>={
+  D1:[['원문 정리','저본의 위치와 문단의 경계를 적고 본문과 원서주를 구별합니다.'],['초역','원문의 뜻을 처음 옮기고 다시 확인할 글자와 구절을 표시합니다.']],
+  D2:[['전편 대조','원문과 초역을 대조해 누락과 논리 관계를 살핍니다. 해석이 갈리는 곳은 영인본과 이본을 다시 봅니다.'],['주석과 이견','역주와 교감주를 쓰고 필요할 때 다른 독법을 검토합니다.']],
+  D5:[['감수와 윤문','사람이 전편을 읽고 원문과 번역을 대조합니다. 이견을 살펴 소제목과 본문, 각주를 직접 고칩니다.'],['확정','판단을 보류한 대목도 독자가 알 수 있게 적고 확정한 문안에 기명합니다.']],
+  R1:[['편집 마감','감수본과 문안이 일치하는지 확인하고 출처·판 번호·각주 연결을 점검합니다.'],['발행과 정정','판마다 인용할 주소를 남기고 정정한 판을 따로 기록합니다.']]
 };
-
-export const beforeHumanReview = (code: string, rule?: string) =>
-  stagesForRule(rule).some(stage => stage.code === code && 'beforeHumanReview' in stage && stage.beforeHumanReview);
+export const stagesForRule = (_rule?:string)=>stages;
+export const stageName = (code:string,_rule?:string)=>stages.find(t=>t.code===code)?.name ??
+  (/^R/.test(code)?'공개본':code==='D3'?'검토본 · 교차감수 이력':code==='D4'?'전편 대조 · 윤문 전':'원문');
+export const beforeHumanReview = (code:string,_rule?:string)=>['D1','D2','D3'].includes(code);
 
 export function researchSummary(key: string, latest: string, label?: string, rule?: string, pilot = false, collectionPilot = false) {
   const stage = key.split('/')[1];
-  return [editionLabel(stage,key===latest), label ?? (stagesForRule(rule) === stages ? editionTitle(stage) : stageName(stage,rule)),
+  return [editionLabel(stage,key===latest), label ?? stageName(stage,rule),
     pilot && '시범본 · 예외 공개', collectionPilot && '시범판', beforeHumanReview(stage,rule) && '인간 전편 감수 전',
     stage==='D4' && ['0.10','research-0.11.0'].includes(rule??'') && '한국어 윤문 전'].filter(Boolean).join(' · ');
 }

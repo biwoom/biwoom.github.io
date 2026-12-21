@@ -1,0 +1,16 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "DXL-U000023"
+    },
+    {
+      "source": "s2",
+      "target": "DXL-U000024"
+    },
+    {
+      "source": "s3",
+      "target": "DXL-U000025-P01"
+    }
+  ]
+}

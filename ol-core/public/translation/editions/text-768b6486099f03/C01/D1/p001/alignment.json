@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "DXL-U000039"
+    },
+    {
+      "source": "s2",
+      "target": "DXL-U000040-P01"
+    },
+    {
+      "source": "s3",
+      "target": "DXL-U000040-P02"
+    },
+    {
+      "source": "s4",
+      "target": "DXL-U000040-P03"
+    },
+    {
+      "source": "s5",
+      "target": "DXL-U000040-P04"
+    },
+    {
+      "source": "s6",
+      "target": "DXL-U000040-P05"
+    }
+  ]
+}

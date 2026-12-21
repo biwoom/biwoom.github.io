@@ -1,0 +1,15 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-94d0be166e58de",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "원문서명: 『대승현론』(大乘玄論) | 저자: 호길장(胡吉藏) 찬(본문 표기) | 출처: [CBETA XML, T45, no. 1853, 46b16–47c23](https://cbetaonline.dila.edu.tw/T45n1853_p0046b16)",
+  "url": "/text/read/94d0be166e58de/",
+  "files": {
+    "edition.json": "fe74b3ff9ae7527c75577be16187d4e3f28b638f4930753e89d9e68c405b4d0a",
+    "checks.json": "b775db12143e5cf010c990735827cd2011a3de75c5f6d30458bce740e816a126",
+    "source.json": "7a54e7e053cf287714d7607e9dbae835ed2eb6fc1b34938761be2b688edb4bf7",
+    "alignment.json": "43855189d991cb3d688c6c9bd19b016665036468a9f562991f729796eb006f19"
+  }
+}

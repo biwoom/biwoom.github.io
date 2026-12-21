@@ -357,4 +357,4 @@ This study examines what an editor must record to make an interpretation traceab
 - 2026-12-15 · 논문 원고 v1.1.1 · 표 2와 제Ⅲ장에서 담당자의 전편 감수와 협의 역할을 명시하였다. 분석 대상과 결과는 종전과 같다.
 
 - 2026-12-14 · 논문 원고 v1.1 · 비움(BIWOOM) 불교문헌 역경 프로젝트 · [온라인판](https://biwoom.github.io/pages/translation-philosophy/). 민국기 합본의 소자와 선행 비유를 대조하고 최적 경로 전체에 대한 분석을 추가하였다. 발행 자료의 범위와 후속 실험의 조건을 명시하였다.
-- 2026-12-13 · 논문 원고 v1.0 · 비움(BIWOOM) 불교문헌 역경 프로젝트 · [온라인판](https://biwoom.github.io/pages/translation-philosophy/). 기존 해설은 [비움 불교문헌 역경 안내](/pages/translation-guide/)에 통합하였다.
+- 2026-12-13 · 논문 원고 v1.0 · 비움(BIWOOM) 불교문헌 역경 프로젝트 · [온라인판](https://biwoom.github.io/pages/translation-philosophy/). 현재 절차는 [역경기획](/pages/translation-plan/)에서 확인할 수 있다.

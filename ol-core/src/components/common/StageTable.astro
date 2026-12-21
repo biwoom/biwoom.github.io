@@ -8,13 +8,13 @@ const displayStages = stages.map(s=>s.code==='R1' && release>1 ? {...s,code:'R'+
 ---
 <ol class:list={['stage-list',{compact}]} aria-label="역경 단계">
   {displayStages.map(stage => <li data-stage-code={stage.code} aria-current={current === stage.code ? "step" : undefined}>
-    <b>{stage.code}{current === stage.code && <em>현재 판</em>}</b><strong>{stage.name}</strong><small>{stage.short}</small>
+    <b>{stage.name}{current === stage.code && <em>현재 판</em>}</b><strong>{stage.actor}</strong><small>{stage.short}</small>
     {released && (stage.code!=='D0' || released.includes('D0')) && stage.code!==current && <small>{released.includes(stage.code) ? '공개' : completed?.includes(stage.code) ? '완료 · 별도 발행 없음' : '공개 기록 없음'}</small>}
   </li>)}
 </ol>
 <style>
   .stage-list {
-    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
     margin:20px 0 10px;padding:0;list-style:none;
   }
   li {border-top:2px solid var(--ol-border-strong);padding:9px 8px;background:var(--ol-surface);min-width:0}

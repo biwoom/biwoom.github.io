@@ -37,7 +37,7 @@ function publicationLinks(pin: {project:string; commit:string; release:string; w
 export function workSources(workId: string) {
   return verified().projects.filter(project => project.workId === workId)
     .sort((a,b) => a.order-b.order)
-    .map(({part,pin}) => ({part, ...publicationLinks(pin)}));
+    .map(({part,pin}) => ({part:part==='신역'?'신역본':part, ...publicationLinks(pin)}));
 }
 export async function publishedEntries(entries: CollectionEntry<'text'>[]) {
   const { api,projects } = verified();
@@ -171,6 +171,7 @@ export function projectReading(api:API, project:ReturnType<API['loadProjects']>[
   }));
   return {
     primary,peers,editions,archive,latestKey:selection.latestKey,
+    newTranslation:project.part==='신역' || project.part==='신역본',
     standardRoot:primary.v4 ? '/translation/standard/v2/'+project.id+'/'+primary.citation+'/' : '/translation/standard/'+project.id+'/'+unit+'/'+selected+'/',
     peerFiles:current.library.contractVersion==='1.5.0' ? new Map(peers.map(page=>[page.key,comparisonFile(page).hash])) : undefined,
     groups, helpId:'abbr:'+project.id+':'+pin.release+':'+unit,

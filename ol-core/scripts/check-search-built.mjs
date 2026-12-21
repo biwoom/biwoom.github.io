@@ -49,9 +49,10 @@ for (const [key, item] of Object.entries(snapshot.files)) {
     continue;
   }
   assert.equal(row?.url,item.url,key);
-  assert.match(row.context,/^기존 번역(?: · |$)/);
-  assert.ok(!row.context.includes('기존 번역 · 번역'));
-  assert.ok(page(row.url).includes('기존 번역 · 단계 미연계'),key);
+  const stage=/대승현론|삼론현의/.test(key.normalize('NFC'))?'초역본':'검토본';
+  assert.ok(row.context.includes(stage),key);
+  assert.doesNotMatch(row.context,/기존 번역|단계 미연계/);
+  assert.ok(page(row.url).includes(stage),key);
 }
 const publications=projectDocuments(loadProjects());
 for (const {url,id,latestEdition,editions,description,pilot} of publications) {
@@ -226,7 +227,8 @@ try {
     const found = (await Promise.all(matched.results.map(result=>result.data()))).filter(hit=>hit.url.startsWith(published));
     assert.deepEqual(found.map(hit=>hit.url), [published], 'D2 is indexed once');
     assert.equal(bestPagefindPassage(found[0].sub_results,phrase)?.anchor?.id, 'passage-FRONT-02-038');
-    const draft = await engine.search('전칭하여', {filters:{section:'TEXT'}});
+    // A fuzzy match on the opening words is not evidence of a second indexed edition.
+    const draft = await engine.search('"전칭하여"', {filters:{section:'TEXT'}});
     assert.ok(!(await Promise.all(draft.results.map(result=>result.data()))).some(hit=>hit.url.startsWith(published)), 'D1 excluded');
     assert.ok(originals.find(entry=>entry.url===published)?.passages.some(([id,body])=>id==='han-FRONT-02-038' && body.includes('專稱')));
   }

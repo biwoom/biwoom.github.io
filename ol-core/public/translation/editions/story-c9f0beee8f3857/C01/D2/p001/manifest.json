@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-c9f0beee8f3857",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Mahā Buddha vaṅʻ Anudīpanī (마하붓다왐사 추가 해설) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제1권 제1부, 별도 해설 PDF 283–388쪽 (제6장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「지계바라밀 · 두 가지와 세 가지로 묶은 계행」을 옮겼다.",
+  "url": "/text/read/c9f0beee8f3857/",
+  "files": {
+    "edition.json": "00edce7cf3ad0b04f34f4bc9162f4d2cf87ef185d18642efc2880bc22706267d",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

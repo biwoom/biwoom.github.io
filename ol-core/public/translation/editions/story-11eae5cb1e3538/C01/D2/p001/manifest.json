@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-11eae5cb1e3538",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제5권, 인쇄 197–486쪽·PDF 236–525쪽 (제40장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「마지막 여정 · 라자가하에서 웨살리까지」을 옮겼다.",
+  "url": "/text/read/11eae5cb1e3538/",
+  "files": {
+    "edition.json": "be470cf3c829dd16471c8f2ab1015a0b140550546acc3f92f85a95da04c7c27c",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

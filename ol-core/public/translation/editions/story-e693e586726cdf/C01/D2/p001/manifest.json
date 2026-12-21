@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-e693e586726cdf",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제3권, 인쇄 289쪽·PDF 307쪽부터 (제22장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「로히니강의 분쟁과 화해」을 옮겼다.",
+  "url": "/text/read/e693e586726cdf/",
+  "files": {
+    "edition.json": "c78c0fcda11b27ef9c050f67aab4b203a688b58fb640d68fb9bafbb49e8de39e",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

@@ -1,0 +1,51 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+
+const root=path.resolve('ol-core/public/translation/editions');
+const load=(name:string,sha?:string)=>{
+  const file=path.resolve(root,name);
+  if (!file.startsWith(root+path.sep)) throw Error('공개 파일 경로 오류');
+  const bytes=fs.readFileSync(file);
+  if (sha && createHash('sha256').update(bytes).digest('hex')!==sha) throw Error('지문 불일치 '+name);
+  return JSON.parse(bytes.toString());
+};
+const roles=load('pali-roles.json');
+interface Version { id:string;key:string;url:string;path:string;label:string;work:string;manifest:string;archiveHash?:string }
+const index=new Map<string,Version[]>();
+for (const item of load('catalog.json') as Version[]) {
+  const list=index.get(item.url)??[];
+  if (list.some(v=>v.key===item.key)) throw Error('판 중복 '+item.url);
+  list.push(item);
+  index.set(item.url,list);
+}
+export const versionsFor=(href:string)=>index.get(href)??[];
+export const personalHref=(row:Version)=>row.archiveHash?row.url:row.url+'editions/'+row.key+'/';
+export function personalEdition(href:string,key?:string){
+  const list=versionsFor(href);
+  const item=list.find(r=>key?r.key===key:!!r.archiveHash);
+  if(!item) throw Error('판 미등록 '+href);
+  const manifest=load(item.path+'/manifest.json',item.manifest);
+  if (manifest.id!==item.id || manifest.key!==item.key || manifest.url!==href || manifest.schema!=='biwoom.edition/2') throw Error('판 명세 불일치');
+  const file=(name:string)=>{
+    if (!manifest.files[name]) throw Error('미등록 파일 '+name);
+    return load(item.path+'/'+name,manifest.files[name]);
+  };
+  const checks=file('checks.json'), doc=file('edition.json');
+  if (checks.label!==item.label || doc.id!==item.id || doc.work!==item.work || doc.key!==item.key) throw Error('판 정보 불일치');
+  if (checks.stage!==manifest.stage || manifest.newTranslation)
+    throw Error('인계한 판의 계열과 단계 확인 '+item.path);
+  const original=!!manifest.files['source.json'];
+  if (original!==!!manifest.files['alignment.json']) throw Error('대응 자료 확인');
+  const rows=original?file('source.json').rows:[];
+  const pairs=original?file('alignment.json').groups:[];
+  if (rows.length!==pairs.length || pairs.some((g:{source:string;target:string},n:number)=>
+    rows[n].id!==g.source||!doc.anchors.includes(g.target))) throw Error('대응 범위 오류');
+  const markdown:string=doc.body.replace(/<!-- source:(\d+) -->/g,(_:string,n:string)=>
+    '```original\n'+rows[+n-1].text+'\n```');
+  const exceptions=Object.fromEntries(pairs.filter((g:{target:string})=>roles[g.target])
+    .map((g:{target:string})=>[g.target,roles[g.target]]));
+  return {item,list,checks,doc,original,markdown,exceptions,peer:list.find(row=>row!==item),
+    files:Object.keys(manifest.files).concat('manifest.json')};
+}
+export type Personal = ReturnType<typeof personalEdition>;

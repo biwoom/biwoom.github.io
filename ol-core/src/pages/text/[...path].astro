@@ -1,4 +1,5 @@
 ---
+import {versionsFor} from '../../lib/personal-editions';
 import PreviousEditions from "../../components/common/PreviousEditions.astro";
 import { editionUrl, historyUrl } from "../../lib/translation";
 import { render } from "astro:content";
@@ -16,7 +17,7 @@ export async function getStaticPaths() {
       params: { path: textRouteParam(historyUrl(series.url)) }, props: { series, history:true },
     }] : []),
     ...series.parts.flatMap(part => part.entries.flatMap((entry, index) => {
-      const versions = entry.collection === 'published' ? [undefined, ...entry.editions] : [undefined];
+      const versions = entry.collection === 'published' ? [undefined, ...entry.editions] : [undefined,...versionsFor(entry.data.url).filter(v=>!v.archiveHash).map(v=>v.key)];
       return versions.map(edition => ({
         params: { path: textRouteParam(edition ? editionUrl(entry.data.url, edition) : entry.data.url) },
         props: edition && entry.collection==='published' && !entry.readerEditions.includes(edition)

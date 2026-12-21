@@ -1,0 +1,124 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "DXL-U000059"
+    },
+    {
+      "source": "s2",
+      "target": "DXL-U000060"
+    },
+    {
+      "source": "s3",
+      "target": "DXL-U000061-P01"
+    },
+    {
+      "source": "s4",
+      "target": "DXL-U000061-P02"
+    },
+    {
+      "source": "s5",
+      "target": "DXL-U000061-P03"
+    },
+    {
+      "source": "s6",
+      "target": "DXL-U000061-P04"
+    },
+    {
+      "source": "s7",
+      "target": "DXL-U000061-P05"
+    },
+    {
+      "source": "s8",
+      "target": "DXL-U000061-P06"
+    },
+    {
+      "source": "s9",
+      "target": "DXL-U000061-P07"
+    },
+    {
+      "source": "s10",
+      "target": "DXL-U000061-P08"
+    },
+    {
+      "source": "s11",
+      "target": "DXL-U000061-P09"
+    },
+    {
+      "source": "s12",
+      "target": "DXL-U000061-P10"
+    },
+    {
+      "source": "s13",
+      "target": "DXL-U000061-P11"
+    },
+    {
+      "source": "s14",
+      "target": "DXL-U000061-P12"
+    },
+    {
+      "source": "s15",
+      "target": "DXL-U000061-P13"
+    },
+    {
+      "source": "s16",
+      "target": "DXL-U000061-P14"
+    },
+    {
+      "source": "s17",
+      "target": "DXL-U000061-P15"
+    },
+    {
+      "source": "s18",
+      "target": "DXL-U000061-P16"
+    },
+    {
+      "source": "s19",
+      "target": "DXL-U000061-P17"
+    },
+    {
+      "source": "s20",
+      "target": "DXL-U000061-P18"
+    },
+    {
+      "source": "s21",
+      "target": "DXL-U000061-P19"
+    },
+    {
+      "source": "s22",
+      "target": "DXL-U000061-P20"
+    },
+    {
+      "source": "s23",
+      "target": "DXL-U000061-P21"
+    },
+    {
+      "source": "s24",
+      "target": "DXL-U000061-P22"
+    },
+    {
+      "source": "s25",
+      "target": "DXL-U000061-P23"
+    },
+    {
+      "source": "s26",
+      "target": "DXL-U000061-P24"
+    },
+    {
+      "source": "s27",
+      "target": "DXL-U000061-P25"
+    },
+    {
+      "source": "s28",
+      "target": "DXL-U000061-P26"
+    },
+    {
+      "source": "s29",
+      "target": "DXL-U000061-P27"
+    },
+    {
+      "source": "s30",
+      "target": "DXL-U000061-P28"
+    }
+  ]
+}

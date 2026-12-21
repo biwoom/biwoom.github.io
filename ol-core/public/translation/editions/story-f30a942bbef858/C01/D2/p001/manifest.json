@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-f30a942bbef858",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제2권, 인쇄 1쪽·PDF 20쪽부터 (제1장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「보살의 탄생 · 도솔천에서 수태까지」을 옮겼다.",
+  "url": "/text/read/f30a942bbef858/",
+  "files": {
+    "edition.json": "2e5238c59c0d26000d9c6bf4473e73f2a73c754d24790dfed584ed248f701a7e",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

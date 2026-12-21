@@ -1,5 +1,16 @@
 # 비움 역경프로젝트 공통 연동 매뉴얼
 
+## v1.17 · 개인 역경실의 네 문헌 연동
+
+2026-12-21 · [표시 원칙](translation-terms.md)과 [판 목록](../../ol-core/public/translation/editions/catalog.json)을 따른다. 종전 등록기와 아래의 4.0.0 규칙은 해당 형식의 발행물을 읽고 확인하는 데 사용한다.
+
+1. 원고와 감수 기록은 작업실에 둔다. 공개 지시가 지정한 문헌·편·판에 한해 공개용 자료만 사이트의 `ol-core/public/translation/editions`에 반영한다. 파일명은 `edition.json`, `checks.json`, `manifest.json`이다. 원문을 표시하는 경우에만 `source.json`과 `alignment.json`을 한 쌍으로 넣는다. `pali-roles.json`에서 표제와 원문 연결구를 구별한다.
+2. 주소 대장에 있는 685개 ID와 각 원고의 SHA-256을 유지한다. 원래 판은 종전 주소, 추가 검토본은 그 아래 `editions/C01/D2/p001/`로 연결한다. 같은 한문과 구절 순서를 확인한 판끼리 대조한다. 『삼론현의』 신역본은 별도 계열로 유지한다. 한국어만 제공하는 『마하붓다왐사』에는 원문이나 원문 대조 기능을 넣지 않는다.
+3. 공통 단계표 JSON과 독자용 Markdown을 함께 내보낸다. 표시용 정의와 공개 JSON이 일치해야 한다. 판을 갱신할 때에는 이전 내용을 덮어쓰지 않고 새 번호와 해당 판의 경로·지문을 등록한다. 새 계열이나 추가 발행 차수는 시험 사본에서 먼저 경로와 비교 범위, 이전판 목록 및 검증 기준을 갱신한다.
+4. `npm run check`, `npm run typecheck`, `npm run build:site`, `npm run check:built`를 실행한다. [네 문헌 검사](../../ol-core/scripts/check-personal-editions.mjs)는 발행 자료에서 원고를 복원해 지문과 대조하고 페이지별 감수이력·원문·판 선택·각주와 숨긴 안내문을 검사한다. 누락이 있으면 해당 발행 자료와 목록을 함께 복구한다. `npm run check:registry`로 인용 주소와 레지스트리도 확인한다.
+
+## 이전 규격 연동 기록
+
 문서 버전 v1.16 · 공통 발행 4.0.0 · 총서 3.1.0 · 정토십요 1.0.0, 1.5.0 · 다언어 발행 2.0.0 · 개발 시안 1.1.0, 1.2.0-rc.1, 1.3.0-rc.1 · 2026-12-17 · BIWOOM Astro / ol-core · [운영 사이트](https://biwoom.github.io/)
 
 ## 적용 범위

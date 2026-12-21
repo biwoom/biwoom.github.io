@@ -1,0 +1,15 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-21e2bdbb541a4a",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "원문서명: 『대승현론』(大乘玄論) | 저자: 게송 찬자 미상, 간기 기록자 적성(寂性) | 출처: [CBETA XML, T45, no. 1853, 77b08–77b23](https://cbetaonline.dila.edu.tw/T45n1853_p0077b08)",
+  "url": "/text/read/21e2bdbb541a4a/",
+  "files": {
+    "edition.json": "89468e87b44cf1a5899602063569f0a6238388f17452e71aca074d08be4a72e3",
+    "checks.json": "b775db12143e5cf010c990735827cd2011a3de75c5f6d30458bce740e816a126",
+    "source.json": "d641d321128a253b14219d2366a295954dbfc547c65a12427084428464b45b63",
+    "alignment.json": "30920e56c3ccc8516c785bac1ebff06b7c93361fc40f46ce139a78b3a700541f"
+  }
+}

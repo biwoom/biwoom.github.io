@@ -78,18 +78,18 @@ if (compatibility) {
   const [description]=projectDocuments([{id:'offline',workId:'fixture',part:'시험',order:1,pin,library:revised}]);
   assert.equal(description.latestEdition,'C02/D3/p001');
   assert.equal(description.editions.length,9);
-  assert.ok(description.description.includes('최신연구본 C02/D3/p001'));
+  assert.ok(description.description.includes('최신 발행판 C02/D3/p001'));
   assert.equal(readerDocument(revised,'02').key,description.latestEdition);
   assert.equal(editionSelection(revised,'02').editions.filter(e=>e.latest).length,1);
   for (const k of description.editions) {
     const fixed=readerDocument(revised,'02',k,null);
     assert.deepEqual(editionModels({pin,library:revised},'02',k),[]);
     assert.equal(fixed.key,k);
-    if (k.includes('/D2/')) assert.equal(fixed.label,'AI 재검토본');
+    if (k.includes('/D2/')) assert.equal(fixed.label,'검토본');
     if (k.startsWith('C01/')) assert.deepEqual(fixed,docs.get(k));
     else assert.equal(fixed.rule,docs.get(key('D3')).rule);
   }
-  console.log('C02까지 모의 9판 · 최신연구본·목록 설명·고정 주소 입력·이전 주기 동일성 확인');
+  console.log('C02까지 모의 9판 · 최신 발행판·목록 설명·고정 주소 입력·이전 주기 동일성 확인');
 }
 const target=s=>docs.get(key(s)).paragraphs.find(p=>p.id===id);
 for (const stage of ['D1','D2']) {
@@ -152,14 +152,22 @@ try {
       commit:'0'.repeat(40),catalog_sha256:zero,package_sha256:zero}),/지원하지 않는 공개 규격/);
   }
   fs.symlinkSync(path.join(PROJECT_ROOT,'node_modules'),path.join(tmp,'node_modules'),'dir');
-  const src=path.join(PROJECT_ROOT,'ol-core/src');
+  // Keep component and scoped style paths relative to the same isolated Astro root.
+  const src='../../ol-core/src';
+  for(const name of ['ol-core/src','ol-core/scripts','site-config.mjs']) {
+    fs.cpSync(path.join(PROJECT_ROOT,name), path.join(tmp,name),{recursive:true});
+  }
+  const data=path.join(tmp,'ol-core/public/translation/editions');
+  fs.mkdirSync(data,{recursive:true});
+  fs.writeFileSync(path.join(data,'catalog.json'),'[]');
+  fs.writeFileSync(path.join(data,'pali-roles.json'),'{}');
   const pages=path.join(tmp,'src/pages');
   fs.mkdirSync(pages,{recursive:true});
   fs.writeFileSync(path.join(tmp,'package.json'),'{"type":"module"}');
   fs.writeFileSync(path.join(tmp,'sample.json'),JSON.stringify(keys.map(k=>({
     primary:docs.get(k),peers:comparisonKeys(library,'02',k).map(other=>docs.get(other)),
     editions:editionSelection(library,'02',k).editions.map(e=>({...e,display:e.stage,
-      status:e.latest?'최신연구본':'연구본',summary:[e.latest?'최신연구본':'연구본',e.label].join(' · ')})),
+      status:e.latest?'최신 발행판':'발행판',summary:[e.latest?'최신 발행판':'발행판',e.label].join(' · ')})),
     transcription:'B-001/p001',date:docs.get(k).date,stage:k.split('/')[1],
   }))));
   fs.writeFileSync(path.join(pages,'[stage].astro'),`---
@@ -193,7 +201,7 @@ const href='/simulation/';
     const html=fs.readFileSync(path.join(tmp,'dist',stage,'index.html'),'utf8');
     assert.ok(!html.includes('[object Object]'));
     if (compatibility) {
-      assert.ok(html.includes('AI 재검토본') && html.includes('최신연구본'));
+      assert.ok(html.includes('검토본') && html.includes('최신 발행판'));
       assert.doesNotMatch(html,/approval_id|question_id|response_id|confirmed_at|translation\/(?:execution|runs|independent)\//);
     }
     const nodes=walk(parse(html));

@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-8d88110e3d2296",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Mahā Buddha vaṅʻ Anudīpanī (마하붓다왐사 추가 해설) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제1권 제1부, 별도 해설 PDF 427쪽 하단–439쪽 (제6장)",
+  "url": "/text/read/8d88110e3d2296/",
+  "files": {
+    "edition.json": "597950907249537003a89238e204009d104e854d16609055a4dba82b6f680d7d",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

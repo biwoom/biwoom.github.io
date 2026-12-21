@@ -7,7 +7,8 @@ export type Entry = Awaited<ReturnType<typeof getDocuments>>[number];
 export function materialLabel(entry: Entry) {
   const { archived, part } = entry.data;
   if (!archived) return part;
-  return part === '번역' ? '기존 번역' : '기존 번역 · ' + part;
+  const label = entry.id.startsWith('story-') || entry.data.url.includes('/story/') || !entry.data.source.normalize('NFC').includes('중관부/') ? '검토본' : '초역본';
+  return part === '번역' ? label : label+' · '+part;
 }
 export async function getDocuments(section: Section) {
   const [documents, media] = await Promise.all([

@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-df2a23e15bca83",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제3권, 인쇄 165쪽·PDF 183쪽부터 (제20장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「출가한 왕자들의 성취와 라훌라의 교계」을 옮겼다.",
+  "url": "/text/read/df2a23e15bca83/",
+  "files": {
+    "edition.json": "54479dee59e1f53b217fa2a50c1a511996d61ecf74681b34cde99b9630a10d1f",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

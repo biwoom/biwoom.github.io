@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-a9adec854af085",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제3권, 인쇄 481쪽·PDF 499쪽부터 (제24장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「여섯 번째 안거 · 유행과 전단향 발우」을 옮겼다.",
+  "url": "/text/read/a9adec854af085/",
+  "files": {
+    "edition.json": "ab593c18d7cddb29a27b0a3b045a7c33f149682b63434c12292b6d890cda5af2",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

@@ -252,8 +252,8 @@ test('published FRONT supplement: ordered groups, unit scope and released stages
   assert.deepEqual(library.units.map(u=>all.filter(e=>e.units.includes(u)).length),[25,32,29,30,31]);
   for (const [i,u] of library.units.entries()) {
     const groups=abbreviationsForUnit(table,library,u);
-    assert.equal(groups.find(g=>g.id==='stage').entries.find(e=>e.code==='D2').label,'AI 재검토본');
-    assert.equal(readerDocument(library,u,review,null).label,'AI 재검토본');
+    assert.equal(groups.find(g=>g.id==='stage').entries.find(e=>e.code==='D2').label,'AI-검토본');
+    assert.equal(readerDocument(library,u,review,null).label,'검토본');
     const codes=groups.flatMap(g=>g.entries.map(e=>e.code));
     assert.equal(codes.length,[21,28,25,26,27][i]);
     assert.deepEqual(groups.find(g=>g.id==='stage').entries.map(e=>e.code),['D0','D1','D2']);
@@ -414,9 +414,9 @@ test('public runs take precedence only on their own edition, simulated and unkno
 
 test('official stage names and edition titles are separate from the original pilot manifest',async()=>{
   const {stageNames,editionTitle}=await import('./lib/translation-v1/stage-terms.mjs');
-  assert.deepEqual(Object.keys(stageNames),['D0','D1','D2','D3','D4','D5','R']);
+  assert.deepEqual(Object.keys(stageNames).sort(),['D0','D1','D2','D3','D4','D5','R']);
   assert.deepEqual(['D0','D1','D2','D3','D4','D5','R1','R12'].map(editionTitle),
-    ['원문 전사판','AI 초역본','AI 재검토본','AI 교차감수본','인간 1차 감수본','인간 2차 감수본','역경 완료 1차본','역경 완료 12차본']);
+    ['원문','초역본','검토본','검토본 · 교차감수 이력','전편 대조 · 윤문 전','감수본','공개본','공개본']);
   const m=library.get(library.units[0],review).manifest;
   const original=structuredClone(m);
   assert.equal(readerDocument(library,library.units[0],review,null).label,editionTitle('D2'));

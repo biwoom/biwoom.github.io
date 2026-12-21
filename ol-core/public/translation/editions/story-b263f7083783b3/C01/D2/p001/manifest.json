@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-b263f7083783b3",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제4권, 인쇄 399쪽·PDF 416쪽부터 (제35장) · 위 쪽수는 분할 전 원고의 출처 범위이다. 이 문서는 그중 「뽁카라사띠 바라문과 암밧타」을 옮겼다.",
+  "url": "/text/read/b263f7083783b3/",
+  "files": {
+    "edition.json": "b9f002eda564cee3bcbe250f86bddd4773dbff4bf66872f4989dcc4a30309d2d",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-30c300086699c8",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: Nuiṅʻ ṅaṃ toʻ Buddha sāsana mahā Buddha vaṅʻ (마하붓다왐사) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 PDF 8권(인쇄본 제6권 제2부), 제45장 여성 재가신도 전기 제9절, PDF 389–390쪽(인쇄 346–347쪽)",
+  "url": "/text/read/30c300086699c8/",
+  "files": {
+    "edition.json": "2467fc662c705b5bf8e907084557ff51cdc45b55786057d57ad6d9ff99da9300",
+    "checks.json": "4824b22f4846ba24cbc9a9113e7680d51a04efa459ef6d24b8bba2a324d17ee0"
+  }
+}

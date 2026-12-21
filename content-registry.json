@@ -26,7 +26,7 @@
       "id": "pages-53dfbb7cee6fb5",
       "url": "/pages/brand/",
       "date": "2026-10-30",
-      "hash": "e58fb4ec6f327bd2772bf9131794af1906c2fde454004ac6a2302f62a9fe658a",
+      "hash": "7ac69a9d7f6060fb9004fe6e630192b25ac4bbe7d0f7531268d80a451d89e58c",
       "seriesKey": "pages/standalone"
     },
     "text/980.참고자료/001.불교 참고 노트/001.자료/연기.md": {
@@ -2366,8 +2366,8 @@
       "url": "/text/library/d82f6271da4518/",
       "date": "2026-11-13",
       "seriesKey": "text/001.중관부/001.삼론현의",
-      "hash": "a3b80ba82cafeaa460778ffb015a03af9715f8038cf61ee28f37d6957e73779e",
-      "updated": "2026-12-18",
+      "hash": "b58741be51ea315e2786276ca11acd569f91fab97f3f1959873e2dd2254c9b34",
+      "updated": "2026-12-21",
       "libraryKind": "text"
     },
     "text/001.중관부/002.대승현론/01.이제의/001.대의를 제시함.md": {
@@ -2746,8 +2746,8 @@
       "url": "/text/library/57e84aa08ef835/",
       "date": "2026-10-30",
       "seriesKey": "text/001.중관부/002.대승현론",
-      "hash": "17a772ab5d6cb40eaa4f2ec05ba81ddbbb3d6efc428ad8979b0a829666a18b22",
-      "updated": "2026-12-11",
+      "hash": "72528eef06738fb712c5453c912452c8369e23cdefbe902a5e2a11f71dee0b7a",
+      "updated": "2026-12-21",
       "libraryKind": "text"
     },
     "blog/005.비움제작일지/006.일지/이야기카드 메뉴를 열었습니다.md": {
@@ -2777,7 +2777,7 @@
       "url": "/pages/cc0/",
       "date": "2026-11-28",
       "seriesKey": "pages/standalone",
-      "hash": "5e7cf23f7a28f9d8a81e06a4f7a1e44555f65644478606d1ffbb6bb59d1dcbee"
+      "hash": "2abfd22c4b4f159a5ae923f5135a3cfb92e25b75a473615658061727b431c7cd"
     },
     "pages/contact.md": {
       "id": "pages-1b5c06233b44b9",
@@ -4480,8 +4480,8 @@
       "url": "/text/library/0e519513f4c7c9/",
       "date": "2026-11-12",
       "seriesKey": "text/011.붓다전기/001.마하붓다왐사",
-      "hash": "cb01f0b06de40c614a9dfae7ea00e32758baa8c1159ba0807724c744bccdc47c",
-      "updated": "2026-12-11",
+      "hash": "e26798d688fc04378ee9a17cdc2fd37874401172c7fb5cf45e23dc3a7b4962cf",
+      "updated": "2026-12-21",
       "libraryKind": "literature"
     },
     "text/011.붓다전기/index.md": {
@@ -7128,8 +7128,8 @@
       "url": "/text/library/2e523ea50c1cac/",
       "date": "2026-11-25",
       "seriesKey": "text/014.가르침과 일화/001.담마빠다이야기",
-      "hash": "408f152096199f5b4b18d453288d27265ab2ad25961cc618d523b770c4d3b932",
-      "updated": "2026-12-11",
+      "hash": "a1b49dfeed8eec4c702e1175907b8287c2bf1f14414c4e1f632a8e4fae212338",
+      "updated": "2026-12-21",
       "libraryKind": "literature"
     },
     "text/014.가르침과 일화/index.md": {
@@ -7165,8 +7165,8 @@
       "url": "/text/library/f921223a9d8139/",
       "date": "2026-12-13",
       "seriesKey": "text/003.정토부/001.정토십요",
-      "hash": "c25a7e60b39791ed97d88e5a2aa4f66d0905897f2f630cfa38b24e6c4b0c0a82",
-      "updated": "2026-12-20",
+      "hash": "891dfbd9a0625243315e5d95118af5c14a19322d6f84d08defc83f33356dacee",
+      "updated": "2026-12-21",
       "libraryKind": "text"
     },
     "pages/translation-guide.md": {
@@ -7174,21 +7174,21 @@
       "url": "/pages/translation-guide/",
       "date": "2026-12-13",
       "seriesKey": "pages/standalone",
-      "hash": "0801b4ae58e0fe097eb5a732244eba2871c7488be9e140584ae80153837b9780"
+      "hash": "fb8f8de2b091809b59e312ab59880ea3e81a14ded901f1ad76cbfc67ea700d23"
     },
     "pages/translation-philosophy.md": {
       "id": "pages-40f63d44827456",
       "url": "/pages/translation-philosophy/",
       "date": "2026-12-13",
       "seriesKey": "pages/standalone",
-      "hash": "175e72d47e6b1d61bc8455536b8084aba5a7cee268a9b7eae30e1aa4b7eba789"
+      "hash": "ea7b05a4a3c1a21ad5b66b3614f0e6a8669c0b23619ab4c7cb8272ad715d1b41"
     },
     "pages/translation-plan.md": {
       "id": "pages-9e09d0f51c35ae",
       "url": "/pages/translation-plan/",
       "date": "2026-12-14",
       "seriesKey": "pages/standalone",
-      "hash": "e950f1f6d5005cd4715dafc627f7d49df98b741036ab53f6caa0701b0a25b225"
+      "hash": "c8b1cec605da5c82f8a78211636dd25c6ec32378a86338b4ab220ff9b6feaa1c"
     }
   },
   "folders": {

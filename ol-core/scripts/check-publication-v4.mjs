@@ -160,7 +160,7 @@ if(process.argv.includes('--scale')) {
       const doc=projectDocuments([p])[0];
       assert.equal(doc.latestEdition,key);
       assert.ok(!doc.editionMeta[key].collectionPilot);
-      assert.ok(doc.description.includes('최신'+(i===0?'전사판':i<4?'연구본':'검수본')));
+      assert.ok(doc.description.includes('최신 발행판 '+key));
       const page=readerDocument(p.library,unit,key,null);
       assert.deepEqual(page.v4.tags,i===0?[]:[i<4?'연구본':'검수본']);
       assert.equal(page.checks.humanFinal,i>=4);

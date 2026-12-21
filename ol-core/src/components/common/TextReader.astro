@@ -1,4 +1,15 @@
 ---
+import {personalEdition,personalHref} from '../../lib/personal-editions';
+import PersonalGuide from './PersonalGuide.astro';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import { markdownRemarkPlugins } from '../../../scripts/lib/markdown.mjs';
+import remarkContent from '../../../scripts/remark-content.mjs';
+import footnotes from '../../../scripts/rehype-reader-footnotes.mjs';
+import {pathToFileURL} from 'node:url';
+import path from 'node:path';
+import StageTable from './StageTable.astro';
+import {versionsFor} from '../../lib/personal-editions';
+import '../../styles/personal-reader.css';
 import { url } from "../../lib/url";
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -27,32 +38,39 @@ import '../../styles/reader-modes.css';
 interface Props { edition?: string; entry: Entry; series: Library; part: TextPart; index: number; }
 const { entry, series, part: currentPart, index, edition } = Astro.props;
 const reading = entry.collection === 'published' ? await openReading(entry, edition) : undefined;
+const book=entry.data.archived ? personalEdition(entry.data.url,edition) : undefined;
+const peer=book?.peer;
 const readerTitle = reading?.primary.v4 || reading?.multiWork ? reading.primary.metadata.title : entry.data.title;
 const latest = reading?.editions.find(item => item.latest);
 const active = reading?.editions.find(item => item.current);
 const editionSummary = reading && [reading.primary.key,active?.summary].join(' · ');
-const citeUrl = reading ? editionUrl(entry.data.url, reading.primary.key) : entry.data.url;
-const rendered = reading || entry.data.format ? undefined : await render(entry as CollectionEntry<'text'>);
+const citeUrl = book ? personalHref(book.item) : reading ? editionUrl(entry.data.url, reading.primary.key) : entry.data.url;
+const alternate = book && !book.item.archiveHash ? await (await createMarkdownProcessor({
+  remarkPlugins:[...markdownRemarkPlugins,remarkContent],rehypePlugins:[footnotes],syntaxHighlight:false,
+  remarkRehype:{footnoteLabel:'각주',footnoteBackLabel:'본문으로 돌아가기'}
+})).render(book.markdown,{fileURL:pathToFileURL(path.resolve('content',entry.data.source))}) : undefined;
+const rendered = alternate || reading || entry.data.format ? undefined : await render(entry as CollectionEntry<'text'>);
 const Content = rendered?.Content;
-const headings = reading ? translationHeadings(reading.primary) : readerTocHeadings(rendered?.headings);
+const headings = reading ? translationHeadings(reading.primary) : readerTocHeadings(alternate?.metadata.headings ?? rendered?.headings);
 const order = series.literature ? series.entries : currentPart.entries;
 const position = series.literature ? order.findIndex(e => e.id === entry.id) : index;
 const prev = order[position - 1], next = order[position + 1];
 const listParts = series.literature ? series.parts : [currentPart];
 // Keep direct citations on their own page. Only carry visible editions across units.
-const siblingUrl = (item: Entry) => url(edition && item.collection === 'published' && (item.id === entry.id || item.readerEditions.includes(edition))
+const siblingUrl = (item: Entry) => url(edition && ((item.collection === 'published' && (item.id === entry.id || item.readerEditions.includes(edition))) || (item.data.archived && versionsFor(item.data.url).some(v=>v.key===edition && !v.archiveHash)))
   ? editionUrl(item.data.url, edition) : item.data.url);
 const historyHref=historyUrl(series.url,entry.data.url);
 const materialUrl = url(series.url) + '#text-material-' + entry.id;
 ---
 <BaseLayout pagefindBody={!edition} title={`${readerTitle}${reading ? ' · ' + editionSummary : ''} — ${series.label} · TEXT`} description={reading ? [editionSummary,reading.primary.metadata.author,reading.primary.warning].join(' · ') : entry.data.description} lang={entry.data.lang} academic
   pagefindMeta={{ id: entry.id, title: readerTitle, section: 'TEXT', sectionLabel: 'TEXT', category: entry.data.category, series: series.label, part: entry.data.part, breadcrumb: ['TEXT', entry.data.category, series.label, materialLabel(entry), editionSummary].filter(Boolean).join(' · ') }}>
-  <main class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode="study" data-work={series.meta?.id ?? series.key} data-lang="both" data-pair={reading?.primary.v4 && !reading.primary.v4.hasOriginal && reading.peers.length ? 'versions' : 'source'} data-text-workspace>
+  <main data-personal-edition={book?.item.key} data-alignment-roles={book && Object.keys(book.exceptions).length?JSON.stringify(book.exceptions):undefined} data-personal-peer={peer && url(personalHref(peer))}
+    style={book ? "--edition-name:'"+book.item.label+"';--peer-name:'"+(peer?.label??'')+"'" : undefined} class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode="study" data-work={series.meta?.id ?? series.key} data-lang="both" data-pair={reading?.primary.v4 && !reading.primary.v4.hasOriginal && reading.peers.length ? 'versions' : 'source'} data-text-workspace>
     <!-- Resolve the initial layout synchronously, before the parser reaches either panel. -->
     <script is:inline data-reader-view-init
-      data-published={reading ? true : undefined}
-      data-has-source={reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal) ? true : undefined}
-      data-peer-anchors={reading?.peers.map(({key}) => [editionAnchor(key),'fn-'+key.replaceAll('/','-'),'ref-'+key.replaceAll('/','-')].join(' ')).join(' ') || undefined}>
+      data-published={reading || book ? true : undefined}
+      data-has-source={book?.original || reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal) ? true : undefined}
+      data-peer-anchors={peer?.key || reading?.peers.map(({key}) => [editionAnchor(key),'fn-'+key.replaceAll('/','-'),'ref-'+key.replaceAll('/','-')].join(' ')).join(' ') || undefined}>
       (() => {
         const script = document.currentScript;
         const root = script.parentElement;
@@ -86,7 +104,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
     </script>
     <header class="ol-story-doc-hero ol-text-document-head">
       <div>
-      <nav class="ol-text-crumb" aria-label="현재 위치"><a href={url("/text/")}>불교문헌</a>{series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}<span>/</span><a href={url(series.url)}>{series.label}</a><span>/</span><span>{materialLabel(entry)}</span></nav>
+      <nav class="ol-text-crumb" aria-label="현재 위치"><a href={url("/text/")}>불교문헌</a>{series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}<span>/</span><a href={url(series.url)}>{series.label}</a><span>/</span><span>{book?.item.label ?? materialLabel(entry)}</span></nav>
       <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
       </div>
       <aside class="reader-version-grid hero-edition" aria-label="현재 역경 단계와 판본" data-pagefind-ignore>
@@ -97,7 +115,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
             {latest && !latest.current &&
               <a href={url(editionUrl(entry.data.url,latest.key))} data-edition-link data-latest-edition={latest.key}>{latest.status} {latest.display}로 전환 →</a>}
           </div>
-          <strong>{reading.stage} · {reading.primary.label}</strong>
+          <strong>{reading.newTranslation && '신역본 · '}{reading.primary.label} · {reading.stage}</strong>
           {active?.pilot && <small>시범본 · 예외 공개 · 인간 전편 감수 전</small>}
           {reading.multiWork && !reading.primary.v4 && reading.stage==='D2' && <small>시범판 · 인간 전편 감수 전</small>}
           {['0.10','research-0.11.0'].includes(reading.primary.rule) && reading.stage==='D4' && <small>인간 1차 전편 감수·협의 완료 · 한국어 윤문 전</small>}
@@ -107,9 +125,13 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
             {edition ? <span>{reading.primary.key}</span>
               : <a href={url(citeUrl)} data-edition-link title="이 판의 고정 주소">{reading.primary.key} ↗</a>}
           </div>
+        </div> : book ? <div class="is-active" data-current-edition={book.item.key} data-latest-key={book.list.find(item=>item.archiveHash)?.key}>
+          <span class="reader-kicker">EDITION / 현재 판</span>
+          <strong>{book.item.label}</strong>
+          <small>{book.item.key} · 인간 전편 감수 전</small>
+          {peer && <a href={url(personalHref(peer))} data-edition-link>{peer.label} 읽기 →</a>}
         </div> : <div>
-          <span class="reader-kicker">EDITION / 역경 단계</span>
-          <strong>{entry.data.archived && "기존 번역 · "}단계 미연계</strong>
+          <strong>문헌정보</strong>
           <a href={translationGuide.href+'#stage-guide'}>역경 단계 안내 ↗</a>
         </div>}
       </aside>
@@ -149,18 +171,18 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
         </div>
       </aside>
       <article class="ol-story-part-content ol-text-document" data-pagefind-body={!edition || undefined}>
-        <ReaderToolbar hasToc={headings.length > 0} hasOriginal={entry.data.hasOriginal ?? hasOriginalBlocks('body' in entry ? entry.body ?? '' : '')} currentUrl={citeUrl} title={reading ? readerTitle + ' · ' + reading.primary.key : readerTitle} currentPart={currentPart} academic>
-          <ReaderModes {reading} href={entry.data.url} />
+        <ReaderToolbar hasToc={headings.length > 0} hasOriginal={entry.data.hasOriginal ?? hasOriginalBlocks('body' in entry ? entry.body ?? '' : '')} currentUrl={citeUrl} title={book ? readerTitle+" · "+book.item.label : reading ? readerTitle + ' · ' + reading.primary.key : readerTitle} currentPart={currentPart} academic>
+          <ReaderModes {reading} {book} href={entry.data.url} />
         </ReaderToolbar>
         <div class="ol-text-reading-column">
-          <ReaderShelf itemId={entry.id} title={readerTitle} work={series.label} edition={reading?.primary.key} href={url(citeUrl)} />
-          <header class="ol-story-part-content-head"><div><span class="ol-text-eyebrow">{entry.data.part} · 자료 {String(index + 1).padStart(2, '0')}</span><h1>{readerTitle}</h1><DocumentTags tags={entry.data.tags} storyTags={entry.data.storyTags} /></div></header>
+          <ReaderShelf itemId={entry.id} title={readerTitle} work={series.label} edition={reading?.primary.key ?? book?.item.key} href={url(citeUrl)} />
+          <header class="ol-story-part-content-head"><div><span class="ol-text-eyebrow">{entry.data.part} · 자료 {String(index + 1).padStart(2, '0')}</span><h1>{readerTitle}</h1><DocumentTags tags={reading ? entry.data.tags.map(tag=>tag==='연구본'||tag==='검수본'?reading.primary.label:tag) : entry.data.tags} storyTags={entry.data.storyTags} /></div></header>
           {reading && <div class="reading-notice" data-pagefind-ignore>
             <strong>{editionSummary}</strong>
             <div>{reading.primary.metadata.author}</div>
             <p>{reading.primary.warning}</p>
           </div>}
-          <div class="ol-story-chapter active">{reading ? <TranslationBody {reading} href={entry.data.url} /> : entry.collection !== 'published' && <ReaderBody searchOriginals><MaterialBody entry={entry}>{Content && <Content />}</MaterialBody></ReaderBody>}</div>
+          {peer && <p hidden data-personal-message role="status"></p>}<div class="ol-story-chapter active">{reading ? <TranslationBody {reading} href={entry.data.url} /> : entry.collection !== 'published' && <ReaderBody searchOriginals><MaterialBody entry={entry}>{alternate ? <Fragment set:html={alternate.code}/> : Content && <Content />}</MaterialBody></ReaderBody>}</div>
           <div data-text-print-notes></div>
           <ContentRights data={entry.data} />
           {(prev || next || !series.literature) && <nav class="ol-text-document-next" aria-label="자료 탐색">
@@ -175,7 +197,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
         <div class="ol-text-panel-tabs" role="group" aria-label="보조 패널 선택">
           <button type="button" data-text-panel="toc" aria-pressed="false" aria-label="본문 목차">목차</button>
           <button type="button" data-text-panel="footnotes" aria-pressed="false" disabled>각주</button>
-          {reading && <button type="button" data-text-panel="history" aria-pressed="false">감수이력</button>}
+          {(reading || book) && <button type="button" data-text-panel="history" aria-pressed="false">감수이력</button>}
           <button type="button" data-text-panel="help" aria-pressed="false">도움말</button>
           <button type="button" data-close-aid aria-label="보조 패널 닫기" title="닫기"><ReaderIcon name="close" /></button>
         </div>
@@ -183,7 +205,14 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
       </aside>
     </div>
     {reading && <ReaderEdition {reading} {historyHref} href={entry.data.url} />}
-    <ReaderGuides {reading} seriesUrl={series.url} href={entry.data.url} />
+    {book && <section class="reader-edition" data-pagefind-ignore id="stage-guide">
+      <span class="reader-kicker">EDITION DESIGN / 단계별 표시</span>
+      <h2>{book.item.label} · {book.item.key}</h2>
+      <p>{book.checks.summary} {book.checks.human?'인간 감수 완료':'인간 전편 감수 전입니다.'}</p>
+      <StageTable current={book.item.key.split('/')[1]} released={book.list.map(item=>item.key.split('/')[1])}/>
+      <a href={translationGuide.href+'#stage-guide'}>역경 과정과 판 번호 자세히 보기 ↗</a>
+    </section>}
+    {book ? <PersonalGuide edition={book} /> : <ReaderGuides {reading} seriesUrl={series.url} href={entry.data.url} />}
     <ReaderListDialog id="text-list-dialog" titleId={series.literature ? 'story-list-dialog-title' : undefined} />
     <TextReaderToc {headings} {reading} href={entry.data.url} />
   </main>
@@ -193,6 +222,8 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
   import { initTextWorkspace } from '../../lib/client/text-workspace';
   import { initPartCatalog } from '../../lib/client/part-catalog';
   initPartCatalog();
+  import {initPersonalReader} from '../../lib/client/personal-reader';
+  initPersonalReader();
   initDocumentReader();
   import { initReaderModes } from '../../lib/client/reader-modes';
   import { initReaderComparison } from '../../lib/client/reader-comparison';
