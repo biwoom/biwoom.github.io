@@ -84,20 +84,27 @@ test('TEXT library searches title/description, expands matches, hides empty grou
   search.value='없음';search.fire('input');assert.equal(empty.hidden,false);
   reset.fire('click');assert.equal(ga.open,false);assert.equal(gb.open,true);assert.equal(status.textContent,'2개 자료');assert.ok(search.focused);
 });
-test('문헌 바로가기와 리더기에서 이동한 저본 링크가 접힌 항목을 연다', () => {
+test('검색창이 없어도 문헌 바로가기와 리더기 링크가 해당 안내만 펼친다', () => {
   const document = new El(), bibliography = new El(), sources = new El(), shortcuts = new El();
-  document.select = {'#text-material-search':new El(),'#text-intro details':bibliography,
-    '#work-sources':sources,'.shortcuts':shortcuts};
-  bibliography.scrollIntoView = sources.scrollIntoView = () => {};
+  const notes = new El(), symbols = new El();
+  document.select = {'#text-intro details':bibliography, '#work-sources':sources,
+    '#work-notes':notes, '#work-symbols':symbols, '.shortcuts':shortcuts};
+  const panels = [bibliography, sources, notes, symbols];
+  for (const panel of panels) panel.scrollIntoView = () => { panel.scrolled = true; };
   const window = Object.assign(new El(), {location:{hash:'#work-sources'}});
   evaluate('ol-core/src/lib/client/text-library.ts',{document,window}).initTextLibrary();
-  assert.ok(sources.open && !bibliography.open);
-  window.location.hash='#text-intro';
-  window.fire('hashchange');
-  assert.ok(bibliography.open);
-  bibliography.open=false;
-  shortcuts.fire('click',{target:{closest:()=>({hash:'#text-intro'})}});
-  assert.ok(bibliography.open);
+  assert.deepEqual(panels.filter(p => p.open), [sources]);
+  for (const [hash, panel] of [['#text-intro', bibliography], ['#work-bibliography', bibliography],
+    ['#'+encodeURIComponent('서지정보'), bibliography], ['#work-notes', notes], ['#work-symbols', symbols]]) {
+    for (const p of panels) p.open = p.scrolled = false;
+    window.location.hash = hash;
+    window.fire('hashchange');
+    assert.deepEqual(panels.filter(p => p.open), [panel]);
+    assert.ok(panel.scrolled);
+    panel.open = false;
+    shortcuts.fire('click',{target:{closest:()=>({hash})}});
+    assert.ok(panel.open);
+  }
 });
 test('large works start closed, reveal a linked chapter, and filter every group without pagination', () => {
   const search = new El(), reset = new El(), status = new El(), empty = new El();
