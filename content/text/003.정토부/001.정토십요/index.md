@@ -17,8 +17,8 @@ description: 우익 지욱이 고른 정토의 가르침과 수행법을 열 가
 
 차례는 [민국기 『원본정토십요』 전5책 합본](https://commons.wikimedia.org/wiki/File:NLC416-07jh007012-96333_%E5%8E%9F%E6%9C%AC%E6%B7%A8%E5%9C%9F%E5%8D%81%E8%A6%81.pdf)의 총목(영인본 14면)을 따릅니다. 번역에 사용한 판본은 각 편에 표시했습니다.
 
-- **성시본 270편** · [CBETA 『卍新纂大日本續藏經』 제61책 제1164번 『淨土十要』](https://cbetaonline.dila.edu.tw/X61n1164)의 [전자본문](https://raw.githubusercontent.com/cbeta-org/xml-p5/7a838f655fbcc8232caccf9c155857e658452779/X/X61/X61n1164.xml)을 비움에서 문단별로 나누고 주석을 정리하여 한국어로 번역했습니다. 이 자료에는 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)을 적용합니다.
-- **합본 121편** · 『原本淨土十要』 영인본(NLC416-07jh007012-96333, Wikimedia Commons)의 본문을 판독해 옮겼습니다.
+- **성시본(成時本)** · 제2요부터 제10요까지의 본편은 [CBETA 『卍新纂大日本續藏經』 제61책 제1164번 『淨土十要』 전10권](https://cbetaonline.dila.edu.tw/X61n1164)을 저본으로 삼았습니다. 비움에서 [전자본문](https://raw.githubusercontent.com/cbeta-org/xml-p5/7a838f655fbcc8232caccf9c155857e658452779/X/X61/X61n1164.xml)을 문단별로 나누고 주석을 정리하여 한국어로 번역했습니다. 이 자료에는 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)을 적용합니다.
+- **민국기 『원본정토십요』 합본** · 성시가 줄였던 글을 복원하고 여러 정토 문헌을 더 실은 전5책 합본입니다. 전집의 서문 네 편과 총목, 제1요 본편, 각 책에 덧붙인 글과 제5책 별책은 이 합본의 영인본(NLC416-07jh007012-96333, Wikimedia Commons)을 판독해 옮겼습니다.
 
 ## 일러두기
 
