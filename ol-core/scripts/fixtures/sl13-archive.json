@@ -1,0 +1,44 @@
+[
+  {
+    "id": "samnon-sl13",
+    "workId": "text-2232d4ff6b88a8",
+    "part": "신역",
+    "order": 2,
+    "lock": {
+      "contract": "4.0.0",
+      "project": "biwoom/samnom-studies",
+      "work": "SL13",
+      "release": "SL13-001-C01-D2-p003",
+      "collection_sha256": "b68ed12dd9e707abc00140811d53c093f3325cec557332fbae4c90c6533a500b",
+      "receipt_sha256": "dcc693a5ffe295595b93dbe2323e901ebad34ebc7dea639f50d01d01ed7f1115",
+      "catalog_sha256": "96dc165c2fadbc35dcca872390325ed0c8a8573e49b615ef9f92116b1099bbc9",
+      "package_sha256": "0b96d8818fc62880b34007e76874f443af9596f29e3e5858d86c8a1672f5182f",
+      "commit": "1f4725aa73bb2987b14e966f5375a3d9ef9c338c"
+    },
+    "origins": {
+      "001/C01/D1/p001": "1f4725aa73bb2987b14e966f5375a3d9ef9c338c",
+      "001/C01/D2/p003": "1f4725aa73bb2987b14e966f5375a3d9ef9c338c"
+    },
+    "legacy": {
+      "id": "samnon-sl13",
+      "workId": "text-2232d4ff6b88a8",
+      "part": "신역",
+      "order": 2,
+      "lock": {
+        "contract": "3.1.0",
+        "project": "biwoom/samnom-studies",
+        "work": "SL13",
+        "commit": "dd5efc57b296c22ecd71b4885a9069a0e8a55526",
+        "release": "SL13-001-C01-D2-p002",
+        "collection_sha256": "368f6e25b060c60553780011f303774428af526d02a1324b8b85e9dcaef214cf",
+        "receipt_sha256": "c7b025e08a9615a4426a444b0e89a04f5033a16e7d90a6c9fffebf6acbb5d9cb",
+        "catalog_sha256": "f999e2b6765ccb7f38bbb23eacef0385d032018227509cdf9e2545292e34c122",
+        "package_sha256": "7ee5e759891c000fb3aad6080e535d2d3e2bab0cc7f49a403107e4e6dc1680ad"
+      }
+    },
+    "previousEditions": {
+      "commit": "300f954016ac1549426109019819d92b2f9a6dd7",
+      "sha256": "af283b62452da53b93ac73b7f2ef96d72dd7dae3c8f8bf1d531e7f526649ac28"
+    }
+  }
+]

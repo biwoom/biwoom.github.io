@@ -22,7 +22,7 @@ const rows=anchors.map((id,i)=>{
   const content=parts[i*2+2];
   const locator=content.match(/<p><strong>저본 위치<\/strong> (.*?)<\/p>/);
   const address=source?.address??book!.location?.positions?.[id]??pages.get(id);
-  return {id,source,role,address,locator:locator?.[1],text:headings(locator ? content.replace(locator[0],'') : content)};
+  return {id,source,role,address,locator:source?.address ? undefined : locator?.[1],text:headings(locator ? content.replace(locator[0],'') : content)};
 });
 let footnotes=notes?.[0];
 if (book && footnotes) {

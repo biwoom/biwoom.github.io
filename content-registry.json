@@ -2366,8 +2366,8 @@
       "url": "/text/library/d82f6271da4518/",
       "date": "2026-11-13",
       "seriesKey": "text/001.중관부/001.삼론현의",
-      "hash": "b58741be51ea315e2786276ca11acd569f91fab97f3f1959873e2dd2254c9b34",
-      "updated": "2026-12-21",
+      "hash": "6b19cd9855f231832bc70cfe47315eab5d94973e1625662931d7fd2b2ee567ce",
+      "updated": "2026-12-22",
       "libraryKind": "text"
     },
     "text/001.중관부/002.대승현론/01.이제의/001.대의를 제시함.md": {
@@ -7188,7 +7188,7 @@
       "url": "/pages/translation-plan/",
       "date": "2026-12-14",
       "seriesKey": "pages/standalone",
-      "hash": "c8b1cec605da5c82f8a78211636dd25c6ec32378a86338b4ab220ff9b6feaa1c"
+      "hash": "3c368bb4a717a56be8dfe22f94f381b99ef72efde0804245be780de4230b54f9"
     },
     "text/001.중관부/003.중관론소/index.md": {
       "id": "text-9058888fb75b3c",
@@ -7212,7 +7212,8 @@
       "date": "2026-12-22",
       "libraryKind": "text",
       "seriesKey": "text/005.아비달마부/002.아비달마장엄",
-      "hash": "cda024b6c9545722f0536ba37ad5c525b447ad096fc040dcda07dc45f96a8d7c"
+      "hash": "52b7a55f99c622e3ad6aadf6f38ffdabea7bae7ccb7dd8975e2c6857dfe04452",
+      "updated": "2026-12-22"
     },
     "text/005.아비달마부/001.명료한 뜻풀이/001.제1 분별계품/001.md": {
       "id": "text-01e2d2acd4e9d9",

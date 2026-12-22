@@ -1,8 +1,18 @@
+/* Google Fonts Noto Serif Tibetan v24, regular Tibetan subset. OFL.txt accompanies the font. */
+@font-face {
+  font-family:"Noto Serif Tibetan";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("/fonts/noto-serif-tibetan/regular.woff2") format("woff2");
+  unicode-range:U+0F00-0FFF,U+200C-200D,U+25CC,U+3008-300B;
+}
 [data-personal-edition] .edition-intro {margin-block:1em 1.5em; font-size:.93em; color:var(--ol-ink-2)}
 [data-personal-edition]:not([data-mode=compare][data-pair=versions]) .edition-intro small {display:none}
 [data-personal-edition][data-mode=compare][data-pair=source] .edition-intro {grid-template-columns:minmax(0,1fr)}
 [data-personal-edition][data-mode=compare][data-pair=source] .edition-intro .reading-target {border:0;padding:0}
 [data-personal-edition] .reading-source p {white-space:pre-wrap}
+[data-personal-edition] .reading-source p:lang(bo) {font-family:"Noto Serif Tibetan","Kailasa","Microsoft Himalaya",serif;line-height:2.1;word-break:normal;overflow-wrap:anywhere}
 [data-personal-edition] .reading-columns .reading-target p + p {margin-top:.8em}
 [data-personal-edition] .reading-address span {flex:1 1 15rem;text-align:end;overflow-wrap:anywhere}
 [data-personal-edition] .reading-address span a {color:var(--ol-accent)}

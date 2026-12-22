@@ -24,11 +24,18 @@ const roles=load('pali-roles.json');
 assert.deepEqual(load('stages.json'),definitions);
 const guide=load('stages.md');
 for(const row of definitions) for(const field of ['detail','label','text']) assert.ok(guide.includes(row[field]));
-const renewed=fs.readFileSync(path.join(dist,'text/read/71f95d9ec38d65/index.html'),'utf8');
-assert.ok(renewed.includes('신역본 · 초역본') && renewed.includes('신역본 · 검토본'));
-assert.ok(renewed.includes('data-current-edition="C01/D2/p003"'));
-assert.doesNotMatch(renewed,/기존 번역|2차학술본|단계 미연계|AI 재검토본/);
-assert.doesNotMatch(renewed,/data-edition-model|data-translation-models/);
+for(const retired of ['text/read/71f95d9ec38d65','text/library/d82f6271da4518/editions',
+  'translation/standard/samnon-sl13','translation/standard/v2/samnon-sl13']){
+  assert.ok(!fs.existsSync(path.join(dist,retired)),retired);
+}
+const shared=load('sources/CHIM/manifest.json','368ecea34260b1a8faa58afb811385db6ba88a650a1d0b4b7151d72b785d57c8');
+const sharedText=load('sources/CHIM/source.json',shared.files['source.json']);
+const sharedLinks=load('sources/CHIM/alignment.json',shared.files['alignment.json']);
+assert.equal(Object.keys(shared.editions).length,32);
+assert.equal(Object.values(sharedText.units).flat().length,1435);
+assert.deepEqual(Object.keys(sharedText.units),Object.keys(sharedLinks.units));
+assert.equal(fs.readFileSync(path.join(dist,'fonts/noto-serif-tibetan/regular.woff2')).toString('ascii',0,4),'wOF2');
+assert.ok(fs.existsSync(path.join(dist,'fonts/noto-serif-tibetan/OFL.txt')));
 const records=load('catalog.json');
 const models=load('models.json');
 assert.equal(models.schema,'biwoom.edition-models/1');
@@ -39,6 +46,12 @@ for (const [work,info] of Object.entries(models.works)) {
   assert.equal(digest(subset.map(r=>r.manifest).sort().join('\n')),info.editionsHash);
   const {url}=Object.values(registry.files).find(r=>r.id===work);
   const page=fs.readFileSync(path.join(dist,url,'index.html'),'utf8');
+  if(info.title==='삼론현의'){
+    assert.equal(subset.length,38);
+    assert.ok(page.includes('19개 문서') && page.includes('162개 구절'));
+    assert.doesNotMatch(page,/신역본|이전판 목록|71f95d9ec38d65|samnon-sl13/);
+  }
+  if(work===shared.work) assert.match(page,/view=compare(?:&amp;|&)compare=source/);
   for (const field of ['draft','reviewed']) {
     assert.ok(page.includes('data-'+field+'-model>'+info[field]+'</dd>'),info.title+' '+field);
   }
@@ -46,6 +59,7 @@ for (const [work,info] of Object.entries(models.works)) {
 }
 const current=editionPaths().files;
 const search=JSON.parse(fs.readFileSync(path.join(dist,'search/catalog.json'),'utf8'));
+assert.ok(!JSON.stringify(search).includes('71f95d9ec38d65'));
 const added=new Map();
 const totals={};
 const frozen=new Map(Object.values(archivePaths().files).map(row=>[row.id,row]));
@@ -111,12 +125,28 @@ for(const item of records){
   const def=definitions.find(row=>row.code===key.split('/')[1]);
   assert.deepEqual([manifest.id,manifest.key,doc.id,doc.key,doc.work,manifest.stage,info.label,info.detail,info.human],
     [id,key,id,key,item.work,def.key,def.label,def.detail,false]);
-  const source=!['마하붓다왐사','아비달마장엄'].includes(doc.title);
-  assert.deepEqual(Object.keys(manifest.files).sort(),source?['alignment.json','checks.json','edition.json','source.json']:['checks.json','edition.json']);
-  const rows=source?file('source.json').rows:[];
-  const groups=source?file('alignment.json').groups:[];
+  const extraSource=doc.title==='아비달마장엄';
+  const source=doc.title!=='마하붓다왐사';
+  assert.deepEqual(Object.keys(manifest.files).sort(),source&&!extraSource?['alignment.json','checks.json','edition.json','source.json']:['checks.json','edition.json']);
+  const rows=extraSource?sharedText.units[id]:source?file('source.json').rows:[];
+  const groups=extraSource?sharedLinks.units[id]:source?file('alignment.json').groups:[];
   const route=archiveHash?url:url+'editions/'+key+'/';
   const html=fs.readFileSync(path.join(dist,route,'index.html'),'utf8');
+  if(doc.title==='삼론현의') assert.doesNotMatch(html,/신역본|이전판 목록|71f95d9ec38d65|samnon-sl13/);
+  if(extraSource){
+    assert.equal(shared.editions[id][key],item.manifest);
+    assert.deepEqual(groups.map(g=>g.target),doc.anchors);
+    assert.doesNotMatch(html,/작업실에서만|전문은 싣지/);
+    assert.ok(html.includes(sharedText.notice.rights));
+    assert.ok(html.includes('/translation/editions/sources/CHIM/source.json'));
+    for(const [i,row] of rows.entries()){
+      assert.equal(row.lang,'bo');
+      assert.match(row.text,/[\u0f00-\u0fff]/);
+      assert.equal(row.id,groups[i].source);
+      assert.equal('unit-'+row.id.toLowerCase(),groups[i].target);
+      assert.ok(row.locations.every(page=>page.startsWith(row.id+' · SJRB-')));
+    }
+  }
   const name=models.works[item.work];
   const pair=name.parts?name.parts[item.sourceKey.split('/')[3]]:name;
   const model=pair[manifest.stage];
@@ -139,7 +169,7 @@ for(const item of records){
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   assert.deepEqual([...doc.body.matchAll(/^<a id="([\w-]+)"><\/a>/gm)].map(m=>m[1]),doc.anchors);
   assert.ok(doc.anchors.every(k=>ids.has(k)),route);
-  const sources=[];
+  const sources=extraSource ? rows.map((r,i)=>[groups[i].target,r.text]) : [];
   const normalized=doc.body.replace(/<!-- source:(\d+) -->/g,(_,n)=>{
     const row=rows[n-1], g=groups[n-1];
     assert.equal(g.source,row.id);
@@ -159,7 +189,7 @@ for(const item of records){
     added.set(id,match);
     const counts=totals[doc.title]??=[0,0,0];
     counts[0]++;
-    if (source) {
+    if (!extraSource) {
       const notice=file('source.json').notice;
       if (doc.title==='중관론소') assert.match(notice.teiHeader,/^<teiHeader>[\s\S]+<\/teiHeader>$/);
       else assert.ok(notice.license.endsWith('/by-nc-sa/4.0/') && html.includes(notice.license));
@@ -172,6 +202,7 @@ for(const item of records){
       assert.equal(original.path,item.path);
       const main=fs.readFileSync(path.join(dist,url,'index.html'),'utf8');
       checkReader(main,url,doc,aligned);
+      if(extraSource) assert.ok(main.includes('data-compare="source"') && main.includes('data-compare="versions"'),url);
       assert.ok(main.includes('data-edition-model>'+model+'</small>'),url);
       assert.ok(main.includes('data-personal-edition="'+key+'"') && main.includes('data-pagefind-body'),url);
       assert.ok(main.includes('href="'+route+'"') && main.includes('href="'+url+'editions/C01/D1/p001/"'));

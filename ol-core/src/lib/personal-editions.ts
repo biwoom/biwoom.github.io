@@ -21,6 +21,12 @@ const models=load('models.json') as {schema:string; works:Record<string,WorkMode
 if (models.schema!=='biwoom.edition-models/1') throw Error('모델 정보 형식 확인');
 export const modelsFor=(id?:string)=>id ? models.works[id] : undefined;
 const catalog=load('catalog.json') as Version[];
+// Both fixed CHIM editions use one verified transcription. Their manifests remain unchanged.
+const sharedFolder='sources/CHIM';
+const shared=load(sharedFolder+'/manifest.json','368ecea34260b1a8faa58afb811385db6ba88a650a1d0b4b7151d72b785d57c8');
+if(shared.schema!=='biwoom.shared-source/1' || shared.work!=='text-b0f2088e65c9ec') throw Error('공통 원문 명세 확인');
+const sharedText=load(sharedFolder+'/source.json',shared.files['source.json']);
+const sharedLinks=load(sharedFolder+'/alignment.json',shared.files['alignment.json']);
 for (const [id,model] of Object.entries(models.works)) {
   const manifests=catalog.filter(v=>v.work===id).map(v=>v.manifest).sort();
   if (!manifests.length || createHash('sha256').update(manifests.join('\n')).digest('hex')!==model.editionsHash)
@@ -54,11 +60,19 @@ export function personalEdition(href:string,key?:string){
   if (!work || work.title!==doc.title || !pair?.draft || !pair.reviewed) throw Error('번역 모델 누락 '+item.path);
   const model=manifest.stage==='draft' ? pair.draft : pair.reviewed;
   if (work.parts && checks.summary.split(' · ')[1]!==model) throw Error('발행 모델 불일치 '+item.path);
-  const original=!!manifest.files['source.json'];
-  if (original!==!!manifest.files['alignment.json']) throw Error('대응 자료 확인');
-  const source=original?file('source.json'):undefined;
+  const embedded=!!manifest.files['source.json'];
+  const sourceFolder=item.work===shared.work ? sharedFolder : undefined;
+  if (embedded!==!!manifest.files['alignment.json']) throw Error('대응 자료 확인');
+  if(sourceFolder && (embedded || shared.editions[item.id]?.[item.key]!==item.manifest ||
+    shared.edition!==manifest.location.edition)) throw Error('공통 원문 대상 판 확인 '+item.path);
+  const original=embedded || !!sourceFolder;
+  const source=sourceFolder ? {rows:sharedText.units[item.id],notice:sharedText.notice} : embedded?file('source.json'):undefined;
+  // The archived review describes the original release. Use the current scope in both reader panels.
+  if(sourceFolder) checks.summary=[checks.detail,model,'종전 번역에서 인계한 문안입니다. '+source.notice.rights].join(' · ');
   const rows=source?.rows??[];
-  const pairs=original?file('alignment.json').groups:[];
+  const pairs=sourceFolder ? sharedLinks.units[item.id] : embedded?file('alignment.json').groups:[];
+  if(sourceFolder && (pairs.length!==doc.anchors.length || pairs.some((g:{target:string},n:number)=>
+    g.target!==doc.anchors[n] || rows[n]?.lang!=='bo' || !rows[n].text.trim()))) throw Error('티베트어 대역 확인 '+item.path);
   if (rows.length!==pairs.length || pairs.some((g:{source:string;target:string},n:number)=>
     rows[n].id!==g.source||!doc.anchors.includes(g.target))) throw Error('대응 범위 오류');
   const {markdown,kinds}=readerDocument(doc.body);
@@ -66,13 +80,18 @@ export function personalEdition(href:string,key?:string){
   const sources=new Map<string,Source>();
   for (const [n,{target}] of pairs.entries()) {
     if (sources.has(target)) throw Error('원문 대응 중복 '+target);
-    const {text,lang}=rows[n];
+    const {text,lang,locations}=rows[n];
     const address=lang==='lzh' ? text.match(/^\[([^\n]+)\]\n/) : null;
-    sources.set(target,{text:text.slice(address?.[0].length??0),address:address?.[1],lang});
+    const range=sourceFolder && locations.length>1 ? locations[0].replace(/인쇄 (\d+)쪽 · PDF (\d+)쪽/,
+      (_:string,first:string,pdf:string)=>{
+        const end=locations.at(-1).match(/인쇄 (\d+)쪽 · PDF (\d+)쪽/);
+        return '인쇄 '+first+'–'+end[1]+'쪽 · PDF '+pdf+'–'+end[2]+'쪽';
+      }) : undefined;
+    sources.set(target,{text:text.slice(address?.[0].length??0),address:range??address?.[1],lang});
   }
   const exceptions=Object.fromEntries(pairs.filter((g:{target:string})=>roles[g.target])
     .map((g:{target:string})=>[g.target,roles[g.target]]));
-  return {item,list,checks,doc,original,markdown,kinds,sources,location:manifest.location,exceptions,model,pair,basis:work.basis,notice:source?.notice,peer:list.find(row=>row!==item),
+  return {item,list,checks,doc,original,markdown,kinds,sources,sourceFolder,location:manifest.location,exceptions,model,pair,basis:work.basis,notice:source?.notice,peer:list.find(row=>row!==item),
     files:Object.keys(manifest.files).concat('manifest.json')};
 }
 export type Personal = ReturnType<typeof personalEdition>;

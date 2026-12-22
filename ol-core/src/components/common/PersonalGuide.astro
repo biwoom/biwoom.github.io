@@ -4,7 +4,7 @@ import {stages} from '../../lib/translation-stages';
 import {url} from '../../lib/url';
 import ReaderIcon from './ReaderIcon.astro';
 interface Props {edition:Personal}
-const {item,list,checks,files,original,peer,pair,basis,model}=Astro.props.edition;
+const {item,list,checks,files,original,peer,pair,basis,model,sourceFolder}=Astro.props.edition;
 const base='/translation/editions/'+item.path+'/';
 ---
 {['history','help'].map(panel=><dialog class="ol-reader-toc reader-guide" id={'ol-reader-'+panel} aria-labelledby={'guide-'+panel} data-pagefind-ignore>
@@ -30,12 +30,15 @@ const base='/translation/editions/'+item.path+'/';
         <h3>판 정보와 출처</h3>
         <p>저본과 번역의 출전은 본문과 각주에 있습니다. 자료별 이용 조건을 확인해 주세요.</p>
         <div class="guide-files">{files.map(file=><a href={url(base+file)}>{file} ↗</a>)}</div>
+        {sourceFolder && <><h3>두 판의 공통 원문</h3>
+          <div class="guide-files">{['source.json','alignment.json','manifest.json'].map(file=>
+            <a href={url('/translation/editions/'+sourceFolder+'/'+file)}>{file} ↗</a>)}</div></>}
         <p><a href={url('/translation/editions/catalog.json')}>판 목록</a> · <a href={url('/pages/cc0/')}>이용 조건</a></p>
       </>:<>
         <dl>{stages.map(s=><><dt>{s.name} · {s.actor}</dt><dd>{s.detail}</dd></>)}</dl>
             <p><a href={url('/translation/editions/stages.md')}>판 이름과 감수 범위 내려받기</a> · <a href={url('/translation/editions/stages.json')}>단계표 JSON</a></p>
         <h3>판 번호와 읽기 도구</h3>
-        <p>C01은 첫 주기, D1은 초역본, D2는 검토본, p001은 해당 판의 첫 발행입니다. 신역본은 같은 문헌을 새로 옮긴 판입니다.</p>
+        <p>C01은 첫 주기, D1은 초역본, D2는 검토본, p001은 해당 판의 첫 발행입니다.</p>
         {original && <p>대조에서 ‘원문과 번역’을 선택하면 같은 구절을 나란히 볼 수 있습니다.</p>}
         {peer && <p>두 번역판을 고르면 현재 판과 대조판이 같은 구절에서 열립니다.</p>}
         <p>각주 번호를 눌러 주석을 읽고 본문으로 돌아갈 수 있습니다.</p>

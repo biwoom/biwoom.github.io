@@ -48,9 +48,9 @@
 /* Use the saved size before the reader module measures and takes over sizing. */
 .ol-story-doc-page .ol-story-chapter > .ol-prose:not([data-reader-scalable]) { font-size: calc(17px * var(--ol-reader-font-scale)); }
 .ol-story-doc-page .ol-story-chapter > .ol-prose h1:not([data-reader-scalable]) { font-size: calc(28px * var(--ol-reader-font-scale)); }
-.ol-story-doc-page .ol-story-chapter > .ol-prose h2:not([data-reader-scalable]) { font-size: calc(25px * var(--ol-reader-font-scale)); }
-.ol-story-doc-page .ol-story-chapter > .ol-prose h3:not([data-reader-scalable]) { font-size: calc(21px * var(--ol-reader-font-scale)); }
-.ol-story-doc-page .ol-story-chapter > .ol-prose h4:not([data-reader-scalable]) { font-size: calc(18px * var(--ol-reader-font-scale)); }
+.ol-story-doc-page .ol-story-chapter > .ol-prose h2:not([data-reader-scalable], .edition-heading) { font-size: calc(25px * var(--ol-reader-font-scale)); }
+.ol-story-doc-page .ol-story-chapter > .ol-prose h3:not([data-reader-scalable], .edition-heading) { font-size: calc(21px * var(--ol-reader-font-scale)); }
+.ol-story-doc-page .ol-story-chapter > .ol-prose h4:not([data-reader-scalable], .edition-heading) { font-size: calc(18px * var(--ol-reader-font-scale)); }
 .ol-story-doc-page .ol-story-chapter > .ol-prose pre code:not([data-reader-scalable]) { font-size: calc(13.5px * var(--ol-reader-font-scale)); }
 .ol-story-doc-page .ol-story-chapter > .ol-prose table:not([data-reader-scalable]) { font-size: calc(14px * var(--ol-reader-font-scale)); }
 .ol-story-doc-page .ol-story-chapter > .ol-prose th:not([data-reader-scalable]) { font-size: calc(12px * var(--ol-reader-font-scale)); }

@@ -8,6 +8,7 @@ import path from 'node:path';
 import {cache} from './lib/translation-v1/front-release.mjs';
 import {readerEditionKeys,comparisonKeys,registry,loadProjects,projectDocuments,readerDocument,changes,standardFiles,editionModels} from './lib/translation-v1/projects.mjs';
 import {openWork,extractWork} from './lib/translation-v1/collection.mjs';
+import retired from './fixtures/sl13-archive.json' with {type:'json'};
 
 const project='biwoom/samnom-studies',contract='3.1.0';
 const workId={SL13:'text-2232d4ff6b88a8',SL02:'text-cf06bceeef0f8e'};
@@ -137,8 +138,19 @@ test('reject unapproved stages, changed bytes and altered historical editions',(
   assert.throws(()=>changes(before,read(fixture(undefined,'다른 문장')).library),/변경/);
   assert.throws(()=>changes(before,read(fixture(['C01/R1/p001'])).library),/누락/);
 });
-test('preserve the first SL13 pilot and open its authorized revision by default',()=>{
-  const current=registry().find(p=>p.id==='samnon-sl13');
+// A fresh checkout must neither fetch nor publish the withdrawn project.
+const [historical]=registry(retired);
+const localPilot=fs.existsSync(cache(historical.legacy.pin));
+const localV4=localPilot && fs.existsSync(path.join('.astro/translation-v1/v4',project,'SL13',historical.pin.commit)) &&
+  fs.existsSync(path.join('.astro/translation-v1/previous-editions',project,'SL13',historical.previousEditions.commit));
+test('SL13 stays out of the public registry and unapproved pilot editions are rejected',()=>{
+  assert.ok(!registry().some(p=>p.id===historical.id || p.pin.work==='SL13'));
+  for (const key of ['C01/D2/p001','C01/D2/p002','C01/D2/p003']) {
+    assert.throws(()=>read(fixture([key])),/미승인 D2/);
+  }
+});
+test('preserve the first SL13 pilot in the local archive',{skip:!localPilot},()=>{
+  const current=historical;
   const {pin,workId}=current.legacy??current;
   const load=name=>fs.readFileSync(path.join(cache(pin),name));
   const {library,lock}=openWork(load,pin.project,pin.commit,pin.work,workId);
@@ -161,17 +173,14 @@ test('preserve the first SL13 pilot and open its authorized revision by default'
   assert.equal(notes.length,14);
   assert.equal(notes.filter(n=>n.kind==='역주').length,12);
   assert.deepEqual(notes.slice(-2).map(n=>n.id),['SL13-001-S008-N01','SL13-001-S008-N01-E01']);
-  for (const key of ['C01/D2/p001','C01/D2/p002','C01/D2/p003']) {
-    assert.throws(()=>read(fixture([key])),/미승인 D2/);
-  }
   for(const file of ['checks.json','edition.json']) {
     const corrupt=name=>name.endsWith('/p002/'+file)?Buffer.concat([load(name),Buffer.from(' ')]):load(name);
     assert.throws(()=>openWork(corrupt,pin.project,pin.commit,pin.work,workId),/시범판 모델 근거|판 해시/);
   }
 });
 
-test('SL13 preserves both 3.1 pilots alongside the D1 and D2 research editions',()=>{
-  const project=loadProjects().find(p=>p.id==='samnon-sl13');
+test('the local SL13 archive preserves the two pilots and research editions',{skip:!localV4},()=>{
+  const [project]=loadProjects('check',retired);
   const {library}=project;
   const unit='001';
   const first=library.get(unit,'C01/D1/p001'), latest=library.get(unit,'C01/D2/p003');

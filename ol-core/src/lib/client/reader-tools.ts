@@ -152,9 +152,10 @@ export function initReaderFont(reader: HTMLElement, targetSelector: string) {
     if (Number.isFinite(saved) && saved >= min && saved <= max) percent = saved;
   } catch { /* Reading controls also work when storage is unavailable. */ }
   // Measure the existing cascade, including responsive heading/table/code sizes.
-  const targets = Array.from(reader.querySelectorAll<HTMLElement>(targetSelector))
-    .filter(el => !el.closest('.reading-source'));
   const measure = () => {
+    // Edition headings inherit their size from the scaled prose on both sides.
+    const targets = Array.from(reader.querySelectorAll<HTMLElement>(targetSelector))
+      .filter(el => !el.closest('.reading-source, .edition-heading'));
     // Initial CSS already uses the saved scale. Measure at 100% to avoid
     // multiplying it a second time, including after a responsive resize.
     const previousScale = reader.style.getPropertyValue("--ol-reader-font-scale");
@@ -201,5 +202,6 @@ export function initReaderFont(reader: HTMLElement, targetSelector: string) {
   });
   measure();
   apply();
+  reader.addEventListener('reader:comparison-ready', measure);
   window.addEventListener("resize", measure);
 }

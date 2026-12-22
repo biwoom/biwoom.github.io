@@ -66,6 +66,26 @@ function setup({ saved='100', unavailable=false, withBackToTop=false, reducedMot
   module.exports.initReaderTools();
   return {reader,toolbar,font,trigger,panel,slider,output,reset,fontClose,title,body,original,doc,win,drawer,noteTrigger,close,reference,note,scroller,secondReference,backToTop,location};
 }
+test('primary and deferred edition headings share the prose scale on load, zoom and resize',()=>{
+  const h=setup({saved:'125'});
+  const initial=new Element(), peer=new Element(), table=new Element();
+  const added=[initial];
+  for(const heading of [initial,peer]) heading.closest=s=>s.includes('.edition-heading')?heading:null;
+  table.closest=()=>null; table.base='14px';
+  const query=h.reader.querySelectorAll;
+  h.reader.querySelectorAll=s=>s.includes('.ol-story-chapter') ? [...query(s),...added] : query(s);
+  h.win.fire('resize');
+  added.push(peer,table);
+  h.reader.fire('reader:comparison-ready');
+  assert.equal(table.props['--ol-reader-base-font'],'14px');
+  for(const value of ['80','100','150']){
+    h.slider.value=value; h.slider.fire('input'); h.win.fire('resize');
+    assert.equal(h.reader.props['--ol-reader-font-scale'],String(Number(value)/100));
+    for(const heading of [initial,peer]) assert.ok(!heading.hasAttribute('data-reader-scalable'));
+  }
+  const css=fs.readFileSync('ol-core/src/styles/components/reader-typography.css','utf8');
+  for(const tag of ['h2','h3','h4']) assert.ok(css.includes(tag+':not([data-reader-scalable], .edition-heading)'));
+});
 test('single reading slider scales title/body together, restores saved size, resets and dismisses',()=>{
   const h=setup({saved:'125'});
   assert.equal(h.reader.props['--ol-reader-font-scale'],'1.25');

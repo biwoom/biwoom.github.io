@@ -1,5 +1,13 @@
 # 비움 역경프로젝트 공통 연동 매뉴얼
 
+## v1.20 · 대조판과 티베트어 원문
+
+2026-12-22 · [삼론현의](https://biwoom.github.io/text/library/d82f6271da4518/) · [아비달마장엄 첫 편](https://biwoom.github.io/text/read/b2195672e5eefa/?view=compare&compare=source)
+
+1. 『삼론현의』는 초역본과 검토본 각 19편을 제공한다. 신역본 등록을 철회해 이전판 목록, 본문, 검색, 내려받기와 이전판 이동을 함께 뺐다. 종전 등록 정보는 [보존 자료 검사용 명세](../../ol-core/scripts/fixtures/sl13-archive.json)로만 쓴다. 아래 총서 절은 과거의 연동 기록이다.
+2. 『아비달마장엄』 두 판은 [공통 원문 명세](../../ol-core/public/translation/editions/sources/CHIM/manifest.json)에 고정한 티베트어 원문과 대응표를 사용한다. 구절 번호, 순서, 두 판의 명세 지문과 저본을 확인한다. 발행 당시의 파일은 그대로 두고 현재 리더에는 공통 원문의 출전을 표시한다. 전사나 검토 기록의 비공개 원본은 반영하지 않는다.
+3. 인계한 991편 가운데 752편에서 원문을 대조할 수 있다. 판별 대조에서 소제목은 두 열 모두 본문의 글자 크기를 따른다. 정토십요 권두의 5편과 10판은 그대로 유지한다.
+
 ## v1.19 · 공개 문서 표시
 
 2026-12-22 · [비움 불교문헌](https://biwoom.github.io/text/) · [공개 번역문서 공통규격](biwoom-content-management-manual.md#공개-번역문서-공통규격)
@@ -12,16 +20,16 @@
 
 1. 기존 네 문헌은 아래 v1.17의 주소와 판을 유지한다. 새로 등록한 세 주석서 306편은 C01/D2/p001을 일반 주소와 검색에 연결하고 C01/D1/p001과 C01/D2/p001 각각에 고정 주소를 제공한다. 두 판 모두 인간 전편 감수 전이다.
 2. `sourceKey`는 주소 대장용 경로다. [경로 처리기](../../ol-core/scripts/lib/paths.mjs)는 각 편의 명세와 본문 지문, 구절 순서와 원문 일치를 검사하고 검토본을 `.astro/editions/`에 복원한다. 공개 저장소에는 문헌 소개와 발행용 JSON만 보관한다. 복원한 마크다운을 보관함에 복사하거나 직접 고치지 않는다.
-3. 『중관론소』의 CBETA 원문에는 TEI 머리말을, 『명료한 뜻풀이』의 GRETIL 전사에는 제공처와 이용 조건을 유지한다. 『아비달마장엄』은 한국어 두 판을 대조하며 세라제판 대역 번호와 면수만 제공한다. [검증기](../../ol-core/scripts/check-personal-editions.mjs)에서 일반 주소, 판별 고정 주소, 각주와 공개 파일 목록을 확인한다.
+3. 『중관론소』의 CBETA 원문에는 TEI 머리말을, 『명료한 뜻풀이』의 GRETIL 전사에는 제공처와 이용 조건을 유지한다. 『아비달마장엄』의 현행 티베트어 원문 대조는 v1.20을 따른다. [검증기](../../ol-core/scripts/check-personal-editions.mjs)에서 일반 주소, 판별 고정 주소, 각주와 공개 파일 목록을 확인한다.
 4. [인계한 일곱 문헌의 모델 정보](../../ol-core/public/translation/editions/models.json)는 문헌별로 판 명세의 지문을 정렬해 연결한 값과 대조한다. 모델 정보를 추가할 때 기존 판의 파일은 유지한다. 야쇼미뜨라와 침잠빼양 주석서는 각 편의 발행 기록에 적힌 명칭을 품별로 대조한다. 다른 다섯 문헌은 책임자가 확인한 명칭을 사용한다.
-5. 문헌 정보와 감수이력에는 초역본·검토본의 모델을 함께 표시하고, 읽기 화면 상단에는 해당 판의 모델을 표시한다. 『삼론현의』 신역본은 별도의 발행 기록을 따른다. 『담마빠다이야기』와 『마하붓다왐사』의 초역본은 모델 정보만 표시한다.
+5. 문헌 정보와 감수이력에는 초역본·검토본의 모델을 함께 표시하고, 읽기 화면 상단에는 해당 판의 모델을 표시한다. 『담마빠다이야기』와 『마하붓다왐사』의 초역본은 모델 정보만 표시한다.
 
 ## v1.17 · 개인 역경실의 네 문헌 연동
 
 2026-12-21 · [표시 원칙](translation-terms.md)과 [판 목록](../../ol-core/public/translation/editions/catalog.json)을 따른다. 종전 등록기와 아래의 4.0.0 규칙은 해당 형식의 발행물을 읽고 확인하는 데 사용한다.
 
 1. 원고와 감수 기록은 작업실에 둔다. 공개 지시가 지정한 문헌·편·판에 한해 공개용 자료만 사이트의 `ol-core/public/translation/editions`에 반영한다. 파일명은 `edition.json`, `checks.json`, `manifest.json`이다. 원문을 표시하는 경우에만 `source.json`과 `alignment.json`을 한 쌍으로 넣는다. `pali-roles.json`에서 표제와 원문 연결구를 구별한다.
-2. 주소 대장에 있는 685개 ID와 각 원고의 SHA-256을 유지한다. 원래 판은 종전 주소, 추가 검토본은 그 아래 `editions/C01/D2/p001/`로 연결한다. 같은 한문과 구절 순서를 확인한 판끼리 대조한다. 『삼론현의』 신역본은 별도 계열로 유지한다. 한국어만 제공하는 『마하붓다왐사』에는 원문이나 원문 대조 기능을 넣지 않는다.
+2. 주소 대장에 있는 685개 ID와 각 원고의 SHA-256을 유지한다. 원래 판은 종전 주소, 추가 검토본은 그 아래 `editions/C01/D2/p001/`로 연결한다. 같은 한문과 구절 순서를 확인한 판끼리 대조한다. 한국어만 제공하는 『마하붓다왐사』에는 원문이나 원문 대조 기능을 넣지 않는다.
 3. 공통 단계표 JSON과 독자용 Markdown을 함께 내보낸다. 표시용 정의와 공개 JSON이 일치해야 한다. 판을 갱신할 때에는 이전 내용을 덮어쓰지 않고 새 번호와 해당 판의 경로·지문을 등록한다. 새 계열이나 추가 발행 차수는 시험 사본에서 먼저 경로와 비교 범위, 이전판 목록 및 검증 기준을 갱신한다.
 4. `npm run check`, `npm run typecheck`, `npm run build:site`, `npm run check:built`를 실행한다. [네 문헌 검사](../../ol-core/scripts/check-personal-editions.mjs)는 발행 자료에서 원고를 복원해 지문과 대조하고 페이지별 감수이력·원문·판 선택·각주와 숨긴 안내문을 검사한다. 누락이 있으면 해당 발행 자료와 목록을 함께 복구한다. `npm run check:registry`로 인용 주소와 레지스트리도 확인한다.
 
@@ -114,6 +122,8 @@ npm run translation -- publication history --id "$ID" --commit "$HISTORY_COMMIT"
 4. `npm run check`, `npm run typecheck`, `npm run build:site`, `npm run check:built`로 기존 번역과 신역을 함께 검사한다. 이관이나 캐시 규칙 변경 시에는 [전체·반복 빌드 대조](translation-archive-plan.md)도 수행한다. 사이트 잠금과 주소 대장을 함께 커밋한 뒤 `npm run check:registry`로 확인한다.
 
 ## 삼론학 총서 3.1.0
+
+다음은 등록 철회 전의 시험·복원 절차다. 현재 사이트의 공개 범위는 v1.20을 따른다.
 
 [삼론현의 연구본](https://github.com/biwoom/samnom-studies/commit/1f4725aa73bb2987b14e966f5375a3d9ef9c338c)은 4.0.0으로 승계했다. `samnon-sl13`의 `legacy`에서 [이전 시범판](https://github.com/biwoom/samnom-studies/commit/dd5efc57b296c22ecd71b4885a9069a0e8a55526)을 대조하고 `origins`에서 D1 p001·D2 p003의 첫 등록 커밋을 대조한다. 후속 공개판은 위 `publication updates`와 `publication upgrade` 절차를 따른다.
 
@@ -247,6 +257,10 @@ npm run check:built
 4.0.0은 `publication/works/<문헌 코드>/`의 목록과 판 파일을 `/translation/standard/v2/<등록 ID>/`에 바이트 그대로 제공한다. 확인서는 원 발행 Git에서 확인한다. 다음 생성 절차는 구판의 [공통 공개 파일 1](translation-v1.md#공통-공개-파일-1)에만 적용한다. 로컬 공개 저장소는 등록한 커밋을 포함한 작업 사본에서 공통 엔진의 `publication_v3/standard.mjs`로 같은 파일을 생성하고 대조한다. `npm run translation:test`로 D4·R 발행과 누락·위변조 거부를 확인한다. `npm run check:built`로 고정 주소 및 일반 주소에서 해당 판의 역문과 주석, 감수 단계와 모델, 판 명세와 검증값 세 링크를 확인한다. 공개 저장소의 표준 파일만 추가한 커밋은 원고 갱신 또는 신규 발행으로 등록하지 않는다.
 
 ## 수정 변경사항
+
+### 2026-12-22 — v1.20
+
+삼론현의 신역본의 등록 철회와 아비달마장엄 공통 원문의 대응 검사를 기록했다.
 
 ### 2026-12-22 — 열람 형식 통일
 
