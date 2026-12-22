@@ -2,13 +2,16 @@
 import type { WorkGuide } from '../../lib/work-guide';
 interface Props { guide: WorkGuide; workUrl?: string }
 const { guide, workUrl } = Astro.props;
-const reader = !!workUrl;
-const Heading = reader ? 'h3' : 'h2';
 ---
-{guide.shared.map(({ title, html }, index) =>
-  <section class="work-guide-section" id={reader ? undefined : index ? 'work-symbols' : 'work-notes'}>
-    <Heading>{title}</Heading>
-    <div class:list={[!reader && 'ol-prose']} data-work-guide={title} set:html={html} />
+{guide.shared.map(({ title, html }, index) => workUrl ?
+  <section class="work-guide-section">
+    <h3>{title}</h3>
+    <div data-work-guide={title} set:html={html} />
   </section>
+  :
+  <details class="ol-text-work-notes" id={index ? 'work-symbols' : 'work-notes'} open>
+    <summary><h2>{title}</h2></summary>
+    <div class="ol-prose" data-work-guide={title} set:html={html} />
+  </details>
 )}
 {workUrl && <p><a href={workUrl+'#work-sources'}>번역 저본과 참조 문헌 →</a></p>}

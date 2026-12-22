@@ -1,4 +1,22 @@
 export function initTextLibrary() {
+  const revealGuide = (hash: string) => {
+    const bibliography = ['#text-intro', '#work-bibliography', '#'+encodeURIComponent('서지정보')];
+    const selector = bibliography.includes(hash) ? '#text-intro details'
+      : ['#work-sources', '#work-notes', '#work-symbols'].includes(hash) ? hash : null;
+    if (!selector) return;
+    const section = document.querySelector<HTMLDetailsElement>(selector);
+    if (section) {
+      section.open = true;
+      section.scrollIntoView({block: 'start'});
+    }
+  };
+  document.querySelector('.shortcuts')?.addEventListener('click', event => {
+    const link = (event.target as Element).closest('a');
+    if (link?.hash && link.hash === window.location.hash) revealGuide(link.hash);
+  });
+  window.addEventListener('hashchange', () => revealGuide(window.location.hash));
+  revealGuide(window.location.hash);
+
   const search = document.querySelector<HTMLInputElement>('#text-material-search');
   if (!search) return;
   const form = search.form;
@@ -39,15 +57,6 @@ export function initTextLibrary() {
 
   // Plain work URLs start closed. Reader backlinks and saved chapter URLs reveal their row.
   const reveal = (hash: string) => {
-    if (hash === '#text-intro' || hash === '#work-sources' || hash === '#work-bibliography' || hash === '#'+encodeURIComponent('서지정보')) {
-      const section = document.querySelector<HTMLDetailsElement>(hash === '#work-sources'
-        ? '#work-sources' : '#text-intro details');
-      if (section) {
-        section.open = true;
-        section.scrollIntoView({block: 'start'});
-      }
-      return;
-    }
     if (!/^#text-(group-|material-)/.test(hash)) return;
     const target = document.getElementById(hash.slice(1));
     const group = target?.closest<HTMLDetailsElement>('[data-text-material-group]');
@@ -56,10 +65,6 @@ export function initTextLibrary() {
     group.open = true;
     (target.tagName === 'STRONG' ? group : target).scrollIntoView({block: 'start'});
   };
-  document.querySelector('.shortcuts')?.addEventListener('click', event => {
-    const link = (event.target as Element).closest('a');
-    if (link?.hash && link.hash === window.location.hash) reveal(link.hash);
-  });
   window.addEventListener('hashchange', () => reveal(window.location.hash));
   document.querySelector('.ol-text-library-nav')?.addEventListener('click', event => {
     const link = (event.target as Element).closest('a');

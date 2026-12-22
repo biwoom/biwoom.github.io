@@ -40,8 +40,20 @@ const hasIntro = !!guide || !!intro.replace(/<[^>]*>/g, "").trim()
       </div>}
       {guide && <div>
         <div class="kicker">04 / READING GUIDE</div>
-        <div class="ol-text-work-notes work-guide-grid"><WorkNotes {guide} /></div>
+        <div class="work-guide-grid"><WorkNotes {guide} /></div>
       </div>}
+      <script is:inline data-work-guide-init>
+        // Apply the layout before parsing the potentially long contents list.
+        {
+          const mobile = matchMedia('(max-width: 980px)');
+          const panels = document.querySelectorAll('.work-guide-grid > details');
+          const setDefaults = () => {
+            for (const panel of panels) panel.open = !mobile.matches;
+          };
+          setDefaults();
+          mobile.addEventListener('change', setDefaults);
+        }
+      </script>
       <section class="ol-text-library-main" id="text-materials" aria-labelledby="materials-title">
         <div class="kicker">05 / CONTENTS</div>
         <div class="ol-text-section-head"><h2 id="materials-title">자료 목록</h2><span>{series.count}개 자료</span></div>

@@ -65,6 +65,36 @@ function checkOpening(nodes,route) {
 }
 
 const text = node => tree(node).map(n => n.value ?? '').join('').trim();
+function checkGuidePanels(nodes, file) {
+  const panels = nodes.filter(n => n.tagName === 'details' && hasClass(n.parentNode, 'work-guide-grid'));
+  assert.deepEqual(panels.map(n => text(n.childNodes.find(c => c.tagName === 'summary'))), workHeadings, file);
+  assert.ok(panels.every(n => has(n, 'open')), file);
+  const init = nodes.find(n => has(n, 'data-work-guide-init'));
+  const script = new Script(text(init));
+  for (const width of [980, 981]) {
+    const sections = panels.map(() => ({open: true}));
+    let resize;
+    const media = {matches: width <= 980, addEventListener(event, callback) {
+      assert.equal(event, 'change');
+      resize = callback;
+    }};
+    script.runInNewContext({
+      document: {querySelectorAll(selector) {
+        assert.equal(selector, '.work-guide-grid > details');
+        return sections;
+      }},
+      matchMedia(query) {
+        assert.equal(query, '(max-width: 980px)');
+        return media;
+      },
+    });
+    assert.ok(sections.every(s => s.open === (width > 980)), file);
+    media.matches = !media.matches;
+    resize();
+    assert.ok(sections.every(s => s.open === (width <= 980)), file);
+  }
+}
+
 function guideContents(nodes, html, file) {
   const content = nodes.filter(n => has(n, 'data-work-guide'));
   assert.deepEqual(content.map(n => attr(n, 'data-work-guide')), workHeadings.slice(2), file);
@@ -141,6 +171,7 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
         assert.equal(nodes.filter(n => has(n,'id',id)).length, 1, file);
         assert.ok(nodes.some(n => has(n,'href','#'+id)), file);
       }
+      checkGuidePanels(nodes, file);
       book.guide = guideContents(nodes, html, file);
     }
     if (book.literature && parts.length>1) {

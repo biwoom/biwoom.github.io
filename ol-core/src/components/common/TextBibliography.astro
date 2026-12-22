@@ -7,11 +7,11 @@ const { series, guide, hasLeadingHeading } = Astro.props;
 const sources = series.meta ? workSources(series.meta.id) : [];
 ---
 <div class="ol-text-bibliography work-guide-grid" id="text-intro">
-  <details class="ol-text-work-notes" open={!guide}>
+  <details class="ol-text-work-notes" open>
     <summary><h2 id="work-bibliography"><span id={guide || hasLeadingHeading ? '서지정보' : undefined}>서지정보</span></h2></summary>
     {guide ? <div class="ol-prose" set:html={guide.bibliography.html} /> : <slot />}
   </details>
-  {(guide || sources.length > 0) && <details id="work-sources" class="ol-text-work-notes">
+  {(guide || sources.length > 0) && <details id="work-sources" class="ol-text-work-notes" open>
     <summary><h2>번역 저본과 참조 문헌</h2></summary>
     {guide && <div class="ol-prose" set:html={guide.sources.html} />}
     {sources.map(({part, repository, catalogUrl, receiptUrl}) => (
