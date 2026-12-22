@@ -687,7 +687,7 @@ test('문헌의 단계별 공개 편수는 재발행을 중복 집계하지 않�
   assert.equal(summarizeEditions([]).publication, undefined);
 });
 
-test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 초기화', () => {
+function catalogFixture(extraCount = 0) {
   function panel(values) {
     const root=new El(), button=new El(), label=new El(), list=new El();
     const options=values.map(value => {
@@ -708,6 +708,7 @@ test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 �
   const makeRow=(name,category,stage,date)=>{
     const el=new El();
     el.dataset={name,category,stage,date,latestStage:'D2',search:name};
+    el.select={'[data-work-link]':new El()};
     return el;
   };
   const old=makeRow('삼론현의','중관부','legacy','2025'), current=makeRow('정토십요','정토부','D1 D2','2026');
@@ -717,14 +718,64 @@ test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 �
   const byDate=new El(), th=new El();
   byDate.closest=()=>th;
   byDate.dataset.sort='date';
-  body.lists={'[data-work-row]':[old,current]};
+  const extra=Array.from({length:extraCount},(_,i)=>{
+    const n=String(i+1).padStart(2,'0');
+    return makeRow('추가 문헌 '+n,'정토부','D2','2026-01-'+n);
+  });
+  const rows=[old,current,...extra];
+  body.lists={'[data-work-row]':rows};
+  body.children=rows;
   body.append=(...items)=>{body.children=items};
   const opener=new El(), mobile=new El();
   mobile.matches=true;
   form.select={'.search-open':opener,'#query':query,'[data-picker=category]':category.root,'[data-picker=stage]':stage.root};
   document.select={'[data-catalog-tools]':form,'.catalog tbody':body,'#result-count':status,'#empty':empty};
+  const more=new El();
+  more.dataset.catalogMore='10';
+  if (rows.length>10) document.select['[data-catalog-more]']=more;
   document.lists={'[data-sort]':[byDate]};
   evaluate('ol-core/src/lib/client/edition-catalog.ts',{document,window:{matchMedia:()=>mobile}}).initCatalog();
+  return {opener,query,status,d1,d2,stage,category,old,current,empty,document,form,byDate,body,th,mobile,more,rows};
+}
+
+test('문헌 목록을 10종씩 더 보고 전체에서 검색·필터·정렬한다', () => {
+  const {body,rows,more,status,query,category,stage,byDate,form,empty}=catalogFixture(29);
+  const visible=()=>body.children.filter(row=>!row.hidden);
+  assert.deepEqual(visible(),rows.slice(0,10));
+  assert.equal(status.textContent,'목록 31건 중 10건 표시');
+  for (const n of [20,30,31]) {
+    assert.ok(!more.hidden);
+    more.fire('click');
+    assert.deepEqual(visible(),rows.slice(0,n));
+  }
+  assert.ok(more.hidden && rows[30].select['[data-work-link]'].focused);
+  assert.equal(status.textContent,'목록 31건');
+  category.options[2].fire('click');
+  assert.deepEqual(visible(),rows.slice(1,11));
+  more.fire('click');
+  more.fire('click');
+  assert.ok(more.hidden && visible().length===30);
+  byDate.fire('click');
+  assert.deepEqual(visible(),rows.slice(-10).reverse());
+  more.fire('click');
+  assert.deepEqual(visible(),rows.slice(-20).reverse());
+  stage.options[2].fire('click');
+  assert.deepEqual(visible(),[rows[1]]);
+  assert.ok(more.hidden);
+  form.fire('reset');
+  assert.deepEqual(visible(),rows.slice(0,10));
+  assert.ok(!more.hidden);
+  query.value='추가 문헌 29';
+  query.fire('input');
+  assert.deepEqual(visible(),[rows[30]]);
+  assert.ok(more.hidden);
+  query.value='없음';
+  query.fire('input');
+  assert.ok(!empty.hidden && more.hidden && !visible().length);
+});
+
+test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 초기화', () => {
+  const {opener,query,status,d1,d2,stage,category,old,current,empty,document,form,byDate,body,th,mobile}=catalogFixture();
   assert.equal(opener.attrs['aria-expanded'],'false');
   opener.fire('click');
   assert.equal(opener.attrs['aria-expanded'],'true');

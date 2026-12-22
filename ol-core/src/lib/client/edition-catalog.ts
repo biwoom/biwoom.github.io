@@ -119,6 +119,26 @@ export function initCatalog() {
   const rows = [...body.querySelectorAll<HTMLElement>("[data-work-row]")];
   const status = document.querySelector<HTMLElement>("#result-count")!;
   const empty = document.querySelector<HTMLElement>("#empty")!;
+  const more = document.querySelector<HTMLButtonElement>("[data-catalog-more]");
+  const pageSize = Number(more?.dataset.catalogMore ?? rows.length);
+  let ordered = rows;
+  let results: HTMLElement[] = [];
+  let shown = 0;
+  function showNext() {
+    const next = results.slice(shown, shown + pageSize);
+    for (const row of next) row.hidden = false;
+    shown += next.length;
+    const remaining = results.length - shown;
+    status.textContent = `목록 ${results.length}건` + (remaining ? ` 중 ${shown}건 표시` : "");
+    if (more) {
+      more.hidden = !remaining;
+      more.textContent = `더보기 (${remaining}종 남음)`;
+    }
+    return next[0];
+  }
+  more?.addEventListener("click", () => {
+    showNext()?.querySelector<HTMLElement>("[data-work-link]")?.focus({ preventScroll: true });
+  });
   const category = picker(
     form.querySelector("[data-picker=category]")!,
     update,
@@ -134,23 +154,23 @@ export function initCatalog() {
   function update() {
     const word = key(query.value);
     const terms = query.value.trim().split(/\s+/).map(key);
-    let count = 0;
-    for (const row of rows) {
+    results = [];
+    shown = 0;
+    for (const row of ordered) {
       const data = row.dataset;
       const searchable = key(data.search ?? "");
       const eligible = (!category.value() || category.value() === data.category) &&
         (!stage.value() || data.stage?.split(" ").includes(stage.value()));
       const matches = (text: string) => text.includes(word) || terms.every(term => text.includes(term));
-      const match = eligible && matches(searchable);
-      row.hidden = !match;
-      if (match) count++;
+      row.hidden = true;
+      if (eligible && matches(searchable)) results.push(row);
       for (const badge of row.querySelectorAll<HTMLElement>("[data-edition]")) {
         badge.hidden =
           badge.dataset.edition !== (stage.value() || data.latestStage);
       }
     }
-    status.textContent = "목록 " + count + "건";
-    empty.hidden = count > 0;
+    empty.hidden = results.length > 0;
+    showNext();
   }
   for (const button of sorts)
     button.addEventListener("click", () => {
@@ -169,15 +189,12 @@ export function initCatalog() {
           );
         else th.removeAttribute("aria-sort");
       }
-      body.append(
-        ...(sort
-          ? [...rows].sort(
-              (a, b) =>
-                direction *
-                a.dataset[sort]!.localeCompare(b.dataset[sort]!, "ko"),
-            )
-          : rows),
-      );
+      ordered = sort
+        ? [...rows].sort((a, b) =>
+            direction * a.dataset[sort]!.localeCompare(b.dataset[sort]!, "ko"))
+        : rows;
+      body.append(...ordered);
+      update();
     });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -196,7 +213,8 @@ export function initCatalog() {
     sorts.forEach((button) =>
       button.closest("th")!.removeAttribute("aria-sort"),
     );
-    body.append(...rows);
+    ordered = rows;
+    body.append(...ordered);
     update();
     closeSearch();
   });

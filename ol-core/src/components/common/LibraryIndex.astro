@@ -31,6 +31,7 @@ const listed = directory ? getCategories("text", works).map(group=>({
   ...group, rows: catalogRows(group.series),
 })).filter(group=>group.rows.length) : [];
 const count = totals.documents;
+const pageSize = 10;
 const title = category?.label ?? author?.label ?? (collections ? '시리즈' : directory ? '카테고리' : literary ? literatureIndex.label : textIndex.label);
 const description = author?.description || category?.description || (collections ? '편찬 총서와 저자별 모음, 주석서 모음에서 읽을 문헌을 찾습니다.' : literary ? '문헌을 선택하면 작품 소개와 전체 목차를 볼 수 있습니다.' : directory ? '분류별로 문헌의 주제와 공개된 자료를 살펴봅니다.' :
   '경론과 불전문학의 문헌 목록에서 원전, 한국어 번역과 연구를 찾아 읽습니다.');
@@ -169,10 +170,10 @@ const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.
                 <th scope="col">서지</th><th scope="col">공개 단계 / 범위</th>
                 <th scope="col"><button type="button" data-sort="date">자료 / 등록일</button></th><th scope="col">열람</th>
               </tr></thead>
-              <tbody>
-                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search,series,legacy,archiveStages,archiveCounts})=>(
+              <tbody id="catalog-works">
+                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search,series,legacy,archiveStages,archiveCounts}, index)=>(
                   <tr data-library-item data-work-row data-row-kind={work.rowKind} data-category={work.category} data-stage={filter} data-latest-stage={primary}
-                    data-search={search} data-name={work.label} data-date={date.toISOString()}>
+                    data-search={search} data-name={work.label} data-date={date.toISOString()} data-catalog-overflow={index >= pageSize || undefined}>
                     <td>
                       <div class="meta"><span class="dot"></span> {work.category}</div>
                       <h3><a data-work-link href={url(work.url)}>{work.label}</a></h3>
@@ -204,6 +205,8 @@ const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.
               </tbody>
             </table>
           </div>
+          {cards.length > pageSize && <button type="button" class="button-link catalog-more"
+            data-catalog-more={pageSize} aria-controls="catalog-works" hidden>더보기</button>}
           <p id="empty" class="empty" hidden>선택한 조건에 해당하는 문헌이 없습니다. 분류나 공개 단계를 바꿔 보세요.</p>
           <p class="catalog-note">단계 표시는 해당 판의 공개 범위에만 적용합니다. 기존 문헌의 감수 기록은 각 문헌의 서지정보에서 확인하세요.</p>
         </> : <p class="empty">이 카테고리의 문헌은 준비 중입니다. <a href={categoriesUrl}>공개 문헌이 있는 분류 보기 →</a></p>}

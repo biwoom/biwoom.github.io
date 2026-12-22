@@ -334,6 +334,18 @@
   color: var(--body);
   margin-bottom: 12px;
 }
+/* Keep the full list accessible without JavaScript and avoid flashing all rows on load. */
+@media (scripting: enabled) {
+  .edition-archive [data-catalog-tools][hidden] ~ .table-wrap [data-catalog-overflow] {
+    display: none;
+  }
+}
+.edition-archive .catalog-more {
+  display: flex;
+  margin: 20px auto 0;
+  min-height: 44px;
+  min-width: 12rem;
+}
 .edition-archive .catalog-note {
   margin-top: 16px;
   color: var(--muted);

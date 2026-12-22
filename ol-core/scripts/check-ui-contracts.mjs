@@ -451,6 +451,16 @@ const workPublications = new Map();
 const documentCounts = new Map();
 const compilation = Object.values(registry.files).find(item=>item.id===jungtoWorkId).url;
 const rowTargets = href => href===compilation ? [] : [href];
+function checkCatalogPaging(html, total) {
+  const rows = [...html.matchAll(/<tr data-library-item[^>]*>/g)];
+  assert.equal(rows.length, total);
+  rows.forEach(([tag], i) => assert.equal(tag.includes('data-catalog-overflow'), i >= 10));
+  assert.equal(html.includes('data-catalog-more="10"'), total > 10);
+  if (total > 10) {
+    assert.match(html, /<tbody id="catalog-works">/);
+    assert.match(html, /<button[^>]+aria-controls="catalog-works"[^>]*>더보기<\/button>/);
+  }
+}
 const groupOf = doc => sitePath(doc.seriesUrl);
 const seoulDay = new Intl.DateTimeFormat("en-CA", { dateStyle: "short", timeZone: "Asia/Seoul" });
 // Menu roots list works and recent documents; category tabs list public categories.
@@ -592,6 +602,7 @@ for (const section of ["text"]) {
   assert.doesNotMatch(index,/정토십요 서문 모음|data-front-item|data-row-kind="front"/);
   assert.equal((index.match(/>정토십요 시리즈<\/a>/g)??[]).length,24);
   const rows = [...series.values()].map(sitePath).flatMap(rowTargets);
+  checkCatalogPaging(index, rows.length);
   assert.ok(index.includes('목록 '+rows.length+'건'));
   assert.ok(index.includes('<b>'+(series.size-1)+'</b>종 문헌'));
   assert.ok(!index.includes('권두 자료 <b>'));
@@ -722,6 +733,7 @@ for (const section of ["text"]) {
     if (listed) assert.ok(html.includes('aria-label="공개 문헌과 서지"'), category.url);
     assert.ok(!hasClass(html, "ol-story-library-card"), `${category.url}: series must use rows instead of category-style cards`);
     const expected = [...series].filter(([key]) => key.startsWith(category.key + "/")).flatMap(([,href])=>rowTargets(href));
+    checkCatalogPaging(html, expected.length);
     assert.equal((html.match(/data-library-item(?:\s|>|=)/g) ?? []).length, expected.length, `${category.label}: incorrect series count`);
     for (const [key, url] of series) {
       assert.equal(html.includes(`href="${sitePath(url)}"`), key.startsWith(category.key + "/"), `${category.label}: incorrect series membership ${key}`);
