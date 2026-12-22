@@ -21,7 +21,7 @@ function setup() {
     assert.equal(id,'../site-config');
     return {BRAND:{name:'BIWOOM'}};
   }});
-  vm.runInNewContext(compile('shelf'),{exports:api,localStorage,location:{origin:'https://example.org'},URL,Event,
+  vm.runInNewContext(compile('shelf'),{exports:api,__RESTORED_REVIEWS__:['story-7e6738e18ac954'],localStorage,location:{origin:'https://example.org'},URL,Event,
     require(id){assert.equal(id,'./reader-copy');return copy;},
     alert(){},window:new EventTarget()});
   return { ...api, data, localStorage };
@@ -169,8 +169,21 @@ test('옛 일반 주소의 책갈피와 밑줄은 보존 문안을 계속 연다
   for(const list of [items(),items()]){
     assert.equal(list.length,3);
     for(const row of list) {
-      assert.equal(row.edition,'C01/D1/p001');
-      assert.equal(row.href,(row.itemId===book.itemId?book.href:saved.href)+'editions/C01/D1/p001/');
+      const edition=row.itemId===book.itemId?'C01/D2/p001':'C01/D1/p001';
+      assert.equal(row.edition,edition);
+      assert.equal(row.href,(row.itemId===book.itemId?book.href:saved.href)+'editions/'+edition+'/');
     }
+  }
+});
+
+test('복원한 초역본과 종전 책갈피·밑줄을 구분한다',()=>{
+  const {items,save}=setup();
+  const itemId='story-7e6738e18ac954', base='/text/read/7e6738e18ac954/editions/';
+  for(const [entry,edition] of [[doc,'C01/D1/p001'],[line,'C01/D1/p001'],[doc,'C01/D1/p002']])
+    save({...entry,itemId,href:base+edition+'/',edition});
+  for(const list of [items(),items()]) {
+    assert.equal(list.length,3);
+    assert.equal(list.filter(row=>row.href===base+'C01/D2/p001/').length,2);
+    assert.equal(list.filter(row=>row.href===base+'C01/D1/p002/').length,1);
   }
 });

@@ -282,7 +282,7 @@ for (const [source, record] of Object.entries(registry.files)) {
     const init = html.indexOf('data-reader-view-init');
     assert.ok(init > html.indexOf(main) && init < html.indexOf('data-reader-resizable-grid'), record.url);
     assert.ok(html.includes('data-view="read"') && html.includes('data-view="study"'), record.url);
-    assert.equal(html.includes('data-view="compare"'), html.includes('data-personal-edition=') && (!!editionPaths()?.files[source] || html.includes('data-compare="source"')), record.url);
+    assert.equal(html.includes('data-view="compare"'), html.includes('data-personal-edition=') && (!!editionPaths()?.files[source] || html.includes('data-compare="source"') || html.includes('data-compare="versions"')), record.url);
     assert.equal((html.match(/data-text-list-content/g) ?? []).length, 1);
     assert.equal((html.match(/data-text-panel-slot/g) ?? []).length, 1);
     assert.match(html, /data-text-panel="toc"/);

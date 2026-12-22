@@ -27,7 +27,7 @@ async function loadArchive(context: Parameters<Loader["load"]>[0], registry: Ret
     const { id, seriesKey } = record;
     if (hash(source) !== record.hash) throw new Error("Archive changed during load: " + key);
     const category = key.split("/").slice(0,2).join("/");
-    const fingerprint = digest([rules,key,record,defaultVersion(record.url)?.manifest,registry.folders[seriesKey],
+    const fingerprint = digest([rules,key,record,defaultVersion(record.url),registry.folders[seriesKey],
       registry.files[seriesKey+"/index.md"], registry.files[category+"/index.md"],
       isPublicSource(key,registry)]);
     const targets = (refs: string[]) => digest(refs.map(url => resolveReference(key,url,registry)));

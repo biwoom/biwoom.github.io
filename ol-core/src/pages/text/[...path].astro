@@ -17,13 +17,18 @@ export async function getStaticPaths() {
       params: { path: textRouteParam(historyUrl(series.url)) }, props: { series, history:true },
     }] : []),
     ...series.parts.flatMap(part => part.entries.flatMap((entry, index) => {
-      const versions = entry.collection === 'published' ? [undefined, ...entry.editions] : [undefined,...allVersionsFor(entry.data.url).map(v=>v.key)];
-      return versions.map(edition => ({
+      const personal = allVersionsFor(entry.data.url);
+      const versions = entry.collection === 'published' ? [undefined, ...entry.editions] : [undefined,...personal.map(v=>v.key)];
+      const aliases = personal.flatMap(v=>v.formerKey ? [{
+        params: { path: textRouteParam(editionUrl(entry.data.url,v.formerKey)) },
+        props: { series, redirectTo: editionUrl(entry.data.url,v.key) },
+      }] : []);
+      return [...aliases,...versions.map(edition => ({
         params: { path: textRouteParam(edition ? editionUrl(entry.data.url, edition) : entry.data.url) },
         props: edition && entry.collection==='published' && !entry.readerEditions.includes(edition)
           ? { series, redirectTo:historyUrl(series.url,entry.data.url,edition), previousEdition:true }
           : { series, reader:{entry,part,index,edition} },
-      }));
+      }))];
     })),
     ...(hasLegacyMaterialPages(series) ? series.parts.flatMap(part => {
       const total = Math.ceil(part.entries.length / textMaterialPageSize);

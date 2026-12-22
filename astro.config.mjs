@@ -1,4 +1,5 @@
 // @ts-check
+import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import path from "node:path";
 import { defineConfig } from "astro/config";
@@ -14,6 +15,8 @@ import { SITE_URL } from "./site-config.mjs";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 const paths = projectPaths();
+/** @type {{id:string,formerKey?:string}[]} */
+const editions = JSON.parse(readFileSync(path.join(paths.public,"translation/editions/catalog.json"),"utf8"));
 /** @type {Set<string> | undefined} */
 let redirectRoutes;
 
@@ -33,7 +36,10 @@ export default defineConfig({
   },
 
   vite: {
-    define: { __PUBLISHED_READER__: JSON.stringify(pathToFileURL(path.join(paths.scripts, "lib/translation-v1/front-release.mjs")).href) },
+    define: {
+      __PUBLISHED_READER__: JSON.stringify(pathToFileURL(path.join(paths.scripts, "lib/translation-v1/front-release.mjs")).href),
+      __RESTORED_REVIEWS__: JSON.stringify(editions.filter(row=>row.formerKey).map(row=>row.id)),
+    },
     plugins: [tailwindcss()],
   },
 

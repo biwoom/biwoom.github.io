@@ -1,5 +1,5 @@
 // Verify the actual built pages and downloadable files against the locked archive.
-import {personalStage, readerVersion, selectVersions} from './lib/reader-editions.mjs';
+import {personalStage, readerVersion, selectVersions, sectionCopy} from './lib/reader-editions.mjs';
 import fs from 'node:fs';
 import {readerDocument} from './lib/reader-document.mjs';
 import path from 'node:path';
@@ -38,6 +38,10 @@ assert.deepEqual(Object.keys(sharedText.units),Object.keys(sharedLinks.units));
 assert.equal(fs.readFileSync(path.join(dist,'fonts/noto-serif-tibetan/regular.woff2')).toString('ascii',0,4),'wOF2');
 assert.ok(fs.existsSync(path.join(dist,'fonts/noto-serif-tibetan/OFL.txt')));
 const records=load('catalog.json');
+const recovered=new Map(records.filter(r=>r.formerKey).map(r=>[r.id,r]));
+assert.equal(recovered.size,380);
+assert.equal([...recovered.values()].filter(r=>r.sectionHeadings).length,6);
+let paired=0, sections=0;
 const byUnit=new Map();
 for (const record of records) {
   const versions=byUnit.get(record.id)??[];
@@ -176,9 +180,25 @@ for(const item of records){
   assert.doesNotMatch(labels,/단계 미연계|2차학술본|기존 번역|주모델|부모델/,route);
   assert.equal(html.includes('data-compare="source"'),source,route);
   const aligned=rows.map((r,i)=>({...r,target:groups[i].target}));
-  const extra=checkReader(html,route,doc,aligned);
+  const copy=sectionCopy(item,doc);
+  const extra=checkReader(html,route,copy,aligned);
+  if(item.formerKey){
+    assert.equal(item.formerKey,'C01/D1/p001');
+    assert.equal(reader.key,'C01/D2/p001');
+    const redirect=fs.readFileSync(path.join(dist,url,'editions',item.formerKey,'index.html'),'utf8');
+    assert.ok(redirect.includes('id="destination" href="'+route+'"'),route);
+    assert.ok(options.some(row=>row.key==='C01/D1/p002'));
+    if (item.sectionHeadings) sections+=copy.anchors.length;
+  }
+  if(recovered.has(id) && key==='C01/D1/p002'){
+    paired++;
+    assert.equal(reader.label,'초역본');
+    assert.deepEqual(item.sectionHeadings,recovered.get(id).sectionHeadings);
+    assert.ok(html.includes('data-compare="versions"'),route);
+    assert.doesNotMatch(doc.body,/번역자\s*주|역자주|<!--(?! source:\d+ -->)|\.\.\/|미공개/);
+  }
   if(baseline(item)) migrated[doc.title]=(migrated[doc.title]??0)+extra;
-  const two=options.some(v=>v.key!==reader.key) && !!doc.anchors.length;
+  const two=options.some(v=>v.key!==reader.key) && !!copy.anchors.length;
   if(reader.key===latest.key) {
     const main=fs.readFileSync(path.join(dist,url,'index.html'),'utf8');
     assert.ok(main.includes('data-personal-edition="'+latest.key+'"') && main.includes('data-pagefind-body'),url);
@@ -226,7 +246,7 @@ for(const item of records){
     if (reader.key===latest.key) {
       assert.equal(original.path,item.path);
       const main=fs.readFileSync(path.join(dist,url,'index.html'),'utf8');
-      checkReader(main,url,doc,aligned);
+      checkReader(main,url,copy,aligned);
       if(extraSource) assert.ok(main.includes('data-compare="source"') && main.includes('data-compare="versions"'),url);
       assert.ok(main.includes('data-edition-model>'+model+'</small>'),url);
       for (const option of options) assert.ok(main.includes('href="'+url+'editions/'+option.key+'/"'),option.key);
@@ -239,10 +259,10 @@ for(const item of records){
     const counts=stats[doc.title];
     [1,+source,rows.length,doc.anchors.length,(html.match(/data-footnote-ref=/g)??[]).length-extra,
       (html.match(/class="ol-text-tag"/g)??[]).length].forEach((v,i)=>counts[i]+=v);
-    books.set(id,[doc.anchors,sources]);
+    books.set(id,[copy.anchors,sources]);
   } else {
     assert.ok(books.has(id));
-    assert.deepEqual([doc.anchors,sources],books.get(id),route);
+    assert.deepEqual([copy.anchors,sources],books.get(id),route);
     if (baseline(item)) dual++;
   }
 }
@@ -258,6 +278,9 @@ assert.deepEqual(totals,{'명료한 뜻풀이':[110,55,1153],'아비달마장엄
 console.log('추가 문헌 · 판, 편, 구절',totals);
 assert.equal(seen.size,frozen.size);
 assert.equal(dual,72);
+assert.equal(paired,380);
+assert.equal(sections,55);
+console.log('불전문학 초역본과 검토본',paired,'쌍 · 미얀마본 장절',sections);
 assert.deepEqual(Object.values(stats),[[53,53,731,731,46,0],[19,19,162,162,27,0],[374,374,5730,6823,1672,3066],[239,0,0,0,4942,2001]]);
 assert.equal(unmatched.size,0);
 assert.equal(Object.values(roles).filter(v=>v==='metadata').length,318);

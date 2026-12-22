@@ -1,0 +1,15 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-30be90700402fc",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": "원문서명: 담마빠다 주석서(Dhammapada-aṭṭhakathā) | 저자: 미확정 | 출처: 《담마빠다 주석서》 제1부, VRI CSCD 로마자 XML 5697–5749행",
+  "url": "/text/read/30be90700402fc/",
+  "files": {
+    "edition.json": "6f1c4c51d595d3786003c4c422bee10f2d3ff2bc351c599dddcbfb647c4ceca0",
+    "checks.json": "bedb8162e2493dd8bfb2614e663749cec0d114c62ba2cd69d72eda011d83af6a",
+    "source.json": "0fe6206b0935cb3bc5915d3430dd99dc0b5174b56c0bb7556eb2929016f567fb",
+    "alignment.json": "76539100e4e527dead05a2e3fb2944a144ab7ecfb61c431c9e5a7640da5b54eb"
+  }
+}

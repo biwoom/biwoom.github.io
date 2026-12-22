@@ -1,0 +1,13 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "story-dcd8b46b83cb40",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": "[^배포-출처]: 원문서명: 마하붓다왐사(Mahābuddhavaṁsa, 대불전) | 저자: 밍군 사야도(밧단따 위찟따사라비왐사) | 출처: 미얀마본 제1권 제1장, 인쇄 1–2쪽, PDF 32–33쪽",
+  "url": "/text/read/dcd8b46b83cb40/",
+  "files": {
+    "edition.json": "de33e832dcddce9d72805cdd5523077d782e2b5f0ca41535d8baede15c854002",
+    "checks.json": "b7c81216bc402d56af7ed4917a12efa97935cfacfe16578b7bc901a140b7925b"
+  }
+}

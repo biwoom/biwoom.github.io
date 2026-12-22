@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { Script } from "node:vm";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { parse } from "parse5";
@@ -41,6 +42,24 @@ function measure(html, node, matches) {
   const { startOffset, endOffset } = node.sourceCodeLocation;
   const bytes = Buffer.from(html.slice(startOffset, endOffset));
   return { entries: tree(node).filter(matches).length, gzip: gzipSync(bytes).length };
+}
+
+// Run the shipped initializer at each title and edition destination with a pre-fix preference.
+const initializers=new Map();
+const opened=new Set();
+function checkOpening(nodes,route) {
+  const node=nodes.find(n=>has(n,'data-reader-view-init'));
+  const code=node.childNodes[0].value;
+  if (!initializers.has(code)) initializers.set(code,new Script(code));
+  const root={dataset:{},toggleAttribute(){}};
+  const script={parentElement:root,hasAttribute:key=>has(node,key),
+    dataset:{peerAnchors:attr(node,'data-peer-anchors')}};
+  initializers.get(code).runInNewContext({
+    document:{currentScript:script},location:new URL(route,'https://example.test'),URLSearchParams,
+    localStorage:{getItem:()=> 'view=compare&compare=versions'},matchMedia:()=>({matches:true}),
+  });
+  assert.equal(root.dataset.mode,'study',route);
+  opened.add(route);
 }
 
 // Index work contents before verifying individual readers against the same ordered lists.
@@ -109,6 +128,7 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
   if (!materialSection) assert.ok(rail,file);
   if (rail) {
     const route='/'+path.relative(dist,path.dirname(file)).split(path.sep).join('/')+'/';
+    checkOpening(nodes,route);
     const canonical=href=>href.split('editions/')[0];
     const url=canonical(route);
     const book=books.get(url);
@@ -159,6 +179,11 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
   if (toc) measurements.contents.push(measure(html, toc, node => links(node) && has(node, "data-level")));
 }
 
+for(const href of expected.values()) {
+  assert.ok(opened.has(href),href);
+  for(const key of stageLists.get(href)?.keys??[]) assert.ok(opened.has(href+'editions/'+key+'/'),href+' '+key);
+}
+console.log('저장된 대조 설정에서 단일 판으로 여는 주소',opened.size);
 console.log('편별 판 선택과 고정 주소 대조',seen.size,'편',Object.fromEntries(displayed));
 assert.equal(seen.size,expected.size,"Every public document appears once in the inline work lists");
 for (const [name, samples] of Object.entries(measurements)) {

@@ -23,6 +23,8 @@ export type Line = Source & {
   passage?: string;
 };
 export type Saved = Bookmark | Line;
+declare const __RESTORED_REVIEWS__: string[];
+const restored = new Set(__RESTORED_REVIEWS__);
 const prefix = 'biwoom:shelf:v1:';
 export function key(item: Saved) {
   return prefix + (item.kind === 'line' ? 'line:' + item.id :
@@ -50,12 +52,13 @@ export function items(): Saved[] {
     try {
       const row = JSON.parse(raw);
       if (!valid(row) || key(row)!==k) continue;
-      // Early archive bookmarks stored the general address and the original edition separately.
-      if (/^\/text\/read\/[a-f0-9]{14}\/$/.test(row.href) && row.kind!=='work' &&
+      // Pin both the early general links and the temporary D1/p001 links to the same wording.
+      const original = /^\/text\/read\/[a-f0-9]{14}\/$/.test(row.href);
+      const former = restored.has(row.itemId) && row.href.endsWith('/editions/C01/D1/p001/');
+      if (row.kind!=='work' && (original || former) &&
         (row.edition==='C01/D1/p001' || (row.edition==='C01/D2/p001' && row.itemId.startsWith('story-')))) {
-        const previous = row.href;
-        row.edition='C01/D1/p001';
-        row.href=previous+'editions/'+row.edition+'/';
+        row.edition=restored.has(row.itemId) ? 'C01/D2/p001' : 'C01/D1/p001';
+        row.href=row.href.split('editions/')[0]+'editions/'+row.edition+'/';
         const updatedKey=key(row);
         try {
           if (updatedKey!==k && localStorage.getItem(updatedKey)) continue;

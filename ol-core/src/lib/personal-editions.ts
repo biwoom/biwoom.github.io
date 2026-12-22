@@ -1,4 +1,4 @@
-import {personalStage,readerVersion,selectVersions} from '../../scripts/lib/reader-editions.mjs';
+import {personalStage,readerVersion,selectVersions,sectionCopy} from '../../scripts/lib/reader-editions.mjs';
 import {readerDocument} from '../../scripts/lib/reader-document.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,7 @@ const load=(name:string,sha?:string)=>{
   return JSON.parse(bytes.toString());
 };
 const roles=load('pali-roles.json');
-interface Version { id:string;key:string;url:string;path:string;label:string;work:string;manifest:string;archiveHash?:string;sourceKey?:string }
+interface Version { id:string;key:string;url:string;path:string;label:string;work:string;manifest:string;archiveHash?:string;sourceKey?:string;formerKey?:string;sectionHeadings?:string[] }
 interface ModelPair {draft:string;reviewed:string}
 interface WorkModels extends ModelPair {
   title:string; basis:string; editionsHash:string; parts?:Record<string, ModelPair>;
@@ -56,7 +56,7 @@ function readVersion(item:ReaderVersion){
     if (!manifest.files[name]) throw Error('미등록 파일 '+name);
     return load(item.path+'/'+name,manifest.files[name]);
   };
-  const checks=file('checks.json'), doc=file('edition.json');
+  const checks=file('checks.json'), doc=sectionCopy(item,file('edition.json'));
   const stored=personalStage(item.storedKey);
   if (checks.label!==stored.label || checks.detail!==stored.detail || doc.id!==item.id || doc.work!==item.work || doc.key!==item.storedKey)
     throw Error('판 정보 불일치 '+item.path);
