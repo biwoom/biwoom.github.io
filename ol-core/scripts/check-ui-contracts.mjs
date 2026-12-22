@@ -435,6 +435,9 @@ for (const tag of storyTags) {
   const previewLinks = [...fragment.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
   assert.equal(previewLinks.length, Math.min(tag.documents.length, 4), `${route}: bounded preview links`);
   const actual = [...html.matchAll(/href="([^"]+)" data-story-tag-document/g)].map((match) => match[1]);
+  assert.equal(new Set(actual).size,actual.length,route+' · 태그별 동일 문서 중복');
+  assert.ok(actual.every(href=>!href.includes('/editions/')),route+' · 편 대표 주소만 색인');
+  assert.equal(new Set(previewLinks).size, previewLinks.length,route+' · 미리보기 중복');
   assert.deepEqual(actual.sort(), tag.documents.map(doc => sitePath(doc.url)).sort(), `${route}: public tagged documents`);
 }
 for (const [collection, total] of Object.entries(drawerCounts)) {

@@ -1089,6 +1089,7 @@ test('불전문학 두 종의 보존판만 초역으로 분류하고 후속 검�
     const restored=readerVersion({...item,archiveHash:'fixed',formerKey:first.key});
     assert.equal(restored.key,'C01/D2/p001');
     assert.equal(restored.label,'검토본');
+    assert.equal(readerVersion({...item,archiveHash:'fixed',formerKey:item.key}).key,'C01/D1/p001');
     assert.throws(()=>readerVersion({...item,formerKey:first.key}));
     const later=readerVersion({...item,key:'C01/D2/p002',path:'unit/C01/D2/p002'});
     assert.equal(later.label,'검토본');

@@ -70,6 +70,26 @@ test('STORY tag catalog merges aliases across series and rejects competing names
   assert.throws(() => indexStoryTags([first, conflict]), /first\.md.*conflict\.md/);
 });
 
+test('불교문헌 태그는 판 수와 관계없이 편별로 집계하며 다른 문헌의 같은 인물도 찾는다', async () => {
+  const storyTags=readStoryTags({personTags:['붓다'],aliasTags:{person:{붓다:['세존']}}});
+  const entry=(id,stage)=>({id,collection:'text',stage,data:{
+    source:id+'.md',url:'/text/read/'+id+'/',seriesKey:id,kind:'document',storyTags,
+  }});
+  const library=[
+    {key:'dhpa',label:'담마빠다이야기',url:'/text/library/dhpa/',entries:['D1','D2','D5','R1'].map(stage=>entry('dhpa',stage))},
+    {key:'mbv',label:'마하붓다왐사',url:'/text/library/mbv/',entries:[entry('mbv','D1')]},
+  ];
+  const {getStoryTagIndex}=evaluate(fs.readFileSync('ol-core/src/lib/story-tags.ts','utf8'),{
+    '../../scripts/lib/story-tags.mjs':{indexStoryTags},
+    './library':{getLibrary:async section=>{assert.equal(section,'text');return library;}},
+  });
+  const {tags,works}=await getStoryTagIndex();
+  assert.equal(works.length,2);
+  assert.equal(tags.length,1);
+  assert.deepEqual(tags[0].aliases,['세존']);
+  assert.deepEqual(tags[0].documents.map(doc=>doc.url),['/text/read/dhpa/','/text/read/mbv/']);
+});
+
 test('STORY tag initials group syllables, doubled consonants, standalone jamo and other names', () => {
   assert.deepEqual(storyTagInitials.map(storyTagInitial), storyTagInitials);
   assert.deepEqual(['깟사빠', '따라', '빨리어', '쌍의 품', '짜따까'].map(storyTagInitial), ['가', '다', '바', '사', '자']);

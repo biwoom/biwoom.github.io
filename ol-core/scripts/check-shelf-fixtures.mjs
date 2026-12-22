@@ -21,7 +21,7 @@ function setup() {
     assert.equal(id,'../site-config');
     return {BRAND:{name:'BIWOOM'}};
   }});
-  vm.runInNewContext(compile('shelf'),{exports:api,__RESTORED_REVIEWS__:['story-7e6738e18ac954'],localStorage,location:{origin:'https://example.org'},URL,Event,
+  vm.runInNewContext(compile('shelf'),{exports:api,__RESTORED_REVIEWS__:['story-7e6738e18ac954'],__RESTORED_DRAFTS__:['story-dcd8b46b83cb40'],localStorage,location:{origin:'https://example.org'},URL,Event,
     require(id){assert.equal(id,'./reader-copy');return copy;},
     alert(){},window:new EventTarget()});
   return { ...api, data, localStorage };
@@ -185,5 +185,15 @@ test('복원한 초역본과 종전 책갈피·밑줄을 구분한다',()=>{
     assert.equal(list.length,3);
     assert.equal(list.filter(row=>row.href===base+'C01/D2/p001/').length,2);
     assert.equal(list.filter(row=>row.href===base+'C01/D1/p002/').length,1);
+  }
+});
+
+test('마하붓다왐사의 기존 문안에 저장한 책갈피와 밑줄은 복귀한 초역본을 연다',()=>{
+  const {items,save}=setup();
+  const itemId='story-dcd8b46b83cb40', base='/text/read/dcd8b46b83cb40/editions/';
+  for(const entry of [doc,line]) save({...entry,itemId,href:base+'C01/D2/p001/'});
+  for(const list of [items(),items()]){
+    assert.equal(list.length,2);
+    assert.ok(list.every(x=>x.href===base+'C01/D1/p001/' && x.edition==='C01/D1/p001'));
   }
 });

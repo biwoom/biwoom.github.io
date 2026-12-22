@@ -24,7 +24,9 @@ export type Line = Source & {
 };
 export type Saved = Bookmark | Line;
 declare const __RESTORED_REVIEWS__: string[];
+declare const __RESTORED_DRAFTS__: string[];
 const restored = new Set(__RESTORED_REVIEWS__);
+const restoredDrafts = new Set(__RESTORED_DRAFTS__);
 const prefix = 'biwoom:shelf:v1:';
 export function key(item: Saved) {
   return prefix + (item.kind === 'line' ? 'line:' + item.id :
@@ -52,9 +54,10 @@ export function items(): Saved[] {
     try {
       const row = JSON.parse(raw);
       if (!valid(row) || key(row)!==k) continue;
-      // Pin both the early general links and the temporary D1/p001 links to the same wording.
+      // Keep the cited wording when an inherited edition changes its public label.
       const original = /^\/text\/read\/[a-f0-9]{14}\/$/.test(row.href);
-      const former = restored.has(row.itemId) && row.href.endsWith('/editions/C01/D1/p001/');
+      const former = (restored.has(row.itemId) && row.href.endsWith('/editions/C01/D1/p001/')) ||
+        (restoredDrafts.has(row.itemId) && row.href.endsWith('/editions/C01/D2/p001/'));
       if (row.kind!=='work' && (original || former) &&
         (row.edition==='C01/D1/p001' || (row.edition==='C01/D2/p001' && row.itemId.startsWith('story-')))) {
         row.edition=restored.has(row.itemId) ? 'C01/D2/p001' : 'C01/D1/p001';

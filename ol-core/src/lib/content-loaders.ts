@@ -3,7 +3,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { glob, type Loader } from "astro/loaders";
 import { projectPaths, normalizeContentPath, relativeContentPath, archivePaths, editionPaths } from "../../scripts/lib/paths.mjs";
-import { normalize, mediaEntries, readRegistry, parse, isPublicSource, hash } from "../../scripts/lib/content.mjs";
+import { normalize, mediaEntries, readRegistry, isPublicSource, hash } from "../../scripts/lib/content.mjs";
 import { watchContent } from "../../scripts/lib/watch-content.mjs";
 import { acceptsCollectionChange, isDocumentEdit, isNewsContentChange, registryPolicy, refreshMode } from "../../scripts/lib/content-refresh.mjs";
 import { digest, resultCache, markdownRules } from '../../scripts/lib/incremental.mjs';
@@ -34,14 +34,14 @@ async function loadArchive(context: Parameters<Loader["load"]>[0], registry: Ret
     let entry = cache.read(id,fingerprint);
     if (!entry || targets(entry.refs) !== entry.targets) {
       const book = personalEdition(record.url);
-      const {body} = parse(book.markdown);
+      const body = book.markdown;
       const refs: string[] = [];
       const hasOriginal = book.original;
       visit(markdownTree(body), node => {
         if ('url' in node && typeof node.url === 'string') refs.push(node.url);
       });
       const data = {...normalize(key,source,registry), archived:true, hasOriginal};
-      const rendered = await context.renderMarkdown(book.markdown,{fileURL:pathToFileURL(filePath)});
+      const rendered = await context.renderMarkdown(body,{fileURL:pathToFileURL(filePath)});
       entry = cache.write(id,fingerprint,{data,body,rendered,refs,targets:targets(refs)});
     }
     const data = await context.parseData({id,data:entry.data,filePath});

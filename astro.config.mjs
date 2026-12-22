@@ -38,7 +38,8 @@ export default defineConfig({
   vite: {
     define: {
       __PUBLISHED_READER__: JSON.stringify(pathToFileURL(path.join(paths.scripts, "lib/translation-v1/front-release.mjs")).href),
-      __RESTORED_REVIEWS__: JSON.stringify(editions.filter(row=>row.formerKey).map(row=>row.id)),
+      __RESTORED_DRAFTS__: JSON.stringify(editions.filter(row=>row.formerKey==='C01/D2/p001').map(row=>row.id)),
+      __RESTORED_REVIEWS__: JSON.stringify(editions.filter(row=>row.formerKey==='C01/D1/p001').map(row=>row.id)),
     },
     plugins: [tailwindcss()],
   },

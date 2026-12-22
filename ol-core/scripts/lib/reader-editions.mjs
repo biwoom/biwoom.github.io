@@ -21,8 +21,9 @@ export function readerVersion(row) {
   if (row.path!==row.id+'/'+storedKey || personalStage(storedKey).label!==row.label)
     throw Error('판 경로와 표시명 확인 '+row.path);
   const inherited = !!row.archiveHash && firstDraftWorks.has(row.work) && storedKey==='C01/D2/p001';
-  if (row.formerKey && (!inherited || row.formerKey!=='C01/D1/p001')) throw Error('종전 판 주소 확인 '+row.id);
-  const reclassified = inherited && !row.formerKey;
+  if (row.formerKey && (!inherited || !['C01/D1/p001',storedKey].includes(row.formerKey)))
+    throw Error('종전 판 주소 확인 '+row.id);
+  const reclassified = inherited && row.formerKey!=='C01/D1/p001';
   const key = reclassified ? 'C01/D1/p001' : storedKey;
   return {...row,storedKey,key,label:personalStage(key).label};
 }
@@ -43,22 +44,4 @@ export function selectVersions(rows) {
 /** @param {string[]} keys @param {string} from */
 export function matchingEdition(keys,from) {
   return keys.find(key=>stageOf(key)===stageOf(from));
-}
-
-// In the first six chapters of the chronicle, only the chapter opening and
-// matching section headings were verified across the two Korean witnesses.
-/** @param {{sectionHeadings?:string[],work:string,id:string}} item
- * @param {{id:string,title:string,work:string,key:string,body:string,anchors:string[]}} doc */
-export function sectionCopy(item,doc) {
-  if (!item.sectionHeadings) return doc;
-  const start = /^\[\^배포-출처\].*$/m.exec(doc.body);
-  const headings = doc.body.match(/^##+ .+$/gm) ?? [];
-  if (item.work!=='story-79331fa2225569' || doc.anchors.length || !start ||
-      JSON.stringify(headings)!==JSON.stringify(item.sectionHeadings)) throw Error('장절 대응 확인 '+item.id);
-  const split = start.index+start[0].length;
-  const sections = doc.body.slice(split).trim().split(/(?=^##+ )/m);
-  const anchors = sections.map((_,i)=>'mbv-'+item.id.slice(6)+'-'+(i+1));
-  const body = [doc.body.slice(0,split),...sections.map((part,i)=>
-    '<a id="'+anchors[i]+'"></a>\n\n'+part.trim())].join('\n\n')+'\n';
-  return {...doc,body,anchors};
 }

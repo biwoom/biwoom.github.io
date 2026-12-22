@@ -1,3 +1,5 @@
+import { parse } from './content.mjs';
+
 // Prepare a reading copy only. Edition files, reference IDs and witnesses stay immutable.
 const label = String.raw`(?:번역자\s*[주註注]|번역주|역자\s*[주註注]|역\s*[주註注]|譯[註注]|옮긴이(?:의)?\s*주)`;
 const pair = {'[':']','{':'}','〔':'〕','【':'】','［':'］','(':')','（':'）','｛':'｝','〖':'〗'};
@@ -27,7 +29,9 @@ function inlineNotes(line, add) {
   return output+line.slice(start);
 }
 
-export function readerDocument(body) {
+export function readerDocument(source) {
+  // The catalogue owns the document's tags. Give every reader path only the prose.
+  const {body}=parse(source);
   const notes=[], kinds=new Map(), lines=[];
   const add=(text,kind='역주')=>{
     text=text.trim().replace(/번역자\s*주는/g,'역주는').replace(/번역자\s*주에/g,'역주에');

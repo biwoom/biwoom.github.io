@@ -141,3 +141,14 @@ test('BLOG and permanent pages keep original-labelled fences as ordinary code',a
     assert.ok(!result.includes('data-reader-original'));assert.match(result,/<pre><code/);
   }
 });
+
+test('판별 본문을 렌더링하기 전에 문서 태그를 분리하고 본문의 구분선은 보존한다',async()=>{
+  const source='---\npersonTags: [붓다]\nplaceTags: [사왓티]\ntopicTags: [예경]\naliasTags:\n  person:\n    붓다: [세존]\n---\n';
+  const body='## 이야기\n\n첫 단락.\n\n---\n\n다음 단락.[^n]\n\n[^n]: 역주. 설명.';
+  const {markdown}=readerDocument(source+body);
+  assert.equal(markdown,readerDocument(body).markdown);
+  const output=await html(markdown);
+  assert.doesNotMatch(output,/Tags:|붓다|사왓티|예경|세존/);
+  assert.match(output,/<hr/);
+  assert.match(output,/다음 단락/);
+});
