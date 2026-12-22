@@ -703,8 +703,8 @@ for (const section of ["text"]) {
         assert.ok(overview.includes('data-stage-count="'+key.split('/')[1].replace(/^R\d+$/,'R')+'"'),url);
       }
       assert.doesNotMatch(overview,/단계 미연계/);
-      assert.equal(overview.includes('compare=source'),!detail.includes('미얀마어 원문은 싣지 않습니다') && !detail.includes('티베트어 전문은 싣지 않았다'));
       const firstPage=fs.readFileSync(path.join(dist,initial.latest.url,'index.html'),'utf8');
+      assert.equal(overview.includes('compare=source'),firstPage.includes('data-compare="source"'),url);
       assert.equal(overview.includes('compare=versions'),firstPage.includes('data-compare="versions"'));
       const targets = [...overview.matchAll(/href="#(text-group-\d+)"/g)].map(m => m[1]);
       const groups = [...detail.matchAll(/<details [^>]*id="(text-group-\d+)"[^>]*data-text-material-group[^>]*>/g)].map(m => m[1]);
