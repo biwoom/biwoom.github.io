@@ -3,6 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { parse } from "parse5";
+import {readerVersion,selectVersions,matchingEdition} from './lib/reader-editions.mjs';
+import {stageOf} from './lib/translation-v1/edition-label.mjs';
+import {editionTitle} from './lib/translation-v1/stage-terms.mjs';
+import {loadProjects,projectDocuments} from './lib/translation-v1/projects.mjs';
 import { isLiterature } from "./lib/library-works.mjs";
 import { walk, readRegistry } from "./lib/content.mjs";
 import { projectPaths } from "./lib/paths.mjs";
@@ -13,6 +17,14 @@ const measurements = { works: [], groups: [], rails: [], contents: [] };
 const documents = JSON.parse(fs.readFileSync(path.join(dist,searchPaths.catalog),'utf8'))
   .filter(entry => entry.section==='TEXT' && entry.kind==='document');
 const expected = new Map(documents.map(entry=>['text-material-'+entry.id,entry.url]));
+const personal = JSON.parse(fs.readFileSync(path.join(dist,'translation/editions/catalog.json'),'utf8')).map(readerVersion);
+const stageLists = new Map();
+for (const [url,versions] of Map.groupBy(personal,v=>v.url)) {
+  const {current,latest}=selectVersions(versions);
+  stageLists.set(url,{keys:current.map(v=>v.key),primary:latest.key});
+}
+for(const doc of projectDocuments(loadProjects())) stageLists.set(doc.url,{keys:doc.readerEditions,primary:doc.latestEdition});
+const displayed=new Map();
 const seen = new Set();
 const books=new Map();
 const kinds=new Map(Object.values(readRegistry().files).map(r=>[r.id,r.libraryKind]));
@@ -52,11 +64,30 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
       assert.ok(stats.entries>0,file);
       measurements.groups.push(stats);
     }
+    const counts=new Map();
     for(const entry of entries) {
       const id = attr(entry,'id');
       assert.ok(expected.has(id) && !seen.has(id),id);
       assert.equal(attr(tree(entry).find(links),'href'),expected.get(id),id);
+      const href=expected.get(id);
+      const {keys,primary}=stageLists.get(href)??{keys:[]};
+      const choices=tree(entry).filter(n=>has(n,'data-material-edition'));
+      assert.deepEqual(choices.map(a=>attr(a,'data-material-edition')),keys,id);
+      assert.deepEqual(choices.filter(a=>has(a,'data-primary')).map(a=>attr(a,'data-material-edition')),primary?[primary]:[],id);
+      for (const [i,key] of keys.entries()) {
+        const a=choices[i],code=stageOf(key);
+        assert.equal(attr(a,'href'),href+'editions/'+key+'/',id);
+        assert.ok(attr(a,'aria-label').includes(editionTitle(key.split('/')[1])),id);
+        counts.set(code,(counts.get(code)??0)+1);
+        displayed.set(code,(displayed.get(code)??0)+1);
+      }
       seen.add(id);
+    }
+    const totals=nodes.filter(n=>has(n,'data-stage-count'));
+    assert.deepEqual(new Set(totals.map(n=>attr(n,'data-stage-count'))),new Set(counts.keys()),file);
+    for (const total of totals) {
+      const code=attr(total,'data-stage-count');
+      assert.ok(tree(total).map(n=>n.value??'').join('').includes(counts.get(code)+'편'),file+' '+code);
     }
     const parts=groups.map(group=>tree(group).filter(rows).map(row=>expected.get(attr(row,'id'))));
     const order=parts.flat();
@@ -84,6 +115,22 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     assert.ok(book,'missing work contents '+route);
     const current=book.parts.find(part=>part.includes(url));
     const list=tree(rail).filter(links);
+    const selected=attr(nodes.find(n=>has(n,'data-current-edition')),'data-current-edition');
+    const versions=stageLists.get(url);
+    if(versions) {
+      assert.equal(selected,route.split('/editions/')[1]?.slice(0,-1)??versions.primary,route);
+      const picker=nodes.find(n=>has(n,'data-edition-choice'));
+      assert.deepEqual(tree(picker).filter(links).map(n=>attr(n,'href')).sort(),
+        versions.keys.map(key=>url+'editions/'+key+'/').sort(),route);
+      for (const a of [...list,...nodes.filter(n=>has(n,'rel','next')||has(n,'rel','prev'))]) {
+        const href=attr(a,'href');
+        const sibling=stageLists.get(canonical(href));
+        if (!sibling || canonical(href)===url) continue;
+        const same=matchingEdition(sibling.keys,selected);
+        assert.equal(href.split('/editions/')[1]?.slice(0,-1)??sibling.primary,same??sibling.primary,href);
+        if(!same) assert.ok(tree(a).some(n=>n.value?.includes('미발행')),href);
+      }
+    }
     const sidebar=tree(nodes.find(n=>has(n,'data-text-list-content')));
     assert.equal(sidebar.filter(n=>n.tagName==='nav').length,1,'single part in sidebar '+route);
     assert.ok(!sidebar.some(n=>n.tagName==='details' || has(n,'data-part-catalog')),route);
@@ -112,6 +159,7 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
   if (toc) measurements.contents.push(measure(html, toc, node => links(node) && has(node, "data-level")));
 }
 
+console.log('편별 판 선택과 고정 주소 대조',seen.size,'편',Object.fromEntries(displayed));
 assert.equal(seen.size,expected.size,"Every public document appears once in the inline work lists");
 for (const [name, samples] of Object.entries(measurements)) {
   const max = key => Math.max(0, ...samples.map(sample => sample[key]));

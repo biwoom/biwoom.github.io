@@ -1,28 +1,28 @@
 ---
-import { modelsFor, versionsFor } from "../../lib/personal-editions";
+import { modelsFor, personalEdition } from "../../lib/personal-editions";
 import { editionLabel } from "../../lib/translation-stages";
 import { memberships, isCompilation } from '../../lib/library-series';
 import { textSeriesIndex } from '../../data/nav';
 import SaveButton from "./SaveButton.astro";
 import { literatureIndex, textIndex, translationGuide } from '../../data/nav';
 import { publicationDay } from '../../lib/home-archive';
-import { categoryUrl, getWorkEditions, materialLabel, type Library } from '../../lib/library';
+import { categoryUrl, getWorkEditions, materialLabel, stageCounts, type Library } from '../../lib/library';
 import { historyUrl, editionUrl, openReading } from '../../lib/translation';
 import { beforeHumanReview, stageName } from '../../lib/translation-stages';
 import { url } from '../../lib/url';
 
 interface Props { series: Library; hasIntro: boolean }
 const { series, hasIntro } = Astro.props;
-const { units, codes, publication, editions, hasPilot } = getWorkEditions(series);
+const { units, publication, editions, hasPilot } = getWorkEditions(series);
 const early = editions.filter(item => item.rules.every(rule => beforeHumanReview(item.code, rule))).map(item => item.code);
 const models = modelsFor(series.meta?.id);
-const archiveLabel = series.literature ? '검토본' : '초역본·검토본';
+const counts=stageCounts(series.entries);
 const archiveCount = series.entries.filter(entry => entry.data.archived).length;
 const first = units.length ? units[0] : series.entries[0];
 const reading = first?.collection === 'published' && await openReading(first);
 const withOriginal = first?.data.hasOriginal;
-const personal = first?.data.archived ? versionsFor(first.data.url) : [];
-const added = !!personal[0]?.sourceKey;
+const personal=first?.data.archived ? personalEdition(first.data.url) : undefined;
+const added=!!personal?.item.sourceKey;
 const noteLink = reading && reading.primary.paragraphs.some(p => p.notes.length);
 const date = series.meta?.data.date ?? first?.data.date;
 const collections = memberships(series);
@@ -57,16 +57,16 @@ const heading = series.literature ? literatureIndex : textIndex;
         {date && <><dt>등록일</dt><dd><time datetime={publicationDay.format(date)}>{publicationDay.format(date).replaceAll('-', '.')}</time></dd></>}
         <dt>번역 단계</dt>
         <dd class="edition-status">
-          {codes.length ? editions.map(({ code, rules, pilot }) =>
-            <span class="chip stage">{code} · {[...new Set(rules.map(rule => stageName(code,rule)))].join(' / ')}{pilot && ' · 시범본'}</span>
-          ) : <span class="chip">{archiveCount ? archiveLabel : '문헌정보'}</span>}
+          {counts.length ? counts.map(({code,label,count}) =>
+            <span class="chip stage" data-stage-count={code}>{label} {count}편{editions.some(e=>e.code===code && e.hasPilot) && ' · 시범본'}</span>
+          ) : <span class="chip">문헌정보</span>}
         </dd>
         {archiveCount > 0 && <>
-          <dt>{archiveLabel}</dt>
+          <dt>발행 자료</dt>
           <dd><a href={added ? '/translation/editions/catalog.json' : 'https://github.com/biwoom/translation-archive'}>{archiveCount}편 · 출처</a></dd>
           {models && <>
-            <dt>초역본 모델</dt><dd data-draft-model>{models.draft}</dd>
-            <dt>검토본 모델</dt><dd data-reviewed-model>{models.reviewed}</dd>
+            {counts.some(e=>e.code==='D1') && <><dt>초역본 모델</dt><dd data-draft-model>{models.draft}</dd></>}
+            {counts.some(e=>e.code==='D2') && <><dt>검토본 모델</dt><dd data-reviewed-model>{models.reviewed}</dd></>}
             <dt>모델 출처</dt><dd><a href={url('/translation/editions/models.json')}>{models.basis}</a>{units.length>0 && ' · 신역본은 해당 편의 감수이력 참조'}</dd>
           </>}
           {units.length > 0 && <><dt>신역본</dt><dd>{units.length}편 공개</dd></>}
@@ -78,7 +78,7 @@ const heading = series.literature ? literatureIndex : textIndex;
         <a class="button-link" href={url(first.data.url)+'?view=read'}>한국어 읽기 →</a>
         {first.data.archived && <>
           {withOriginal && <a class="button-link" href={url(first.data.url)+'?view=compare&compare=source'}>원문 대조 →</a>}
-          {personal.length>1 && <a class="button-link" href={url(first.data.url)+'?view=compare&compare=versions&against='+encodeURIComponent(added?'C01/D1/p001':'C01/D2/p001')}>초역본과 검토본 대조 →</a>}
+          {personal?.peer && <a class="button-link" href={url(first.data.url)+'?view=compare&compare=versions&against='+encodeURIComponent(personal.peer.key)}>번역판 대조 →</a>}
         </>}
         {reading && <>
           {(!reading.primary.v4 || reading.primary.v4.hasOriginal) && <a class="button-link" href={url(first.data.url)+'?view=compare&compare=source'}>원문 대조 →</a>}
@@ -105,7 +105,7 @@ const heading = series.literature ? literatureIndex : textIndex;
             </a>
             <div class="edition-links">
               {entry.readerEditions.map(key => <a class="chip stage" href={url(editionUrl(entry.data.url,key))}
-                aria-label={entry.data.title+' '+key+' '+editionLabel(key.split('/')[1],key===entry.latestEdition)+(entry.editionMeta[key].pilot ? ' 시범본 예외 공개' : entry.editionMeta[key].collectionPilot ? ' 시범판' : '')+' 읽기'}>{key}
+                aria-label={entry.data.title+' '+stageName(key.split('/')[1])+' '+key+' '+editionLabel(key.split('/')[1],key===entry.latestEdition)+(entry.editionMeta[key].pilot ? ' 시범본 예외 공개' : entry.editionMeta[key].collectionPilot ? ' 시범판' : '')+' 읽기'}>{stageName(key.split('/')[1])} · {key}
                 {' · '+editionLabel(key.split('/')[1],key===entry.latestEdition)}{entry.editionMeta[key].pilot && ' · 시범본'}{entry.editionMeta[key].collectionPilot && ' · 시범판'}</a>)}
               {entry.archive.length>0 && <a class="chip" href={url(historyUrl(series.url,entry.data.url))}>이전판 목록 · {entry.archive.length}판</a>}
             </div>
@@ -113,13 +113,13 @@ const heading = series.literature ? literatureIndex : textIndex;
         ))}
         {series.parts.map((part,i) => part.entries.some(entry=>entry.collection!=='published') && (
           <div class="material-row">
-            <a href={'#text-group-'+i}><span class="meta">{String(i+1).padStart(2,'0')} · {part.entries.length}개 자료</span><strong>{materialLabel(part.entries[0])}</strong></a>
+            <a href={'#text-group-'+i}><span class="meta">{String(i+1).padStart(2,'0')} · {part.entries.length}개 자료</span><strong>{materialLabel(part.entries[0])}<small class="part-stages">{stageCounts(part.entries).map(e=>e.label+' '+e.count+'편').join(' · ')}</small></strong></a>
             <a class="small" href={url(part.entries[0].data.url)} aria-label={part.label+' 첫 자료 읽기'}>첫 글 →</a>
           </div>
         ))}
       </nav>
       {publication ? <p class="note">{publication} · 제목을 누르면 해당 편의 최신 공개판이 열립니다. {hasPilot && '권두의 시범본은 모두 인간 전편 감수 전입니다.'}{!hasPilot && early.length > 0 && early.join('·')+' 단계는 인간 전편 감수 전입니다.'}</p>
-        : <p class="note">각 편에서 판 선택과 감수이력을 확인할 수 있습니다. 자료 구분을 누르면 아래 목차에서 해당 구분이 펼쳐집니다.</p>}
+        : <p class="note">자료 구분을 누르면 아래 목차가 펼쳐집니다. 제목으로 기본판을 열거나 원하는 판을 직접 선택하세요.</p>}
     </section>
   </div>
 </section>

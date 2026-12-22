@@ -41,7 +41,7 @@ if (book && footnotes) {
 {book ? <div class="ol-prose ol-kr reading-translation" data-search-originals-body>
   {parts[0].trim() && (rows.length
     ? <div class="edition-intro reading-columns">
-        <div class="reading-target" lang="ko" data-version={book.item.key}>
+        <div class="reading-target" lang="ko" data-version={book.item.key} data-cite={url(personalHref(book.item))}>
           <small data-pagefind-ignore>{book.item.label} · {book.item.key}</small>
           <Fragment set:html={parts[0]}/>
         </div>

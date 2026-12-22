@@ -11,7 +11,7 @@ const parallel=sourceAvailable || !!reading?.peers.length || !!book?.peer;
 ---
 <div id="ol-reading-options" class="reading-options" role="group" aria-label="읽기 설정" data-pagefind-ignore>
   {book && <details class="edition-choice" data-edition-choice>
-    <summary title="단계별 판본 선택"><span>판 선택</span><strong>{book.item.label}</strong><ReaderIcon name="down"/></summary>
+    <summary title="단계별 판본 선택"><span>판 선택</span><strong>{book.item.label} · {book.item.key}</strong><ReaderIcon name="down"/></summary>
     <div class="edition-menu">{book.list.map(v=><a href={url(personalHref(v))} data-edition-link aria-current={v===book.item?'page':undefined}>{v.label}<small>{v.key}</small></a>)}</div>
   </details>}
   {reading && <details class="edition-choice" data-edition-choice>
@@ -44,7 +44,9 @@ const parallel=sourceAvailable || !!reading?.peers.length || !!book?.peer;
       </div>
       {book.peer && <details class="edition-choice peer-choice" data-peer-choice>
         <summary>대조판 <strong data-peer-label>{book.peer.label}</strong><ReaderIcon name="down"/></summary>
-        <div class="edition-menu"><button type="button" data-against={book.peer.key} data-code={book.peer.label}>{book.peer.label} · {book.peer.key}</button></div>
+        <div class="edition-menu">{book.peers.map(v=>
+          <button type="button" data-against={v.key} data-code={v.label} data-peer-href={url(personalHref(v))}
+            data-preferred={v===book.peer || undefined}>{v.label} · {v.key}</button>)}</div>
       </details>}
     </>}
     {reading && parallel && <>

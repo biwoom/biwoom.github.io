@@ -1,3 +1,4 @@
+import {personalStage,readerVersion,selectVersions} from '../../scripts/lib/reader-editions.mjs';
 import {readerDocument} from '../../scripts/lib/reader-document.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,38 +33,48 @@ for (const [id,model] of Object.entries(models.works)) {
   if (!manifests.length || createHash('sha256').update(manifests.join('\n')).digest('hex')!==model.editionsHash)
     throw Error('번역 모델의 해당 판 확인 '+id);
 }
-const index=new Map<string,Version[]>();
-for (const item of catalog) {
+type ReaderVersion = Version & {storedKey:string};
+const index=new Map<string,ReaderVersion[]>();
+for (const row of catalog) {
+  const item=readerVersion(row);
   const list=index.get(item.url)??[];
-  if (list.some(v=>v.key===item.key)) throw Error('판 중복 '+item.url);
+  if (list.some(v=>v.key===item.key || v.id!==item.id || v.work!==item.work)) throw Error('판 중복 또는 편 불일치 '+item.url);
   list.push(item);
   index.set(item.url,list);
 }
-export const versionsFor=(href:string)=>index.get(href)??[];
-export const personalHref=(row:Version)=>row.archiveHash?row.url:row.url+'editions/'+row.key+'/';
-export function personalEdition(href:string,key?:string){
-  const list=versionsFor(href);
-  const item=list.find(r=>key?r.key===key:r.sourceKey?r.key==='C01/D2/p001':!!r.archiveHash);
-  if(!item) throw Error('판 미등록 '+href);
+const choices=new Map([...index].map(([href,rows])=>[href,selectVersions(rows)]));
+export const allVersionsFor=(href:string)=>index.get(href)??[];
+export const versionsFor=(href:string):ReaderVersion[]=>choices.get(href)?.current??[];
+export const defaultVersion=(href:string):ReaderVersion|undefined=>choices.get(href)?.latest;
+export const personalHref=(row:ReaderVersion)=>row.url+'editions/'+row.key+'/';
+
+function readVersion(item:ReaderVersion){
+  const href=item.url;
   const manifest=load(item.path+'/manifest.json',item.manifest);
-  if (manifest.id!==item.id || manifest.key!==item.key || manifest.url!==href || manifest.schema!=='biwoom.edition/2') throw Error('판 명세 불일치');
+  if (manifest.id!==item.id || manifest.key!==item.storedKey || manifest.url!==href || manifest.schema!=='biwoom.edition/2') throw Error('판 명세 불일치');
   const file=(name:string)=>{
     if (!manifest.files[name]) throw Error('미등록 파일 '+name);
     return load(item.path+'/'+name,manifest.files[name]);
   };
   const checks=file('checks.json'), doc=file('edition.json');
-  if (checks.label!==item.label || doc.id!==item.id || doc.work!==item.work || doc.key!==item.key) throw Error('판 정보 불일치');
-  if (checks.stage!==manifest.stage || manifest.newTranslation)
-    throw Error('인계한 판의 계열과 단계 확인 '+item.path);
+  const stored=personalStage(item.storedKey);
+  if (checks.label!==stored.label || checks.detail!==stored.detail || doc.id!==item.id || doc.work!==item.work || doc.key!==item.storedKey)
+    throw Error('판 정보 불일치 '+item.path);
+  if (checks.stage!==manifest.stage || manifest.stage!==stored.key || manifest.newTranslation ||
+    checks.human!==['human','final'].includes(stored.key)) throw Error('발행 단계 확인 '+item.path);
+  if(item.key!==item.storedKey) {
+    const stage=personalStage(item.key);
+    Object.assign(checks,{stage:stage.key,label:stage.label,detail:stage.detail});
+  }
   const work=modelsFor(item.work);
   const pair=work?.parts ? work.parts[item.sourceKey?.split('/')[3] ?? ''] : work;
   if (!work || work.title!==doc.title || !pair?.draft || !pair.reviewed) throw Error('번역 모델 누락 '+item.path);
-  const model=manifest.stage==='draft' ? pair.draft : pair.reviewed;
-  if (work.parts && checks.summary.split(' · ')[1]!==model) throw Error('발행 모델 불일치 '+item.path);
+  const model=checks.human ? checks.detail : checks.stage==='draft' ? pair.draft : pair.reviewed;
+  if (!checks.human && work.parts && checks.summary.split(' · ')[1]!==model) throw Error('발행 모델 불일치 '+item.path);
   const embedded=!!manifest.files['source.json'];
-  const sourceFolder=item.work===shared.work ? sharedFolder : undefined;
+  const sourceFolder=item.work===shared.work && shared.editions[item.id]?.[item.storedKey] ? sharedFolder : undefined;
   if (embedded!==!!manifest.files['alignment.json']) throw Error('대응 자료 확인');
-  if(sourceFolder && (embedded || shared.editions[item.id]?.[item.key]!==item.manifest ||
+  if(sourceFolder && (embedded || shared.editions[item.id]?.[item.storedKey]!==item.manifest ||
     shared.edition!==manifest.location.edition)) throw Error('공통 원문 대상 판 확인 '+item.path);
   const original=embedded || !!sourceFolder;
   const source=sourceFolder ? {rows:sharedText.units[item.id],notice:sharedText.notice} : embedded?file('source.json'):undefined;
@@ -89,9 +100,28 @@ export function personalEdition(href:string,key?:string){
       }) : undefined;
     sources.set(target,{text:text.slice(address?.[0].length??0),address:range??address?.[1],lang});
   }
+  // A bibliographic locator can be present on only one of two otherwise identical Chinese texts.
+  const parallel=[...sources].map(([target,{text,lang}])=>[target,lang,text.trim()]);
+  const alignment=doc.anchors.length ? createHash('sha256').update(JSON.stringify([doc.anchors,parallel])).digest('hex') : undefined;
   const exceptions=Object.fromEntries(pairs.filter((g:{target:string})=>roles[g.target])
     .map((g:{target:string})=>[g.target,roles[g.target]]));
-  return {item,list,checks,doc,original,markdown,kinds,sources,sourceFolder,location:manifest.location,exceptions,model,pair,basis:work.basis,notice:source?.notice,peer:list.find(row=>row!==item),
+  return {item,alignment,checks,doc,original,markdown,kinds,sources,sourceFolder,location:manifest.location,exceptions,model,pair,basis:work.basis,notice:source?.notice,
     files:Object.keys(manifest.files).concat('manifest.json')};
+}
+// Offer comparison only for editions with identical passage and source mappings.
+const alignments=new Map<string,string|undefined>();
+function alignmentFor(row:ReaderVersion) {
+  if (!alignments.has(row.path)) alignments.set(row.path,readVersion(row).alignment);
+  return alignments.get(row.path);
+}
+export function personalEdition(href:string,key?:string) {
+  const list=versionsFor(href);
+  const latest=defaultVersion(href);
+  const item=key ? allVersionsFor(href).find(row=>row.key===key) : latest;
+  if(!item || !latest) throw Error('판 미등록 '+href);
+  const book=readVersion(item);
+  alignments.set(item.path,book.alignment);
+  const peers=list.filter(row=>row!==item && book.alignment && alignmentFor(row)===book.alignment);
+  return {...book,list,latest,peers,peer:peers.includes(latest)?latest:peers.at(-1)};
 }
 export type Personal = ReturnType<typeof personalEdition>;

@@ -1,3 +1,4 @@
+import { compareEditionKeys } from './edition-label.mjs';
 import { editionTitle } from './stage-terms.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -24,11 +25,8 @@ function rank(key) {
 export function editionKeys(library, unit) {
   const keys = Object.keys(library.catalog.units[unit].versions);
   assert.ok(keys.length, '공개판 누락 '+unit);
-  const ranks = new Map(keys.map(key=>[key,rank(key)]));
-  return keys.sort((a,b)=>{
-    const x=ranks.get(a), y=ranks.get(b);
-    return x[0]-y[0] || x[1]-y[1] || x[2]-y[2];
-  });
+  keys.forEach(rank);
+  return keys.sort(compareEditionKeys);
 }
 export function latestEdition(library, unit) {
   const keys=editionKeys(library,unit);

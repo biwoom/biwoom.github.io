@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import fs from 'node:fs';
+import { personalStage } from './reader-editions.mjs';
+import { compareEditionKeys } from './translation-v1/edition-label.mjs';
 import { fileURLToPath } from 'node:url';
 
 // Repository root is fixed by this module, independently of the shell's working directory.
@@ -98,7 +100,7 @@ export function archivePaths(root = PROJECT_ROOT) {
 }
 
 // Reconstruct the current Markdown from public edition files, outside the vault.
-// Only the reviewed edition enters the content registry, canonical route and search.
+// Only one default per unit enters the registry. All fixed editions stay addressable.
 const editionCache = new Map();
 export function editionPaths(root = PROJECT_ROOT) {
   const { public: assets, astro } = projectPaths(root);
@@ -112,7 +114,7 @@ export function editionPaths(root = PROJECT_ROOT) {
   const files = Object.create(null);
   const sha = raw => createHash('sha256').update(raw).digest('hex');
   const ids = new Set();
-  const stages = new Map();
+  const selected = new Map();
   for (const row of JSON.parse(fs.readFileSync(catalog, 'utf8'))) {
     if (!row.sourceKey) continue;
     const key = row.sourceKey, id = sha(key).slice(0,14);
@@ -120,7 +122,7 @@ export function editionPaths(root = PROJECT_ROOT) {
         || key !== key.normalize('NFC') || key.split('/').some(s => /^[._]/.test(s))
         || row.id !== 'text-'+id || row.url !== '/text/read/'+id+'/'
         || row.work !== 'text-'+sha(key.split('/').slice(0,3).join('/')+'/index.md').slice(0,14)
-        || row.path !== row.id+'/'+row.key || !/^C01\/D[12]\/p001$/.test(row.key)
+        || row.path !== row.id+'/'+row.key || !personalStage(row.key)
         || ids.has(row.path)) throw Error('Invalid edition route: '+key);
     ids.add(row.path);
     const load = (file, expected) => {
@@ -134,10 +136,13 @@ export function editionPaths(root = PROJECT_ROOT) {
     const markdown = doc.body.replace(/<!-- source:(\d+) -->/g,(_,n)=>'```original\n'+sources[n-1].text+'\n```');
     if (sha(markdown)!==row.bodyHash || doc.id!==row.id || row.key!==doc.key || doc.work!==row.work)
       throw Error('Edition content mismatch: '+row.path);
-    const identity = JSON.stringify([doc.anchors,sources]);
-    if (stages.has(key) && stages.get(key)!==identity) throw Error('Unaligned editions: '+key);
-    stages.set(key,identity);
-    if (manifest.stage!=='reviewed') continue;
+    const stage = personalStage(row.key);
+    if (manifest.stage!==stage.key || manifest.key!==row.key || row.label!==stage.label)
+      throw Error('Edition stage mismatch: '+row.path);
+    const prior=selected.get(key);
+    if (!prior || compareEditionKeys(row.key,prior.row.key)>0) selected.set(key,{row,markdown});
+  }
+  for (const [key,{row,markdown}] of selected) {
     files[key]=row;
     const target = path.join(directory,key);
     if (!fs.existsSync(target) || sha(fs.readFileSync(target))!==row.bodyHash) {
@@ -147,8 +152,6 @@ export function editionPaths(root = PROJECT_ROOT) {
       fs.renameSync(temp,target);
     }
   }
-  if (ids.size!==2*stages.size || Object.keys(files).length!==stages.size)
-    throw Error('Missing draft or review');
   const result = { directory, files, token };
   editionCache.set(folder,result);
   return result;

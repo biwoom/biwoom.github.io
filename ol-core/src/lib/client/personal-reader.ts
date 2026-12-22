@@ -6,22 +6,27 @@ export function initPersonalReader(){
   const rows=[...reader.querySelectorAll<HTMLElement>('.aligned-passage')];
   const message=reader.querySelector<HTMLElement>('[data-personal-message]')!;
   const drawer=reader.querySelector<HTMLElement>('.ol-reader-footnotes-content')!;
-  let loading=false,loaded=false;
-  const show=async()=>{
-    const comparing=reader.dataset.mode==='compare' && reader.dataset.pair==='versions';
-    if (!comparing) message.hidden=true;
-    if(loaded || loading || !comparing)return;
-    loading=true;
+  let selected:HTMLButtonElement|undefined;
+  let pending:AbortController|undefined;
+  return async (button?:HTMLButtonElement, position?:()=>HTMLElement|undefined)=>{
+    if(selected===button) return;
+    selected=button;
+    pending?.abort();
+    message.hidden=true;
+    if(!button || reader.querySelector<HTMLElement>('[data-loaded-peer]')?.dataset.other===button.dataset.against) return;
+    const request=new AbortController();
+    pending=request;
     message.hidden=false;message.textContent='대조판을 불러오는 중입니다.';
     try {
-      const addr=new URL(peer,location.href);
+      const addr=new URL(button.dataset.peerHref!,location.href);
       if(addr.origin!==location.origin) throw Error('잘못된 주소');
-      const response=await fetch(addr);
+      const response=await fetch(addr,{signal:request.signal});
       if(!response.ok)throw Error();
       const doc=new DOMParser().parseFromString(await response.text(),'text/html');
       const other=doc.querySelector<HTMLElement>('[data-personal-edition]');
       const key=other?.dataset.personalEdition;
-      if(!other || !key || reader.querySelector('[data-against]')?.getAttribute('data-against')!==key) throw Error();
+      if(request.signal.aborted) return;
+      if(!other || !key || button.dataset.against!==key) throw Error();
       const peers=[...other.querySelectorAll<HTMLElement>('.aligned-passage')];
       if(!rows.length || rows.length!==peers.length || rows.some((row,n)=>row.id!==peers[n].id)) throw Error();
       const notes=other.querySelector<HTMLElement>('.ol-reader-footnotes-content [data-footnotes]');
@@ -37,6 +42,7 @@ export function initPersonalReader(){
       if(notes) copies.push(notes);
       for(const copy of copies) {
         copy.dataset.other=key;
+        copy.dataset.loadedPeer='';
         copy.dataset.pagefindIgnore='';
         for(const node of copy.querySelectorAll<HTMLElement>('[id]')) node.id=prefix+node.id;
         for(const node of copy.querySelectorAll('[aria-describedby]')) node.setAttribute('aria-describedby',prefix+'footnote-label');
@@ -48,15 +54,22 @@ export function initPersonalReader(){
           item.dataset.footnoteReturn='#'+prefix+item.dataset.footnoteReturn!.slice(1);
         }
       }
+      const current=position?.();
+      const top=current?.getBoundingClientRect().top;
+      reader.querySelectorAll('[data-loaded-peer]').forEach(node=>node.remove());
       if(peerIntro) intro!.append(peerIntro);
       rows.forEach((row,n)=>row.querySelector('.reading-columns')!.append(columns[n]));
       if(notes) drawer.append(notes);
-      loaded=true; message.hidden=true;
+      message.hidden=true;
+      if(current && top!==undefined) window.scrollBy(0,current.getBoundingClientRect().top-top);
       reader.dispatchEvent(new Event('reader:comparison-ready'));
+      if (location.hash.startsWith('#'+prefix)) {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
+      }
     } catch {
-      message.textContent='대조판을 불러오지 못했습니다. 판 선택에서 다른 판을 열어 주세요.';
-    } finally { loading=false; }
+      if(request.signal.aborted) return;
+      selected=undefined;
+      message.textContent='대조판을 불러오지 못했습니다. 대조판을 다시 선택해 주세요.';
+    }
   };
-  new MutationObserver(show).observe(reader,{attributes:true,attributeFilter:['data-mode','data-pair']});
-  void show();
 }

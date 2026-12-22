@@ -1,3 +1,4 @@
+import {readerVersion,selectVersions} from './lib/reader-editions.mjs';
 import {editionLabel} from './lib/translation-v1/edition-label.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -41,6 +42,7 @@ assert.ok(catalog.some(row => row.id === 'literature-directory' && row.title ===
 assert.ok(catalog.some(row => row.id === 'translation-guide' && row.url === '/translation/' && row.title === '역경안내' && row.section === 'PAGES'));
 assert.ok(!catalog.some(row=>/translation-philosophy|philosophy\.md|비움의 불교역경과 AI 번역의 설계/.test(JSON.stringify(row))));
 const snapshot = archivePaths();
+const versions=JSON.parse(read('translation/editions/catalog.json')).map(readerVersion);
 const archived = new Map(catalog.filter(row => row.section==='TEXT' && row.kind==='document').map(row=>[row.id,row]));
 for (const [key, item] of Object.entries(snapshot.files)) {
   const row = archived.get(item.id);
@@ -49,7 +51,9 @@ for (const [key, item] of Object.entries(snapshot.files)) {
     continue;
   }
   assert.equal(row?.url,item.url,key);
-  const stage=/대승현론|삼론현의/.test(key.normalize('NFC'))?'초역본':'검토본';
+  const latest=selectVersions(versions.filter(v=>v.url===item.url)).latest;
+  const stage=latest.label;
+  assert.ok(page(row.url).includes('data-current-edition="'+latest.key+'"'),key);
   assert.ok(row.context.includes(stage),key);
   assert.doesNotMatch(row.context,/기존 번역|단계 미연계/);
   assert.ok(page(row.url).includes(stage),key);

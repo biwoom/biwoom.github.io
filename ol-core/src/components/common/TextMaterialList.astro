@@ -1,23 +1,36 @@
 ---
 import { frontRole } from "../../lib/library-series";
 import { url } from "../../lib/url";
-import type { Entry } from "../../lib/library";
+import { editionChoices, type Entry } from "../../lib/library";
 
 interface Props { entries: Entry[]; start?: number; filterable?: boolean; }
 const { entries, start = 0, filterable = false } = Astro.props;
 ---
 <ol class="ol-text-material-rows" start={start + 1}>
-  {entries.map((entry, index) => (
-    <li id={`text-material-${entry.id}`} data-text-material-item data-search-text={filterable ? [entry.data.title, entry.data.description, frontRole(entry.id)].filter(Boolean).join(' ') : undefined}>
-      <a href={url(entry.data.url)}>
-        <span class="ol-text-row-num">{String(start + index + 1).padStart(2, "0")}</span>
-        <div>
-          <strong>{entry.data.title}</strong>
-          {entry.data.description && <p>{entry.data.description}</p>}
-          {entry.data.format && <small>{entry.data.format}</small>}
-        </div>
-        <span aria-hidden="true">→</span>
-      </a>
-    </li>
-  ))}
+  {entries.map((entry, index) => {
+    const choices=editionChoices(entry);
+    const description=entry.data.description?.replace(/^<a id="[^"]+"><\/a>\s*/,'');
+    return (
+      <li id={`text-material-${entry.id}`} data-text-material-item data-has-editions={choices.length || undefined} data-search-text={filterable ? [entry.data.title, description, frontRole(entry.id), ...choices.map(e=>e.label+" "+e.key)].filter(Boolean).join(' ') : undefined}>
+        <a href={url(entry.data.url)}>
+          <span class="ol-text-row-num">{String(start + index + 1).padStart(2, "0")}</span>
+          <div>
+            <strong>{entry.data.title}</strong>
+            {description && <p>{description}</p>}
+            {entry.data.format && <small>{entry.data.format}</small>}
+          </div>
+          {!choices.length && <span aria-hidden="true">→</span>}
+        </a>
+        {choices.length>0 && <div class="material-editions" role="group" aria-label={entry.data.title+' 판 선택'}>
+          {choices.map(choice=><a href={url(choice.href)} data-material-edition={choice.key}
+            data-primary={choice.primary || undefined}
+            aria-label={[entry.data.title,choice.label,choice.key,choice.pilot,choice.primary && '기본판','읽기'].filter(Boolean).join(' ')}>
+            <span>{choice.label}{choice.primary && <em>기본</em>}</span>
+            <small>{choice.key}</small>
+            {choice.pilot && <small>{choice.pilot}</small>}
+          </a>)}
+        </div>}
+      </li>
+    );
+  })}
 </ol>

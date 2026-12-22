@@ -2366,7 +2366,7 @@
       "url": "/text/library/d82f6271da4518/",
       "date": "2026-11-13",
       "seriesKey": "text/001.중관부/001.삼론현의",
-      "hash": "6b19cd9855f231832bc70cfe47315eab5d94973e1625662931d7fd2b2ee567ce",
+      "hash": "f613d122e46c3dedaa1b778c7b3fc483192cc3e744efaafe7793701755715ac7",
       "updated": "2026-12-22",
       "libraryKind": "text"
     },
@@ -4480,8 +4480,8 @@
       "url": "/text/library/0e519513f4c7c9/",
       "date": "2026-11-12",
       "seriesKey": "text/011.붓다전기/001.마하붓다왐사",
-      "hash": "e26798d688fc04378ee9a17cdc2fd37874401172c7fb5cf45e23dc3a7b4962cf",
-      "updated": "2026-12-21",
+      "hash": "14788eac7e48ed4333663dda9983ecebb9b0e84e92e34a8bb4630e9e14efcc9c",
+      "updated": "2026-12-22",
       "libraryKind": "literature"
     },
     "text/011.붓다전기/index.md": {
@@ -7128,8 +7128,8 @@
       "url": "/text/library/2e523ea50c1cac/",
       "date": "2026-11-25",
       "seriesKey": "text/014.가르침과 일화/001.담마빠다이야기",
-      "hash": "a1b49dfeed8eec4c702e1175907b8287c2bf1f14414c4e1f632a8e4fae212338",
-      "updated": "2026-12-21",
+      "hash": "1b3cc57c41a4a755750e10b59d63030320c14b0965ed82a66bce99ef177d63ae",
+      "updated": "2026-12-22",
       "libraryKind": "literature"
     },
     "text/014.가르침과 일화/index.md": {
@@ -7188,7 +7188,7 @@
       "url": "/pages/translation-plan/",
       "date": "2026-12-14",
       "seriesKey": "pages/standalone",
-      "hash": "3c368bb4a717a56be8dfe22f94f381b99ef72efde0804245be780de4230b54f9"
+      "hash": "34c261930d4dadff4ac36129f2214d7397fa284cbbb78b4f8a764399174308b8"
     },
     "text/001.중관부/003.중관론소/index.md": {
       "id": "text-9058888fb75b3c",

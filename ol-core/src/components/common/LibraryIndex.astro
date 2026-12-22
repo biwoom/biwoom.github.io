@@ -1,9 +1,10 @@
 ---
 import SeriesShelf from "./SeriesShelf.astro";
 import { catalogRows, catalogSummary, memberships, frontRole, type AuthorSeries } from "../../lib/library-series";
+import { stageOf } from '../../../scripts/lib/translation-v1/edition-label.mjs';
 import { editionUrl } from "../../lib/translation";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getCategories, getLibrary, getWorkEditions, getRecentLibraryDocuments, type Category } from "../../lib/library";
+import { getCategories, getLibrary, getWorkEditions, getRecentLibraryDocuments, stageCounts, primaryKey, type Category } from "../../lib/library";
 import { publicationDay } from "../../lib/home-archive";
 import { beforeHumanReview, editionLabel, stageName } from "../../lib/translation-stages";
 import { textIndex, translationGuide, literatureIndex, textSeriesIndex } from "../../data/nav";
@@ -41,7 +42,10 @@ const cards = (literary || directory || collections ? [] : rows).map(work => {
   const { units, codes, primary, editions, publication, sharedScope } = getWorkEditions(work);
   const date = work.meta?.data.date ?? work.entries[0].data.date;
   const front = work.rowKind === "front";
-  const archiveStages=work.entries.some(e=>e.data.archived) ? (work.literature?['D2']:['D1','D2']) : [];
+  const archiveEntries=work.entries.filter(e=>e.data.archived);
+  const archiveCounts=stageCounts(archiveEntries);
+  const archiveStages=archiveCounts.map(e=>e.code);
+  const defaults=new Set(archiveEntries.map(e=>stageOf(primaryKey(e))));
   const search = [work.originalTitle,work.category,work.bibliography, ...series.map(s=>s.label+' 시리즈'),
     work.literature ? '불전문학' : '경론', front ? '권두 자료' : [work.label,work.description,...codes,
       ...editions.flatMap(e=>[...e.rules.map(rule=>stageName(e.code,rule)),e.hasPilot && '시범본 예외 공개']),
@@ -49,7 +53,7 @@ const cards = (literary || directory || collections ? [] : rows).map(work => {
   const sharedCodes = sharedScope ? codes.join('·') : undefined;
   const legacy = archiveStages.length>0;
   return {work,date,editions,publication,sharedCodes,search,series,front,units,legacy,
-    archiveStages,filter:[...new Set([...codes,...archiveStages])].join(' '),primary:codes.length?primary:archiveStages.at(-1)};
+    archiveCounts,archiveStages,filter:[...new Set([...codes,...archiveStages])].join(' '),primary:codes.length?primary:defaults.size>1?'mixed':[...defaults][0]};
 });
 const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.archiveStages]))]
   .sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
@@ -81,7 +85,7 @@ const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.
       {collections ? <div class="c-note">
         <div class="kicker">TEXT / SERIES</div>
         <h2>{author ? '저술별로 읽기' : '함께 읽는 문헌'}</h2>
-        <p>{author ? '문헌 목차에서 초역본과 검토본의 공개 범위를 확인하세요.' : '시리즈에서 읽을 책을 고르거나 문헌 목록에서 원하는 자료를 바로 열 수 있습니다.'}</p>
+        <p>{author ? '문헌 목차에서 편별로 발행된 판을 선택하세요.' : '시리즈에서 읽을 책을 고르거나 문헌 목록에서 원하는 자료를 바로 열 수 있습니다.'}</p>
         <a class="small" href={author ? textSeriesIndex.href : textIndex.href}>{author ? '시리즈 전체' : '문헌 목록'} →</a>
       </div> : literary ? <div class="c-note">
         <div class="kicker">BUDDHIST LITERATURE</div>
@@ -170,7 +174,7 @@ const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.
                 <th scope="col"><button type="button" data-sort="date">자료 / 등록일</button></th><th scope="col">열람</th>
               </tr></thead>
               <tbody>
-                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search,front,units,series,legacy,archiveStages})=>(
+                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search,front,units,series,legacy,archiveStages,archiveCounts})=>(
                   <tr data-library-item data-work-row data-row-kind={work.rowKind} data-category={work.category} data-stage={filter} data-latest-stage={primary}
                     data-search={search} data-name={work.label} data-date={date.toISOString()}>
                     <td>
@@ -189,18 +193,18 @@ const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.
                     <td>{work.bibliography || '—'}</td>
                     <td>
                       {legacy && editions.length > 0 && <div>
-                        <span class="chip">{work.literature?'검토본':'초역본·검토본'}</span><span class="scope">{work.entries.filter(e=>e.data.archived).length}편</span>
+                        <span class="chip">{archiveCounts.map(e=>e.label).join('·')}</span><span class="scope">{work.entries.filter(e=>e.data.archived).length}편</span>
                       </div>}
                       {primary === 'mixed' && <div data-edition="mixed">
                         <span class="chip stage">편별 최신 공개판</span>
-                        <span class="scope">{publication} · 문헌정보에서 편별 최신 공개판 확인</span>
+                        <span class="scope">{publication ?? archiveCounts.map(e=>e.label+' '+e.count+'편').join(' · ')} · 문헌정보에서 편별 최신 공개판 확인</span>
                       </div>}
                       {editions.length ? editions.map(edition=><div data-edition={edition.code} hidden={primary !== edition.code}>
                         <span class="chip stage">{editionLabel(edition.code,primary===edition.code)} · {edition.code} · {[...new Set(edition.rules.map(rule=>stageName(edition.code,rule)))].join(" / ")}</span>
                         <span class="scope">{edition.scope} · {sharedCodes ?? edition.code} 공개{edition.hasPilot && <><br/>{edition.pilot ? '시범본' : '권두 시범본'} · 예외 공개</>}{edition.rules.every(rule=>beforeHumanReview(edition.code,rule)) && <> · 인간 전편 감수 전</>}{edition.collectionPilot && <> · 시범판</>}{edition.code==='D4' && edition.rules.includes('0.10') && <> · 한국어 윤문 전</>}</span>
                       </div>) : archiveStages.length ? archiveStages.map(code=><div data-edition={code} hidden={code!==primary}>
                         <span class="chip">{stageName(code)}</span>
-                        <span class="scope">{work.count}편{code===primary && archiveStages.length>1?' · 초역본 대조 가능':''}</span>
+                        <span class="scope">{archiveCounts.find(item=>item.code===code)?.count}편</span>
                       </div>) : <span class="chip">문헌정보</span>}
                     </td>
                     <td>{work.count}개<br/><time class="meta" datetime={date.toISOString()}>{displayDay(date)}</time></td>

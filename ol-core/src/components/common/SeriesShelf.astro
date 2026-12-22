@@ -1,6 +1,6 @@
 ---
 import { catalogRows, catalogSummary, seriesDirectory, type AuthorSeries } from "../../lib/library-series";
-import { getWorkEditions, type Library } from "../../lib/library";
+import { getWorkEditions, stageCounts, type Library } from "../../lib/library";
 import { textSeriesIndex } from "../../data/nav";
 import { url } from "../../lib/url";
 interface Props { library: Library[]; author?: AuthorSeries }
@@ -10,11 +10,11 @@ const hostRows = host ? catalogRows([host]) : [];
 const books = (author?.works ?? []).map(work => {
   const { units, publication } = getWorkEditions(work);
   const archived = work.entries.filter(e => e.data.archived);
-  return { work, archived, units, publication, early: units.some(entry=>entry.archive.some(item=>entry.editionMeta[item.key].collectionPilot)) };
+  return { work, archived, stages:stageCounts(archived), units, publication, early: units.some(entry=>entry.archive.some(item=>entry.editionMeta[item.key].collectionPilot)) };
 });
 const filters = [
   { value: "all", label: "전체", sizes: books.map(b => b.work.count) },
-  { value: "archive", label: "초역본·검토본", sizes: books.map(b => b.archived.length) },
+  { value: "archive", label: "인계 번역", sizes: books.map(b => b.archived.length) },
   { value: "new", label: "신역본", sizes: books.map(b => b.units.length) },
 ].map(item => ({ ...item, count: item.sizes.filter(Boolean).length, total: item.sizes.reduce((a,b) => a+b,0) }));
 ---
@@ -36,7 +36,7 @@ const filters = [
       <span class="meta" role="status" data-series-count>{catalogSummary(catalogRows(author.works)).label}</span>
     </div>
     <div class="categories">
-      {books.map(({work, archived, units, publication, early}) => (
+      {books.map(({work, archived, stages, units, publication, early}) => (
         <article class="cat series-work" data-member={work.meta?.id}>
           <div class="kicker">{work.category}　/　{work.originalTitle && <span lang={work.originalTitleLang}>{work.originalTitle}</span>}</div>
           <h3><a href={url(work.url)}>{work.label}</a></h3>
@@ -44,9 +44,9 @@ const filters = [
           <p>{work.description}</p>
           <div class="series-editions">
             {archived.length > 0 && <div data-translation="archive">
-              <strong>초역본·검토본 {archived.length}편</strong>
-              <a href={url(archived[0].data.url)} aria-label={work.label+' 초역본·검토본 첫 편 읽기'}>첫 편 읽기 →</a>
-              <small>인간 전편 감수 전 · 각 편의 감수이력에서 확인</small>
+              <strong>{stages.map(e=>e.label+' '+e.count+'편').join(' · ')}</strong>
+              <a href={url(archived[0].data.url)} aria-label={work.label+' 첫 편 읽기'}>첫 편 읽기 →</a>
+              <small>{stages.every(e=>['D1','D2'].includes(e.code)) && '인간 전편 감수 전 · '}각 편의 감수이력에서 확인</small>
             </div>}
             {units.length > 0 && <div data-translation="new">
               <strong>{publication}</strong>

@@ -91,7 +91,7 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
   const peers = buttons('against');
   const edition = root.querySelector<HTMLElement>('[data-current-edition]')?.dataset;
   const primary = edition?.currentEdition;
-  let against = peers.find(b => b.dataset.against === params.get('against')) ?? peers[0];
+  let against = peers.find(b => b.dataset.against === params.get('against')) ?? peers.find(b=>b.dataset.preferred!==undefined) ?? peers[0];
   const showPeer = () => {
     if (!against || !peerMenu) return;
     for (const b of peers) b.setAttribute('aria-pressed',String(b===against));
@@ -156,7 +156,7 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
     const key=button.dataset.against!;
     const full=key.replaceAll('/','-');
     const prefix=/^C01\/D[1-5]\/p001$/.test(key) ? key.split('/')[1] : full;
-    return [prefix+'-', 'fn-'+full+'-', 'ref-'+full+'-'].some(start=>location.hash.startsWith('#'+start));
+    return [prefix+'-', 'fn-'+full+'-', 'ref-'+full+'-', 'peer-'+full+'-'].some(start=>location.hash.startsWith('#'+start));
   });
   if (deferredHash) {
     against=deferredHash;

@@ -1,9 +1,11 @@
+import {readerVersion,selectVersions} from './lib/reader-editions.mjs';
 import {editionLabel} from './lib/translation-v1/edition-label.mjs';
 import { projectPaths, contentFile, editionPaths } from './lib/paths.mjs';
 import { frontIdentity, isLiterature, jungtoWorkId, summarizeEditions } from './lib/library-works.mjs';
 import { loadProjects, projectDocuments, readerDocument } from './lib/translation-v1/projects.mjs';
 const projects=loadProjects(), publications=projectDocuments(projects);
 const { dist } = projectPaths();
+const personalCatalog=JSON.parse(fs.readFileSync(path.join(dist,'translation/editions/catalog.json'),'utf8')).map(readerVersion);
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -695,10 +697,15 @@ for (const section of ["text"]) {
       const links = matched.flatMap(item=>item.readerEditions.map(key=>item.url+'editions/'+key+'/'));
       assert.deepEqual([...overview.matchAll(/href="(\/text\/read\/[^"]+\/editions\/[^"]+)"/g)].map(m=>m[1]).sort(),links.sort());
     } else {
-      assert.match(overview,/검토본/);
+      const initial=selectVersions(personalCatalog.filter(r=>r.url===entries[0].url));
+      assert.ok(overview.includes(initial.latest.label),url);
+      for (const {key} of initial.current) {
+        assert.ok(overview.includes('data-stage-count="'+key.split('/')[1].replace(/^R\d+$/,'R')+'"'),url);
+      }
       assert.doesNotMatch(overview,/단계 미연계/);
       assert.equal(overview.includes('compare=source'),!detail.includes('미얀마어 원문은 싣지 않습니다') && !detail.includes('티베트어 전문은 싣지 않았다'));
-      assert.equal(overview.includes('compare=versions'),overview.includes('초역본·검토본'));
+      const firstPage=fs.readFileSync(path.join(dist,initial.latest.url,'index.html'),'utf8');
+      assert.equal(overview.includes('compare=versions'),firstPage.includes('data-compare="versions"'));
       const targets = [...overview.matchAll(/href="#(text-group-\d+)"/g)].map(m => m[1]);
       const groups = [...detail.matchAll(/<details [^>]*id="(text-group-\d+)"[^>]*data-text-material-group[^>]*>/g)].map(m => m[1]);
       assert.ok(groups.length > 0, url);
@@ -894,7 +901,14 @@ if (recent) {
     assert.equal(kind, href===frontHref ? "권두 자료" : href===firstHref && !firstHasBody ? "관련 자료" : literaryWorks.has(href) ? "문학" : "경론");
     assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map(([, url]) => url), [href, href]);
     const intro = workIntroductions.get(hub);
-    assert.equal(decode(card.match(/<span class="published-scope">([^<]+)<\/span>/)?.[1] ?? ""), workPublications.get(href)?.publication ?? "", href);
+    const work=Object.values(registry.files).find(row=>row.url===hub);
+    const personal=personalCatalog.filter(v=>v.work===work?.id);
+    const labels=new Map();
+    for(const rows of Map.groupBy(personal,v=>v.id).values()){
+      for (const {label} of selectVersions(rows).current) labels.set(label,(labels.get(label)??0)+1);
+    }
+    const expectedScope=[...labels].map(([label,count])=>label+' '+count+'편').join(' · ');
+    assert.equal(decode(card.match(/<span class="published-scope">([^<]+)<\/span>/)?.[1] ?? ""), workPublications.get(href)?.publication ?? expectedScope, href);
     if (workPublications.get(href)?.publication?.includes('시범본')) {
       assert.ok(card.includes('시범본') && !card.includes('공개 · 권두 D1·D2 시범본 예외 공개'));
     }

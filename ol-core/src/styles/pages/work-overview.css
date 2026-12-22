@@ -275,3 +275,74 @@
   color: var(--muted);
   font-size: .87rem;
 }
+
+/* Keep the title and fixed-edition links as separate keyboard targets. */
+.ol-text-library .part-stages {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.ol-text-library .edition-hint {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ol-text-library .ol-text-material-rows {
+  container-type: inline-size;
+}
+.ol-text-library li[data-has-editions]:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+.ol-text-library li[data-has-editions] > a {
+  flex: 1 1 215px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-top: 0;
+}
+.ol-text-library .material-editions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  max-width: 100%;
+}
+.ol-text-library .material-editions a {
+  display: grid;
+  gap: 2px;
+  align-content: center;
+  justify-items: center;
+  min-height: 46px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--accent);
+  background: var(--paper);
+  font: 600 13px/1.45 var(--ol-font-ui);
+  text-decoration: none;
+}
+.ol-text-library .material-editions a[data-primary] {
+  border-color: var(--accent);
+  background: var(--blue);
+}
+.ol-text-library .material-editions em {
+  margin-left: 6px;
+  font: 500 11px var(--ol-font-ui);
+}
+.ol-text-library .material-editions small {
+  font: 400 11px/1.4 var(--ol-font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.ol-text-library .material-editions a:is(:hover,:focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-color: var(--accent);
+}
+@container (max-width: 460px) {
+  .ol-text-library li[data-has-editions] > a { flex-basis: 100%; padding-bottom: 8px; }
+  .ol-text-library .material-editions { padding: 0 12px 14px; }
+}

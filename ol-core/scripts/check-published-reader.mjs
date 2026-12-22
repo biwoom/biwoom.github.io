@@ -9,6 +9,7 @@ import { readRegistry } from './lib/content.mjs';
 import { projectDocuments } from './lib/translation-v1/projects.mjs';
 import vm from 'node:vm';
 import { projectPaths } from './lib/paths.mjs';
+import {matchingEdition} from "./lib/reader-editions.mjs";
 import { editionModels, standardFiles, loadProjects, identity, readerDocument, editionKeys, latestEdition, abbreviationsForUnit, comparisonKeys } from './lib/translation-v1/projects.mjs';
 
 const {dist} = projectPaths();
@@ -386,7 +387,8 @@ for (const project of projects) for (const unit of project.library.units) {
       front.includes(n)===front.includes(unit)).sort((a,b)=>Number(a)-Number(b));
     assert.deepEqual(rail.filter(n=>n.tagName==='a').map(n=>attr(n,'href')),all.map(id=>{
       const route=identity(projectId,id).url;
-      return key && (id===unit || readerEditionKeys(editionKeys(library,id)).includes(key)) ? route+'editions/'+key+'/' : route;
+      const chosen=id===unit ? key : matchingEdition(readerEditionKeys(editionKeys(library,id)),primary.key);
+      return chosen && (key || chosen!==latestEdition(library,id)) ? route+'editions/'+chosen+'/' : route;
     }));
     assert.equal(nodes.filter(n=>attr(n,'data-segment')!==undefined).length,primary.paragraphs.length);
     const links=walk(nodes.find(n=>attr(n,'data-story-toc-list')!==undefined)).filter(n=>n.tagName==='a');

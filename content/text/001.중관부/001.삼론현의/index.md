@@ -23,4 +23,4 @@ description: 삼론학의 종지와 파사현정, 『중론』의 명칭과 의�
 
 표제와 찬자 표기부터 본문과 원서주, 말미 표제, 간행 게송과 간기까지 162개 구절을 19편으로 나누었다. 간행 게송은 저본에 따라 두 행으로 표시했다. 親의 이문과 간기의 연호·간지에 관한 판단은 역주에 밝혔다.
 
-[첫 편의 한문과 초역본](/text/read/24acdc629b52f2/?view=compare&compare=source)을 같은 구절에서 읽을 수 있다. [초역본과 검토본 대조](/text/read/24acdc629b52f2/?view=compare&compare=versions)에서는 한문 원문과 대조해 다듬은 역문과 각주를 확인할 수 있다. 두 판 모두 인간의 전편 감수를 앞두고 있다.
+[첫 편의 한문과 초역본](/text/read/24acdc629b52f2/editions/C01/D1/p001/?view=compare&compare=source)을 같은 구절에서 읽을 수 있다. [초역본과 검토본 대조](/text/read/24acdc629b52f2/editions/C01/D1/p001/?view=compare&compare=versions&against=C01%2FD2%2Fp001)에서는 한문 원문과 대조해 다듬은 역문과 각주를 확인할 수 있다. 두 판 모두 인간의 전편 감수를 앞두고 있다.

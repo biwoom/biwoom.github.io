@@ -18,6 +18,6 @@ description: 『담마빠다』 게송이 설해진 인연과 그 뜻을 전하�
 - **번역 저본** · Vipassana Research Institute(VRI)의 Chaṭṭha Saṅgāyana Tipiṭaka(CSCD) 빨리어 로마자 전자판. [원문 XML](https://github.com/VipassanaTech/tipitaka-xml/blob/main/romn/s0502a.att.xml)
 - **대조 자료** · Eugene Watson Burlingame, *Buddhist Legends* (Harvard University Press, 1921) 및 Ānandajoti Bhikkhu가 개정하고 게송을 새로 번역한 *Dhamma Verses Commentary* (Ancient Buddhist Texts, 2024년 8월). [개정판 서론](https://ancient-buddhist-texts.net/English-Texts/Dhamma-Verses-Comm/00-01.htm)
 
-## 검토본 읽기
+## 초역본 읽기
 
-빨리어와 한국어 검토본을 함께 읽을 수 있습니다. 이야기와 게송, 표제를 구분해 원문과 대조할 수 있습니다. 인간의 전편 감수 전입니다.
+빨리어와 한국어 초역본을 함께 읽을 수 있습니다. 이야기와 게송, 표제를 구분해 원문과 대조할 수 있습니다. 인간의 전편 감수 전입니다.

@@ -18,8 +18,8 @@ const base='/translation/editions/'+item.path+'/';
       <p>{item.key} · {checks.human?'인간 감수 완료':'인간 전편 감수 전'}</p>
       {panel==='history'?<>
         <dl data-translation-models>
-          <dt>초역본 모델</dt><dd>{pair.draft}</dd>
-          <dt>검토본 모델</dt><dd>{pair.reviewed}</dd>
+          {list.some(v=>v.key.includes('/D1/')) && <><dt>초역본 모델</dt><dd>{pair.draft}</dd></>}
+          {list.some(v=>v.key.includes('/D2/')) && <><dt>검토본 모델</dt><dd>{pair.reviewed}</dd></>}
         </dl>
         <p><a href={url('/translation/editions/models.json')}>모델 정보 · {basis}</a></p>
         <p>{checks.summary.replace(checks.detail+' · '+model+' · ','')}</p>
@@ -28,17 +28,18 @@ const base='/translation/editions/'+item.path+'/';
           <strong>{v.label}</strong><a href={url(personalHref(v))} data-edition-link>{v.key} · 이 판 읽기 →</a>
         </li>)}</ol>
         <h3>판 정보와 출처</h3>
+        {item.storedKey!==item.key && <p>이 인계 문안은 초역본으로 분류했습니다. 내려받기 자료에는 인계 당시의 판 번호가 남아 있습니다.</p>}
         <p>저본과 번역의 출전은 본문과 각주에 있습니다. 자료별 이용 조건을 확인해 주세요.</p>
         <div class="guide-files">{files.map(file=><a href={url(base+file)}>{file} ↗</a>)}</div>
         {sourceFolder && <><h3>두 판의 공통 원문</h3>
           <div class="guide-files">{['source.json','alignment.json','manifest.json'].map(file=>
             <a href={url('/translation/editions/'+sourceFolder+'/'+file)}>{file} ↗</a>)}</div></>}
-        <p><a href={url('/translation/editions/catalog.json')}>판 목록</a> · <a href={url('/pages/cc0/')}>이용 조건</a></p>
+        <p><a href={url('/translation/editions/catalog.json')}>발행 당시 판 목록</a> · <a href={url('/pages/cc0/')}>이용 조건</a></p>
       </>:<>
         <dl>{stages.map(s=><><dt>{s.name} · {s.actor}</dt><dd>{s.detail}</dd></>)}</dl>
             <p><a href={url('/translation/editions/stages.md')}>판 이름과 감수 범위 내려받기</a> · <a href={url('/translation/editions/stages.json')}>단계표 JSON</a></p>
         <h3>판 번호와 읽기 도구</h3>
-        <p>C01은 첫 주기, D1은 초역본, D2는 검토본, p001은 해당 판의 첫 발행입니다.</p>
+        <p>C01은 첫 주기, D1은 초역본, D2는 검토본, D5는 감수본, R1은 첫 공개본, p001은 해당 판의 첫 발행입니다.</p>
         {original && <p>대조에서 ‘원문과 번역’을 선택하면 같은 구절을 나란히 볼 수 있습니다.</p>}
         {peer && <p>두 번역판을 고르면 현재 판과 대조판이 같은 구절에서 열립니다.</p>}
         <p>각주 번호를 눌러 주석을 읽고 본문으로 돌아갈 수 있습니다.</p>

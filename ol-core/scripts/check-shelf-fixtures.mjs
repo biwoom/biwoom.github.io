@@ -160,3 +160,17 @@ test('a docked desktop TOC and deep link do not suppress onboarding; modal notes
   assert.equal(repeat.dialog.open,true);
   assert.equal(reader({blocked:true}).dialog.open,true);
 });
+
+test('옛 일반 주소의 책갈피와 밑줄은 보존 문안을 계속 연다',()=>{
+  const {items,save}=setup();
+  const saved={...doc,itemId:'text-24acdc629b52f2',href:'/text/read/24acdc629b52f2/',edition:'C01/D1/p001'};
+  const book={...doc,itemId:'story-7e6738e18ac954',href:'/text/read/7e6738e18ac954/'};
+  save(saved); save(book); save({...line,itemId:book.itemId,href:book.href});
+  for(const list of [items(),items()]){
+    assert.equal(list.length,3);
+    for(const row of list) {
+      assert.equal(row.edition,'C01/D1/p001');
+      assert.equal(row.href,(row.itemId===book.itemId?book.href:saved.href)+'editions/C01/D1/p001/');
+    }
+  }
+});

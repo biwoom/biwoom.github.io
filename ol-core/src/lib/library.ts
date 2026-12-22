@@ -1,16 +1,46 @@
-import { versionsFor } from "./personal-editions";
-import { publishedEntries } from "./translation";
+import { versionsFor, defaultVersion } from "./personal-editions";
+import { stageOf } from "../../scripts/lib/translation-v1/edition-label.mjs";
+import { stageName } from "./translation-stages";
+import { editionUrl, publishedEntries } from "./translation";
 import { isLiterature, summarizeEditions } from "../../scripts/lib/library-works.mjs";
 import { getCollection } from "astro:content";
 import { categoryFolders, compareNames } from "../../scripts/lib/content.mjs";
 export type Section = "text" | "story";
 export type Entry = Awaited<ReturnType<typeof getDocuments>>[number];
 export function materialLabel(entry: Entry) {
-  const { archived, part } = entry.data;
-  if (!archived) return part;
-  const label = versionsFor(entry.data.url).find(v=>v.archiveHash)?.label ?? '검토본';
-  return part === '번역' ? label : label+' · '+part;
+  return entry.data.part==='번역' ? '본문' : entry.data.part;
 }
+
+export function editionKeysFor(entry: Entry): string[] {
+  return entry.collection==='published' ? entry.readerEditions : versionsFor(entry.data.url).map(row=>row.key);
+}
+
+export function primaryKey(entry: Entry): string | undefined {
+  return entry.collection==='published' ? entry.latestEdition : defaultVersion(entry.data.url)?.key;
+}
+
+export function editionChoices(entry: Entry) {
+  const latest=primaryKey(entry);
+  return editionKeysFor(entry).map(key=>{
+    const code=key.split('/')[1];
+    const meta=entry.collection==='published' ? entry.editionMeta[key] : undefined;
+    return {key,code,label:stageName(code,meta?.rule),href:editionUrl(entry.data.url,key),primary:key===latest,
+      pilot:meta?.pilot ? '시범본' : meta?.collectionPilot ? '시범판' : undefined};
+  });
+}
+
+export function stageCounts(entries: Entry[]) {
+  const counts=new Map<string,number>();
+  for (const entry of entries) {
+    for (const key of editionKeysFor(entry)) {
+      const code=stageOf(key);
+      counts.set(code,(counts.get(code)??0)+1);
+    }
+  }
+  return [...counts].sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true}))
+    .map(([code,count])=>({code,label:stageName(code),count}));
+}
+
 export async function getDocuments(section: Section) {
   const [documents, media] = await Promise.all([
     getCollection(section),

@@ -5,8 +5,8 @@ import { getCollection } from 'astro:content';
 import { readNewsEditions, newsIssuePath } from '../../../scripts/lib/news.mjs';
 import { storyTagPath } from '../../../scripts/lib/story-tags.mjs';
 import { getHomeArticles } from '../../lib/home-articles';
-import { researchSummary } from '../../lib/translation-stages';
-import { getLibrary, materialLabel } from '../../lib/library';
+import { researchSummary, stageName } from '../../lib/translation-stages';
+import { getLibrary, materialLabel, primaryKey } from '../../lib/library';
 import { type CatalogRecord, searchUrl } from '../../lib/search.mjs';
 import { getStoryTags, storyTagTypeLabels } from '../../lib/story-tags';
 import { url } from '../../lib/url';
@@ -50,12 +50,13 @@ export const GET: APIRoute = async () => {
           aliases: group.rowKind === 'front' ? [work.label+' 서문모음', work.label+' 권두 자료'] : [] });
       }
       for (const entry of work.entries) {
+        const key=primaryKey(entry);
         records.push({
           id: entry.id, kind: 'document', section,
           title: entry.data.title, url: entry.data.url,
           workId, work: work.label, context: entry.collection === 'published'
             ? [entry.data.part,entry.latestEdition,researchSummary(entry.latestEdition,entry.latestEdition,undefined,entry.rule,entry.pilot,entry.editionMeta[entry.latestEdition].collectionPilot)].join(' · ')
-            : materialLabel(entry),
+            : [materialLabel(entry),key,key && stageName(key.split('/')[1])].filter(Boolean).join(' · '),
           originalLanguages: entry.collection === 'published' ? entry.searchBlocks : undefined,
           searchText: entry.collection === 'published' ? [entry.data.description,work.label].join(' ') : undefined,
         });

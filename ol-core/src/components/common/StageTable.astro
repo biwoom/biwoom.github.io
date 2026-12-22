@@ -3,7 +3,7 @@ import { stagesForRule, stageName } from '../../lib/translation-stages';
 interface Props { current?: string; cycle?:string; released?:string[];rule?:string;completed?:string[];compact?:boolean }
 const { current,cycle,released,rule,completed,compact = false } = Astro.props;
 const stages=stagesForRule(rule);
-const release = cycle ? Number(cycle.slice(1)) : 1;
+const release = Number(released?.find(code=>code.startsWith('R'))?.slice(1) ?? cycle?.slice(1) ?? 1);
 const displayStages = stages.map(s=>s.code==='R1' && release>1 ? {...s,code:'R'+release,name:stageName('R'+release,rule)} : s);
 ---
 <ol class:list={['stage-list',{compact}]} aria-label="역경 단계">

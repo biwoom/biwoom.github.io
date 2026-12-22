@@ -1,3 +1,4 @@
+import {matchingEdition,personalStage,readerVersion,selectVersions} from './lib/reader-editions.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -1005,6 +1006,7 @@ test('대조판의 동일 번호 역주가 해당 판의 서지와 본문으로 
     reader.select={'[data-personal-message]':message,'.ol-reader-footnotes-content':drawer,'[data-against]':button};
     reader.select['.edition-intro']=intro;
     button.setAttribute('data-against',key);
+    button.dataset={against:key,peerHref:'/peer/'};
     row.id='unit-1';
     row.select={'.reading-columns':columns};
     reader.lists={'.aligned-passage':[row]};
@@ -1027,13 +1029,13 @@ test('대조판의 동일 번호 역주가 해당 판의 서지와 본문으로 
     notes.lists={'[id]':[note,introNote],'[data-footnote-return]':[note,introNote]};
     let ready=false;
     reader.addEventListener('reader:comparison-ready',()=>{ready=true;});
-    evaluate('ol-core/src/lib/client/personal-reader.ts',{
+    const load=evaluate('ol-core/src/lib/client/personal-reader.ts',{
       document:{querySelector:()=>reader}, URL, Event, location:new URL('https://example.org/main/'),
-      MutationObserver:class {observe(){}},
+      AbortController,
       DOMParser:class {parseFromString(){return {querySelector:()=>peer};}},
       fetch:async()=>({ok:true,text:async()=>''})
     }).initPersonalReader();
-    await new Promise(resolve=>setImmediate(resolve));
+    await load(button);
     assert.equal(ready,same);
     if (same) {
       assert.equal(columns.children[0],column);
@@ -1049,4 +1051,85 @@ test('대조판의 동일 번호 역주가 해당 판의 서지와 본문으로 
       assert.match(message.textContent,/불러오지 못했습니다/);
     }
   }
+});
+
+test('편별 네 단계와 정정판, 마감 차수, 다음 편의 같은 단계 선택',()=>{
+  const keys=['C01/D5/p001','C01/D1/p001','C01/R1/p001','C01/D2/p011','C01/D2/p002'];
+  const select=keys=>selectVersions(keys.map(key=>({key})));
+  const view=select(keys);
+  assert.deepEqual(view.current.map(v=>v.key),['C01/D1/p001','C01/D2/p011','C01/D5/p001','C01/R1/p001']);
+  assert.equal(view.latest.key,'C01/R1/p001');
+  assert.equal(select([...keys,'C02/D1/p001']).latest.key,'C02/D1/p001');
+  assert.equal(select([...keys,'C02/R2/p001']).current.at(-1).key,'C02/R2/p001');
+  assert.equal(select(keys.slice(0,2)).latest.key,'C01/D5/p001');
+  assert.equal(select(['C01/D1/p001']).latest.key,'C01/D1/p001');
+  assert.equal(matchingEdition(['C02/D2/p003'],'C01/D2/p001'),'C02/D2/p003');
+  assert.equal(matchingEdition(['C02/R2/p002'],'C01/R1/p001'),'C02/R2/p002');
+  assert.equal(matchingEdition(['C01/D1/p001'],'C01/D5/p001'),undefined);
+  assert.equal(personalStage('C01/D5/p001').label,'감수본');
+  assert.equal(personalStage('C02/R2/p001').label,'공개본');
+  for(const key of ['C00/D2/p001','C01/D3/p001','C01/R2/p001','C01/D1/p000']) assert.throws(()=>personalStage(key));
+});
+
+test('불전문학 두 종의 보존판만 초역으로 분류하고 후속 검토본과 구분한다',()=>{
+  for(const work of ['story-79331fa2225569','story-0c9c534969dce6']){
+    const item={work,id:'unit',label:'검토본',key:'C01/D2/p001',path:'unit/C01/D2/p001'};
+    const first=readerVersion({...item,archiveHash:'fixed'});
+    assert.equal(first.key,'C01/D1/p001');
+    assert.equal(first.label,'초역본');
+    assert.equal(first.storedKey,item.key);
+    assert.equal(first.path,item.path);
+    const later=readerVersion({...item,key:'C01/D2/p002',path:'unit/C01/D2/p002'});
+    assert.equal(later.label,'검토본');
+    assert.equal(selectVersions([later,first]).current.length,2);
+    assert.equal(readerVersion({...item,work:'other',archiveHash:'fixed'}).label,'검토본');
+    assert.throws(()=>selectVersions([first,first]));
+  }
+});
+
+// Exercise the production loader without writing mock releases to the public catalogue.
+test('인계판 네 단계에서 최신판과 대조 대상, 감수 여부와 구절 대응을 검증한다',async()=>{
+  const path=await import('node:path');
+  const crypto=await import('node:crypto');
+  const editions=await import('./lib/reader-editions.mjs');
+  const sources=new Map();
+  const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
+  const put=(name,data)=>{
+    const bytes=Buffer.from(JSON.stringify(data));
+    sources.set(path.resolve('ol-core/public/translation/editions',name),bytes);
+    return sha(bytes);
+  };
+  const id='unit', work='book', url='/text/read/unit/', title='모의 자료';
+  const catalogue=[];
+  for(const key of ['C01/D2/p001','C01/D5/p001','C01/R1/p001','C01/D1/p001','C01/D2/p002']){
+    const stage=personalStage(key);
+    const folder=id+'/'+key;
+    const files={
+      'edition.json':put(folder+'/edition.json',{id,key,work,title,body:'<a id="a"></a>\n\n역문',anchors:['a']}),
+      'checks.json':put(folder+'/checks.json',{stage:stage.key,label:stage.label,detail:stage.detail,
+        human:stage.key==='human'||stage.key==='final',summary:stage.text})
+    };
+    const manifest=put(folder+'/manifest.json',{schema:'biwoom.edition/2',id,url,key,stage:stage.key,files,newTranslation:false});
+    catalogue.push({id,key,work,url,path:folder,label:stage.label,manifest});
+  }
+  put('catalog.json',catalogue);
+  put('models.json',{schema:'biwoom.edition-models/1',works:{[work]:{
+    title,draft:'draft',reviewed:'reviewed',editionsHash:sha(catalogue.map(v=>v.manifest).sort().join('\n'))}}});
+  const api=evaluate('ol-core/src/lib/personal-editions.ts',{},{
+    'node:fs':{readFileSync:name=>sources.get(name)??fs.readFileSync(name)},
+    'node:path':path, 'node:crypto':crypto,
+    '../../scripts/lib/reader-editions.mjs':editions,
+    '../../scripts/lib/reader-document.mjs':await import('./lib/reader-document.mjs')
+  });
+  const book=api.personalEdition(url);
+  assert.equal(book.item.key,'C01/R1/p001');
+  assert.equal(book.checks.human,true);
+  assert.deepEqual(Array.from(book.list,v=>v.label),['초역본','검토본','감수본','공개본']);
+  assert.deepEqual(Array.from(book.peers,v=>v.key),['C01/D1/p001','C01/D2/p002','C01/D5/p001']);
+  assert.equal(api.personalEdition(url,'C01/D2/p001').latest,book.item);
+  assert.equal(api.personalEdition(url,'C01/D1/p001').checks.human,false);
+  assert.equal(api.personalEdition(url,'C01/D5/p001').peer.key,book.item.key);
+  assert.throws(()=>api.personalEdition(url,'C01/D5/p002'),/판 미등록/);
+  put('unit/C01/D5/p001/checks.json',{human:false});
+  assert.throws(()=>api.personalEdition(url,'C01/D5/p001'),/지문 불일치/);
 });

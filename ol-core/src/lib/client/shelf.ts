@@ -42,14 +42,28 @@ function valid(item: Saved) {
 }
 export function items(): Saved[] {
   const rows: Saved[] = [];
-  for (let i=0; i<localStorage.length; i++) {
-    const k = localStorage.key(i);
+  const keys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i));
+  for (const k of keys) {
     if (!k?.startsWith(prefix)) continue;
     const raw = localStorage.getItem(k);
     if (!raw) continue;
     try {
       const row = JSON.parse(raw);
-      if (valid(row) && key(row) === k) rows.push(row);
+      if (!valid(row) || key(row)!==k) continue;
+      // Early archive bookmarks stored the general address and the original edition separately.
+      if (/^\/text\/read\/[a-f0-9]{14}\/$/.test(row.href) && row.kind!=='work' &&
+        (row.edition==='C01/D1/p001' || (row.edition==='C01/D2/p001' && row.itemId.startsWith('story-')))) {
+        const previous = row.href;
+        row.edition='C01/D1/p001';
+        row.href=previous+'editions/'+row.edition+'/';
+        const updatedKey=key(row);
+        try {
+          if (updatedKey!==k && localStorage.getItem(updatedKey)) continue;
+          localStorage.setItem(updatedKey,JSON.stringify(row));
+          if(updatedKey!==k) localStorage.removeItem(k);
+        } catch { /* A read-only shelf still opens the original edition. */ }
+      }
+      rows.push(row);
     } catch { /* Leave unreadable records untouched. */ }
   }
   return rows.sort((a,b) => b.time-a.time);
