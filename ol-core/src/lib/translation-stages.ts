@@ -1,5 +1,5 @@
 import {editionLabel} from '../../scripts/lib/translation-v1/edition-label.mjs';
-import terms from '../../scripts/lib/translation-v1/edition-stages.json';
+import terms from '../../scripts/lib/translation-v1/edition-stages.json' with {type:'json'};
 export {editionLabel};
 const headings = ['어느 판의 어떤 대목인가요?', '해석을 바꿀 단서는 무엇인가요?', '사람이 확정한 범위는 어디까지인가요?', '어느 문안을 인용하면 될까요?'];
 export const stages = terms.map((t,i)=>({

@@ -15,7 +15,7 @@ const moduleUrl=text=>'data:text/javascript;base64,'+Buffer.from(transpile(text)
 
 async function components() {
   const stages=moduleUrl(source('lib/translation-stages.ts').replace(
-    "import terms from '../../scripts/lib/translation-v1/edition-stages.json';", "const terms="+source('../scripts/lib/translation-v1/edition-stages.json')+";").replace(
+    "import terms from '../../scripts/lib/translation-v1/edition-stages.json' with {type:'json'};", "const terms="+source('../scripts/lib/translation-v1/edition-stages.json')+";").replace(
     '../../scripts/lib/translation-v1/edition-label.mjs',new URL('./translation-v1/edition-label.mjs',import.meta.url).href).replace(
     '../../scripts/lib/translation-v1/stage-terms.mjs',new URL('./translation-v1/stage-terms.mjs',import.meta.url).href));
   const lib=moduleUrl(source('lib/translation.ts').replace("'./translation-stages'",JSON.stringify(stages)));
