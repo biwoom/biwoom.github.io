@@ -284,7 +284,7 @@ test('shared document copy tools copy the selected quote with provenance, sectio
   const findHeadings=document.querySelectorAll;
   document.querySelectorAll=s=>s==='[data-copy-dropdown]'?[dropdown]:findHeadings(s);
   const copy=evaluate('ol-core/src/lib/client/reader-copy.ts',{document,window,navigator,URL},{'../site-config':{BRAND}});
-  evaluate('ol-core/src/lib/client/document-reader.ts',{document,window},{'./reader-copy':copy,'./reader-drawer':{},'./reader-tools':{initReaderTools(){}},'./reader-original':{initOriginalToggle(){}}}).initDocumentReader();
+  evaluate('ol-core/src/lib/client/document-reader.ts',{document,window},{'./reader-copy':copy,'./reader-drawer':{},'./reader-tools':{initReaderTools(){}}}).initDocumentReader();
   const click=async kind=>{
     const button=new El();button.dataset.copyKind=kind;button.closest=()=>dropdown;
     await dropdown.handlers.click[0]({target:{closest:()=>button}});
@@ -329,7 +329,7 @@ test('STORY focus toggles its chapter sidebar layout and restores the default mo
   root.select={'[data-story-focus]':button};button.select={'[data-text-focus-label]':label};
   document.select={'.ol-story-doc-page:not(.ol-text-reader)':root};
   const window={addEventListener(){}};
-  evaluate('ol-core/src/lib/client/document-reader.ts',{document,window,Event:class{constructor(type){this.type=type;}}},{'./reader-copy':{initReaderCopy(){}},'./reader-drawer':{},'./reader-tools':{initReaderTools(){}},'./reader-original':{initOriginalToggle(){}}}).initDocumentReader();
+  evaluate('ol-core/src/lib/client/document-reader.ts',{document,window,Event:class{constructor(type){this.type=type;}}},{'./reader-copy':{initReaderCopy(){}},'./reader-drawer':{},'./reader-tools':{initReaderTools(){}}}).initDocumentReader();
   assert.equal(root.hasAttribute('data-story-focus'),false);
   button.fire('click');assert.ok(root.hasAttribute('data-story-focus'));
   assert.equal(button.attrs['aria-pressed'],'true');assert.equal(label.textContent,'기본');
@@ -436,22 +436,6 @@ test('both mobile document lists close on a left swipe and restore scroll and tr
 });
 
 
-for (const section of ['text', 'story']) test(`${section.toUpperCase()} original toggle hides only marked passages and keeps accessible action/state in sync`,()=>{
-  const reader=new El(),button=new El(),label=new El(),blocks=[new El(),new El()],ordinary=new El();
-  reader.select={'[data-original-toggle]':button};
-  reader.lists={'.ol-story-chapter > .ol-prose [data-reader-original]':blocks};
-  button.select={'[data-original-label]':label};
-  evaluate('ol-core/src/lib/client/reader-original.ts',{document:{querySelector:selector=>selector === '.ol-story-doc-page' || (section === 'text' && selector === '[data-text-workspace]') ? reader : null}}).initOriginalToggle();
-  assert.equal(button.attrs['aria-controls'],'ol-reader-original-1 ol-reader-original-2');
-  assert.equal(blocks[0].hidden,false);
-  button.fire('click');assert.ok(blocks.every(block=>block.hidden));assert.equal(ordinary.hidden,false);
-  assert.equal(button.attrs['aria-pressed'],'true');assert.equal(button.attrs['aria-label'],'원문 보기');assert.equal(label.textContent,'원문 보기');
-  button.fire('click');assert.ok(blocks.every(block=>!block.hidden));
-  assert.equal(button.attrs['aria-pressed'],'false');assert.equal(button.title,'원문 숨기기');assert.equal(label.textContent,'원문 숨기기');
-  reader.lists={};evaluate('ol-core/src/lib/client/reader-original.ts',{document:{querySelector:selector=>selector === '.ol-story-doc-page' || (section === 'text' && selector === '[data-text-workspace]') ? reader : null}}).initOriginalToggle();assert.ok(button.hidden);
-});
-
-
 test('reader TOC excludes generated footnote labels while retaining authored headings named 각주', async () => {
   const processor = await createMarkdownProcessor({ remarkPlugins: markdownRemarkPlugins, rehypePlugins: [rehypeReaderFootnotes], remarkRehype: { footnoteLabel: '각주' } });
   const { readerTocHeadings } = evaluate('ol-core/src/lib/reader-toc.ts');
@@ -491,9 +475,8 @@ test('published reader restores shared settings and keeps the active segment, ed
   settings.getBoundingClientRect=()=>({bottom:120});
   const group=(key,values)=>values.map(value=>{const button=new El();button.dataset[key]=value;return button;});
   const views=group('view',['read','study','compare']);
-  const languages=group('language',['ko','zh','both']);
   const pairs=group('compare',['source','versions']);
-  settings.lists={'[data-view]':views,'[data-language]':languages,'[data-compare]':pairs};
+  settings.lists={'[data-view]':views,'[data-compare]':pairs};
   segment.id='FRONT-02-038';
   segment.getClientRects=()=>[{}];
   segment.getBoundingClientRect=()=>({top:root.dataset.mode==='read'?10:110});
@@ -511,10 +494,10 @@ test('published reader restores shared settings and keeps the active segment, ed
     document,window,history,location,localStorage,URLSearchParams,URL,Event,CustomEvent,matchMedia:()=>({matches:true}),
   });
   assert.equal(root.dataset.mode,'compare');
-  assert.equal(root.dataset.lang,'both');
+  assert.equal(root.dataset.mode,'compare');
   assert.equal(pairs[1].attrs['aria-pressed'],'true');
   views[0].fire('click');
-  assert.equal(root.dataset.lang,'ko');
+  assert.equal(location.searchParams.has('language'),false);
   assert.equal(offset,-100);
   views[2].fire('click');
   assert.equal(offset,0);
@@ -1009,4 +992,61 @@ test('the desktop and mobile document panels reveal the selected chapter without
   assert.ok(h.mobile.open);
   assert.equal(h.list.parentElement,h.mobileSlot);
   assert.equal(h.mobile.scrollTop,1020);
+});
+
+test('대조판의 동일 번호 역주가 해당 판의 서지와 본문으로 돌아가며 구절이 다르면 대조하지 않는다', async () => {
+  for (const same of [true,false]) {
+    const make=()=>Object.assign(new El(),{getAttribute(k){return this.attrs[k];}});
+    const reader=make(), message=make(), drawer=make(), button=make(), column=make(), ref=make(), note=make(), notes=make();
+    const row=make(), columns=make(), peer=make(), other=make();
+    const intro=make(), peerIntro=make(), introRef=make(), introNote=make();
+    const key='C01/D2/p001';
+    reader.dataset={personalPeer:'/peer/',mode:'compare',pair:'versions'};
+    reader.select={'[data-personal-message]':message,'.ol-reader-footnotes-content':drawer,'[data-against]':button};
+    reader.select['.edition-intro']=intro;
+    button.setAttribute('data-against',key);
+    row.id='unit-1';
+    row.select={'.reading-columns':columns};
+    reader.lists={'.aligned-passage':[row]};
+    peer.dataset.personalEdition=key;
+    peer.lists={'.aligned-passage':[other]};
+    peer.select={'.ol-reader-footnotes-content [data-footnotes]':notes};
+    peer.select['.edition-intro .reading-target']=peerIntro;
+    other.id=same ? row.id : 'unit-2';
+    other.select={'.reading-target':column};
+    ref.id='user-content-fnref-1';note.id='user-content-fn-1';
+    ref.setAttribute('href','#'+note.id);
+    ref.setAttribute('data-footnote-ref','');
+    note.dataset.footnoteReturn='#'+ref.id;
+    column.lists={'[id]':[ref],'a[href^="#"]':[ref]};
+    introRef.id='user-content-fnref-2';introNote.id='user-content-fn-2';
+    introRef.setAttribute('href','#'+introNote.id);
+    introRef.setAttribute('data-footnote-ref','');
+    introNote.dataset.footnoteReturn='#'+introRef.id;
+    peerIntro.lists={'[id]':[introRef],'a[href^="#"]':[introRef]};
+    notes.lists={'[id]':[note,introNote],'[data-footnote-return]':[note,introNote]};
+    let ready=false;
+    reader.addEventListener('reader:comparison-ready',()=>{ready=true;});
+    evaluate('ol-core/src/lib/client/personal-reader.ts',{
+      document:{querySelector:()=>reader}, URL, Event, location:new URL('https://example.org/main/'),
+      MutationObserver:class {observe(){}},
+      DOMParser:class {parseFromString(){return {querySelector:()=>peer};}},
+      fetch:async()=>({ok:true,text:async()=>''})
+    }).initPersonalReader();
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(ready,same);
+    if (same) {
+      assert.equal(columns.children[0],column);
+      assert.equal(intro.children[0],peerIntro);
+      assert.equal(introRef.attrs.href,'#peer-C01-D2-p001-user-content-fn-2');
+      assert.equal(introNote.dataset.footnoteReturn,'#'+introRef.id);
+      assert.equal(drawer.children[0],notes);
+      assert.equal(notes.dataset.other,key);
+      assert.equal(ref.attrs.href,'#peer-C01-D2-p001-user-content-fn-1');
+      assert.equal(note.dataset.footnoteReturn,'#'+ref.id);
+    } else {
+      assert.equal(intro.children.length+columns.children.length+drawer.children.length,0);
+      assert.match(message.textContent,/불러오지 못했습니다/);
+    }
+  }
 });

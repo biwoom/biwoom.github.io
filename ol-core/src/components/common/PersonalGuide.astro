@@ -36,7 +36,7 @@ const base='/translation/editions/'+item.path+'/';
             <p><a href={url('/translation/editions/stages.md')}>판 이름과 감수 범위 내려받기</a> · <a href={url('/translation/editions/stages.json')}>단계표 JSON</a></p>
         <h3>판 번호와 읽기 도구</h3>
         <p>C01은 첫 주기, D1은 초역본, D2는 검토본, p001은 해당 판의 첫 발행입니다. 신역본은 같은 문헌을 새로 옮긴 판입니다.</p>
-        {original && <p>병기로 원문과 번역을 이어 읽거나 대조에서 두 글을 나란히 보세요.</p>}
+        {original && <p>대조에서 ‘원문과 번역’을 선택하면 같은 구절을 나란히 볼 수 있습니다.</p>}
         {peer && <p>두 번역판을 고르면 현재 판과 대조판이 같은 구절에서 열립니다.</p>}
         <p>각주 번호를 눌러 주석을 읽고 본문으로 돌아갈 수 있습니다.</p>
         <a href={url('/translation/#stage-guide')}>역경 단계 안내 ↗</a>

@@ -1,5 +1,6 @@
 // Verify the actual built pages and downloadable files against the locked archive.
 import fs from 'node:fs';
+import {readerDocument} from './lib/reader-document.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -53,6 +54,45 @@ const expected=['대승현론','삼론현의','담마빠다이야기','마하붓
 const stats=Object.fromEntries(expected.map(name=>[name,[0,0,0,0,0,0]]));
 const seen=new Set();
 let dual=0;
+const shapes=new Map();
+const migrated={};
+function checkReader(html,route,doc,rows) {
+  assert.doesNotMatch(html,/data-original-toggle|data-reader-original|data-languages|원문 숨기기|language-original/,route);
+  const body=html.split('data-search-originals-body')[1].split(/<dialog|<div data-text-print-notes/)[0];
+  const plain=body.replace(/<[^>]+>/g,'');
+  assert.doesNotMatch(plain,/편집 소제목|한국어 번역|범어 원문|\[\^|(?:번역자|역자)\s*주|〔역주〕|〔번역 유보〕/,route);
+  const segments=[...body.matchAll(/<section class="aligned-passage" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+  assert.deepEqual(segments.map(m=>m[1]),doc.anchors,route);
+  const shape=segments.map(([,id,part])=>{
+    assert.ok(part.indexOf('class="reading-address"')<part.indexOf('class="reading-columns"') && part.includes('class="reading-target"'),route);
+    return [id,...Array.from(part.matchAll(/<h([2-5]) class="edition-heading"/g),m=>m[1])];
+  });
+  assert.equal((html.match(/<h1\b/g)??[]).length,1,route);
+  const front=body.split('<section class="aligned-passage"',1)[0];
+  const fields=Array.from(front.matchAll(/(원문서명|저자|출처|대본|범위|저본|찬자)(?:[:：]|<\/strong>)/g),m=>m[1]);
+  const structure={intro:front.includes('class="edition-intro reading-columns"'),fields,shape};
+  if (shapes.has(doc.id)) assert.deepEqual(structure,shapes.get(doc.id),route);
+  shapes.set(doc.id,structure);
+  const visible=[...body.matchAll(/<p id="source-([^"]+)" lang="([^"]+)" dir="auto">([\s\S]*?)<\/p>/g)];
+  assert.equal(visible.length,rows.length,route);
+  for (const [i,[,id,lang,value]] of visible.entries()) {
+    const row=rows[i];
+    assert.equal(id,row.target,route);
+    assert.equal(lang,row.lang,route);
+    const text=lang==='lzh'?row.text.replace(/^\[[^\n]+\]\n/,''):row.text;
+    assert.equal(value.replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'),text,route+' '+id);
+  }
+  const {notes,kinds}=readerDocument(doc.body);
+  assert.equal((html.match(/data-note-kind=/g)??[]).length,kinds.size,route);
+  const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+  for (const [,id] of html.matchAll(/<a href="#([^"]+)"[^>]*data-footnote-ref=/g)) assert.ok(ids.has(id),route+' '+id);
+  for (const [,id] of html.matchAll(/data-footnote-return="#([^"]+)"/g)) assert.ok(ids.has(id),route+' '+id);
+  for (let i=1;i<=notes.length;i++) {
+    const id='bw-note-'+i;
+    assert.ok(ids.has('user-content-fn-'+id) && ids.has('user-content-fnref-'+id),route+' '+id);
+  }
+  return notes.length;
+}
 for(const item of records){
   const {id,key,url,archiveHash}=item;
   assert.ok(!paths.has(item.path) && item.path===id+'/'+key && /^C\d{2,}\/D[12]\/p\d{3,}$/.test(key));
@@ -88,8 +128,10 @@ for(const item of records){
   // A note in Yaśomitra refers to the earlier translation of IV-08-013.
   const labels=doc.title==='명료한 뜻풀이' ? html.replace('해당 기존 번역의 실제 본문과 기록을 확인하였다.','') : html;
   assert.doesNotMatch(labels,/단계 미연계|2차학술본|기존 번역|주모델|부모델/,route);
-  for (const attr of ['data-original-toggle','data-compare="source"'])
-    assert.equal(html.includes(attr),source,route+' '+attr);
+  assert.equal(html.includes('data-compare="source"'),source,route);
+  const aligned=rows.map((r,i)=>({...r,target:groups[i].target}));
+  const extra=checkReader(html,route,doc,aligned);
+  migrated[doc.title]=(migrated[doc.title]??0)+extra;
   const two=!!item.sourceKey || expected.slice(0,2).includes(doc.title);
   assert.equal(html.includes('data-view="compare"'),two || source,route);
   assert.equal(html.includes('data-compare="versions"'),two,route);
@@ -108,7 +150,7 @@ for(const item of records){
     return '```original\n'+row.text+'\n```';
   });
   assert.equal(sources.length,rows.length);
-  assert.equal((html.match(/<div data-reader-original=/g)??[]).length,rows.length,route);
+  assert.equal((html.match(/class="reading-source"/g)??[]).length,rows.length,route);
   if (item.sourceKey) {
     assert.equal(digest(normalized),item.bodyHash);
     assert.doesNotMatch(normalized,/3rd-public|윤문본|biwoom-translation|project_sources|\.\.\/|(?:1st-draft|2nd-reader|2nd-academic)\//);
@@ -124,11 +166,12 @@ for(const item of records){
     } else assert.equal((normalized.match(/\[CJ-\d+-\d+ · SJRB-/g)??[]).length,doc.anchors.length);
     assert.ok(!html.includes('data-pagefind-body'));
     const calls=[...doc.body.matchAll(/\[\^[^\]\s]+\](?!:)/g)];
-    assert.equal((html.match(/data-footnote-ref=/g)??[]).length,calls.length,route);
+    assert.equal((html.match(/data-footnote-ref=/g)??[]).length,calls.length+extra,route);
     if (manifest.stage==='reviewed') {
       counts[1]++; counts[2]+=doc.anchors.length;
       assert.equal(original.path,item.path);
       const main=fs.readFileSync(path.join(dist,url,'index.html'),'utf8');
+      checkReader(main,url,doc,aligned);
       assert.ok(main.includes('data-edition-model>'+model+'</small>'),url);
       assert.ok(main.includes('data-personal-edition="'+key+'"') && main.includes('data-pagefind-body'),url);
       assert.ok(main.includes('href="'+route+'"') && main.includes('href="'+url+'editions/C01/D1/p001/"'));
@@ -141,7 +184,7 @@ for(const item of records){
     assert.equal(archiveHash,original.hash);
     assert.equal(digest(normalized),archiveHash);
     const counts=stats[doc.title];
-    [1,+source,rows.length,doc.anchors.length,(html.match(/data-footnote-ref=/g)??[]).length,
+    [1,+source,rows.length,doc.anchors.length,(html.match(/data-footnote-ref=/g)??[]).length-extra,
       (html.match(/class="ol-text-tag"/g)??[]).length].forEach((v,i)=>counts[i]+=v);
     if(two) books.set(id,[doc.anchors,sources]);
   } else {
@@ -151,6 +194,13 @@ for(const item of records){
   }
 }
 assert.equal(added.size,306);
+assert.equal(shapes.size,991);
+assert.equal(migrated['대승현론'],194);
+assert.equal(migrated['삼론현의'],37);
+assert.equal(migrated['아비달마장엄'],996);
+assert.equal(migrated['명료한 뜻풀이'],439);
+assert.equal(migrated['중관론소'],2);
+console.log('판별 구절 순서와 제목 계층 대조',shapes.size,'편 · 본문에서 각주로 이동',migrated);
 assert.deepEqual(totals,{'명료한 뜻풀이':[110,55,1153],'아비달마장엄':[64,32,1435],'중관론소':[438,219,1357]});
 console.log('추가 문헌 · 판, 편, 구절',totals);
 assert.equal(seen.size,frozen.size);

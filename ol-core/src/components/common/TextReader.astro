@@ -24,7 +24,6 @@ import DocumentTags from './DocumentTags.astro';
 import { categoryUrl, materialLabel, type Entry, type Library } from '../../lib/library';
 import { translationGuide } from '../../data/nav';
 import type { TextPart } from '../../lib/text-materials';
-import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { readerTocHeadings } from '../../lib/reader-toc';
 import TextReaderToc from './TextReaderToc.astro';
 import { historyUrl, openReading, editionUrl, editionAnchor, translationHeadings } from '../../lib/translation';
@@ -40,6 +39,8 @@ const { entry, series, part: currentPart, index, edition } = Astro.props;
 const reading = entry.collection === 'published' ? await openReading(entry, edition) : undefined;
 const book=entry.data.archived ? personalEdition(entry.data.url,edition) : undefined;
 const peer=book?.peer;
+const bibliography=book && (typeof book.location==='object' ? book.location.edition :
+  book.location.startsWith('[^배포-출처]: ') ? book.location.slice('[^배포-출처]: '.length) : book.doc.title);
 const readerTitle = reading?.primary.v4 || reading?.multiWork ? reading.primary.metadata.title : entry.data.title;
 const latest = reading?.editions.find(item => item.latest);
 const active = reading?.editions.find(item => item.current);
@@ -63,13 +64,13 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
 ---
 <BaseLayout pagefindBody={!edition} title={`${readerTitle}${reading ? ' · ' + editionSummary : ''} — ${series.label} · TEXT`} description={reading ? [editionSummary,reading.primary.metadata.author,reading.primary.warning].join(' · ') : entry.data.description} lang={entry.data.lang} academic
   pagefindMeta={{ id: entry.id, title: readerTitle, section: 'TEXT', sectionLabel: 'TEXT', category: entry.data.category, series: series.label, part: entry.data.part, breadcrumb: ['TEXT', entry.data.category, series.label, materialLabel(entry), editionSummary].filter(Boolean).join(' · ') }}>
-  <main data-personal-edition={book?.item.key} data-alignment-roles={book && Object.keys(book.exceptions).length?JSON.stringify(book.exceptions):undefined} data-personal-peer={peer && url(personalHref(peer))}
-    style={book ? "--edition-name:'"+book.item.label+"';--peer-name:'"+(peer?.label??'')+"'" : undefined} class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode="study" data-work={series.meta?.id ?? series.key} data-lang="both" data-pair={(book && !book.original && peer) || (reading?.primary.v4 && !reading.primary.v4.hasOriginal && reading.peers.length) ? 'versions' : 'source'} data-text-workspace>
+  <main data-personal-edition={book?.item.key} data-personal-peer={peer && url(personalHref(peer))}
+    class="ol-story-reader-page ol-story-doc-page ol-text-academic ol-text-reader" data-reader-section="text" data-mode="study" data-work={series.meta?.id ?? series.key} data-pair={(book && !book.original && peer) || (reading?.primary.v4 && !reading.primary.v4.hasOriginal && reading.peers.length) ? 'versions' : 'source'} data-text-workspace>
     <!-- Resolve the initial layout synchronously, before the parser reaches either panel. -->
     <script is:inline data-reader-view-init
       data-published={reading || book ? true : undefined}
       data-has-source={book?.original || reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal) ? true : undefined}
-      data-peer-anchors={peer?.key || reading?.peers.map(({key}) => [editionAnchor(key),'fn-'+key.replaceAll('/','-'),'ref-'+key.replaceAll('/','-')].join(' ')).join(' ') || undefined}>
+      data-peer-anchors={peer ? 'peer-'+peer.key.replaceAll('/','-') : reading?.peers.map(({key}) => [editionAnchor(key),'fn-'+key.replaceAll('/','-'),'ref-'+key.replaceAll('/','-')].join(' ')).join(' ') || undefined}>
       (() => {
         const script = document.currentScript;
         const root = script.parentElement;
@@ -84,13 +85,14 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
         if (peers.length) pairs.push('versions');
         state.mode = pick('view', pairs.length ? ['study','read','compare'] : ['study','read']) || 'study';
         state.pair = pick('compare', pairs) || state.pair;
-        if (pairs.includes('source')) state.lang = pick('language', ['ko','zh','both']) || (state.mode === 'read' ? 'ko' : 'both');
-        if (peers.some(prefix => location.hash.startsWith('#' + prefix + '-'))) {
+        if (script.hasAttribute('data-has-source') && /^#(?:source-|han-)/.test(location.hash)) {
+          state.mode = 'compare';
+          state.pair = 'source';
+        } else if (peers.some(prefix => location.hash.startsWith('#' + prefix + '-'))) {
           state.mode = 'compare';
           state.pair = 'versions';
         } else if (script.hasAttribute('data-published') && location.hash.startsWith('#passage-')) {
           state.mode = 'study';
-          state.lang = 'both';
         }
         const wide = matchMedia('(min-width: 1360px)').matches;
         const panels = wide && script.hasAttribute('data-published') &&
@@ -154,7 +156,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
         </div>
       </aside>
       <article class="ol-story-part-content ol-text-document" data-pagefind-body={!edition || undefined}>
-        <ReaderToolbar hasToc={headings.length > 0} hasOriginal={entry.data.hasOriginal ?? hasOriginalBlocks('body' in entry ? entry.body ?? '' : '')} currentUrl={citeUrl} title={book ? readerTitle+" · "+book.item.label : reading ? readerTitle + ' · ' + reading.primary.key : readerTitle} currentPart={currentPart} academic>
+        <ReaderToolbar hasToc={headings.length > 0} currentUrl={citeUrl} title={book ? readerTitle+" · "+book.item.label : reading ? readerTitle + ' · ' + reading.primary.key : readerTitle} currentPart={currentPart} academic>
           <ReaderModes {reading} {book} href={entry.data.url} />
         </ReaderToolbar>
         <div class="ol-text-reading-column">
@@ -165,7 +167,12 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
             <div>{reading.primary.metadata.author}</div>
             <p>{reading.primary.warning}</p>
           </div>}
-          {peer && <p hidden data-personal-message role="status"></p>}<div class="ol-story-chapter active">{reading ? <TranslationBody {reading} href={entry.data.url} /> : entry.collection !== 'published' && <ReaderBody searchOriginals><MaterialBody entry={entry}>{alternate ? <Fragment set:html={alternate.code}/> : Content && <Content />}</MaterialBody></ReaderBody>}</div>
+          {book && <div class="reading-notice" data-pagefind-ignore>
+            <strong>{book.item.key} · {book.item.label}</strong>
+            <div>{bibliography}</div>
+            <p>{book.model} · {book.checks.human?'인간 감수 완료':'인간 전편 감수 전'}</p>
+          </div>}
+          {peer && <p hidden data-personal-message role="status"></p>}<div class="ol-story-chapter active">{reading ? <TranslationBody {reading} href={entry.data.url} /> : entry.collection !== 'published' && <ReaderBody searchOriginals {book}><MaterialBody entry={entry}>{alternate ? <Fragment set:html={alternate.code}/> : Content && <Content />}</MaterialBody></ReaderBody>}</div>
           <div data-text-print-notes></div>
           <ContentRights data={book?.notice ? {...entry.data, copyrightNotice:book.notice.rights,
             ...(book.notice.license ? {license:"CC BY-NC-SA 4.0", licenseUrl:book.notice.license} : {})} : entry.data} />

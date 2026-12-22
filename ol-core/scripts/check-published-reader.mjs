@@ -167,7 +167,7 @@ for (const project of projects) for (const unit of project.library.units) {
       const ids=new Map(nodes.filter(n=>attr(n,'id')).map(n=>[attr(n,'id'),n]));
       assert.equal(ids.size,nodes.filter(n=>attr(n,'id')).length,route+' 중복 ID');
       assert.equal(nodes.some(n=>attr(n,'data-view')==='compare'),primary.v4.hasOriginal || peers.length>0,route);
-      assert.equal(nodes.some(n=>attr(n,'data-language')==='zh'),primary.v4.hasOriginal,route);
+      assert.ok(!nodes.some(n=>attr(n,'data-language')==='zh'),route);
       assert.ok(html.includes(primary.v4.commit) && html.includes(primary.v4.release),route);
       for(const name of ['checks','edition','manifest']) assert.ok(html.includes('/translation/standard/v2/'+projectId+'/'+primary.citation+'/'+name+'.json'));
       for(const p of primary.paragraphs) {
@@ -378,6 +378,7 @@ for (const project of projects) for (const unit of project.library.units) {
     cards.forEach((card,i)=>verifyModels(card,keys[i],true));
     assert.equal(nodes.filter(n=>attr(n,'data-revision')).length,primary.comparison.changes.length,route);
     assert.equal(nodes.filter(n=>attr(n,'data-variant')).length,primary.variants.length,route);
+    assert.doesNotMatch(html,/data-original-toggle|data-reader-original|<small[^>]*>편집 소제목<\/small>/,route);
     assert.doesNotMatch(html,/D2 → D1|원문 · B|예시 판|시나리오/);
     const rail = walk(nodes.find(n=>attr(n,'data-text-reader-links')!==undefined));
     const front=['01','02','03','04','05'];

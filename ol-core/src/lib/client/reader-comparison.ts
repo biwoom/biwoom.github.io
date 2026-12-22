@@ -27,7 +27,6 @@ function renderPeer(data:ComparisonData,button:HTMLButtonElement) {
     heading.id=block+'-title';
     if(row.role==='main') {
       heading.dataset.headingSegment=row.id;
-      heading.append(element('small','','편집 소제목'));
     }
     heading.append(row.title);
     target.append(heading);

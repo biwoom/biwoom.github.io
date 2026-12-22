@@ -1,3 +1,4 @@
+import {readerDocument} from '../../scripts/lib/reader-document.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -60,11 +61,18 @@ export function personalEdition(href:string,key?:string){
   const pairs=original?file('alignment.json').groups:[];
   if (rows.length!==pairs.length || pairs.some((g:{source:string;target:string},n:number)=>
     rows[n].id!==g.source||!doc.anchors.includes(g.target))) throw Error('대응 범위 오류');
-  const markdown:string=doc.body.replace(/<!-- source:(\d+) -->/g,(_:string,n:string)=>
-    '```original\n'+rows[+n-1].text+'\n```');
+  const {markdown,kinds}=readerDocument(doc.body);
+  type Source = {lang:string;text:string;address?:string};
+  const sources=new Map<string,Source>();
+  for (const [n,{target}] of pairs.entries()) {
+    if (sources.has(target)) throw Error('원문 대응 중복 '+target);
+    const {text,lang}=rows[n];
+    const address=lang==='lzh' ? text.match(/^\[([^\n]+)\]\n/) : null;
+    sources.set(target,{text:text.slice(address?.[0].length??0),address:address?.[1],lang});
+  }
   const exceptions=Object.fromEntries(pairs.filter((g:{target:string})=>roles[g.target])
     .map((g:{target:string})=>[g.target,roles[g.target]]));
-  return {item,list,checks,doc,original,markdown,exceptions,model,pair,basis:work.basis,notice:source?.notice,peer:list.find(row=>row!==item),
+  return {item,list,checks,doc,original,markdown,kinds,sources,location:manifest.location,exceptions,model,pair,basis:work.basis,notice:source?.notice,peer:list.find(row=>row!==item),
     files:Object.keys(manifest.files).concat('manifest.json')};
 }
 export type Personal = ReturnType<typeof personalEdition>;

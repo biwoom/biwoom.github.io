@@ -4,7 +4,6 @@ import { editionLabel } from "../../lib/translation-stages";
 import { memberships, isCompilation } from '../../lib/library-series';
 import { textSeriesIndex } from '../../data/nav';
 import SaveButton from "./SaveButton.astro";
-import { hasOriginalBlocks } from '../../../scripts/lib/markdown.mjs';
 import { literatureIndex, textIndex, translationGuide } from '../../data/nav';
 import { publicationDay } from '../../lib/home-archive';
 import { categoryUrl, getWorkEditions, materialLabel, type Library } from '../../lib/library';
@@ -21,7 +20,7 @@ const archiveLabel = series.literature ? '검토본' : '초역본·검토본';
 const archiveCount = series.entries.filter(entry => entry.data.archived).length;
 const first = units.length ? units[0] : series.entries[0];
 const reading = first?.collection === 'published' && await openReading(first);
-const withOriginal = first?.data.hasOriginal ?? (first && 'body' in first && hasOriginalBlocks(first.body ?? ''));
+const withOriginal = first?.data.hasOriginal;
 const personal = first?.data.archived ? versionsFor(first.data.url) : [];
 const added = !!personal[0]?.sourceKey;
 const noteLink = reading && reading.primary.paragraphs.some(p => p.notes.length);
@@ -75,17 +74,16 @@ const heading = series.literature ? literatureIndex : textIndex;
         {reading && <><dt>첫 편 최신 공개판</dt><dd>{reading.primary.key} · {reading.date} 발행</dd></>}
       </dl>
       {first && <div class="row reading-links" role="group" aria-label="첫 자료 열람">
-        <a class="button-link primary" href={url(first.data.url)+'?view=study&language=both'}>{withOriginal ? '원문과 번역 읽기' : '학술 보기'} →</a>
-        <a class="button-link" href={url(first.data.url)+'?view=read&language=ko'}>한국어 읽기 →</a>
+        <a class="button-link primary" href={url(first.data.url)+'?view=study'}>학술 보기 →</a>
+        <a class="button-link" href={url(first.data.url)+'?view=read'}>한국어 읽기 →</a>
         {first.data.archived && <>
           {withOriginal && <a class="button-link" href={url(first.data.url)+'?view=compare&compare=source'}>원문 대조 →</a>}
           {personal.length>1 && <a class="button-link" href={url(first.data.url)+'?view=compare&compare=versions&against='+encodeURIComponent(added?'C01/D1/p001':'C01/D2/p001')}>초역본과 검토본 대조 →</a>}
         </>}
         {reading && <>
-          {(!reading.primary.v4 || reading.primary.v4.hasOriginal) && <><a class="button-link" href={url(first.data.url)+'?view=study&language=zh'}>원문 읽기 →</a>
-          <a class="button-link" href={url(first.data.url)+'?view=compare&compare=source'}>대조 읽기 →</a></>}
+          {(!reading.primary.v4 || reading.primary.v4.hasOriginal) && <a class="button-link" href={url(first.data.url)+'?view=compare&compare=source'}>원문 대조 →</a>}
           {!!reading.peers.length && <a class="button-link" href={url(first.data.url)+'?view=compare&compare=versions&against='+encodeURIComponent(reading.peers[0].key)}>번역판 대조 →</a>}
-          {noteLink && <a class="button-link" href={url(first.data.url)+'?view=study&language=both#ol-reader-footnotes'}>각주 모음 →</a>}
+          {noteLink && <a class="button-link" href={url(first.data.url)+'?view=study#ol-reader-footnotes'}>각주 모음 →</a>}
         </>}
       </div>}
       {first && <p class="meta">첫 자료 · {first.data.title}</p>}

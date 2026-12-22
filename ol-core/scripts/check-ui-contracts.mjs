@@ -9,7 +9,6 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import sharp from "sharp";
 import { parse as parseHtml } from "parse5";
-import { hasOriginalBlocks } from "./lib/markdown.mjs";
 import { syncMediaGallery, getMediaCategories } from "./lib/media-gallery.mjs";
 import { readHomeArticleIndex, readHomeArticles, readHomeSeries } from "./lib/home-articles.mjs";
 import { readHomeHtmlCards, selectTodayArticles } from "./lib/home-html-cards.mjs";
@@ -126,12 +125,7 @@ for (const file of Object.values(gentiumFiles)) {
 assert.ok(fs.readFileSync(path.join(dist, 'fonts/gentium/OFL.txt'), 'utf8').includes('SIL OPEN FONT LICENSE'));
 assert.ok(!css.includes('/fonts/gentium/'), 'Gentium URLs are rendered in the reader head');
 rule(".ol-story-reader-page.ol-story-doc-page [data-reader-scalable]", /font-size:calc/);
-rule(".ol-story-doc-page [data-reader-original] pre", /font-size:18px/);
-rule(".ol-story-doc-page [data-reader-original] pre code", /font-size:calc\(1em\s*\*\s*var\(--ol-reader-font-scale,1\)\)/);
-rule(".ol-story-doc-page [data-reader-original] pre", /white-space:pre-wrap/);
-rule(".ol-story-doc-page [data-reader-original] pre", /background-color:var\(--ol-text-soft,\s*var\(--ol-surface-2\)\)!important/);
-rule(".ol-story-doc-page [data-reader-original] pre", /color:var\(--ol-ink\)!important/);
-rule(".ol-original-toggle [data-original-label]", /display:none/);
+
 rule(".ol-ebook-dialog", /position:fixed/);
 rule(".ol-ebook-dialog", /inset:0/);
 rule(".ol-ebook-dialog", /margin:auto/);
@@ -286,20 +280,15 @@ for (const [source, record] of Object.entries(registry.files)) {
     const init = html.indexOf('data-reader-view-init');
     assert.ok(init > html.indexOf(main) && init < html.indexOf('data-reader-resizable-grid'), record.url);
     assert.ok(html.includes('data-view="read"') && html.includes('data-view="study"'), record.url);
-    assert.equal(html.includes('data-view="compare"'), html.includes('data-personal-edition=') && (!!editionPaths()?.files[source] || hasOriginalBlocks(fs.readFileSync(file,'utf8'))), record.url);
+    assert.equal(html.includes('data-view="compare"'), html.includes('data-personal-edition=') && (!!editionPaths()?.files[source] || html.includes('data-compare="source"')), record.url);
     assert.equal((html.match(/data-text-list-content/g) ?? []).length, 1);
     assert.equal((html.match(/data-text-panel-slot/g) ?? []).length, 1);
     assert.match(html, /data-text-panel="toc"/);
     assert.match(html, /data-text-panel="footnotes"/);
   }
   if (isLibrary) {
-    const original = hasOriginalBlocks(fs.readFileSync(file, 'utf8'));
-    assert.equal(html.includes('data-original-toggle'), original, `${record.url}: original control only for marked documents`);
-    assert.equal(html.includes('data-reader-original'), original, `${record.url}: original source wrapper rendered`);
-    if (original) {
-      assert.match(html, /data-(?:text|story)-left-toggle[\s\S]*data-original-toggle[\s\S]*class="ol-story-part-tools"/);
-      assert.match(html, /data-original-toggle[^>]*aria-pressed="false"[^>]*aria-label="원문 숨기기"/);
-    }
+    assert.doesNotMatch(html,/data-original-toggle|data-reader-original|원문 숨기기|data-languages/,record.url);
+    assert.equal(html.includes('class="reading-source"'),html.includes('data-compare="source"'),record.url);
   }
   if (collection === "text") {
     classes(html, ["ol-text-academic", "ol-text-workspace-grid", "ol-text-reader-rail"], record.url);
@@ -325,7 +314,9 @@ for (const [source, record] of Object.entries(registry.files)) {
       assert.match(notesDialog, /data-footnotes/);
       assert.ok(!notesDialog.includes('data-footnote-backref'), `${record.url}: no original Markdown backreferences`);
       const controls = [...notesDialog.matchAll(/<li\b[^>]*data-footnote-return="#([^"]+)"/g)];
-      assert.ok(controls.length > 0, `${record.url}: note return targets`);
+      if (notesDialog.includes('data-empty-notes')) {
+        assert.ok(html.includes('data-personal-peer=') && !html.includes('data-footnote-ref=') && notesDialog.includes('이 판에는 각주가 없습니다.'),record.url);
+      } else assert.ok(controls.length > 0, `${record.url}: note return targets`);
       for (const [, id] of controls) {
         assert.ok(html.includes(`id="${id}"`), `${record.url}: note return destination`);
       }
@@ -640,8 +631,8 @@ for (const section of ["text"]) {
     assert.ok(overview, url);
     classes(detail, ["edition-archive", "layout-c", "ol-text-library-grid", "ol-text-filter", "ol-text-material-group", "ol-text-bibliography"], url);
     classes(overview, ["crumb", "overview", "material-list", "reading-links"], url);
-    assert.match(overview, /class="button-link primary" href="[^"]+\?view=study&amp;language=both"/, url);
-    assert.match(overview, /class="button-link" href="[^"]+\?view=read&amp;language=ko"/, url);
+    assert.match(overview, /class="button-link primary" href="[^"]+\?view=study"/, url);
+    assert.match(overview, /class="button-link" href="[^"]+\?view=read"/, url);
     assert.equal(overview.match(/class="overview-card"/g)?.length, 2, url);
     assert.ok(overview.includes('href="#text-materials"') && overview.includes('href="#text-intro"'), url);
     assert.ok(detail.includes('id="text-material-search"') && detail.includes('id="text-intro"'), url);

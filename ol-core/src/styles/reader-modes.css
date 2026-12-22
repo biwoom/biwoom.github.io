@@ -30,7 +30,6 @@
   border:0; background:transparent; border-radius:5px; cursor:pointer;
 }
 .ol-text-reader .reading-options button:hover,.ol-text-reader .reader-aids button[aria-expanded=true] {background:var(--ol-text-selected);color:var(--ol-accent)}
-.ol-text-reader:not([data-text-ready])[data-mode=read] [data-reader-original] {display:none}
 .ol-text-reader[data-mode=study] .reading-switch [data-view=study],
 .ol-text-reader[data-mode=read] .reading-switch [data-view=read],
 .ol-text-reader[data-mode=compare] .reading-switch [data-view=compare],
@@ -67,7 +66,6 @@
 @container tools (max-width: 675px) {
   .edition-choice + .reader-switches {order:3; flex:1 0 100%; justify-content:space-between}
   .edition-choice summary span {display:inline}
-  .ol-reader-toolbar .ol-text-tool-btn [data-original-label] {display:none}
 }
 @container tools (max-width: 480px) {
   .edition-choice summary span,.reader-aids .reader-icon {display:none}
@@ -131,7 +129,6 @@
   scroll-margin-top:calc(var(--ol-text-tools-height, 60px) + 1rem);
 }
 .ol-text-reader .reading-target h3.edition-heading {font-size:1em; color:var(--ol-accent)}
-.edition-heading small {display:block; letter-spacing:.04em}
 .edition-heading.additional:target {text-decoration:underline; text-underline-offset:.26em}
 .reading-target .inline-title {font-size:.92em; color:var(--ol-ink-2)}
 .reading-target [data-translation-run] {white-space:pre-line}
@@ -141,9 +138,8 @@
 .reading-study {margin-top:1rem}
 .reading-translation .reading-study p {margin:.5em 0}
 [data-mode=read] :is(.reading-study,.reading-address,.reading-columns small:not(.source-note small)),
-[data-mode=compare] [data-languages],[data-mode]:not([data-mode=compare]) [data-comparisons],
-[data-mode]:not([data-mode=compare])[data-lang=ko] .reading-source,
-[data-mode]:not([data-mode=compare])[data-lang=zh] .reading-target,
+[data-mode]:not([data-mode=compare]) [data-comparisons],
+[data-mode]:not([data-mode=compare]) .reading-source,
 [data-mode=compare][data-pair=versions] .reading-source,
 [data-mode]:not([data-mode=compare][data-pair=versions]) [data-other],
 .ol-text-reader [data-other][hidden] {display:none !important}

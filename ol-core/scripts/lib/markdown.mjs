@@ -10,9 +10,3 @@ export const markdownRemarkPlugins = [remarkGfm, remarkCjkFriendly];
 // Never cache trees: remark-content transforms them in place.
 const parser = unified().use(remarkParse).use(markdownRemarkPlugins).freeze();
 export const markdownTree = body => parser.parse(body);
-
-export const isOriginalBlock = node => node.type === 'code' && node.lang === 'original';
-export function hasOriginalBlocks(body) {
-  const contains = node => isOriginalBlock(node) || (node.children ?? []).some(contains);
-  return contains(markdownTree(body));
-}

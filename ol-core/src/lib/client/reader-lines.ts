@@ -1,6 +1,6 @@
 import { colors, items, save, watch, type Color, type Line, type Source } from './shelf';
 
-const blocks = 'p,li,h1,h2,h3,h4,h5,h6,td,th,figcaption,blockquote,pre,dt,dd,[data-reader-original]';
+const blocks = 'p,li,h1,h2,h3,h4,h5,h6,td,th,figcaption,blockquote,pre,dt,dd';
 const skip = 'sup,button,script,style,.reading-address,.reading-study,small[data-pagefind-ignore],.footnotes';
 
 // Count text, not markup. Footnote labels are different between editions.
@@ -113,7 +113,7 @@ export function initLines(doc: Source) {
     }
     const line: Line = old ?? {...doc, edition, href:target?.dataset.cite || doc.href,
       kind:'line', id:crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join('-'), time:Date.now(), color:'yellow', start, quote, block:key,
-      source:!!block.closest('.reading-source,[data-reader-original]'),
+      source:!!block.closest('.reading-source'),
       passage:block.closest('[data-segment]')?.id || block.id || undefined};
     display(line,range.getBoundingClientRect());
   }

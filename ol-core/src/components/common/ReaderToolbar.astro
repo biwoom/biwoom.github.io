@@ -3,8 +3,8 @@ import type { Library } from "../../lib/library";
 import ReaderIcon from './ReaderIcon.astro';
 import ReaderCopyControl from './ReaderCopyControl.astro';
 import ReaderFontControl from './ReaderFontControl.astro';
-interface Props { hasToc: boolean; hasOriginal?: boolean; currentUrl: string; title: string; currentPart?: Library["parts"][number]; academic?: boolean; }
-const { hasToc, hasOriginal = false, currentUrl, title, academic = false } = Astro.props;
+interface Props { hasToc: boolean; currentUrl: string; title: string; currentPart?: Library["parts"][number]; academic?: boolean; }
+const { hasToc, currentUrl, title, academic = false } = Astro.props;
 ---
           <div class="ol-reader-toolbar" data-reader-font-toolbar>
             <div class="ol-reader-navigation-tools">
@@ -12,10 +12,6 @@ const { hasToc, hasOriginal = false, currentUrl, title, academic = false } = Ast
             {academic && <button class="ol-text-tool-btn" type="button" data-reading-toggle
               aria-label="읽기 설정 열기" title="읽기 설정 열기" aria-expanded="false" aria-controls="ol-reading-options">
               <ReaderIcon name="settings" />
-            </button>}
-            {hasOriginal && <button class="ol-text-tool-btn ol-original-toggle" type="button" data-original-toggle aria-pressed="false" aria-label="원문 숨기기" title="원문 숨기기">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18" data-original-slash /></svg>
-              <span data-original-label>원문 숨기기</span>
             </button>}
             </div>
             <div class="ol-story-part-tools" data-reader-font-tools>

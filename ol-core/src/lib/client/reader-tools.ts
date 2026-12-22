@@ -101,10 +101,6 @@ export function initReaderTools() {
         : prior ?? hashTarget(note.dataset.footnoteReturn ?? "");
       if (!reference) return;
       event.preventDefault();
-      // A reader may open the notes drawer while only the original is visible.
-      if (reader.dataset.lang === 'zh' && reader.dataset.mode !== 'compare' && reference.hasAttribute('data-note')) {
-        reader.querySelector<HTMLButtonElement>('[data-language="both"]')?.click();
-      }
       history.replaceState(null, "", `#${encodeURIComponent(reference.id)}`);
       const restore = () => {
         reference.scrollIntoView({block:'center'});
@@ -129,7 +125,7 @@ export function initReaderTools() {
     };
     window.addEventListener("hashchange", followHash);
     bindRefs();
-    if (reader.querySelector('[data-peer-message]')) reader.addEventListener('reader:comparison-ready', () => {
+    reader.addEventListener('reader:comparison-ready', () => {
       bindRefs();
       followHash();
     });
@@ -157,7 +153,7 @@ export function initReaderFont(reader: HTMLElement, targetSelector: string) {
   } catch { /* Reading controls also work when storage is unavailable. */ }
   // Measure the existing cascade, including responsive heading/table/code sizes.
   const targets = Array.from(reader.querySelectorAll<HTMLElement>(targetSelector))
-    .filter(el => !el.closest('[data-reader-original]'));
+    .filter(el => !el.closest('.reading-source'));
   const measure = () => {
     // Initial CSS already uses the saved scale. Measure at 100% to avoid
     // multiplying it a second time, including after a responsive resize.

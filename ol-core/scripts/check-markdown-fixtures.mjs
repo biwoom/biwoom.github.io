@@ -6,7 +6,7 @@ import { textOf, firstHeading, excerpt } from './lib/content.mjs';
 import rehypeReaderFootnotes from './rehype-reader-footnotes.mjs';
 import path from 'node:path';
 import remarkContent from './remark-content.mjs';
-import { hasOriginalBlocks } from './lib/markdown.mjs';
+import { readerDocument } from './lib/reader-document.mjs';
 import { checkBuiltLinks } from './check-built-links.mjs';
 import { sitePath } from '../../site-config.mjs';
 import fs from 'node:fs';
@@ -108,18 +108,31 @@ for (const section of ['text', 'story']) test(`${section.toUpperCase()} footnote
   assert.match(code, /<section[^>]*data-footnotes[\s\S]*<li [^>]*data-footnote-return[^>]*>[\s\S]*<p>앞 <a href="https:\/\/example\.com\/source" class="ol-footnote-source-link" target="_blank" rel="noopener">출처<\/a> 뒤\s*<\/p>/);
 });
 
-for (const section of ['text', 'story']) test(`marked ${section.toUpperCase()} originals preserve literal source text while ordinary code and inline code stay separate`,async()=>{
-  const renderer=await createMarkdownProcessor({remarkPlugins:[...markdownRemarkPlugins,remarkContent],rehypePlugins:[rehypeReaderFootnotes]});
-  const source='# 번역\n\n번역문입니다.\n\n```original\n一切法 <原文> & **文字**\n第二行\n```\n\n```text\nordinary code\n```\n\n`inline original`';
-  const result=(await renderer.render(source,{fileURL:new URL(`file://${path.resolve(`content/${section}/category/work/part/example.md`)}`)})).code;
-  assert.equal((result.match(/data-reader-original/g)??[]).length,1);
-  assert.match(result,/一切法 (?:&lt;|&#x3C;)原文(?:&gt;|>) (?:&#x26;|&amp;) \*\*文字\*\*/);
-  assert.ok(result.includes('第二行'));assert.ok(result.includes('ordinary code'));assert.ok(result.includes('<code>inline original</code>'));
-  assert.equal(hasOriginalBlocks(source),true);
-  assert.equal(hasOriginalBlocks('`original`\n\n```text\noriginal\n```'),false);
-  assert.equal(hasOriginalBlocks('````text\n```original\n例\n```\n````'),false);
+for (const section of ['text', 'story']) test(section+' rejects original fences but keeps ordinary code',async()=>{
+  const renderer=await createMarkdownProcessor({remarkPlugins:[...markdownRemarkPlugins,remarkContent],syntaxHighlight:false});
+  const options={fileURL:new URL(`file://${path.resolve(`content/${section}/category/work/part/example.md`)}`)};
+  await assert.rejects(renderer.render('```original\n原文\n```',options),/대조 자료/);
+  const {code}=await renderer.render('```text\nordinary code\n```\n\n`inline original`',options);
+  assert.match(code,/<pre><code/);
+  assert.match(code,/<code>inline original<\/code>/);
 });
 
+test('translator notes preserve nested glosses, links, attribution and sentence order',()=>{
+  const {markdown,kinds,notes}=readerDocument('첫째. [번역자 주: 해석[釋]과 [전거](https://example.org).] 둘째.{역자주：뜻.}\n\n〔역주〕 판본.\n\n[문] [생략한 말] 셋째.[^n]\n\n[^n]: **번역자 주.** 판독.');
+  assert.match(markdown,/첫째\.\[\^bw-note-1\] 둘째\.\[\^bw-note-2\]\[\^bw-note-3\]/);
+  assert.ok(markdown.includes('[문] [생략한 말] 셋째.[^n]'));
+  assert.ok(notes[0].endsWith('해석[釋]과 [전거](https://example.org).'));
+  assert.equal(kinds.get('n'),'역주');
+  assert.equal(kinds.size,4);
+  assert.throws(()=>readerDocument('본문 [역주: 미완'),/닫는 괄호/);
+  const variants=readerDocument('그리한다.〔이 문답은 세라제판의 부정형을 따랐다.〕 [수식어의 연결은 미정이다.] [문]〔보충 풀이 · 본래의 설명〕');
+  assert.equal(variants.notes.length,2);
+  assert.ok(variants.markdown.startsWith('그리한다.[^bw-note-1][^bw-note-2] [문]〔보충 풀이 · 본래의 설명〕'));
+  assert.equal(variants.kinds.get('bw-note-2'),'역주');
+  const cited=readerDocument('본문. [수식어의 연결은 미정이다[^n].]\n\n[^n]: 출전.');
+  assert.ok(cited.markdown.startsWith('본문.[^bw-note-1][^n]'));
+  assert.deepEqual(cited.notes,['[^bw-note-1]: 수식어의 연결은 미정이다.']);
+});
 
 test('BLOG and permanent pages keep original-labelled fences as ordinary code',async()=>{
   const renderer=await createMarkdownProcessor({remarkPlugins:[...markdownRemarkPlugins,remarkContent],syntaxHighlight:false});

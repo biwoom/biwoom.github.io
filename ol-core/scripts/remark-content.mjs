@@ -2,7 +2,6 @@ import { PROJECT_ROOT, contentFile, normalizeContentPath, relativeContentPath } 
 import fs from "node:fs";
 import { visit } from "unist-util-visit";
 import { readRegistry, referenceTarget, textOf } from "./lib/content.mjs";
-import { isOriginalBlock } from "./lib/markdown.mjs";
 import { sitePath } from "../../site-config.mjs";
 export function resolveReference(source, url, registry = readRegistry(), root = PROJECT_ROOT) {
   if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url) && !url.startsWith("content-asset:")) return url;
@@ -69,16 +68,8 @@ export default function remarkContent({ root = PROJECT_ROOT } = {}) {
     );
     if (first >= 0) tree.children.splice(first, 1);
     visit(tree, (node) => {
-      if (/^(text|story)\//.test(source) && isOriginalBlock(node)) {
-        // A dedicated wrapper survives code highlighting. HAST text nodes keep
-        // markup-like source characters literal, without HTML interpolation.
-        node.type = 'original';
-        node.data = {
-          hName: 'div', hProperties: { 'data-reader-original': '' },
-          hChildren: [{ type: 'element', tagName: 'pre', properties: {}, children: [
-            { type: 'element', tagName: 'code', properties: {}, children: [{ type: 'text', value: node.value + '\n' }] },
-          ] }],
-        };
+      if (/^(text|story)\//.test(source) && node.type==='code' && node.lang==='original') {
+        throw Error('원문은 공개가 허용된 구절의 대조 자료로 제공하세요. '+source);
       }
       if (
         (node.type === "link" ||

@@ -43,7 +43,7 @@ test('original index takes visible text and rendered anchors from the public rea
       <p>先行段落</p>
       <h2 id="첫-절">첫 절</h2>
       <p>夫<em>無常</em>者遷流。&amp; <span hidden>秘文</span></p>
-      <pre data-reader-original><code>色即是空</code></pre>
+      <div class="reading-source"><p>色即是空</p></div>
       <p data-pagefind-ignore>秘文</p>
       <ul><li><p id="별도">無常</p></li></ul>
     </div>

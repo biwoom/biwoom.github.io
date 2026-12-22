@@ -18,7 +18,6 @@ import {
 import DocumentTags from "./DocumentTags.astro";
 import { url } from "../../lib/url";
 import { LIBRARY_LABELS } from "../../lib/site-config";
-import { hasOriginalBlocks } from "../../../scripts/lib/markdown.mjs";
 import { readerTocHeadings } from "../../lib/reader-toc";
 interface Props {
   entry: Entry;
@@ -166,7 +165,7 @@ const hasToc = headings.length > 0;
         </aside>
 
         <article class="ol-story-part-content" data-pagefind-body>
-          <ReaderToolbar hasToc={hasToc} hasOriginal={hasOriginalBlocks('body' in entry ? entry.body ?? '' : '')} currentUrl={currentUrl} title={entry.data.title} currentPart={currentPart} />
+          <ReaderToolbar hasToc={hasToc} currentUrl={currentUrl} title={entry.data.title} currentPart={currentPart} />
 
           <header class="ol-story-part-content-head">
             <div>

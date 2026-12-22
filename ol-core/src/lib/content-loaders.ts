@@ -7,7 +7,8 @@ import { normalize, mediaEntries, readRegistry, parse, isPublicSource, hash } fr
 import { watchContent } from "../../scripts/lib/watch-content.mjs";
 import { acceptsCollectionChange, isDocumentEdit, isNewsContentChange, registryPolicy, refreshMode } from "../../scripts/lib/content-refresh.mjs";
 import { digest, resultCache, markdownRules } from '../../scripts/lib/incremental.mjs';
-import { markdownTree, isOriginalBlock } from '../../scripts/lib/markdown.mjs';
+import { personalEdition } from './personal-editions';
+import { markdownTree } from '../../scripts/lib/markdown.mjs';
 import { visit } from 'unist-util-visit';
 import { resolveReference } from '../../scripts/remark-content.mjs';
 import { prepare } from "../../scripts/prepare-content.mjs";
@@ -32,15 +33,15 @@ async function loadArchive(context: Parameters<Loader["load"]>[0], registry: Ret
     const targets = (refs: string[]) => digest(refs.map(url => resolveReference(key,url,registry)));
     let entry = cache.read(id,fingerprint);
     if (!entry || targets(entry.refs) !== entry.targets) {
-      const {body} = parse(source);
+      const book = personalEdition(record.url);
+      const {body} = parse(book.markdown);
       const refs: string[] = [];
-      let hasOriginal = false;
+      const hasOriginal = book.original;
       visit(markdownTree(body), node => {
-        if (isOriginalBlock(node)) hasOriginal = true;
         if ('url' in node && typeof node.url === 'string') refs.push(node.url);
       });
       const data = {...normalize(key,source,registry), archived:true, hasOriginal};
-      const rendered = await context.renderMarkdown(source,{fileURL:pathToFileURL(filePath)});
+      const rendered = await context.renderMarkdown(book.markdown,{fileURL:pathToFileURL(filePath)});
       entry = cache.write(id,fingerprint,{data,body,rendered,refs,targets:targets(refs)});
     }
     const data = await context.parseData({id,data:entry.data,filePath});

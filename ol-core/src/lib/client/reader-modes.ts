@@ -75,7 +75,7 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
       choices[next].focus();
     });
   }
-  const groups = { mode:'view', lang:'language', pair:'compare' };
+  const groups = { mode:'view', pair:'compare' };
   const storage = 'biwoom:reader:v1:' + root.dataset.work;
   const params = new URLSearchParams(location.search);
   // TextReader has already resolved the link, saved settings and initial panel layout.
@@ -117,24 +117,11 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
     peerMenu!.querySelector('summary')!.focus({preventScroll:true});
     if (current && top!==undefined) window.scrollBy(0,current.getBoundingClientRect().top-top);
   });
-  const apply = (modeChange:boolean, initial = false) => {
+  const apply = (modeChange:boolean) => {
     for (const [attr,key] of Object.entries(groups)) {
       for (const button of buttons(key)) button.setAttribute('aria-pressed', String(root.dataset[attr] === button.dataset[key]));
     }
     showPeer();
-    if (modeChange || initial || root.dataset.personalEdition) {
-      const original = root.querySelector<HTMLButtonElement>('[data-original-toggle]');
-      const hideOriginal = root.dataset.personalEdition
-        ? root.dataset.mode!=='compare' && root.dataset.lang==='ko' : root.dataset.mode==='read';
-      if (original && (original.getAttribute('aria-pressed') === 'true') !== hideOriginal) {
-        const lang=root.dataset.lang;
-        original.click();
-        if(root.dataset.personalEdition && lang) {
-          root.dataset.lang=lang;
-          for(const b of buttons('language')) b.setAttribute('aria-pressed',String(b.dataset.language===lang));
-        }
-      }
-    }
     if (modeChange) root.dispatchEvent(new Event('reader:view'));
   };
   for (const [attr,key] of Object.entries(groups)) {
@@ -142,7 +129,6 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
       const current = position() ?? document.getElementById(location.hash.slice(1))?.closest<HTMLElement>('[data-segment]');
       const top = current?.getBoundingClientRect().top;
       root.dataset[attr] = button.dataset[key];
-      if (attr === 'mode' && root.dataset.mode !== 'compare') root.dataset.lang = root.dataset.mode === 'read' ? 'ko' : 'both';
       apply(attr === 'mode');
       const address = new URL(location.href);
       const state = new URLSearchParams();
@@ -151,6 +137,7 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
         address.searchParams.set(param,root.dataset[name]!);
       }
       address.searchParams.delete('panels');
+      address.searchParams.delete('language');
       // A heading number only identifies a location in one edition.
       const destination = document.getElementById(location.hash.slice(1));
       if (destination?.dataset?.headingSegment && !destination.getClientRects().length) {
@@ -175,15 +162,15 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
     against=deferredHash;
     root.dataset.mode='compare'; root.dataset.pair='versions';
   } else if (hash?.id?.startsWith('passage-') || hash?.matches('.reading-address')) {
-    root.dataset.mode='study'; root.dataset.lang='both';
+    root.dataset.mode='study';
   } else if (translated && hash?.closest('[data-other]')) {
     const key=hash.closest<HTMLElement>('[data-other]')?.dataset.other;
     against=peers.find(b=>b.dataset.against===key) ?? against;
     root.dataset.mode='compare'; root.dataset.pair='versions';
   } else if (hash?.closest('.reading-source')) {
-    root.dataset.lang='both'; root.dataset.pair='source';
-  } else if (hash?.closest('.reading-target')) root.dataset.lang='both';
-  apply(root.dataset.mode !== initialMode && !root.dataset.initialPanel, true);
+    root.dataset.mode='compare'; root.dataset.pair='source';
+  }
+  apply(root.dataset.mode !== initialMode && !root.dataset.initialPanel);
   delete root.dataset.initialPanel;
   for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-edition-link]')) {
     link.addEventListener('click', () => {

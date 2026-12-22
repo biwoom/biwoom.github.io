@@ -74,7 +74,7 @@ const rows = primary.paragraphs.map(p => {
           return <div class="reading-target" lang={doc.v4?.targetLang??'ko'} dir={row.dir} data-format={row.format} data-other={i>0 ? doc.key : undefined} hidden={i>1} data-pagefind-ignore={i>0 || doc.v4?.search===false || undefined} data-research={summary} data-version-date={doc.date} data-version={doc.key} data-cite={cite}>
             <small data-pagefind-ignore>{label} · {doc.label}{i === 0 && <span class="reading-current">현재 판</span>}</small>
             {row.role==='main'
-              ? <h2 class="edition-heading" id={titleId} data-heading-segment={p.id}><small data-pagefind-ignore>편집 소제목</small>{row.title}</h2>
+              ? <h2 class="edition-heading" id={titleId} data-heading-segment={p.id}>{row.title}</h2>
               : <div class="inline-title" id={titleId}>{row.title}</div>}
             {lines.map(({heading,pieces},k)=>{
               const Tag=heading?.level===2 ? 'h2' : 'h3';

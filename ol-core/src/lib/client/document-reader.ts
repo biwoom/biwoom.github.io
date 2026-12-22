@@ -1,10 +1,8 @@
 import { createReaderDrawer } from "./reader-drawer";
 import { initReaderTools } from "./reader-tools";
-import { initOriginalToggle } from "./reader-original";
 import { initReaderCopy } from "./reader-copy";
 
 export function initDocumentReader() {
-  initOriginalToggle();
   const story = document.querySelector<HTMLElement>(".ol-story-doc-page:not(.ol-text-reader)");
   const focusButton = story?.querySelector<HTMLButtonElement>("[data-story-focus]");
   focusButton?.addEventListener("click", () => {
@@ -46,10 +44,6 @@ export function initDocumentReader() {
       const heading = document.getElementById(decodeURIComponent(fragment.slice(1)));
       if (!heading) return;
       event.preventDefault();
-      const workspace = heading.closest<HTMLElement>('[data-text-workspace]');
-      if (heading.matches('[data-heading-segment]') && workspace?.dataset.lang==='zh' && workspace.dataset.mode!=='compare') {
-        workspace.querySelector<HTMLButtonElement>('[data-language="both"]')?.click();
-      }
       if (drawer.dataset.docked === "true") {
         history.replaceState(null, "", `#${encodeURIComponent(heading.id)}`);
         heading.scrollIntoView({ block: "start" });

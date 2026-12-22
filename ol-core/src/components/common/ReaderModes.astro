@@ -38,9 +38,6 @@ const parallel=sourceAvailable || !!reading?.peers.length || !!book?.peer;
       {parallel && <button type="button" data-view="compare" title={sourceAvailable ? "대조 · 원문이나 다른 판과 비교" : "대조 · 두 번역판을 구절별로 비교"}><ReaderIcon name="compare" />대조</button>}
     </div>
     {book && (book.original || book.peer) && <>
-      {book.original && <div class="reading-switch" role="group" aria-label="본문 언어" data-languages>
-        <button type="button" data-language="ko">한국어</button><button type="button" data-language="zh">원문</button><button type="button" data-language="both">병기</button>
-      </div>}
       <div class="reading-switch" role="group" aria-label="대조 방식" data-comparisons>
         {book.original && <button type="button" data-compare="source">원문과 번역</button>}
         {book.peer && <button type="button" data-compare="versions">두 번역판</button>}
@@ -51,11 +48,6 @@ const parallel=sourceAvailable || !!reading?.peers.length || !!book?.peer;
       </details>}
     </>}
     {reading && parallel && <>
-      {sourceAvailable && <div class="reading-switch" role="group" aria-label="본문 언어" data-languages>
-        <button type="button" data-language="ko">{reading.primary.v4?.targetLang.startsWith("ko")??true ? "한국어" : "역문"}</button>
-        <button type="button" data-language="zh">원문</button>
-        <button type="button" data-language="both" title="원문과 한국어를 이어서 읽기">병기</button>
-      </div>}
       <div class="reading-switch" role="group" aria-label="대조 대상" data-comparisons>
         {sourceAvailable && <button type="button" data-compare="source" title="원문과 현재 번역판 대조">원문과 번역</button>}
         {reading.peers.length > 0 && <button type="button" data-compare="versions" title="두 번역판 대조">두 번역판</button>}

@@ -57,7 +57,7 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - TEXT category `index.md` files are category metadata, with authored title/description and canonical category URLs; exclude them from readers, series lists and document counts. Private category intros hide descendants/assets. The 불전문학 categories are 붓다전기, 전생이야기, 고승전기, 가르침과 일화, 설화와 전승, 구법과 순례, 시와 게송. 마하붓다왐사 is under 붓다전기 and 담마빠다이야기 is under 가르침과 일화. Future works are added by the user.
 - 불교문헌 홈과 카테고리 목록·상세는 `LibraryIndex.astro`의 제호·표·모바일 배치를 공유한다. 문헌정보 상단은 C형 서체와 리더 시안의 두 칸 구성을 따른다. 문헌 서지와 실제 발행 범위를 표시하고, 단계 기록이 없으면 ‘단계 미연계’로 둔다. 하단 자료 목록은 모든 분량에서 한 페이지에 표시하고 각 자료 구분을 기본으로 닫는다. 검색은 일치하는 구분을 열고 초기화하면 이전 상태를 복원한다. 리더의 목차 링크는 현재 자료 위치를 펼친다. 예전 페이지별 목차 URL은 이 위치로 이동한다. 태그 목록과 상세에는 실제로 공개 태그가 있는 문헌의 범위를 안내한다.
 - Use `TextLibrary.astro` and `TextReader.astro` for all library works. Share `ReaderToolbar`, `ReaderBody`, document-reader, reader-tools and reader-drawer behavior; do not duplicate Markdown/footnote interpretation or restore retired graph/Entity layouts. TEXT work/document accents are slate blue; gold stays on TEXT menu/category pages and document footnote emphasis. In study mode the document list and document TOC default open at >=1360px and closed below that width; opening both gives desktop list/body/aid columns; one set of aid nodes becomes modal below 1360px. On TEXT document scroll, site header/work/part navigation scroll away; the reader toolbar and opened side panels stick at viewport top. Preserve focus-mode restoration and the single font slider. BLOG retains its dedicated list/detail layout.
-- TEXT/STORY document readers recognize explicitly fenced `original` blocks via one shared Markdown transform, toolbar and visibility controller. Start visible in study mode and hidden in reading mode. Show the toggle only with marked blocks, use an icon with accessible labels at <=980px, and leave ordinary code/inline code unchanged. Share original typography and font scaling; TEXT uses its soft panel background and STORY its themed secondary surface.
+- 경론과 불전문학은 [공개 번역문서 공통규격](.agents/references/biwoom-content-management-manual.md#공개-번역문서-공통규격)을 적용한다. 정토십요 서문을 기준으로 소제목과 역문을 표시한다. 번역자가 덧붙인 설명은 역주로 연결한다. 원문은 허용된 대조 자료에서 읽는다. 종전 원문 코드블록은 보존판 지문 검증에만 쓴다.
 - TEXT/STORY body/footnote emphasis (em/i) uses self-hosted SIL Gentium 7.000 real italic faces for Latin/combining marks, including romanized Pali. Keep Korean/upright/original/code typography and the shared font slider unchanged; never rewrite authored Pali to fix rendering. Preserve the unmodified WOFF2 assets and OFL license under ol-core/public/fonts/gentium; no browser test without the user's explicit request.
 - Literature starts in 독서 mode with the panels closed. Other texts start in 학술 mode. Only validated parallel texts offer 대조. Preserve the current segment, edition and aid state when switching. Never infer sentence alignment from a Markdown fence.
 - TEXT/STORY right aid docks share ReaderPanelResize and reader-panel-resize: drag the article/panel boundary or use the keyboard separator at >=1360px. Default 300px, range 240–520px with at least 480px for the article; retain the 780px prose cap. Share the saved preferred width across readers, restore it before paint, and retain it through temporary viewport constraints, panel switching, focus and modal transitions. Cancel interrupted drags and hide the handle in modals/print.
@@ -124,6 +124,10 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - Upload requests perform only the requested push. Do not automatically add work-log commits, wait for Pages, or inspect Actions unless explicitly requested.
 
 ## 수정 변경사항
+
+### 2026-12-22 — 공개 번역문서 공통규격
+
+정토십요 서문과 기존 번역에 공통 구절 형식, 판별 각주와 원문 대조 방식을 적용했다.
 
 ### 2026-12-22 — 리더의 문헌 목차
 

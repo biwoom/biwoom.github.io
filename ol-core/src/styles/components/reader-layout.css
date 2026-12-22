@@ -28,11 +28,6 @@ html[data-reader-panel-dragging], html[data-reader-panel-dragging] * { cursor: c
 @media print { .ol-reader-panel-resize { display: none !important; } }
 :root:has(.ol-story-doc-page) { scrollbar-gutter: stable; }
 .ol-reader-navigation-tools { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-.ol-original-toggle [data-original-slash] { display: none; }
-.ol-original-toggle[aria-pressed="true"] [data-original-slash] { display: block; }
-@media (max-width: 980px) {
-  .ol-original-toggle [data-original-label] { display: none; }
-}
 .ol-story-reader-page.ol-story-doc-page {
   --ol-reader-heading-gutter: 36px;
   width: 100%;

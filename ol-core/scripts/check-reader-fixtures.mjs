@@ -111,14 +111,13 @@ test('a published footnote returns focus to the last originating reference on mo
   assert.equal(h.drawer.open,false);
   assert.ok(h.reference.focused && h.reference.scrolled);
 });
-test('returning from a translation note reveals its anchor in original-only view', () => {
+test('returning from a translation note preserves comparison mode', () => {
   const h = setup({reducedMotion:true});
-  h.reader.dataset = {lang:'zh',mode:'study'};
-  h.reader.select['[data-language="both"]'] = { click() { h.reader.dataset.lang='both'; } };
+  h.reader.dataset = {mode:'compare'};
   h.reference.setAttribute('data-note','FRONT-02-P30');
   h.reference.fire('click');
   h.drawer.fire('click',{target:h.note});
-  assert.equal(h.reader.dataset.lang,'both');
+  assert.equal(h.reader.dataset.mode,'compare');
   assert.ok(h.reference.focused && h.reference.scrolled);
 });
 

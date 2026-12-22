@@ -19,7 +19,7 @@ write('text/C/W/P/A.md','# Live document');write('text/C/W/P/file.pdf','%PDF-tes
 // Include unchanged private siblings to catch accidental whole-collection reparsing.
 for(let i=0;i<60;i++) write(`text/C/W/P/Private-${i}.md`,'---\npublished: false\n---\n# Cached sibling '+i+'\n\n'+('Unchanged Markdown paragraph.\n\n'.repeat(40)));
 write('text/C/W/index.md','# Work');
-write('story/001.Literature/010.First/010.Part/001.First.md','---\ndate: 2026-01-01\n---\n# First story document\n\n번역문입니다.\n\n```original\n原文 <literal> & **文字**\n```\n\n```original\n두 번째 원문\n```\n\n```text\nordinary code\n```\n\n`inline original`');
+write('story/001.Literature/010.First/010.Part/001.First.md','---\ndate: 2026-01-01\n---\n# First story document\n\n번역문입니다.\n\n```text\nordinary code\n```\n\n`inline original`');
 write('story/001.Literature/020.Second/010.Part/001.Second.md','---\ndate: 2026-01-02\n---\n# Second story document');
 write('story/001.Literature/010.First/010.Part/002.New.md','---\ndate: 2026-01-02\n---\n# New story document');
 write('story/001.Literature/010.First/010.Part/003.New.md','---\ndate: 2026-01-02\n---\n# Another new story document');
@@ -62,7 +62,7 @@ const recentStorySources = [
   'story/001.Literature/020.Second/010.Part/001.Second.md',
 ];
 assert.deepEqual(recentLinks(await get('/story/')), recentStorySources.map((source) => sitePath(reg().files[source].url)), 'recent STORY links prioritize date, then distinct works within the day');
-await until(async()=>{const html=await get(originalUrl);return html.includes('data-original-toggle')&&(html.match(/data-reader-original(?=[\s=>])/g)??[]).length===2&&html.includes('원문 숨기기')&&html.includes('ordinary code')&&html.includes('inline original');},'STORY explicit original blocks and shared toggle');
+await until(async()=>{const html=await get(originalUrl);return !html.includes('data-original-toggle')&&html.includes('ordinary code')&&html.includes('inline original');},'STORY ordinary code without original toggle');
 const gentiumPath = '/fonts/gentium/Gentium-Italic.woff2';
 assert.ok((await get(originalUrl)).includes(gentiumPath), 'Reader uses the root Gentium URL');
 const gentium = await fetch(liveUrl(gentiumPath));
@@ -146,5 +146,5 @@ write('story/002.Poems/First/index.md','---\npublished: false\n---\n# First poem
 await until(async()=> !cardTitles(await get('/story/categories/')).includes('Poems'), 'category disappears when its only work becomes private');
 write('story/002.Poems/First/index.md','# First poem work');
 await until(async()=> cardTitles(await get('/story/categories/')).includes('Poems'), 'category returns after its work is restored');
-console.log('Local BIWOOM development checks passed: separate content/core paths; TEXT/STORY hierarchy, privacy and incremental one-document refresh, Markdown rename/delete and document/PDF refresh; STORY original blocks/toolbar; BLOG rights; NFC/NFD loader, links, edit/privacy/asset restore; MEDIA metadata/add/rename/delete; EBOOK privacy/restore and private asset removal.');
+console.log('Local BIWOOM development checks passed: separate content/core paths; TEXT/STORY hierarchy, privacy and incremental one-document refresh, Markdown rename/delete and document/PDF refresh; STORY toolbar; BLOG rights; NFC/NFD loader, links, edit/privacy/asset restore; MEDIA metadata/add/rename/delete; EBOOK privacy/restore and private asset removal.');
 }finally{try{process.kill(-child.pid,'SIGTERM');}catch{}await new Promise(r=>setTimeout(r,500));fs.rmSync(root,{recursive:true,force:true});}
