@@ -1,3 +1,4 @@
+import { splitWorkGuide, validateWorkGuide, workHeadings } from './lib/work-guide.mjs';
 import {matchingEdition,personalStage,readerVersion,selectVersions} from './lib/reader-editions.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,6 +14,26 @@ import rehypeReaderFootnotes from './rehype-reader-footnotes.mjs';
 import { contentFile } from './lib/paths.mjs';
 import { pathToFileURL } from 'node:url';
 import { BRAND } from '../../site-config.mjs';
+test('문헌 안내의 순서·누락·중복과 소제목 출처를 검사하고 공통 두 항목만 리더에 전달한다', async () => {
+  const meta = {libraryKind:'text',originalTitle:'書',originalTitleLang:'zh-Hant',bibliography:'전1권',description:'소개'};
+  const blocks = ['저자', '### 대조 자료\n\n영인본', '역자가 덧붙인 소제목입니다.', '- **W** · 판본'];
+  const body = (items) => '# 문헌\n\n' + items.join('\n\n');
+  const sections = workHeadings.map((title,i) => '## '+title+'\n\n'+blocks[i]);
+  validateWorkGuide(meta, body(sections));
+  const [a,b,c,d] = sections;
+  for (const items of [[a,b,d],[a,b,c,c,d],[a,b,d,c],[a,b,'## 일러두기',d],
+    [a,b,c.replace('소제목','설명'),d],[a,b,c,d+'\n\n## 자료 목록']]) {
+    assert.throws(() => validateWorkGuide(meta, body(items)));
+  }
+  assert.throws(() => validateWorkGuide({...meta, description:''},body(sections)));
+  const processor = await createMarkdownProcessor();
+  const guide = splitWorkGuide((await processor.render(body(sections))).code);
+  assert.match(guide.sources.html, /영인본/);
+  assert.deepEqual(guide.shared.map(s=>s.title),['일러두기','약어 및 기호']);
+  assert.match(guide.shared[1].html, /<strong>W<\/strong>/);
+  assert.throws(() => splitWorkGuide('<h2>서지정보</h2>'));
+});
+
 function evaluate(file, globals={}, imports={}) {
   const module={exports:{}};
   const source=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
@@ -62,6 +83,21 @@ test('TEXT library searches title/description, expands matches, hides empty grou
   search.value='이제';search.fire('input');assert.equal(a.hidden,false);assert.equal(b.hidden,true);assert.equal(ga.open,true);assert.equal(gb.hidden,true);assert.equal(status.textContent,'1개 자료');
   search.value='없음';search.fire('input');assert.equal(empty.hidden,false);
   reset.fire('click');assert.equal(ga.open,false);assert.equal(gb.open,true);assert.equal(status.textContent,'2개 자료');assert.ok(search.focused);
+});
+test('문헌 바로가기와 리더기에서 이동한 저본 링크가 접힌 항목을 연다', () => {
+  const document = new El(), bibliography = new El(), sources = new El(), shortcuts = new El();
+  document.select = {'#text-material-search':new El(),'#text-intro details':bibliography,
+    '#work-sources':sources,'.shortcuts':shortcuts};
+  bibliography.scrollIntoView = sources.scrollIntoView = () => {};
+  const window = Object.assign(new El(), {location:{hash:'#work-sources'}});
+  evaluate('ol-core/src/lib/client/text-library.ts',{document,window}).initTextLibrary();
+  assert.ok(sources.open && !bibliography.open);
+  window.location.hash='#text-intro';
+  window.fire('hashchange');
+  assert.ok(bibliography.open);
+  bibliography.open=false;
+  shortcuts.fire('click',{target:{closest:()=>({hash:'#text-intro'})}});
+  assert.ok(bibliography.open);
 });
 test('large works start closed, reveal a linked chapter, and filter every group without pagination', () => {
   const search = new El(), reset = new El(), status = new El(), empty = new El();
@@ -183,7 +219,7 @@ function startModes(globals) {
   evaluate('ol-core/src/lib/client/reader-modes.ts',globals).initReaderModes();
 }
 
-function workspace({ opened = true, initialNote = false, wideScreen = true, initial, emptyToc = false, withNotes = true } = {}) {
+function workspace({ withGuide = false, opened = true, initialNote = false, wideScreen = true, initial, emptyToc = false, withNotes = true } = {}) {
   const root=new El(),slot=new El(),printSlot=new El(),left=new El(),list=new El(),mobile=new El(),mobileSlot=new El(),leftBtn=new El(),focusBtn=new El(),focusLabel=new El();
   const toc=new El(),notes=new El();toc.id='ol-reader-toc';notes.id='ol-reader-footnotes';
   if (!opened) { root.setAttribute('data-text-left-hidden',''); root.setAttribute('data-text-right-hidden',''); }
@@ -199,13 +235,24 @@ function workspace({ opened = true, initialNote = false, wideScreen = true, init
   const closeAid=new El();
   root.select={'[data-close-aid]':closeAid,'[data-text-panel-slot]':slot,'[data-text-print-notes]':printSlot,'#text-document-list':left,'[data-text-list-content]':list,'#text-list-dialog':mobile,'[data-text-left-toggle]':leftBtn,'[data-text-focus]':focusBtn,'[data-text-focus-label]':focusLabel};
   root.lists={'.ol-reader-toc':dialogs,'[data-text-panel]':tabs};mobile.select={'[data-reader-mobile-list-slot]':mobileSlot,'.ol-reader-list-panel':mobilePanel,'[data-reader-list-close]':closeBtn};
+  if (withGuide) {
+    const guide = new El(), trigger = new El(), shortcut = new El();
+    guide.id = 'ol-reader-help';
+    guide.select = {'.ol-reader-toc-panel': new El()};
+    trigger.dataset.aidTrigger = 'help';
+    trigger.setAttribute('data-aid-trigger','help');
+    root.lists['[data-aid-trigger]'] = [trigger];
+    root.select['[data-open-work-guide]'] = shortcut;
+    dialogs.push(guide);
+  }
   for(const dialog of dialogs){
+    if (dialog.id === 'ol-reader-help') continue;
     dialog.addEventListener('reader:open',()=>{openedAids.push(dialog.id);dialogs.forEach(d=>{d.open=false;});dialog.open=true;root.removeAttribute('data-text-right-hidden');root.fire('reader:panel');});
     dialog.addEventListener('reader:reset',()=>{dialog.open=false;root.fire('reader:panel');});
   }
   const body=new El();body.style.overflow='auto';
   const document={body,querySelector:()=>root,createComment:()=>new El()};
-  const window=new El(); window.matchMedia=query=>query.includes('1360')?wide:narrow; window.getSelection=()=>null;
+  const window=new El(); window.matchMedia=query=>query.includes('reduced-motion')?{matches:true}:query.includes('1360')?wide:narrow; window.getSelection=()=>null;
   const Event=class{constructor(type){this.type=type;}};
   const drawer=evaluate('ol-core/src/lib/client/reader-drawer.ts',{document,window});
   evaluate('ol-core/src/lib/client/text-workspace.ts',{document,Event,window},{'./reader-drawer':drawer}).initTextWorkspace();
@@ -218,6 +265,19 @@ function workspace({ opened = true, initialNote = false, wideScreen = true, init
   }
   return {root,before,openedAids,closeAid,slot,printSlot,window,left,list,mobile,mobileSlot,mobilePanel,closeBtn,leftBtn,focusBtn,focusLabel,toc,notes,tabs,wide,narrow,body};
 }
+test('모바일 문헌명 옆의 일러두기는 리더기를 떠나지 않고 공통 안내를 연다', () => {
+  const {root,body} = workspace({wideScreen:false, withGuide:true});
+  const shortcut = root.querySelector('[data-open-work-guide]');
+  const guide = root.querySelectorAll('.ol-reader-toc').find(d => d.id === 'ol-reader-help');
+  shortcut.fire('click',{ctrlKey:true});
+  assert.equal(guide.open,false);
+  let stayed = false;
+  shortcut.fire('click',{preventDefault(){stayed=true;}});
+  assert.ok(stayed && guide.open);
+  assert.equal(body.style.overflow,'hidden');
+  guide.fire('reader:reset');
+  assert.equal(body.style.overflow,'auto');
+});
 test('TEXT first layout and mounted panels agree for defaults, preferences, links and panel overrides',()=>{
   for (const [initial,mode,leftHidden,rightHidden,aid] of [
     [{},'study',false,false,'toc'],

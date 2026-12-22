@@ -1,5 +1,7 @@
 ---
 import {personalEdition,personalHref} from '../../lib/personal-editions';
+import type { WorkGuide } from '../../lib/work-guide';
+import WorkNotes from './WorkNotes.astro';
 import PersonalGuide from './PersonalGuide.astro';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { markdownRemarkPlugins } from '../../../scripts/lib/markdown.mjs';
@@ -35,8 +37,8 @@ import ReaderGuides from './ReaderGuides.astro';
 import ReaderTabs from './ReaderTabs.astro';
 import ReaderModes from './ReaderModes.astro';
 import '../../styles/reader-modes.css';
-interface Props { edition?: string; entry: Entry; series: Library; part: TextPart; index: number; }
-const { entry, series, part: currentPart, index, edition } = Astro.props;
+interface Props { guide?: WorkGuide; edition?: string; entry: Entry; series: Library; part: TextPart; index: number; }
+const { entry, series, guide, part: currentPart, index, edition } = Astro.props;
 const reading = entry.collection === 'published' ? await openReading(entry, edition) : undefined;
 const book=entry.data.archived ? personalEdition(entry.data.url,edition) : undefined;
 const peer=book?.peer;
@@ -118,7 +120,11 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
     <header class="ol-story-doc-hero ol-text-document-head">
       <div>
       <nav class="ol-text-crumb" aria-label="현재 위치"><a href={url("/text/")}>불교문헌</a>{series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}<span>/</span><a href={url(series.url)}>{series.label}</a><span>/</span><span>{book?.item.label ?? materialLabel(entry)}</span></nav>
-      <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
+        <div class="reader-work-title">
+          <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
+          {guide && <a href={url(series.url)+'#work-notes'} data-open-work-guide aria-haspopup="dialog"
+            aria-controls="ol-reader-help">일러두기·약어</a>}
+        </div>
       </div>
       <aside class="reader-version-grid hero-edition" aria-label="현재 역경 단계와 판본" data-pagefind-ignore>
         {reading ? <div class="is-active" data-current-edition={reading.primary.key} data-latest-key={reading.latestKey}>
@@ -169,7 +175,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
       </aside>
       <article class="ol-story-part-content ol-text-document" data-pagefind-body={!edition || undefined}>
         <ReaderToolbar hasToc={headings.length > 0} currentUrl={citeUrl} title={book ? readerTitle+" · "+book.item.label : reading ? readerTitle + ' · ' + reading.primary.key : readerTitle} currentPart={currentPart} academic>
-          <ReaderModes {reading} {book} href={entry.data.url} />
+          <ReaderModes hasGuide={!!guide} {reading} {book} href={entry.data.url} />
         </ReaderToolbar>
         <div class="ol-text-reading-column">
           <ReaderShelf itemId={entry.id} title={readerTitle} work={series.label} edition={reading?.primary.key ?? book?.item.key} href={url(citeUrl)} />
@@ -201,7 +207,7 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           <button type="button" data-text-panel="toc" aria-pressed="false" aria-label="본문 목차">목차</button>
           <button type="button" data-text-panel="footnotes" aria-pressed="false" disabled>각주</button>
           {(reading || book) && <button type="button" data-text-panel="history" aria-pressed="false">감수이력</button>}
-          <button type="button" data-text-panel="help" aria-pressed="false">도움말</button>
+          <button type="button" data-text-panel="help" aria-pressed="false">{guide ? "일러두기·약어" : "도움말"}</button>
           <button type="button" data-close-aid aria-label="보조 패널 닫기" title="닫기"><ReaderIcon name="close" /></button>
         </div>
         <div data-text-panel-slot></div>
@@ -215,7 +221,11 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
       <StageTable cycle={book.item.key.split('/')[0]} current={book.item.key.split('/')[1]} released={book.list.map(item=>item.key.split('/')[1])}/>
       <a href={translationGuide.href+'#stage-guide'}>역경 과정과 판 번호 자세히 보기 ↗</a>
     </section>}
-    {book ? <PersonalGuide edition={book} /> : <ReaderGuides {reading} seriesUrl={series.url} href={entry.data.url} />}
+    {book ? <PersonalGuide edition={book}>
+      {guide && <WorkNotes {guide} workUrl={url(series.url)} />}
+    </PersonalGuide> : <ReaderGuides {reading} seriesUrl={series.url} href={entry.data.url} hasGuide={!!guide}>
+      {guide && <WorkNotes {guide} workUrl={url(series.url)} />}
+    </ReaderGuides>}
     <ReaderListDialog id="text-list-dialog" titleId={series.literature ? 'story-list-dialog-title' : undefined} />
     <TextReaderToc {headings} {reading} href={entry.data.url} />
   </main>

@@ -20,7 +20,7 @@ export function navigationInputs(series, reader) {
 
 export function readerKey(shared, series, reader, registration) {
   const { entry, edition } = reader;
-  return digest([shared, navigationInputs(series, reader), entry.id, entry.data, edition,
+  return digest([shared, navigationInputs(series, reader), series.guide?.shared, entry.id, entry.data, edition,
     entry.projectId, entry.unit, entry.editions, entry.latestEdition, registration,
     entry.rendered, entry.body]);
 }

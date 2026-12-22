@@ -11,8 +11,8 @@ import { historyUrl, editionUrl, openReading } from '../../lib/translation';
 import { beforeHumanReview, stageName } from '../../lib/translation-stages';
 import { url } from '../../lib/url';
 
-interface Props { series: Library; hasIntro: boolean }
-const { series, hasIntro } = Astro.props;
+interface Props { series: Library; hasIntro: boolean; hasGuide: boolean }
+const { series, hasIntro, hasGuide } = Astro.props;
 const { units, publication, editions, hasPilot } = getWorkEditions(series);
 const early = editions.filter(item => item.rules.every(rule => beforeHumanReview(item.code, rule))).map(item => item.code);
 const models = modelsFor(series.meta?.id);
@@ -88,8 +88,13 @@ const heading = series.literature ? literatureIndex : textIndex;
       </div>}
       {first && <p class="meta">첫 자료 · {first.data.title}</p>}
       <nav class="row shortcuts" aria-label="문헌정보 바로가기">
+        {hasIntro && <a href="#text-intro">서지정보 ↓</a>}
+        {hasGuide && <>
+          <a href="#work-sources">저본과 참조 문헌 ↓</a>
+          <a href="#work-notes">일러두기 ↓</a>
+          <a href="#work-symbols">약어 및 기호 ↓</a>
+        </>}
         <a href="#text-materials">자료 목록 ↓</a>
-        {hasIntro && <a href="#text-intro">상세 서지정보 ↓</a>}
         <a href={translationGuide.href+'#stage-guide'}>역경 단계 안내 ↗</a>
       </nav>
     </section>

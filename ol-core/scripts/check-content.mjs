@@ -1,4 +1,5 @@
 import { PROJECT_ROOT, projectPaths, isMainModule, relativeContentPath, contentFile } from './lib/paths.mjs';
+import { validateWorkGuide } from './lib/work-guide.mjs';
 import fs from "node:fs";
 import path from "node:path";
 import { visit } from "unist-util-visit";
@@ -51,6 +52,7 @@ export function validate(root = PROJECT_ROOT) {
       }
       // Nonpublic writing may have unfinished references; it is never rendered.
       if (!published) continue;
+      if (info[0] === 'text' && intro && info.length === 4 && data.libraryKind) validateWorkGuide(data, body);
       if (["story","text"].includes(info[0]) && markdownPattern.test(relative) && normal.kind === "document")
         taggedStories.push(normal);
       const checkReference = url => {

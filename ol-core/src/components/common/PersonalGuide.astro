@@ -10,10 +10,11 @@ const base='/translation/editions/'+item.path+'/';
 {['history','help'].map(panel=><dialog class="ol-reader-toc reader-guide" id={'ol-reader-'+panel} aria-labelledby={'guide-'+panel} data-pagefind-ignore>
   <section class="ol-reader-toc-panel">
     <header class="ol-reader-toc-head">
-      <h2 id={'guide-'+panel} tabindex="-1">{panel==='history'?'감수이력':'약어·도움말'}</h2>
+      <h2 id={'guide-'+panel} tabindex="-1">{panel==='history'?'감수이력':'일러두기·약어'}</h2>
       <button type="button" class="ol-text-tool-btn" data-guide-close aria-label="닫기"><ReaderIcon name="close"/></button>
     </header>
     <div class="reader-guide-body" tabindex="0" role="region" aria-label={item.label}>
+      {panel === 'help' && <slot />}
       <h3>{item.label} · {checks.detail}</h3>
       <p>{item.key} · {checks.human?'인간 감수 완료':'인간 전편 감수 전'}</p>
       {panel==='history'?<>

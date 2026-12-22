@@ -108,6 +108,11 @@ test('a correction changes one page, navigation and edition changes invalidate t
   for (const changed of [keys('style'),keys('r','other'),keys('r','pin','C01/R1/p001')]) {
     assert.ok(changed.every((key,i)=>key!==retitled[i]));
   }
+  series.guide = {shared:[{title:'일러두기',html:'안내'}]};
+  const guided = keys();
+  series.guide.shared[0].html = '고친 안내';
+  assert.ok(keys().every((key,i) => key !== guided[i]), '안내 수정은 모든 편의 리더기에 반영');
+  delete series.guide;
   entries.push({id:'d',data:{title:'추가',url:'/read/d/',part:'번역'}});
   assert.ok(retitled.every((key,i)=>keys()[i]!==key));
 });

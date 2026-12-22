@@ -1,20 +1,26 @@
 ---
+import type { WorkGuide } from '../../lib/work-guide';
 import { workSources } from '../../lib/translation';
 import type { Library } from '../../lib/library';
-interface Props { series: Library; hasLeadingHeading: boolean }
-const { series, hasLeadingHeading } = Astro.props;
+interface Props { series: Library; guide?: WorkGuide; hasLeadingHeading: boolean }
+const { series, guide, hasLeadingHeading } = Astro.props;
 const sources = series.meta ? workSources(series.meta.id) : [];
 ---
-<aside class="ol-text-bibliography" id="text-intro" aria-labelledby="work-bibliography">
-  <div class="kicker">04 / BIBLIOGRAPHY</div>
-  <h2 id="work-bibliography"><span id={hasLeadingHeading ? '서지정보' : undefined}>서지정보</span></h2>
-  <div class="ol-text-work-notes"><slot /></div>
-  {sources.map(({part, repository, catalogUrl, receiptUrl}) => (
-    <nav class="ol-text-work-notes" aria-label={part+' 공개 자료'}>
-      <div class="ol-prose">
-        <strong>{part} 공개 자료</strong>
-        <p><a href={repository}>원본 저장소</a> · <a href={catalogUrl}>공개판 목록</a> · <a href={receiptUrl}>발행 기록</a></p>
-      </div>
-    </nav>
-  ))}
-</aside>
+<div class="ol-text-bibliography work-guide-grid" id="text-intro">
+  <details class="ol-text-work-notes" open={!guide}>
+    <summary><h2 id="work-bibliography"><span id={guide || hasLeadingHeading ? '서지정보' : undefined}>서지정보</span></h2></summary>
+    {guide ? <div class="ol-prose" set:html={guide.bibliography.html} /> : <slot />}
+  </details>
+  {(guide || sources.length > 0) && <details id="work-sources" class="ol-text-work-notes">
+    <summary><h2>번역 저본과 참조 문헌</h2></summary>
+    {guide && <div class="ol-prose" set:html={guide.sources.html} />}
+    {sources.map(({part, repository, catalogUrl, receiptUrl}) => (
+      <nav class="ol-text-work-notes" aria-label={part+' 공개 자료'}>
+        <div class="ol-prose">
+          <strong>{part} 공개 자료</strong>
+          <p><a href={repository}>원본 저장소</a> · <a href={catalogUrl}>공개판 목록</a> · <a href={receiptUrl}>발행 기록</a></p>
+        </div>
+      </nav>
+    ))}
+  </details>}
+</div>

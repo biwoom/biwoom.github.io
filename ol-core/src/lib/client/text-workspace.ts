@@ -12,6 +12,13 @@ export function initTextWorkspace() {
     if (!drawer) continue;
     const controller = createReaderDrawer(drawer, trigger, drawer.querySelector('[data-guide-close]'));
     trigger.addEventListener('click', () => drawer.open ? controller.close() : controller.open());
+    if (trigger.dataset.aidTrigger === 'help') {
+      const shortcut = root.querySelector<HTMLAnchorElement>('[data-open-work-guide]');
+      shortcut?.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (controller.open(shortcut)) event.preventDefault();
+      });
+    }
   }
   // Use the same close path as the modal, including its focus return target.
   root.querySelector('[data-close-aid]')?.addEventListener('click', () => {

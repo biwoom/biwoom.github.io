@@ -1,0 +1,14 @@
+---
+import type { WorkGuide } from '../../lib/work-guide';
+interface Props { guide: WorkGuide; workUrl?: string }
+const { guide, workUrl } = Astro.props;
+const reader = !!workUrl;
+const Heading = reader ? 'h3' : 'h2';
+---
+{guide.shared.map(({ title, html }, index) =>
+  <section class="work-guide-section" id={reader ? undefined : index ? 'work-symbols' : 'work-notes'}>
+    <Heading>{title}</Heading>
+    <div class:list={[!reader && 'ol-prose']} data-work-guide={title} set:html={html} />
+  </section>
+)}
+{workUrl && <p><a href={workUrl+'#work-sources'}>번역 저본과 참조 문헌 →</a></p>}

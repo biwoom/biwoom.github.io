@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { catalogRows, isCompilation } from '../../lib/library-series';
+import type { WorkGuide } from '../../lib/work-guide';
+import WorkNotes from './WorkNotes.astro';
 import WorkOverview from './WorkOverview.astro';
 import TextBibliography from './TextBibliography.astro';
 import TextMaterialList from './TextMaterialList.astro';
@@ -8,8 +10,8 @@ import { materialLabel, type Library } from '../../lib/library';
 import '../../styles/pages/edition-archive.css';
 import '../../styles/pages/work-overview.css';
 
-interface Props { series: Library }
-const { series } = Astro.props;
+interface Props { series: Library; guide?: WorkGuide }
+const { series, guide } = Astro.props;
 const sections = isCompilation(series) ? catalogRows([series]) : [];
 const groups = series.parts.map(part => ({
   part, section: sections.find(row => row.entries.some(e => e.id === part.entries[0].id))
@@ -18,15 +20,25 @@ const intro = await Astro.slots.render("default");
 // The panel already supplies its title. Keep subheadings after an introductory paragraph.
 const leadingHeading = /^(\s*<div class="ol-prose"[^>]*>\s*)<h2 id="서지정보">서지정보<\/h2>/u;
 // A registered work always has source and receipt links, even with only a heading in Markdown.
-const hasIntro = !!intro.replace(/<[^>]*>/g, "").trim()
+const hasIntro = !!guide || !!intro.replace(/<[^>]*>/g, "").trim()
   || series.entries.some(entry => entry.collection === "published");
 ---
 <BaseLayout title={series.label+' · 불교문헌'} description={series.description} pagefindBody={false}>
   <main class="edition-archive layout-c ol-text-library" data-archive-frame>
-    <WorkOverview {series} {hasIntro} />
+    <WorkOverview {series} {hasIntro} hasGuide={!!guide} />
     <div class="wrap ol-text-library-grid">
+      {hasIntro && <div>
+        <div class="kicker">03 / BIBLIOGRAPHY</div>
+        <TextBibliography {series} {guide} hasLeadingHeading={leadingHeading.test(intro)}>
+          <Fragment set:html={intro.replace(leadingHeading, '$1')} />
+        </TextBibliography>
+      </div>}
+      {guide && <div>
+        <div class="kicker">04 / READING GUIDE</div>
+        <div class="ol-text-work-notes work-guide-grid"><WorkNotes {guide} /></div>
+      </div>}
       <section class="ol-text-library-main" id="text-materials" aria-labelledby="materials-title">
-        <div class="kicker">03 / CONTENTS</div>
+        <div class="kicker">05 / CONTENTS</div>
         <div class="ol-text-section-head"><h2 id="materials-title">자료 목록</h2><span>{series.count}개 자료</span></div>
         {series.count > 0 && <form class="ol-text-filter" role="search"><label for="text-material-search">자료 찾기</label><div><input type="search" id="text-material-search" placeholder="자료 제목·설명·판본 검색" autocomplete="off" /><button type="button" data-text-search-reset>초기화</button></div><p class="ol-text-search-status" role="status" aria-live="polite" data-text-search-status>{series.count}개 자료</p></form>}
         {series.entries.some(e=>e.data.archived || e.collection==='published') &&
@@ -39,9 +51,6 @@ const hasIntro = !!intro.replace(/<[^>]*>/g, "").trim()
         <p class="ol-text-search-empty" data-text-search-empty hidden>일치하는 자료가 없습니다.</p>
         {series.count === 0 && <p>아직 공개된 자료가 없습니다.</p>}
       </section>
-      {hasIntro && <TextBibliography {series} hasLeadingHeading={leadingHeading.test(intro)}>
-        <Fragment set:html={intro.replace(leadingHeading, '$1')} />
-      </TextBibliography>}
     </div>
   </main>
 </BaseLayout>

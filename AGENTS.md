@@ -80,7 +80,7 @@ The Astro site serves Buddhist texts, translations, research, story articles, po
 - In literary document display titles, hide compound chapter numbers such as `01-01-2` when the H1 or filename-derived title repeats the filename prefix. Keep explicit `title` overrides and source Markdown.
 - Korean author-facing folder and document names are allowed. Keep code filenames and route implementation files ASCII.
 - 경론·문학 문헌 폴더의 `index.md`에 원제(`originalTitle`), 원제 언어(`originalTitleLang`), 한 줄 서지(`bibliography`)와 소개(`description`)를 기록한다. 상세 서지는 문단·목록으로 작성한다. 서지 표와 수동 문헌 목차를 작성하지 않는다. [문헌 작성 예시](.agents/references/biwoom-content-management-manual.md#경론문학-문헌의-서지정보)
-- `index.md` is an optional work/series introduction. Do not require one to generate a library.
+- 공개 역경문헌의 `index.md`는 필수다. 문헌 개요, 서지정보, 번역 저본과 참조 문헌, 일러두기, 약어 및 기호, 자료 목록 순으로 제공한다. [공통 연동 매뉴얼](.agents/references/biwoom-translation-integration-manual.md)의 문헌 안내 규칙을 새 편과 판에도 적용한다. 마지막 두 본문 항목은 리더기의 ‘일러두기·약어’와 공유한다. 번역판을 등록하지 않은 일반 자료 모음은 소개 파일을 생략할 수 있다.
 - `_drafts`, `_templates`, dotfolders, and `.obsidian` must not appear in public content or search. `assets`/`_assets` are auxiliary files, not item cards.
 - Public menu documents are public by default; preserve explicit `published: false`. A nonpublic series intro hides its descendants.
 - Tags are optional plain string arrays, e.g. `tags: [수메다, 수밋따]`; do not use classification prefixes or singular `tag`. Do not reintroduce `prefixTags`, `entities`, `relations`, or `tagAliases`.

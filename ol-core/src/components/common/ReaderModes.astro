@@ -4,7 +4,7 @@ import { editionUrl } from '../../lib/translation';
 import { url } from '../../lib/url';
 import ReaderIcon from './ReaderIcon.astro';
 import {personalHref,type Personal} from '../../lib/personal-editions';
-interface Props { book?:Personal; reading?: Reading; href: string }
+interface Props { hasGuide: boolean; book?:Personal; reading?: Reading; href: string }
 const { reading, href, book } = Astro.props;
 const sourceAvailable=book?.original || reading && (!reading.primary.v4 || reading.primary.v4.hasOriginal);
 const parallel=sourceAvailable || !!reading?.peers.length || !!book?.peer;
@@ -76,7 +76,7 @@ const parallel=sourceAvailable || !!reading?.peers.length || !!book?.peer;
   </div>
   <div class="reader-aids">
     {(reading || book) && <button type="button" data-aid-trigger="history" aria-expanded="false" aria-controls="ol-reader-history" title="판별 감수이력과 근거 자료"><ReaderIcon name="history" />감수이력</button>}
-    <button type="button" data-aid-trigger="help" aria-expanded="false" aria-controls="ol-reader-help" title="약어와 읽기 도구 안내"><ReaderIcon name="help" />{reading || book ? '약어·도움말' : '도움말'}</button>
+    <button type="button" data-aid-trigger="help" aria-expanded="false" aria-controls="ol-reader-help" title={Astro.props.hasGuide ? '일러두기와 약어, 읽기 도구 안내' : '읽기 도움말'}><ReaderIcon name="help" />{Astro.props.hasGuide ? '일러두기·약어' : '도움말'}</button>
   </div>
 </div>
 <noscript>

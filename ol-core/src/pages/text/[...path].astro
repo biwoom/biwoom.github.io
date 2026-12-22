@@ -2,6 +2,7 @@
 import {allVersionsFor} from '../../lib/personal-editions';
 import PreviousEditions from "../../components/common/PreviousEditions.astro";
 import { editionUrl, historyUrl } from "../../lib/translation";
+import { workGuide, type WorkGuide } from '../../lib/work-guide';
 import { render } from "astro:content";
 import { getLibrary, type Library } from "../../lib/library";
 import RedirectLayout from "../../layouts/RedirectLayout.astro";
@@ -10,7 +11,7 @@ import TextReader from "../../components/common/TextReader.astro";
 import { textMaterialPageSize, textMaterialPageUrl, textRouteParam, hasLegacyMaterialPages, type TextPart } from "../../lib/text-materials";
 
 export async function getStaticPaths() {
-  const library = await getLibrary("text");
+  const library = (await getLibrary("text")).map(series => ({ ...series, guide: workGuide(series) }));
   return library.flatMap((series) => [
     { params: { path: textRouteParam(series.url) }, props: { series } },
     ...(series.previousCount ? [{
@@ -40,20 +41,20 @@ export async function getStaticPaths() {
   ]);
 }
 interface Props {
-  series: Library;
+  series: Library & { guide?: WorkGuide };
   reader?: { entry: TextPart["entries"][number]; part: TextPart; index: number; edition?: string };
   redirectTo?: string;
   previousEdition?: boolean;
   history?: boolean;
 }
 const { series, reader, redirectTo, history, previousEdition } = Astro.props;
-const Intro = !history && !reader && !redirectTo && series.meta && series.meta.collection !== 'published' ? (await render(series.meta)).Content : undefined;
+const Intro = !series.guide && !history && !reader && !redirectTo && series.meta && series.meta.collection !== 'published' ? (await render(series.meta)).Content : undefined;
 ---
 
 {redirectTo ? <RedirectLayout to={redirectTo} fixedTarget={previousEdition} /> : history ? <PreviousEditions {series} /> : reader ? (
-  <TextReader {...reader} series={series} />
+  <TextReader {...reader} series={series} guide={series.guide} />
 ) : (
-  <TextLibrary series={series}>
+  <TextLibrary series={series} guide={series.guide}>
     {Intro && (
       <div class="ol-prose">
         <Intro />

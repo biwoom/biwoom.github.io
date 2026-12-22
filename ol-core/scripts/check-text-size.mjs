@@ -4,6 +4,7 @@ import { Script } from "node:vm";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { parse } from "parse5";
+import {workHeadings} from './lib/work-guide.mjs';
 import {readerVersion,selectVersions,matchingEdition} from './lib/reader-editions.mjs';
 import {stageOf} from './lib/translation-v1/edition-label.mjs';
 import {editionTitle} from './lib/translation-v1/stage-terms.mjs';
@@ -62,6 +63,18 @@ function checkOpening(nodes,route) {
   opened.add(route);
 }
 
+const text = node => tree(node).map(n => n.value ?? '').join('').trim();
+function guideContents(nodes, html, file) {
+  const content = nodes.filter(n => has(n, 'data-work-guide'));
+  assert.deepEqual(content.map(n => attr(n, 'data-work-guide')), workHeadings.slice(2), file);
+  return content.map(n => {
+    assert.ok(text(n), file);
+    const { startTag, endTag } = n.sourceCodeLocation;
+    return html.slice(startTag.endOffset, endTag.startOffset);
+  });
+}
+let linkedReaders = 0;
+
 // Index work contents before verifying individual readers against the same ordered lists.
 const pages=walk(path.join(dist, "text"), { assets: true }).filter(file=>path.basename(file)==="index.html");
 const readers=path.join(dist,'text','read')+path.sep;
@@ -113,6 +126,15 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     const {workId}=documentByUrl.get(order[0]);
     const book={parts,order,literature:isLiterature(workId,kinds.get(workId)),
       directory:'/'+path.relative(dist,path.dirname(file)).split(path.sep).join('/')+'/'};
+    if (order.some(url => stageLists.has(url)) || nodes.some(n => has(n, 'data-work-guide'))) {
+      const headings = ['문헌 개요', ...workHeadings, '자료 목록'];
+      assert.deepEqual(nodes.filter(n => n.tagName === 'h2').map(text).filter(h => headings.includes(h)), headings, file);
+      for (const id of ['text-intro','work-sources','work-notes','work-symbols','text-materials']) {
+        assert.equal(nodes.filter(n => has(n,'id',id)).length, 1, file);
+        assert.ok(nodes.some(n => has(n,'href','#'+id)), file);
+      }
+      book.guide = guideContents(nodes, html, file);
+    }
     if (book.literature && parts.length>1) {
       const records=JSON.parse(fs.readFileSync(path.join(path.dirname(file),'materials.json'),'utf8'));
       assert.deepEqual(records.map(entry=>entry.url),order,file);
@@ -133,6 +155,19 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     const url=canonical(route);
     const book=books.get(url);
     assert.ok(book,'missing work contents '+route);
+    if (book.guide) {
+      const panel = nodes.find(n => has(n, 'id', 'ol-reader-help'));
+      assert.ok(panel && has(panel, 'data-pagefind-ignore'), route);
+      assert.ok(nodes.some(n => has(n,'data-open-work-guide') && has(n,'aria-controls','ol-reader-help')
+        && has(n,'href',book.directory+'#work-notes')), route);
+      assert.ok(tree(panel).some(n => has(n,'href',book.directory+'#work-sources')), route);
+      for (const key of ['data-aid-trigger', 'data-text-panel']) {
+        assert.ok(nodes.some(n => has(n, key, 'help') && text(n).includes('일러두기·약어')), route);
+      }
+      assert.equal(nodes.filter(n => has(n, 'data-work-guide')).length, 2, route);
+      assert.deepEqual(guideContents(tree(panel), html, route), book.guide, route);
+      linkedReaders++;
+    }
     const current=book.parts.find(part=>part.includes(url));
     const list=tree(rail).filter(links);
     const selected=attr(nodes.find(n=>has(n,'data-current-edition')),'data-current-edition');
@@ -183,6 +218,7 @@ for(const href of expected.values()) {
   assert.ok(opened.has(href),href);
   for(const key of stageLists.get(href)?.keys??[]) assert.ok(opened.has(href+'editions/'+key+'/'),href+' '+key);
 }
+console.log('문헌페이지와 일러두기·약어가 일치하는 리더기',linkedReaders);
 console.log('저장된 대조 설정에서 단일 판으로 여는 주소',opened.size);
 console.log('편별 판 선택과 고정 주소 대조',seen.size,'편',Object.fromEntries(displayed));
 assert.equal(seen.size,expected.size,"Every public document appears once in the inline work lists");

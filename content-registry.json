@@ -2366,7 +2366,7 @@
       "url": "/text/library/d82f6271da4518/",
       "date": "2026-11-13",
       "seriesKey": "text/001.중관부/001.삼론현의",
-      "hash": "f613d122e46c3dedaa1b778c7b3fc483192cc3e744efaafe7793701755715ac7",
+      "hash": "fe29f6e2b33400723c0503aa7e36f10cd5509b3deb13511f735dc05036304d02",
       "updated": "2026-12-22",
       "libraryKind": "text"
     },
@@ -2746,8 +2746,8 @@
       "url": "/text/library/57e84aa08ef835/",
       "date": "2026-10-30",
       "seriesKey": "text/001.중관부/002.대승현론",
-      "hash": "72528eef06738fb712c5453c912452c8369e23cdefbe902a5e2a11f71dee0b7a",
-      "updated": "2026-12-21",
+      "hash": "893a2a3ee1da38d319c329705eb8f94a9c75141c421530aba1b9a045e707e496",
+      "updated": "2026-12-22",
       "libraryKind": "text"
     },
     "blog/005.비움제작일지/006.일지/이야기카드 메뉴를 열었습니다.md": {
@@ -4480,7 +4480,7 @@
       "url": "/text/library/0e519513f4c7c9/",
       "date": "2026-11-12",
       "seriesKey": "text/011.붓다전기/001.마하붓다왐사",
-      "hash": "4858e3c9b1e721a05208cd4783772c9e7edd7b549d0956c665419a0eeaba3ada",
+      "hash": "d484f2b2ff5b535b64d7ced92d649166c223cba0dba08d47d782885fae25a61e",
       "updated": "2026-12-22",
       "libraryKind": "literature"
     },
@@ -7128,7 +7128,7 @@
       "url": "/text/library/2e523ea50c1cac/",
       "date": "2026-11-25",
       "seriesKey": "text/014.가르침과 일화/001.담마빠다이야기",
-      "hash": "f5c5553a176def380af654cce41757188ea7517bf9f7ca3d8ea9233388435e1f",
+      "hash": "5372568e09ecb101916f9ce51af9336524fe13281b378549c63a1ce85e766fed",
       "updated": "2026-12-22",
       "libraryKind": "literature"
     },
@@ -7165,8 +7165,8 @@
       "url": "/text/library/f921223a9d8139/",
       "date": "2026-12-13",
       "seriesKey": "text/003.정토부/001.정토십요",
-      "hash": "891dfbd9a0625243315e5d95118af5c14a19322d6f84d08defc83f33356dacee",
-      "updated": "2026-12-21",
+      "hash": "2c6245ed58ed0becc415d2c3df5d1db762051349847b0075d194aa131e18465c",
+      "updated": "2026-12-22",
       "libraryKind": "text"
     },
     "pages/translation-guide.md": {
@@ -7188,7 +7188,7 @@
       "url": "/pages/translation-plan/",
       "date": "2026-12-14",
       "seriesKey": "pages/standalone",
-      "hash": "74752be07c7b2de8fa6e96fb96304fb02a5392c2d340b193f0593deeaee5b900"
+      "hash": "15540c6ec5e9c957f6bee1eaf2b8f698ef7d66c7fe599436d04c190a6639fcd0"
     },
     "text/001.중관부/003.중관론소/index.md": {
       "id": "text-9058888fb75b3c",
@@ -7196,7 +7196,8 @@
       "date": "2026-12-22",
       "libraryKind": "text",
       "seriesKey": "text/001.중관부/003.중관론소",
-      "hash": "7112f939a5db6fde84efaaea33bfd76c9b2222f06d595ea444b728b0e241816f"
+      "hash": "8d571ca9bb0c1d3fc8715dca5bdfb8d7be0a76719a60cecd8bffd5c89a6fdb72",
+      "updated": "2026-12-22"
     },
     "text/005.아비달마부/001.명료한 뜻풀이/index.md": {
       "id": "text-0284e68bb30588",
@@ -7204,7 +7205,8 @@
       "date": "2026-12-22",
       "libraryKind": "text",
       "seriesKey": "text/005.아비달마부/001.명료한 뜻풀이",
-      "hash": "5ac67e48da099fa29845433795b13121ca4288c21cfbb40fd829d95b61ed65ea"
+      "hash": "f97f61a436b3ebf003e057246d6860bcd1350ec5637542b4e9b40e2b01d8a74a",
+      "updated": "2026-12-22"
     },
     "text/005.아비달마부/002.아비달마장엄/index.md": {
       "id": "text-b0f2088e65c9ec",
@@ -7212,7 +7214,7 @@
       "date": "2026-12-22",
       "libraryKind": "text",
       "seriesKey": "text/005.아비달마부/002.아비달마장엄",
-      "hash": "52b7a55f99c622e3ad6aadf6f38ffdabea7bae7ccb7dd8975e2c6857dfe04452",
+      "hash": "b3aebd896d013d1c797829463d33a6c3de3d31fab98e2af501abe828ad1bb80b",
       "updated": "2026-12-22"
     },
     "text/005.아비달마부/001.명료한 뜻풀이/001.제1 분별계품/001.md": {
