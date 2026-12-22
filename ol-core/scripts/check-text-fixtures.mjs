@@ -224,6 +224,11 @@ test('TEXT first layout and mounted panels agree for defaults, preferences, link
     [{saved:null},'study',false,false,'toc'],
     [{url:'?view=compare',source:false,peers:'',published:false},'study',false,false,'toc'],
     [{saved:'view=read'},'read',true,true],
+    [{url:'/text/read/unit/',saved:'view=compare&compare=source'},'study',false,false,'toc'],
+    [{url:'/text/read/unit/editions/C01/D1/p001/',saved:'view=compare&compare=versions'},'study',false,false,'toc'],
+    [{url:'/text/read/unit/editions/C01/D2/p001/',saved:'view=compare&compare=source',peers:''},'study',false,false,'toc'],
+    [{url:'?view=compare&compare=source',saved:'view=read'},'compare',true,false,'toc'],
+    [{url:'#source-01',saved:'view=read'},'compare',true,false,'toc'],
     [{url:'?view=read&language=ko'},'read',true,true],
     [{url:'?view=study',saved:'view=read'},'study',false,false,'toc'],
     [{url:'?view=study&panels=closed-none'},'study',true,true],
@@ -513,7 +518,9 @@ test('published reader restores shared settings and keeps the active segment, ed
   assert.equal(target.searchParams.get('panels'),'open-footnotes');
   assert.equal(target.searchParams.get('compare'),'versions');
   assert.equal(target.hash,location.hash);
-  assert.equal(new URLSearchParams(saved).get('view'),'compare');
+  assert.equal(target.searchParams.get('view'),'compare');
+  assert.equal(new URLSearchParams(saved).get('view'),'read');
+  assert.equal(new URLSearchParams(saved).get('compare'),'versions');
 });
 
 test('시리즈 번역 구분을 전환하면 대상과 집계가 함께 바뀐다', () => {

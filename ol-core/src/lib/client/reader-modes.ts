@@ -147,7 +147,13 @@ export function initReaderModes(loadPeer?: (button?:HTMLButtonElement,position?:
       else address.searchParams.delete('against');
       if (current?.id || current?.dataset.segment) address.hash = current.id || current.dataset.segment!;
       history.replaceState(history.state,'',address);
-      try { localStorage.setItem(storage,state.toString()); } catch {}
+      try {
+        if (state.get('view') === 'compare') {
+          const previous = new URLSearchParams(localStorage.getItem(storage) || '').get('view');
+          state.set('view', previous === 'read' ? 'read' : 'study');
+        }
+        localStorage.setItem(storage,state.toString());
+      } catch {}
       if (current && top !== undefined) window.scrollBy(0,current.getBoundingClientRect().top-top);
     });
   }
