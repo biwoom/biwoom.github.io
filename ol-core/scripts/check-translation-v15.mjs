@@ -1,4 +1,5 @@
 // Generated in an isolated folder. No project registration, network requests or changes to a cache.
+import frontFixture from './fixtures/legacy-front.json' with {type:'json'};
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ import {abbreviationsForUnit,changes,comparisonKeys,editionModels,editionSelecti
 import {contract} from './lib/translation-v1/v1.5/reader.mjs';
 import {checkComparison} from './lib/check-reader-comparison.mjs';
 
-const published=loadProjects().find(p=>p.id==='jungto-front');
+const published=loadProjects('ensure',frontFixture)[0];
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const encode=value=>JSON.stringify(value)+'\n';
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));

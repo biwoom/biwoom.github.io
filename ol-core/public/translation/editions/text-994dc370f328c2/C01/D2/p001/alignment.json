@@ -1,0 +1,20 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JSB-CW23-001"
+    },
+    {
+      "source": "s2",
+      "target": "JSB-CW23-002"
+    },
+    {
+      "source": "s3",
+      "target": "JSB-CW23-003"
+    },
+    {
+      "source": "s4",
+      "target": "JSB-CW23-004"
+    }
+  ]
+}

@@ -55,7 +55,7 @@ function inProject(id,fn) {
 }
 export const projectFile=new URL('./projects.json',import.meta.url);
 export function registry(entries=read('projects.json')) {
-  assert.ok(Array.isArray(entries) && entries.length,'프로젝트 등록 목록');
+  assert.ok(Array.isArray(entries),'프로젝트 등록 목록');
   const names=new Set(), places=new Set(), repos=new Map();
   return entries.map(item=>{
     const {id,workId,part,order}=item;

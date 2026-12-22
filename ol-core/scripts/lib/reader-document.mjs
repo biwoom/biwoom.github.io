@@ -58,7 +58,12 @@ export function readerDocument(source) {
     const def=definition.exec(line);
     if (def) {
       let text=line.slice(def[0].length);
-      const found=text.match(headNote);
+      const annotation=text.match(/^(원서주|교감주)\.\s+/);
+      if (annotation) {
+        kinds.set(def[1],annotation[1]);
+        text=text.slice(annotation[0].length);
+      }
+      const found=annotation ? null : text.match(headNote);
       if (found?.index===0) {
         kinds.set(def[1],'역주');
         text=text.slice(found[0].length);

@@ -1,0 +1,16 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "W009-SEO-S001"
+    },
+    {
+      "source": "s2",
+      "target": "W009-SEO-S002"
+    },
+    {
+      "source": "s3",
+      "target": "W009-SEO-S003"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "W012-F5-01"
+    },
+    {
+      "source": "s2",
+      "target": "W012-F5-02"
+    },
+    {
+      "source": "s3",
+      "target": "W012-F5-03"
+    },
+    {
+      "source": "s4",
+      "target": "W012-F5-04"
+    },
+    {
+      "source": "s5",
+      "target": "W012-F5-05"
+    },
+    {
+      "source": "s6",
+      "target": "W012-F5-06"
+    },
+    {
+      "source": "s7",
+      "target": "W012-F5-07"
+    }
+  ]
+}

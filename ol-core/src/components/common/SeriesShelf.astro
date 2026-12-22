@@ -6,7 +6,6 @@ import { url } from "../../lib/url";
 interface Props { library: Library[]; author?: AuthorSeries }
 const { library, author } = Astro.props;
 const { host, authors } = seriesDirectory(library);
-const hostRows = host ? catalogRows([host]) : [];
 const books = (author?.works ?? []).map(work => {
   const { units, publication } = getWorkEditions(work);
   const archived = work.entries.filter(e => e.data.archived);
@@ -71,8 +70,8 @@ const filters = [
         <div class="kicker">편찬 총서　/　공통 목차</div>
         <h3>{host.label} 시리즈</h3>
         <p>{host.description}</p>
-        <p class="range">{hostRows.map(row => row.label).join(" · ")}</p>
-        <div class="meta"><span>{catalogSummary(hostRows).label}</span><strong>전체 목차 →</strong></div>
+        <p class="range">제1–10요 · 제4책 부록 · 제5책 별책 · 아미타불백송</p>
+        <div class="meta"><span>{host.members.length+"종 문헌 · "+host.count+"개 문서"}</span><strong>전체 목차 →</strong></div>
       </a>}
       {authors.map(item => <a class="cat series-card" data-series={item.id} href={url(item.url)}>
         <div class="kicker">{item.kind}　/　문헌별 목차</div>

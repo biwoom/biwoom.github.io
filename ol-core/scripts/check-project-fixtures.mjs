@@ -1,4 +1,5 @@
 // Offline. Only the already verified public snapshot is copied into a disposable Git object database.
+import frontFixture from './fixtures/legacy-front.json' with {type:'json'};
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { execFileSync } from 'node:child_process';
@@ -16,7 +17,7 @@ import { abbreviationsCache, abbreviationsForUnit, checkAbbreviationsLock, loadA
 import { canCompare, readingEdition, editionSelection } from './lib/translation-v1/editions.mjs';
 import { changes, registry, loadProjects, identity, projectDocuments, latestEdition } from './lib/translation-v1/projects.mjs';
 
-const current=loadProjects().find(p=>p.id==='jungto-front');
+const current=loadProjects('ensure',frontFixture)[0];
 const {pin,library,workId}=current;
 const fake='fixture/second';
 const draft='C01/D1/p001',review='C01/D2/p001';

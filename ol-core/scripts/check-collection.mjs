@@ -1,3 +1,4 @@
+import frontFixture from './fixtures/legacy-front.json' with {type:'json'};
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -77,7 +78,7 @@ test('one Git commit, two separate works and stable site addresses',t=>{
   for(const name of ['site-config.mjs','content-registry.json','package.json']) fs.copyFileSync(name,path.join(site,name));
   for(const name of ['node_modules','content']) fs.symlinkSync(path.resolve(name),path.join(site,name),'dir');
   const tv=path.join(site,scripts,'translation-v1'), saved=path.join(tv,'projects.json');
-  const {pin,id,part,order,workId:frontId}=registry().find(p=>p.id==='jungto-front');
+  const {pin,id,part,order,workId:frontId}=registry(frontFixture)[0];
   fs.writeFileSync(saved,JSON.stringify([{id,part,order,workId:frontId,lock:pin}]));
   fs.cpSync(cache(pin),path.join(site,path.relative(process.cwd(),cache(pin))),{recursive:true});
   const run=(...args)=>JSON.parse(execFileSync(process.execPath,[path.join(tv,'cli.mjs'),...args],{

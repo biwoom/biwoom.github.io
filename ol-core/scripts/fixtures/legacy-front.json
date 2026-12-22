@@ -1,0 +1,14 @@
+[
+  {
+    "id": "jungto-front",
+    "workId": "text-6f14593ddc5b97",
+    "part": "권두",
+    "order": 1,
+    "lock": "front.lock.json",
+    "abbreviationsLock": "front-abbreviations.lock.json",
+    "modelReference": {
+      "file": "front-models.lock.json",
+      "sha256": "43ded4546f99bb4f4714ff7f426f4bce0d30440b96e90af87e1fca97640ff8cf"
+    }
+  }
+]

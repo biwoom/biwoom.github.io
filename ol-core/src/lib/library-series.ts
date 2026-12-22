@@ -1,4 +1,5 @@
-import { frontIdentity, jungtoWorkId } from "../../scripts/lib/library-works.mjs";
+import { jungtoWorkId } from "../../scripts/lib/library-works.mjs";
+import { defaultVersion } from "./personal-editions";
 import type { Entry, Library } from "./library";
 
 // Series membership is a catalogue relation. Reader order and publication IDs belong to the work.
@@ -29,13 +30,49 @@ export function validateSeries(definitions: typeof authorSeries, knownWorks?: Se
   }
 }
 
-const prefaces = new Set(["01","02","03","04"].map(unit => frontIdentity(unit).id));
-const contents = frontIdentity("05").id;
-const frontId = "jungto-front-matter";
-const frontLabel = "정토십요 서문 모음";
 export const isCompilation = (work: Library) => work.meta?.id === jungtoWorkId;
-export function frontRole(id: string) {
-  return prefaces.has(id) ? "서문" : id === contents ? "총목" : undefined;
+export const jungtoSeries = {id:jungtoWorkId, label:"정토십요", url:"/text/library/f921223a9d8139/"};
+export const jungto = (entry: Entry) => defaultVersion(entry.data.url)?.jungto;
+export const sectionNames = [
+  "제1요 · 불설아미타경요해", "제2요 · 참원과 행원", "제3요 · 관상과 수지", "제4요 · 정토십의론과 결사",
+  "제5요 · 염불삼매보왕론", "제6요 · 정토혹문", "제7요 · 서재정토시", "제8요 · 보왕삼매염불직지",
+  "제9요 · 생무생론과 정토법어", "제10요 · 서방합론", "제4책 부록 · 철오선사어록과 염불가타",
+  "제5책 별책(부본) · 정토 논서와 시", "전책 분재 시문 · 아미타불백송",
+];
+// Short titles from the collected edition are search keys, not separate works.
+const alternateTitles = new Map<string,string[]>([
+  ["불설아미타경요해",["아미타경요해","요해"]],
+  ["수지불설아미타경행원의",["아미타경행원의"]],
+  ["염불삼매보왕론",["보왕론"]],
+  ["보왕삼매염불직지",["염불직지"]],
+  ["유계무진법사정토법어",["정토법어"]],
+  ["철오선사어록",["철오어록"]],
+  ["왕생론",["무량수경우바제사원생게","정토론"]],
+  ["왕생론주",["무량수경우바제사원생게주","정토론주"]],
+  ["연화세계시",["白雲","白云","蘿月","羅月"]],
+]);
+export const titleAliases = (label:string) => alternateTitles.get(label) ?? [];
+
+export function editionBasis(entry:Entry) {
+  const pos=jungto(entry);
+  if (!pos) return "";
+  if (pos.basis==="B") return "B · 합본";
+  return pos.supplement ? "A · 성시본 추가 수록" : "A · 성시본";
+}
+
+// Only the overview combines entries. Each reader, search record and edition belongs to one work.
+export function compilation(library: Library[]) {
+  const host = library.find(isCompilation);
+  if (!host) return;
+  const members = library.filter(w=>!isCompilation(w) && w.entries.some(e=>jungto(e)));
+  const entries = [...host.entries,...members.flatMap(w=>w.entries)].sort((a,b)=>jungto(a)!.order-jungto(b)!.order);
+  const parts = sectionNames.map((label,i)=>({
+    key:"jungto-"+(i+1),label,entries:entries.filter(e=>jungto(e)!.section===i+1)
+  }));
+  if(host.url!==jungtoSeries.url || members.length!==24 || entries.length!==391 ||
+    entries.some((e,i)=>jungto(e)?.order!==i+1) || parts.flatMap(p=>p.entries).some((e,i)=>e!==entries[i]) ||
+    parts.reduce((n,p)=>n+p.entries.length,0)!==entries.length) throw Error("정토십요 편차와 수록 범위 확인");
+  return {...host, members, entries, parts, count:entries.length};
 }
 function declaredSeries(work: Library) {
   const ids = work.meta?.data?.seriesIds ?? [];
@@ -45,61 +82,28 @@ function declaredSeries(work: Library) {
   }
   return ids;
 }
-export function memberships(item: Library | Row) {
-  const work = 'host' in item ? item.host : item;
+export function memberships(work: Library) {
   if (!work.count) return [];
-  if (isCompilation(work)) return [{ id: jungtoWorkId, label: work.label, url: work.url }];
+  if (isCompilation(work) || jungto(work.entries[0])) return [jungtoSeries];
   const declared = declaredSeries(work);
   return authorSeries.filter(series => series.members.includes(work.meta?.id ?? "") || declared.includes(series.id));
 }
 
-type Row = Library & { rowId: string; rowKind: "work" | "front" | "related"; host: Library; anchor?: string };
+type Row = Library & { rowKind: "work" };
 export function catalogRows(works: Library[]): Row[] {
-  return works.flatMap((work): Row[] => {
-    const base = { ...work, host: work };
-    if (!isCompilation(work)) return [{ ...base, rowId: work.meta?.id ?? work.key, rowKind: "work" }];
-    // FRONT also reserves 06–14 for the first work. Never treat a whole project as prefatory matter.
-    const front: Entry[] = [], first: Entry[] = [];
-    for (const entry of work.entries) {
-      if (frontRole(entry.id)) front.push(entry);
-      else if (entry.collection === "published" && entry.projectId === "jungto-front" && /^(0[6-9]|1[0-4])$/.test(entry.unit)) first.push(entry);
-      else throw new Error("정토십요 수록 저술과 자료 역할을 등록하세요. " + entry.id);
-    }
-    const result: Row[] = [];
-    const destination = (rowId: string) => {
-      const anchor = "text-group-" + rowId;
-      return { rowId, anchor, url: work.url + "#" + anchor };
-    };
-    if (first.length) {
-      const hasBody = first.some(e => e.collection === "published" && /^(0[89]|1[0-3])$/.test(e.unit));
-      result.push({ ...base, ...destination("jungto-w001"), rowKind: hasBody ? "work" : "related",
-        label: "불설아미타경요해" + (hasBody ? "" : " 관련 자료"), originalTitle: undefined,
-        description: "정토십요 제1요 · 공개 자료 " + first.length + "편", entries: first, count: first.length });
-    }
-    if (front.length) {
-      const n = front.filter(e => prefaces.has(e.id)).length;
-      result.push({ ...base, ...destination(frontId), rowKind: "front", label: frontLabel, originalTitle: undefined,
-        description: [n && "서문 " + n + "편", front.length > n && "총목 1편"].filter(Boolean).join(" · "),
-        entries: front, count: front.length });
-    }
-    return result;
-  });
+  return works.filter(w=>!isCompilation(w)).map(work=>({...work, rowKind:"work"}));
 }
-
-export function catalogSummary(rows: Row[]) {
-  const works = rows.filter(row => row.rowKind === "work").length;
-  const front = rows.filter(row => row.rowKind === "front").length;
-  const related = rows.length - works - front;
-  const documents = rows.reduce((n,row) => n + row.count, 0);
+export function catalogSummary(rows: Row[], scope: Library[]=rows) {
+  const works = rows.length;
+  const documents = new Set(scope.flatMap(w=>w.entries.map(e=>e.id))).size;
   const series = new Set(rows.flatMap(row => memberships(row).map(s => s.id))).size;
-  const labels = [works && works+"종 문헌", front && "권두 자료 "+front+"묶음", related && "관련 자료 "+related+"묶음"];
-  return { works, front, related, documents, series, label: [...labels, documents+"개 문서"].filter(Boolean).join(" · ") };
+  return {works,documents,series,label:works+"종 문헌 · "+documents+"개 문서"};
 }
 
 // Join only against the public library. Reuse each work across any number of author lists.
 export function seriesDirectory(library: Library[]) {
   const byId = new Map(library.filter(w => w.count && w.meta).map(w => [w.meta!.id, w]));
-  const host = byId.get(jungtoWorkId);
+  const host = compilation(library);
   const additions = new Map<string, Library[]>();
   for (const work of byId.values()) {
     for (const id of declaredSeries(work)) {

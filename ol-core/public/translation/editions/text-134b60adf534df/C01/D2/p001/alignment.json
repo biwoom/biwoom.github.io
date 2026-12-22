@@ -1,0 +1,12 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JSB-C11-001"
+    },
+    {
+      "source": "s2",
+      "target": "JSB-C11-002"
+    }
+  ]
+}

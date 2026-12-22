@@ -8,7 +8,7 @@ const {searchOriginals=false,book}=Astro.props;
 const html=await Astro.slots.render('default');
 const notes=html.match(/<section\b[^>]*\bdata-footnotes(?:="[^"]*")?[^>]*>[\s\S]*<\/section>\s*$/);
 const body=notes ? html.slice(0,notes.index) : html;
-const headings=(s:string)=>s.replace(/<h([2-5]) /g,'<h$1 class="edition-heading" ');
+const headings=(s:string)=>s.replace(/<h([2-6]) /g,'<h$1 class="edition-heading" ');
 const anchors:string[]=book?.doc.anchors??[];
 const parts=anchors.length ? body.split(/<p><a id="([\w-]+)"><\/a><\/p>/) : [body];
 if (parts.length!==anchors.length*2+1) throw Error('구절 경계 확인 '+book?.item.path);
@@ -26,13 +26,15 @@ const rows=anchors.map((id,i)=>{
 });
 let footnotes=notes?.[0];
 if (book && footnotes) {
+  // GFM normalizes footnote identifiers to lowercase in the rendered HTML.
+  const kinds=new Map([...book.kinds].map(([id,kind])=>[id.toLowerCase(),kind]));
   const count=footnotes.match(/data-footnote-return=/g)?.length??0;
   const label=book.item.label+' · '+book.item.key;
   footnotes=footnotes.replace('class="footnotes"','class="footnotes edition-notes"')
     .replace('<ol>','<strong>'+label+' · 각주 '+count+'개</strong><p class="note-hint">주석을 누르면 본문으로 돌아갑니다.</p><ol>')
     .replace(/(<li id="user-content-fn-([^"]+)"[^>]*><div class="ol-footnote-text">)([\s\S]*?)<\/div><\/li>/g,
       (_,open,key,text)=>{
-        const kind=book.kinds.get(decodeURIComponent(key));
+        const kind=kinds.get(decodeURIComponent(key));
         const meta=kind ? '<div class="note-meta" data-note-kind="'+kind+'"><small>'+label+' · '+kind+'</small></div>' : '';
         return open.replace('ol-footnote-text','ol-footnote-text note-copy')+text+meta+'</div></li>';
       });

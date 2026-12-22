@@ -1,0 +1,20 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JSB-END05-001"
+    },
+    {
+      "source": "s2",
+      "target": "JSB-END05-002"
+    },
+    {
+      "source": "s3",
+      "target": "JSB-END05-003"
+    },
+    {
+      "source": "s4",
+      "target": "JSB-END05-004"
+    }
+  ]
+}

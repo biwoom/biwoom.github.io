@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JSB-YUAN-01"
+    },
+    {
+      "source": "s2",
+      "target": "JSB-YUAN-02"
+    },
+    {
+      "source": "s3",
+      "target": "JSB-YUAN-03"
+    },
+    {
+      "source": "s4",
+      "target": "JSB-YUAN-04"
+    },
+    {
+      "source": "s5",
+      "target": "JSB-YUAN-05"
+    },
+    {
+      "source": "s6",
+      "target": "JSB-YUAN-06"
+    },
+    {
+      "source": "s7",
+      "target": "JSB-YUAN-07"
+    },
+    {
+      "source": "s8",
+      "target": "JSB-YUAN-08"
+    },
+    {
+      "source": "s9",
+      "target": "JSB-YUAN-09"
+    },
+    {
+      "source": "s10",
+      "target": "JSB-YUAN-10"
+    }
+  ]
+}

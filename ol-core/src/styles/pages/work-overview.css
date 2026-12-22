@@ -287,11 +287,14 @@
   color: var(--ol-accent);
   margin: 10px 0;
 }
-.ol-text-library .front-note {
-  padding: 8px 14px;
-  color: var(--muted);
-  font-size: .87rem;
+.ol-text-library .ol-text-material-group .work-series-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 4px 14px;
 }
+.ol-text-library .work-series-links a:hover,
+.ol-text-library .work-series-links a:focus-visible { text-decoration: underline; }
 
 /* Keep the title and fixed-edition links as separate keyboard targets. */
 .ol-text-library .part-stages {

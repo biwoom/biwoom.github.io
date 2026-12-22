@@ -1,3 +1,4 @@
+import './check-jungto.mjs';
 import {editionLabel,readerEditionKeys} from './lib/translation-v1/edition-label.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

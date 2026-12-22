@@ -1,0 +1,136 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JSB-LH05-001"
+    },
+    {
+      "source": "s2",
+      "target": "JSB-LH05-002"
+    },
+    {
+      "source": "s3",
+      "target": "JSB-LH05-003"
+    },
+    {
+      "source": "s4",
+      "target": "JSB-LH05-004"
+    },
+    {
+      "source": "s5",
+      "target": "JSB-LH05-005"
+    },
+    {
+      "source": "s6",
+      "target": "JSB-LH05-006"
+    },
+    {
+      "source": "s7",
+      "target": "JSB-LH05-007"
+    },
+    {
+      "source": "s8",
+      "target": "JSB-LH05-008"
+    },
+    {
+      "source": "s9",
+      "target": "JSB-LH05-009"
+    },
+    {
+      "source": "s10",
+      "target": "JSB-LH05-010"
+    },
+    {
+      "source": "s11",
+      "target": "JSB-LH05-011"
+    },
+    {
+      "source": "s12",
+      "target": "JSB-LH05-012"
+    },
+    {
+      "source": "s13",
+      "target": "JSB-LH05-013"
+    },
+    {
+      "source": "s14",
+      "target": "JSB-LH05-014"
+    },
+    {
+      "source": "s15",
+      "target": "JSB-LH05-015"
+    },
+    {
+      "source": "s16",
+      "target": "JSB-LH05-016"
+    },
+    {
+      "source": "s17",
+      "target": "JSB-LH05-017"
+    },
+    {
+      "source": "s18",
+      "target": "JSB-LH05-018"
+    },
+    {
+      "source": "s19",
+      "target": "JSB-LH05-019"
+    },
+    {
+      "source": "s20",
+      "target": "JSB-LH05-020"
+    },
+    {
+      "source": "s21",
+      "target": "JSB-LH05-021"
+    },
+    {
+      "source": "s22",
+      "target": "JSB-LH05-022"
+    },
+    {
+      "source": "s23",
+      "target": "JSB-LH05-023"
+    },
+    {
+      "source": "s24",
+      "target": "JSB-LH05-024"
+    },
+    {
+      "source": "s25",
+      "target": "JSB-LH05-025"
+    },
+    {
+      "source": "s26",
+      "target": "JSB-LH05-026"
+    },
+    {
+      "source": "s27",
+      "target": "JSB-LH05-027"
+    },
+    {
+      "source": "s28",
+      "target": "JSB-LH05-028"
+    },
+    {
+      "source": "s29",
+      "target": "JSB-LH05-029"
+    },
+    {
+      "source": "s30",
+      "target": "JSB-LH05-030"
+    },
+    {
+      "source": "s31",
+      "target": "JSB-LH05-031"
+    },
+    {
+      "source": "s32",
+      "target": "JSB-LH05-032"
+    },
+    {
+      "source": "s33",
+      "target": "JSB-LH05-033"
+    }
+  ]
+}

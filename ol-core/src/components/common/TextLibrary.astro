@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { catalogRows, isCompilation } from '../../lib/library-series';
+import { isCompilation, jungto } from '../../lib/library-series';
 import type { WorkGuide } from '../../lib/work-guide';
 import WorkNotes from './WorkNotes.astro';
 import WorkOverview from './WorkOverview.astro';
@@ -12,10 +12,15 @@ import '../../styles/pages/work-overview.css';
 
 interface Props { series: Library; guide?: WorkGuide }
 const { series, guide } = Astro.props;
-const sections = isCompilation(series) ? catalogRows([series]) : [];
-const groups = series.parts.map(part => ({
-  part, section: sections.find(row => row.entries.some(e => e.id === part.entries[0].id))
-}));
+const whole = isCompilation(series);
+const groups = series.parts.map(part => {
+  const links = new Map<number,{href:string;name:string}>();
+  if (whole) for (const entry of part.entries) {
+    const n = jungto(entry)!.work;
+    if (n) links.set(n,{href:entry.data.seriesUrl,name:entry.data.series});
+  }
+  return {part, links:[...links].sort(([a],[b])=>a-b)};
+});
 const intro = await Astro.slots.render("default");
 // The panel already supplies its title. Keep subheadings after an introductory paragraph.
 const leadingHeading = /^(\s*<div class="ol-prose"[^>]*>\s*)<h2 id="서지정보">서지정보<\/h2>/u;
@@ -43,9 +48,11 @@ const hasIntro = !!guide || !!intro.replace(/<[^>]*>/g, "").trim()
         {series.count > 0 && <form class="ol-text-filter" role="search"><label for="text-material-search">자료 찾기</label><div><input type="search" id="text-material-search" placeholder="자료 제목·설명·판본 검색" autocomplete="off" /><button type="button" data-text-search-reset>초기화</button></div><p class="ol-text-search-status" role="status" aria-live="polite" data-text-search-status>{series.count}개 자료</p></form>}
         {series.entries.some(e=>e.data.archived || e.collection==='published') &&
           <p class="edition-hint">제목을 누르면 기본판이 열립니다. 판 이름을 누르면 해당 판을 읽을 수 있습니다.</p>}
-        {groups.map(({part,section}, i) => <details class="ol-text-material-group" id={`text-group-${i}`} data-text-material-group>
-          <summary><span>{String(i + 1).padStart(2, '0')}</span><strong id={section?.anchor}>{section?.label ?? materialLabel(part.entries[0])}</strong><small data-text-group-count>{part.entries.length}개 자료</small></summary>
-          {section?.rowKind === "front" && <p class="front-note">{section?.description} · 총목은 저본의 차례를 옮긴 자료입니다.</p>}
+        {groups.map(({part,links}, i) => <details class="ol-text-material-group" id={`text-group-${i}`} data-text-material-group>
+          <summary><span>{String(i + 1).padStart(2, '0')}</span><strong>{whole ? part.label : materialLabel(part.entries[0])}</strong><small data-text-group-count>{part.entries.length}개 자료</small></summary>
+          {links.length>0 && <nav class="row work-series-links" aria-label={part.label+" 수록 문헌"}>
+            {links.map(([id,link])=><a data-jungto-work={id} href={link.href}>{link.name} →</a>)}
+          </nav>}
           <TextMaterialList entries={part.entries} filterable />
         </details>)}
         <p class="ol-text-search-empty" data-text-search-empty hidden>일치하는 자료가 없습니다.</p>

@@ -98,7 +98,7 @@ function checkReader(html,route,doc,rows) {
   assert.deepEqual(segments.map(m=>m[1]),doc.anchors,route);
   const shape=segments.map(([,id,part])=>{
     assert.ok(part.indexOf('class="reading-address"')<part.indexOf('class="reading-columns"') && part.includes('class="reading-target"'),route);
-    return [id,...Array.from(part.matchAll(/<h([2-5]) class="edition-heading"/g),m=>m[1])];
+    return [id,...Array.from(part.matchAll(/<h([2-6]) class="edition-heading"/g),m=>m[1])];
   });
   assert.equal((html.match(/<h1\b/g)??[]).length,1,route);
   const front=body.split('<section class="aligned-passage"',1)[0];
@@ -227,7 +227,7 @@ for(const item of records){
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   assert.deepEqual([...doc.body.matchAll(/^<a id="([\w-]+)"><\/a>/gm)].map(m=>m[1]),doc.anchors);
   assert.ok(doc.anchors.every(k=>ids.has(k)),route);
-  const sources=extraSource ? rows.map((r,i)=>[groups[i].target,r.text]) : [];
+  const sources=extraSource || item.jungto ? rows.map((r,i)=>[groups[i].target,r.text]) : [];
   const normalized=doc.body.replace(/<!-- source:(\d+) -->/g,(_,n)=>{
     const row=rows[n-1], g=groups[n-1];
     assert.equal(g.source,row.id);
@@ -245,11 +245,20 @@ for(const item of records){
     const match=JSON.stringify([doc.anchors,sources]);
     if (added.has(id)) assert.equal(added.get(id),match,route);
     added.set(id,match);
-    const counts=totals[doc.title]??=[0,0,0];
+    const counts=totals[item.jungto?'정토십요':doc.title]??=[0,0,0];
     if (baseline(item)) counts[0]++;
     if (!extraSource && baseline(item)) {
       const notice=file('source.json').notice;
-      if (doc.title==='중관론소') assert.match(notice.teiHeader,/^<teiHeader>[\s\S]+<\/teiHeader>$/);
+      if (item.jungto) {
+        assert.deepEqual(groups.map(g=>g.target),doc.anchors,route);
+        assert.deepEqual(Object.keys(manifest.location.positions),doc.anchors);
+        assert.ok(html.includes(notice.url));
+        assert.doesNotMatch(normalized,/```original|<!-- source:/);
+        if (item.jungto.basis==='A') {
+          assert.ok(notice.header.includes('<teiHeader') && notice.header.endsWith('</teiHeader>'));
+          assert.ok(html.includes(notice.license));
+        } else assert.match(notice.rights,/NLC416/);
+      } else if (doc.title==='중관론소') assert.match(notice.teiHeader,/^<teiHeader>[\s\S]+<\/teiHeader>$/);
       else assert.ok(notice.license.endsWith('/by-nc-sa/4.0/') && html.includes(notice.license));
     } else if (extraSource) assert.equal((normalized.match(/\[CJ-\d+-\d+ · SJRB-/g)??[]).length,doc.anchors.length);
     assert.ok(!html.includes('data-pagefind-body'));
@@ -279,15 +288,15 @@ for(const item of records){
     if (baseline(item)) dual++;
   }
 }
-assert.equal(added.size,306);
-assert.equal(shapes.size,991);
+assert.equal(added.size,306+391);
+assert.equal(shapes.size,991+391);
 assert.equal(migrated['대승현론'],194);
 assert.equal(migrated['삼론현의'],37);
 assert.equal(migrated['아비달마장엄'],996);
 assert.equal(migrated['명료한 뜻풀이'],439);
 assert.equal(migrated['중관론소'],2);
 console.log('판별 구절 순서와 제목 계층 대조',shapes.size,'편 · 본문에서 각주로 이동',migrated);
-assert.deepEqual(totals,{'명료한 뜻풀이':[110,55,1153],'아비달마장엄':[64,32,1435],'중관론소':[438,219,1357]});
+assert.deepEqual(totals,{'명료한 뜻풀이':[110,55,1153],'아비달마장엄':[64,32,1435],'중관론소':[438,219,1357],'정토십요':[782,391,5511]});
 console.log('추가 문헌 · 판, 편, 구절',totals);
 assert.equal(seen.size,frozen.size);
 assert.equal(dual,72);

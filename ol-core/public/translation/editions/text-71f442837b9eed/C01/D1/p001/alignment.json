@@ -1,0 +1,384 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "W002-02-S001"
+    },
+    {
+      "source": "s2",
+      "target": "W002-02-SN001"
+    },
+    {
+      "source": "s3",
+      "target": "W002-02-SN002"
+    },
+    {
+      "source": "s4",
+      "target": "W002-02-S002"
+    },
+    {
+      "source": "s5",
+      "target": "W002-02-SN003"
+    },
+    {
+      "source": "s6",
+      "target": "W002-02-S003"
+    },
+    {
+      "source": "s7",
+      "target": "W002-02-SN004"
+    },
+    {
+      "source": "s8",
+      "target": "W002-02-S004"
+    },
+    {
+      "source": "s9",
+      "target": "W002-02-SN005"
+    },
+    {
+      "source": "s10",
+      "target": "W002-02-SN006"
+    },
+    {
+      "source": "s11",
+      "target": "W002-02-S005"
+    },
+    {
+      "source": "s12",
+      "target": "W002-02-S006"
+    },
+    {
+      "source": "s13",
+      "target": "W002-02-SN007"
+    },
+    {
+      "source": "s14",
+      "target": "W002-02-SN008"
+    },
+    {
+      "source": "s15",
+      "target": "W002-02-S007"
+    },
+    {
+      "source": "s16",
+      "target": "W002-02-SN009"
+    },
+    {
+      "source": "s17",
+      "target": "W002-02-S008"
+    },
+    {
+      "source": "s18",
+      "target": "W002-02-SN010"
+    },
+    {
+      "source": "s19",
+      "target": "W002-02-S009"
+    },
+    {
+      "source": "s20",
+      "target": "W002-02-SN011"
+    },
+    {
+      "source": "s21",
+      "target": "W002-02-S010"
+    },
+    {
+      "source": "s22",
+      "target": "W002-02-SN012"
+    },
+    {
+      "source": "s23",
+      "target": "W002-02-S011"
+    },
+    {
+      "source": "s24",
+      "target": "W002-02-SN013"
+    },
+    {
+      "source": "s25",
+      "target": "W002-02-SN014"
+    },
+    {
+      "source": "s26",
+      "target": "W002-02-S012"
+    },
+    {
+      "source": "s27",
+      "target": "W002-02-SN015"
+    },
+    {
+      "source": "s28",
+      "target": "W002-02-S013"
+    },
+    {
+      "source": "s29",
+      "target": "W002-02-SN016"
+    },
+    {
+      "source": "s30",
+      "target": "W002-02-S014"
+    },
+    {
+      "source": "s31",
+      "target": "W002-02-SN017"
+    },
+    {
+      "source": "s32",
+      "target": "W002-02-S015"
+    },
+    {
+      "source": "s33",
+      "target": "W002-02-S016"
+    },
+    {
+      "source": "s34",
+      "target": "W002-02-SN018"
+    },
+    {
+      "source": "s35",
+      "target": "W002-02-S017"
+    },
+    {
+      "source": "s36",
+      "target": "W002-02-SN019"
+    },
+    {
+      "source": "s37",
+      "target": "W002-02-SN020"
+    },
+    {
+      "source": "s38",
+      "target": "W002-02-S018"
+    },
+    {
+      "source": "s39",
+      "target": "W002-02-S019"
+    },
+    {
+      "source": "s40",
+      "target": "W002-02-SN021"
+    },
+    {
+      "source": "s41",
+      "target": "W002-02-S020"
+    },
+    {
+      "source": "s42",
+      "target": "W002-02-SN022"
+    },
+    {
+      "source": "s43",
+      "target": "W002-02-S021"
+    },
+    {
+      "source": "s44",
+      "target": "W002-02-SN023"
+    },
+    {
+      "source": "s45",
+      "target": "W002-02-S022"
+    },
+    {
+      "source": "s46",
+      "target": "W002-02-SN024"
+    },
+    {
+      "source": "s47",
+      "target": "W002-02-S023"
+    },
+    {
+      "source": "s48",
+      "target": "W002-02-S024"
+    },
+    {
+      "source": "s49",
+      "target": "W002-02-SN025"
+    },
+    {
+      "source": "s50",
+      "target": "W002-02-S025"
+    },
+    {
+      "source": "s51",
+      "target": "W002-02-SN026"
+    },
+    {
+      "source": "s52",
+      "target": "W002-02-S026"
+    },
+    {
+      "source": "s53",
+      "target": "W002-02-S027"
+    },
+    {
+      "source": "s54",
+      "target": "W002-02-SN027"
+    },
+    {
+      "source": "s55",
+      "target": "W002-02-S028"
+    },
+    {
+      "source": "s56",
+      "target": "W002-02-SN028"
+    },
+    {
+      "source": "s57",
+      "target": "W002-02-S029"
+    },
+    {
+      "source": "s58",
+      "target": "W002-02-SN029"
+    },
+    {
+      "source": "s59",
+      "target": "W002-02-S030"
+    },
+    {
+      "source": "s60",
+      "target": "W002-02-S031"
+    },
+    {
+      "source": "s61",
+      "target": "W002-02-SN030"
+    },
+    {
+      "source": "s62",
+      "target": "W002-02-S032"
+    },
+    {
+      "source": "s63",
+      "target": "W002-02-SN031"
+    },
+    {
+      "source": "s64",
+      "target": "W002-02-S033"
+    },
+    {
+      "source": "s65",
+      "target": "W002-02-S034"
+    },
+    {
+      "source": "s66",
+      "target": "W002-02-SN032"
+    },
+    {
+      "source": "s67",
+      "target": "W002-02-S035"
+    },
+    {
+      "source": "s68",
+      "target": "W002-02-S036"
+    },
+    {
+      "source": "s69",
+      "target": "W002-02-S037"
+    },
+    {
+      "source": "s70",
+      "target": "W002-02-S038"
+    },
+    {
+      "source": "s71",
+      "target": "W002-02-S039"
+    },
+    {
+      "source": "s72",
+      "target": "W002-02-S040"
+    },
+    {
+      "source": "s73",
+      "target": "W002-02-S041"
+    },
+    {
+      "source": "s74",
+      "target": "W002-02-S042"
+    },
+    {
+      "source": "s75",
+      "target": "W002-02-S043"
+    },
+    {
+      "source": "s76",
+      "target": "W002-02-S044"
+    },
+    {
+      "source": "s77",
+      "target": "W002-02-S045"
+    },
+    {
+      "source": "s78",
+      "target": "W002-02-S046"
+    },
+    {
+      "source": "s79",
+      "target": "W002-02-S047"
+    },
+    {
+      "source": "s80",
+      "target": "W002-02-SN033"
+    },
+    {
+      "source": "s81",
+      "target": "W002-02-S048"
+    },
+    {
+      "source": "s82",
+      "target": "W002-02-SN034"
+    },
+    {
+      "source": "s83",
+      "target": "W002-02-S049"
+    },
+    {
+      "source": "s84",
+      "target": "W002-02-S050"
+    },
+    {
+      "source": "s85",
+      "target": "W002-02-SN035"
+    },
+    {
+      "source": "s86",
+      "target": "W002-02-S051"
+    },
+    {
+      "source": "s87",
+      "target": "W002-02-SN036"
+    },
+    {
+      "source": "s88",
+      "target": "W002-02-S052"
+    },
+    {
+      "source": "s89",
+      "target": "W002-02-S053"
+    },
+    {
+      "source": "s90",
+      "target": "W002-02-S054"
+    },
+    {
+      "source": "s91",
+      "target": "W002-02-S055"
+    },
+    {
+      "source": "s92",
+      "target": "W002-02-S056"
+    },
+    {
+      "source": "s93",
+      "target": "W002-02-S057"
+    },
+    {
+      "source": "s94",
+      "target": "W002-02-S058"
+    },
+    {
+      "source": "s95",
+      "target": "W002-02-SN037"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "stage": "reviewed",
+  "label": "검토본",
+  "detail": "AI-검토본",
+  "human": false,
+  "summary": "AI가 원문과 초역을 대조하고 역문과 소제목, 주석을 검토한 판입니다."
+}

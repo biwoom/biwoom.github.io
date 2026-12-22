@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "W013-M05-01-01"
+    },
+    {
+      "source": "s2",
+      "target": "W013-M05-01-02"
+    },
+    {
+      "source": "s3",
+      "target": "W013-M05-01-03"
+    },
+    {
+      "source": "s4",
+      "target": "W013-M05-01-04"
+    },
+    {
+      "source": "s5",
+      "target": "W013-M05-01-05"
+    },
+    {
+      "source": "s6",
+      "target": "W013-M05-01-06"
+    },
+    {
+      "source": "s7",
+      "target": "W013-M05-01-07"
+    },
+    {
+      "source": "s8",
+      "target": "W013-M05-01-08"
+    }
+  ]
+}

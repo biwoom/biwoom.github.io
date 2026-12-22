@@ -1,4 +1,5 @@
 // Offline development only. No registration, release lock, production route or search entry.
+import frontFixture from './fixtures/legacy-front.json' with {type:'json'};
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -34,7 +35,7 @@ assert.equal(contract.version,compatibility?'1.4.0-rc.1':current?'1.3.0-rc.1':ne
 const key=stage=>'C01/'+stage+'/p001';
 const id='FRONT-02-002';
 function restoredPublication() {
-  const {pin,library:published}=loadProjects().find(p=>p.id==='jungto-front');
+  const {pin,library:published}=loadProjects('ensure',frontFixture)[0];
   const prior=openBundle(path.join(cache(pin),'data'),{mode:'candidate',catalogHash:pin.catalog_sha256});
   let restored=0;
   for(const unit of published.units) for(const stage of ['D1','D2']) {

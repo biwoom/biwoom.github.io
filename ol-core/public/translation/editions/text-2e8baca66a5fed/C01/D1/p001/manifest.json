@@ -1,0 +1,27 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-2e8baca66a5fed",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW21-001": "민국기 합본 제4책 · PDF 674면 · 발선인용건혈서능엄경장엄정토 · 001",
+      "JSB-CW21-002": "민국기 합본 제4책 · PDF 674면 · 발선인용건혈서능엄경장엄정토 · 002",
+      "JSB-CW21-003": "민국기 합본 제4책 · PDF 674면 · 발선인용건혈서능엄경장엄정토 · 003",
+      "JSB-CW21-004": "민국기 합본 제4책 · PDF 674–675면 · 발선인용건혈서능엄경장엄정토 · 004",
+      "JSB-CW21-005": "민국기 합본 제4책 · PDF 675면 · 발선인용건혈서능엄경장엄정토 · 005",
+      "JSB-CW21-006": "민국기 합본 제4책 · PDF 675면 · 발선인용건혈서능엄경장엄정토 · 006",
+      "JSB-CW21-007": "민국기 합본 제4책 · PDF 675면 · 발선인용건혈서능엄경장엄정토 · 007",
+      "JSB-CW21-008": "민국기 합본 제4책 · PDF 675면 · 발선인용건혈서능엄경장엄정토 · 008"
+    }
+  },
+  "url": "/text/read/2e8baca66a5fed/",
+  "files": {
+    "edition.json": "671c67ce9a708328a7489ed2eb7918927f5f29f6500e7f7ef11bf1a39b09a3f8",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61",
+    "source.json": "d04c357dba3bc208040a6697e53c5bdf5090cd91c6faa612e25468726a3ac98d",
+    "alignment.json": "eca43766550260af26b6e1ef5b392e04249b9a5c98cef627165d8122c59a1982"
+  }
+}

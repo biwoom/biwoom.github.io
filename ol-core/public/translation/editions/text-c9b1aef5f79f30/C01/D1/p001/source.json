@@ -1,0 +1,29 @@
+{
+  "rows": [
+    {
+      "id": "s1",
+      "text": "阿彌陀佛百頌一至三",
+      "lang": "lzh"
+    },
+    {
+      "id": "s2",
+      "text": "阿彌陀佛。因地果位。功德莫名。聊為輯綴。",
+      "lang": "lzh"
+    },
+    {
+      "id": "s3",
+      "text": "阿彌陀佛。無量劫前。作金輪王。仁育黎黔。",
+      "lang": "lzh"
+    },
+    {
+      "id": "s4",
+      "text": "阿彌陀佛。藐視世榮。棄國捐王。冀證大雄。",
+      "lang": "lzh"
+    }
+  ],
+  "notice": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "url": "https://commons.wikimedia.org/wiki/File:NLC416-07jh007012-96333_%E5%8E%9F%E6%9C%AC%E6%B7%A8%E5%9C%9F%E5%8D%81%E8%A6%81.pdf",
+    "rights": "『原本淨土十要』 전5책 영인본(NLC416-07jh007012-96333, Wikimedia Commons, 퍼블릭 도메인)을 비움에서 판독하고 한국어로 번역했습니다."
+  }
+}

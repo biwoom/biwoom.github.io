@@ -1,5 +1,5 @@
 ---
-import { frontRole } from "../../lib/library-series";
+import { editionBasis, jungto, sectionNames, titleAliases } from "../../lib/library-series";
 import { url } from "../../lib/url";
 import { editionChoices, type Entry } from "../../lib/library";
 
@@ -9,13 +9,15 @@ const { entries, start = 0, filterable = false } = Astro.props;
 <ol class="ol-text-material-rows" start={start + 1}>
   {entries.map((entry, index) => {
     const choices=editionChoices(entry);
+    const pos=jungto(entry), basis=editionBasis(entry);
     const description=entry.data.description?.replace(/^<a id="[^"]+"><\/a>\s*/,'');
     return (
-      <li id={`text-material-${entry.id}`} data-text-material-item data-has-editions={choices.length || undefined} data-search-text={filterable ? [entry.data.title, description, frontRole(entry.id), ...choices.map(e=>e.label+" "+e.key)].filter(Boolean).join(' ') : undefined}>
+      <li id={`text-material-${entry.id}`} data-text-material-item data-has-editions={choices.length || undefined} data-search-text={filterable ? [entry.data.title, description, entry.data.series,...titleAliases(entry.data.series),entry.data.part,basis,pos && sectionNames[pos.section-1], ...choices.map(e=>e.label+" "+e.key)].filter(Boolean).join(' ') : undefined}>
         <a href={url(entry.data.url)}>
           <span class="ol-text-row-num">{String(start + index + 1).padStart(2, "0")}</span>
           <div>
             <strong>{entry.data.title}</strong>
+            {pos && <small>{pos.work ? entry.data.series : entry.data.part} · {basis}</small>}
             {description && <p>{description}</p>}
             {entry.data.format && <small>{entry.data.format}</small>}
           </div>

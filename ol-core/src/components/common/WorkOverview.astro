@@ -1,7 +1,7 @@
 ---
 import { modelsFor, personalEdition } from "../../lib/personal-editions";
 import { editionLabel } from "../../lib/translation-stages";
-import { memberships, isCompilation } from '../../lib/library-series';
+import { memberships, isCompilation, jungto } from '../../lib/library-series';
 import { textSeriesIndex } from '../../data/nav';
 import SaveButton from "./SaveButton.astro";
 import { literatureIndex, textIndex, translationGuide } from '../../data/nav';
@@ -26,6 +26,9 @@ const added=!!personal?.item.sourceKey;
 const noteLink = reading && reading.primary.paragraphs.some(p => p.notes.length);
 const date = series.meta?.data.date ?? first?.data.date;
 const collections = memberships(series);
+const whole = isCompilation(series);
+const start = !whole && series.entries.find(e=>jungto(e)?.main);
+const section = first && jungto(first)?.section;
 const heading = series.literature ? literatureIndex : textIndex;
 ---
 <section class="reader-top wrap" id="work-overview" aria-labelledby="work-title">
@@ -42,7 +45,7 @@ const heading = series.literature ? literatureIndex : textIndex;
     <a href={textSeriesIndex.href}>시리즈 전체</a>
     {collections.map(item => isCompilation(series)
       ? <span aria-current="page">{item.label} 시리즈 · 편찬 총서</span>
-      : <a href={url(item.url)}>{item.label} 시리즈 →</a>)}
+      : <a href={url(item.url)+(section ? '#text-group-'+(section-1) : '')}>{item.label} 시리즈 →</a>)}
   </nav>}
   <SaveButton kind="work" itemId={series.meta?.id ?? series.key} title={series.label} href={url(series.url)} />
   {series.description && <p class="lead">{series.description}</p>}
@@ -53,7 +56,7 @@ const heading = series.literature ? literatureIndex : textIndex;
       <dl>
         {series.bibliography && <><dt>서지</dt><dd>{series.bibliography}</dd></>}
         <dt>분류</dt><dd>{series.literature ? '불전문학' : '불교경론'} · {series.category}</dd>
-        <dt>공개 자료</dt><dd>{series.parts.length}개 구분 · {series.count}개 문서</dd>
+        <dt>공개 자료</dt><dd>{whole && '24종 문헌 · '}{series.parts.length}개 구분 · {series.count}개 문서</dd>
         {date && <><dt>등록일</dt><dd><time datetime={publicationDay.format(date)}>{publicationDay.format(date).replaceAll('-', '.')}</time></dd></>}
         <dt>번역 단계</dt>
         <dd class="edition-status">
@@ -86,6 +89,7 @@ const heading = series.literature ? literatureIndex : textIndex;
           {noteLink && <a class="button-link" href={url(first.data.url)+'?view=study#ol-reader-footnotes'}>각주 모음 →</a>}
         </>}
       </div>}
+      {start && start!==first && <p><a href={url(start.data.url)}>본문부터 읽기 · {start.data.title} →</a></p>}
       {first && <p class="meta">첫 자료 · {first.data.title}</p>}
       <nav class="row shortcuts" aria-label="문헌정보 바로가기">
         {hasIntro && <a href="#text-intro">서지정보 ↓</a>}
@@ -118,7 +122,7 @@ const heading = series.literature ? literatureIndex : textIndex;
         ))}
         {series.parts.map((part,i) => part.entries.some(entry=>entry.collection!=='published') && (
           <div class="material-row">
-            <a href={'#text-group-'+i}><span class="meta">{String(i+1).padStart(2,'0')} · {part.entries.length}개 자료</span><strong>{materialLabel(part.entries[0])}<small class="part-stages">{stageCounts(part.entries).map(e=>e.label+' '+e.count+'편').join(' · ')}</small></strong></a>
+            <a href={'#text-group-'+i}><span class="meta">{String(i+1).padStart(2,'0')} · {part.entries.length}개 자료</span><strong>{whole ? part.label : materialLabel(part.entries[0])}<small class="part-stages">{stageCounts(part.entries).map(e=>e.label+' '+e.count+'편').join(' · ')}</small></strong></a>
             <a class="small" href={url(part.entries[0].data.url)} aria-label={part.label+' 첫 자료 읽기'}>첫 글 →</a>
           </div>
         ))}

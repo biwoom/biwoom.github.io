@@ -1,0 +1,24 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-7b09d9261640ef",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "성시본 · CBETA X61, no. 1164",
+    "positions": {
+      "W006-03-S001": "X61n1164:0676b20-0676b20",
+      "W006-03-S002": "X61n1164:0676b20-0676c02",
+      "W006-03-S003": "X61n1164:0676c02-0676c06",
+      "W006-03-S004": "X61n1164:0676c07-0676c11",
+      "W006-03-S005": "X61n1164:0676c11-0676c16"
+    }
+  },
+  "url": "/text/read/7b09d9261640ef/",
+  "files": {
+    "edition.json": "22409cf0913af2d03efe95e2ade84e4853bfbdbe36d66981543c77b392588274",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61",
+    "source.json": "e252e804e8bbe4f18f6075216ad48f47e2e6601e482efb9bc8d90ede31a55ddf",
+    "alignment.json": "322f154ab6c78b21a25855b853f670b35e0a91cfa3024778f824c9c2e47253c9"
+  }
+}

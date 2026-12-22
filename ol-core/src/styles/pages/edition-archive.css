@@ -1128,19 +1128,6 @@
   border: 1px solid var(--line);
   border-radius: 6px;
 }
-.edition-archive .front-hits {
-  padding: 0;
-  margin-top: 10px;
-  list-style: none;
-  line-height: 1.6;
-}
-.edition-archive .front-hits a {
-  display: block;
-  padding-block: 5px;
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .edition-archive .series-shelf :is(.series-card, .series-work) {
   display: flex;
   flex-direction: column;

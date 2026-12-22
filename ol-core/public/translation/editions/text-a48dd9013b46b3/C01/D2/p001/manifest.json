@@ -1,0 +1,24 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-a48dd9013b46b3",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW11-001": "민국기 합본 제4책 · PDF 666면 · 능엄돈헐점수설 · 001",
+      "JSB-CW11-002": "민국기 합본 제4책 · PDF 666–667면 · 능엄돈헐점수설 · 002",
+      "JSB-CW11-003": "민국기 합본 제4책 · PDF 667면 · 능엄돈헐점수설 · 003",
+      "JSB-CW11-004": "민국기 합본 제4책 · PDF 667면 · 능엄돈헐점수설 · 004",
+      "JSB-CW11-005": "민국기 합본 제4책 · PDF 667면 · 능엄돈헐점수설 · 005"
+    }
+  },
+  "url": "/text/read/a48dd9013b46b3/",
+  "files": {
+    "edition.json": "7154833fd83cbd985d68c5d25806439bcb497358220b8e266d2cf9101d87fb8d",
+    "checks.json": "6d6c630d469e107f8151748502673abd343569000c3c01d513863f3c4754ef42",
+    "source.json": "12146a67c0874d480c551f690a634d4d10d9840dc0e6006498eb222896c23494",
+    "alignment.json": "400345e677ade7af9a6401b5ca084f3db84ff099dd7c60c3b8a42c2ba2bc151c"
+  }
+}

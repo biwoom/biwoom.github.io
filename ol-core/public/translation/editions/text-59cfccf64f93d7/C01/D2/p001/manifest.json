@@ -1,0 +1,28 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-59cfccf64f93d7",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW27-001": "민국기 합본 제4책 · PDF 687면 · 신심에 관한 아홉 조목 · 001",
+      "JSB-CW27-002": "민국기 합본 제4책 · PDF 687면 · 신심에 관한 아홉 조목 · 002",
+      "JSB-CW27-003": "민국기 합본 제4책 · PDF 687면 · 신심에 관한 아홉 조목 · 003",
+      "JSB-CW27-004": "민국기 합본 제4책 · PDF 687면 · 신심에 관한 아홉 조목 · 004",
+      "JSB-CW27-005": "민국기 합본 제4책 · PDF 687면 · 신심에 관한 아홉 조목 · 005",
+      "JSB-CW27-006": "민국기 합본 제4책 · PDF 687면 · 신심에 관한 아홉 조목 · 006",
+      "JSB-CW27-007": "민국기 합본 제4책 · PDF 687면 · 신심에 관한 아홉 조목 · 007",
+      "JSB-CW27-008": "민국기 합본 제4책 · PDF 687면 · 신심에 관한 아홉 조목 · 008",
+      "JSB-CW27-009": "민국기 합본 제4책 · PDF 687면 · 신심에 관한 아홉 조목 · 009"
+    }
+  },
+  "url": "/text/read/59cfccf64f93d7/",
+  "files": {
+    "edition.json": "d53c7aee84e91e2d34940b05b1093ca93b538776c4c21f5ed901b042f03aaa30",
+    "checks.json": "6d6c630d469e107f8151748502673abd343569000c3c01d513863f3c4754ef42",
+    "source.json": "afaa71eb86cc0125e1e756998cf7426bc475e6c0c893739d7c116327f76bd942",
+    "alignment.json": "be9f58850404c477b3d9204cce0f874c03ee1d1e0840eb35a497f950007aff92"
+  }
+}

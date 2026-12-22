@@ -127,16 +127,14 @@ export function getRecentLibraryDocuments(library: (Library & { rowKind?: string
     dateStyle: "short",
     timeZone: "Asia/Seoul",
   });
-  const grouped = new Map(library.filter(work => work.rowKind === "front")
-    .flatMap(work => work.entries.map(entry => [entry.id, work] as const)));
   const documents = library.flatMap((work) => work.entries)
-    .filter((entry) => entry.collection !== "materials" && entry.data.kind === "document")
+    .filter((entry) => entry.collection !== "materials" && entry.data.kind === "document" && !(entry.data.part==="정토십요 권두" && defaultVersion(entry.data.url)?.jungto))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
   const byDay = new Map<string, Map<string, typeof documents>>();
   for (const document of documents) {
     const day = publicationDay.format(document.data.date);
     const works = byDay.get(day) ?? new Map<string, typeof documents>();
-    const groupKey = grouped.get(document.id)?.url ?? document.data.seriesKey;
+    const groupKey = document.data.seriesKey;
     const entries = works.get(groupKey) ?? [];
     entries.push(document);
     works.set(groupKey, entries);
@@ -150,9 +148,7 @@ export function getRecentLibraryDocuments(library: (Library & { rowKind?: string
       for (const entries of works.values()) {
         const document = entries[round];
         if (!document) continue;
-        const group = grouped.get(document.id);
-        if (group && round > 0) continue;
-        recent.push({ document, day, group: group && entries.length > 1 ? group : undefined });
+        recent.push({document, day});
         if (recent.length === 3) return recent;
       }
     }

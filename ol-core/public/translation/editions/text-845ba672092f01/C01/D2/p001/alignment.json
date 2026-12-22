@@ -1,0 +1,420 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "FRONT-02-001"
+    },
+    {
+      "source": "s2",
+      "target": "FRONT-02-P01"
+    },
+    {
+      "source": "s3",
+      "target": "FRONT-02-002"
+    },
+    {
+      "source": "s4",
+      "target": "FRONT-02-003"
+    },
+    {
+      "source": "s5",
+      "target": "FRONT-02-004"
+    },
+    {
+      "source": "s6",
+      "target": "FRONT-02-005"
+    },
+    {
+      "source": "s7",
+      "target": "FRONT-02-006"
+    },
+    {
+      "source": "s8",
+      "target": "FRONT-02-007"
+    },
+    {
+      "source": "s9",
+      "target": "FRONT-02-008"
+    },
+    {
+      "source": "s10",
+      "target": "FRONT-02-009"
+    },
+    {
+      "source": "s11",
+      "target": "FRONT-02-010"
+    },
+    {
+      "source": "s12",
+      "target": "FRONT-02-P02"
+    },
+    {
+      "source": "s13",
+      "target": "FRONT-02-P03"
+    },
+    {
+      "source": "s14",
+      "target": "FRONT-02-011"
+    },
+    {
+      "source": "s15",
+      "target": "FRONT-02-P04"
+    },
+    {
+      "source": "s16",
+      "target": "FRONT-02-P05"
+    },
+    {
+      "source": "s17",
+      "target": "FRONT-02-012"
+    },
+    {
+      "source": "s18",
+      "target": "FRONT-02-P06"
+    },
+    {
+      "source": "s19",
+      "target": "FRONT-02-013"
+    },
+    {
+      "source": "s20",
+      "target": "FRONT-02-P07"
+    },
+    {
+      "source": "s21",
+      "target": "FRONT-02-014"
+    },
+    {
+      "source": "s22",
+      "target": "FRONT-02-P08"
+    },
+    {
+      "source": "s23",
+      "target": "FRONT-02-015"
+    },
+    {
+      "source": "s24",
+      "target": "FRONT-02-016"
+    },
+    {
+      "source": "s25",
+      "target": "FRONT-02-P09"
+    },
+    {
+      "source": "s26",
+      "target": "FRONT-02-017"
+    },
+    {
+      "source": "s27",
+      "target": "FRONT-02-P10"
+    },
+    {
+      "source": "s28",
+      "target": "FRONT-02-018"
+    },
+    {
+      "source": "s29",
+      "target": "FRONT-02-019"
+    },
+    {
+      "source": "s30",
+      "target": "FRONT-02-020"
+    },
+    {
+      "source": "s31",
+      "target": "FRONT-02-P11"
+    },
+    {
+      "source": "s32",
+      "target": "FRONT-02-021"
+    },
+    {
+      "source": "s33",
+      "target": "FRONT-02-P12"
+    },
+    {
+      "source": "s34",
+      "target": "FRONT-02-P13"
+    },
+    {
+      "source": "s35",
+      "target": "FRONT-02-P14"
+    },
+    {
+      "source": "s36",
+      "target": "FRONT-02-022"
+    },
+    {
+      "source": "s37",
+      "target": "FRONT-02-023"
+    },
+    {
+      "source": "s38",
+      "target": "FRONT-02-P15"
+    },
+    {
+      "source": "s39",
+      "target": "FRONT-02-024"
+    },
+    {
+      "source": "s40",
+      "target": "FRONT-02-P16"
+    },
+    {
+      "source": "s41",
+      "target": "FRONT-02-025"
+    },
+    {
+      "source": "s42",
+      "target": "FRONT-02-026"
+    },
+    {
+      "source": "s43",
+      "target": "FRONT-02-P17"
+    },
+    {
+      "source": "s44",
+      "target": "FRONT-02-027"
+    },
+    {
+      "source": "s45",
+      "target": "FRONT-02-028"
+    },
+    {
+      "source": "s46",
+      "target": "FRONT-02-P18"
+    },
+    {
+      "source": "s47",
+      "target": "FRONT-02-029"
+    },
+    {
+      "source": "s48",
+      "target": "FRONT-02-P19"
+    },
+    {
+      "source": "s49",
+      "target": "FRONT-02-030"
+    },
+    {
+      "source": "s50",
+      "target": "FRONT-02-P20"
+    },
+    {
+      "source": "s51",
+      "target": "FRONT-02-P21"
+    },
+    {
+      "source": "s52",
+      "target": "FRONT-02-031"
+    },
+    {
+      "source": "s53",
+      "target": "FRONT-02-P22"
+    },
+    {
+      "source": "s54",
+      "target": "FRONT-02-P23"
+    },
+    {
+      "source": "s55",
+      "target": "FRONT-02-032"
+    },
+    {
+      "source": "s56",
+      "target": "FRONT-02-033"
+    },
+    {
+      "source": "s57",
+      "target": "FRONT-02-P24"
+    },
+    {
+      "source": "s58",
+      "target": "FRONT-02-034"
+    },
+    {
+      "source": "s59",
+      "target": "FRONT-02-P25"
+    },
+    {
+      "source": "s60",
+      "target": "FRONT-02-035"
+    },
+    {
+      "source": "s61",
+      "target": "FRONT-02-P26"
+    },
+    {
+      "source": "s62",
+      "target": "FRONT-02-036"
+    },
+    {
+      "source": "s63",
+      "target": "FRONT-02-037"
+    },
+    {
+      "source": "s64",
+      "target": "FRONT-02-P27"
+    },
+    {
+      "source": "s65",
+      "target": "FRONT-02-P28"
+    },
+    {
+      "source": "s66",
+      "target": "FRONT-02-038"
+    },
+    {
+      "source": "s67",
+      "target": "FRONT-02-P29"
+    },
+    {
+      "source": "s68",
+      "target": "FRONT-02-P30"
+    },
+    {
+      "source": "s69",
+      "target": "FRONT-02-P31"
+    },
+    {
+      "source": "s70",
+      "target": "FRONT-02-P32"
+    },
+    {
+      "source": "s71",
+      "target": "FRONT-02-P33"
+    },
+    {
+      "source": "s72",
+      "target": "FRONT-02-P34"
+    },
+    {
+      "source": "s73",
+      "target": "FRONT-02-039"
+    },
+    {
+      "source": "s74",
+      "target": "FRONT-02-P35"
+    },
+    {
+      "source": "s75",
+      "target": "FRONT-02-040"
+    },
+    {
+      "source": "s76",
+      "target": "FRONT-02-P36"
+    },
+    {
+      "source": "s77",
+      "target": "FRONT-02-041"
+    },
+    {
+      "source": "s78",
+      "target": "FRONT-02-P37"
+    },
+    {
+      "source": "s79",
+      "target": "FRONT-02-P38"
+    },
+    {
+      "source": "s80",
+      "target": "FRONT-02-P39"
+    },
+    {
+      "source": "s81",
+      "target": "FRONT-02-P40"
+    },
+    {
+      "source": "s82",
+      "target": "FRONT-02-042"
+    },
+    {
+      "source": "s83",
+      "target": "FRONT-02-043"
+    },
+    {
+      "source": "s84",
+      "target": "FRONT-02-P41"
+    },
+    {
+      "source": "s85",
+      "target": "FRONT-02-044"
+    },
+    {
+      "source": "s86",
+      "target": "FRONT-02-045"
+    },
+    {
+      "source": "s87",
+      "target": "FRONT-02-046"
+    },
+    {
+      "source": "s88",
+      "target": "FRONT-02-047"
+    },
+    {
+      "source": "s89",
+      "target": "FRONT-02-048"
+    },
+    {
+      "source": "s90",
+      "target": "FRONT-02-049"
+    },
+    {
+      "source": "s91",
+      "target": "FRONT-02-050"
+    },
+    {
+      "source": "s92",
+      "target": "FRONT-02-P42"
+    },
+    {
+      "source": "s93",
+      "target": "FRONT-02-051"
+    },
+    {
+      "source": "s94",
+      "target": "FRONT-02-052"
+    },
+    {
+      "source": "s95",
+      "target": "FRONT-02-P43"
+    },
+    {
+      "source": "s96",
+      "target": "FRONT-02-053"
+    },
+    {
+      "source": "s97",
+      "target": "FRONT-02-P44"
+    },
+    {
+      "source": "s98",
+      "target": "FRONT-02-054"
+    },
+    {
+      "source": "s99",
+      "target": "FRONT-02-055"
+    },
+    {
+      "source": "s100",
+      "target": "FRONT-02-P45"
+    },
+    {
+      "source": "s101",
+      "target": "FRONT-02-056"
+    },
+    {
+      "source": "s102",
+      "target": "FRONT-02-057"
+    },
+    {
+      "source": "s103",
+      "target": "FRONT-02-058"
+    },
+    {
+      "source": "s104",
+      "target": "FRONT-02-P46"
+    }
+  ]
+}

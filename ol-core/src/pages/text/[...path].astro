@@ -1,4 +1,5 @@
 ---
+import {compilation, isCompilation, jungto} from '../../lib/library-series';
 import {allVersionsFor} from '../../lib/personal-editions';
 import PreviousEditions from "../../components/common/PreviousEditions.astro";
 import { editionUrl, historyUrl } from "../../lib/translation";
@@ -12,12 +13,15 @@ import { textMaterialPageSize, textMaterialPageUrl, textRouteParam, hasLegacyMat
 
 export async function getStaticPaths() {
   const library = (await getLibrary("text")).map(series => ({ ...series, guide: workGuide(series) }));
+  const whole = compilation(library);
   return library.flatMap((series) => [
-    { params: { path: textRouteParam(series.url) }, props: { series } },
+    { params: { path: textRouteParam(series.url) }, props: { series: whole && isCompilation(series) ? whole : series } },
     ...(series.previousCount ? [{
       params: { path: textRouteParam(historyUrl(series.url)) }, props: { series, history:true },
     }] : []),
     ...series.parts.flatMap(part => part.entries.flatMap((entry, index) => {
+      const at=jungto(entry)?.order;
+      const neighbors=at && whole ? {before:whole.entries[at-2], after:whole.entries[at]} : undefined;
       const personal = allVersionsFor(entry.data.url);
       const versions = entry.collection === 'published' ? [undefined, ...entry.editions] : [undefined,...personal.map(v=>v.key)];
       const aliases = personal.flatMap(v=>v.formerKey ? [{
@@ -28,7 +32,7 @@ export async function getStaticPaths() {
         params: { path: textRouteParam(edition ? editionUrl(entry.data.url, edition) : entry.data.url) },
         props: edition && entry.collection==='published' && !entry.readerEditions.includes(edition)
           ? { series, redirectTo:historyUrl(series.url,entry.data.url,edition), previousEdition:true }
-          : { series, reader:{entry,part,index,edition} },
+          : { series, reader:{entry,part,index,edition,neighbors} },
       }))];
     })),
     ...(hasLegacyMaterialPages(series) ? series.parts.flatMap(part => {
@@ -42,7 +46,7 @@ export async function getStaticPaths() {
 }
 interface Props {
   series: Library & { guide?: WorkGuide };
-  reader?: { entry: TextPart["entries"][number]; part: TextPart; index: number; edition?: string };
+  reader?: { entry: TextPart["entries"][number]; part: TextPart; neighbors?:{before?:TextPart["entries"][number];after?:TextPart["entries"][number]}; index: number; edition?: string };
   redirectTo?: string;
   previousEdition?: boolean;
   history?: boolean;

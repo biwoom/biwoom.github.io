@@ -1,6 +1,7 @@
 ---
 import {personalEdition,personalHref} from '../../lib/personal-editions';
 import type { WorkGuide } from '../../lib/work-guide';
+import {jungtoSeries, editionBasis} from '../../lib/library-series';
 import WorkNotes from './WorkNotes.astro';
 import PersonalGuide from './PersonalGuide.astro';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
@@ -37,8 +38,8 @@ import ReaderGuides from './ReaderGuides.astro';
 import ReaderTabs from './ReaderTabs.astro';
 import ReaderModes from './ReaderModes.astro';
 import '../../styles/reader-modes.css';
-interface Props { guide?: WorkGuide; edition?: string; entry: Entry; series: Library; part: TextPart; index: number; }
-const { entry, series, guide, part: currentPart, index, edition } = Astro.props;
+interface Props { guide?: WorkGuide; edition?: string; entry: Entry; series: Library; part: TextPart; index: number; neighbors?:{before?:Entry;after?:Entry}; }
+const { entry, series, guide, part: currentPart, index, edition, neighbors } = Astro.props;
 const reading = entry.collection === 'published' ? await openReading(entry, edition) : undefined;
 const book=entry.data.archived ? personalEdition(entry.data.url,edition) : undefined;
 const peer=book?.peer;
@@ -58,7 +59,8 @@ const Content = rendered?.Content;
 const headings = reading ? translationHeadings(reading.primary) : readerTocHeadings(alternate?.metadata.headings ?? rendered?.headings);
 const order = series.literature ? series.entries : currentPart.entries;
 const position = series.literature ? order.findIndex(e => e.id === entry.id) : index;
-const prev = order[position - 1], next = order[position + 1];
+const prev = neighbors ? neighbors.before : order[position - 1], next = neighbors ? neighbors.after : order[position + 1];
+const compilationUrl = url(jungtoSeries.url) + '#text-material-' + entry.id;
 // Preserve the stage across cycles and printings, and keep the current route selected.
 const selectedKey=book?.item.key ?? reading?.primary.key;
 const sameStage=(item:Entry)=>selectedKey && matchingEdition(editionKeysFor(item),selectedKey);
@@ -119,9 +121,10 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
     </script>
     <header class="ol-story-doc-hero ol-text-document-head">
       <div>
-      <nav class="ol-text-crumb" aria-label="현재 위치"><a href={url("/text/")}>불교문헌</a>{series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}<span>/</span><a href={url(series.url)}>{series.label}</a><span>/</span><span>{book?.item.label ?? materialLabel(entry)}</span></nav>
+      <nav class="ol-text-crumb" aria-label="현재 위치"><a href={url("/text/")}>불교문헌</a>{series.category && <><span>/</span><a href={url(categoryUrl(series.categoryKey))}>{series.category}</a></>}{neighbors && series.url!==jungtoSeries.url && <><span>/</span><a href={compilationUrl}>정토십요</a></>}<span>/</span><a href={url(series.url)}>{series.label}</a><span>/</span><span>{book?.item.label ?? materialLabel(entry)}</span></nav>
         <div class="reader-work-title">
           <a class="ol-text-work-name" href={url(series.url)}>{series.label}</a>
+          {neighbors && <span>{editionBasis(entry)}</span>}
           {guide && <a href={url(series.url)+'#work-notes'} data-open-work-guide aria-haspopup="dialog"
             aria-controls="ol-reader-help">일러두기·약어</a>}
         </div>
@@ -195,9 +198,10 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           <ContentRights data={book?.notice ? {...entry.data, copyrightNotice:book.notice.rights,
             ...(book.notice.license ? {license:"CC BY-NC-SA 4.0", licenseUrl:book.notice.license} : {})} : entry.data} />
           {(prev || next || !series.literature) && <nav class="ol-text-document-next" aria-label="자료 탐색">
-            {!series.literature && <a href={url(series.url)}>← 문헌 목차</a>}
-            {prev && <a rel="prev" href={siblingUrl(prev)} aria-label={'이전 문서 · '+prev.data.title+fallback(prev)} title={prev.data.title}>이전 {materialLabel(prev)} 자료{fallback(prev)}</a>}
-            {next && <a rel="next" href={siblingUrl(next)} aria-label={'다음 문서 · '+next.data.title+fallback(next)} title={next.data.title}>다음 {materialLabel(next)} 자료{fallback(next)} →</a>}
+            {!series.literature && series.url!==jungtoSeries.url && <a href={url(series.url)}>← 문헌 목차</a>}
+            {neighbors && <a href={compilationUrl}>정토십요 전체 목차</a>}
+            {prev && <a rel="prev" href={siblingUrl(prev)} aria-label={'이전 문서 · '+prev.data.title+fallback(prev)} title={prev.data.title}>이전 {neighbors ? prev.data.title : materialLabel(prev)+" 자료"}{fallback(prev)}</a>}
+            {next && <a rel="next" href={siblingUrl(next)} aria-label={'다음 문서 · '+next.data.title+fallback(next)} title={next.data.title}>다음 {neighbors ? next.data.title : materialLabel(next)+" 자료"}{fallback(next)} →</a>}
           </nav>}
         </div>
       </article>

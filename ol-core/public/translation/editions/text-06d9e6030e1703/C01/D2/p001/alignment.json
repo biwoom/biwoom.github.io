@@ -1,0 +1,88 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "FRONT-03-001"
+    },
+    {
+      "source": "s2",
+      "target": "FRONT-03-002"
+    },
+    {
+      "source": "s3",
+      "target": "FRONT-03-003"
+    },
+    {
+      "source": "s4",
+      "target": "FRONT-03-004"
+    },
+    {
+      "source": "s5",
+      "target": "FRONT-03-005"
+    },
+    {
+      "source": "s6",
+      "target": "FRONT-03-006"
+    },
+    {
+      "source": "s7",
+      "target": "FRONT-03-007"
+    },
+    {
+      "source": "s8",
+      "target": "FRONT-03-008"
+    },
+    {
+      "source": "s9",
+      "target": "FRONT-03-009"
+    },
+    {
+      "source": "s10",
+      "target": "FRONT-03-010"
+    },
+    {
+      "source": "s11",
+      "target": "FRONT-03-011"
+    },
+    {
+      "source": "s12",
+      "target": "FRONT-03-012"
+    },
+    {
+      "source": "s13",
+      "target": "FRONT-03-013"
+    },
+    {
+      "source": "s14",
+      "target": "FRONT-03-014"
+    },
+    {
+      "source": "s15",
+      "target": "FRONT-03-015"
+    },
+    {
+      "source": "s16",
+      "target": "FRONT-03-016"
+    },
+    {
+      "source": "s17",
+      "target": "FRONT-03-017"
+    },
+    {
+      "source": "s18",
+      "target": "FRONT-03-018"
+    },
+    {
+      "source": "s19",
+      "target": "FRONT-03-019"
+    },
+    {
+      "source": "s20",
+      "target": "FRONT-03-020"
+    },
+    {
+      "source": "s21",
+      "target": "FRONT-03-021"
+    }
+  ]
+}

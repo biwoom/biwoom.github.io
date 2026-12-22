@@ -1,0 +1,23 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-e739aeea399aea",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-END01-001": "민국기 합본 제5책 · PDF 902면 1열 · 오른쪽부터 · 001",
+      "JSB-END01-002": "민국기 합본 제5책 · PDF 902면 2–4열 · 오른쪽부터 · 002",
+      "JSB-END01-003": "민국기 합본 제5책 · PDF 902면 5열 · 오른쪽부터 · 003",
+      "JSB-END01-004": "민국기 합본 제5책 · PDF 902면 6–8열 · 오른쪽부터 · 004"
+    }
+  },
+  "url": "/text/read/e739aeea399aea/",
+  "files": {
+    "edition.json": "62460adb976a2f2238590d677df3cd81dedc2f035a30d1f4ce7691493e9d1ebe",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61",
+    "source.json": "139f9b560fad0fe493e7bca32c419747afd1e2274788aace3c37a072c848002b",
+    "alignment.json": "ef3fd9126b9f4b51fb40d52ffe809625d5a6dea07868a8fc366b52f8a4021976"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "W010-A01"
+    },
+    {
+      "source": "s2",
+      "target": "W010-A02"
+    },
+    {
+      "source": "s3",
+      "target": "W010-A03"
+    },
+    {
+      "source": "s4",
+      "target": "W010-A04"
+    },
+    {
+      "source": "s5",
+      "target": "W010-A05"
+    },
+    {
+      "source": "s6",
+      "target": "W010-A06"
+    },
+    {
+      "source": "s7",
+      "target": "W010-A07"
+    },
+    {
+      "source": "s8",
+      "target": "W010-A08"
+    },
+    {
+      "source": "s9",
+      "target": "W010-A09"
+    },
+    {
+      "source": "s10",
+      "target": "W010-A10"
+    }
+  ]
+}

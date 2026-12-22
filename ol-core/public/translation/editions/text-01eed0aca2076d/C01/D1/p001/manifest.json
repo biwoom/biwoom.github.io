@@ -1,0 +1,21 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-01eed0aca2076d",
+  "key": "C01/D1/p001",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-LH12-001": "민국기 합본 제5책 · PDF 869면 4열 · 오른쪽부터 · 001",
+      "JSB-LH12-002": "민국기 합본 제5책 · PDF 869면 5열–7열 · 오른쪽부터 · 002"
+    }
+  },
+  "url": "/text/read/01eed0aca2076d/",
+  "files": {
+    "edition.json": "e6acf928c24fc752998d1c045d9ef195ea334b18d10cd35ab7ada3e13be8cfab",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61",
+    "source.json": "b98a18ca5b0e52afcd671a056080568441f6e3d5ed00a80f945ebf7e2b83ca36",
+    "alignment.json": "a35591d6c6709dcc7dedd7016d4bb35d528c9ae4015d30c2faa1c575118bbf75"
+  }
+}

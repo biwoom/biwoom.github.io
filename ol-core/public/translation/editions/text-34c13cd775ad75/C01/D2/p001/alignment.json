@@ -1,0 +1,20 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "W013-PYEONG-01"
+    },
+    {
+      "source": "s2",
+      "target": "W013-PYEONG-02"
+    },
+    {
+      "source": "s3",
+      "target": "W013-PYEONG-03"
+    },
+    {
+      "source": "s4",
+      "target": "W013-PYEONG-04"
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JSB-CW25-001"
+    },
+    {
+      "source": "s2",
+      "target": "JSB-CW25-002"
+    },
+    {
+      "source": "s3",
+      "target": "JSB-CW25-003"
+    },
+    {
+      "source": "s4",
+      "target": "JSB-CW25-004"
+    },
+    {
+      "source": "s5",
+      "target": "JSB-CW25-005"
+    },
+    {
+      "source": "s6",
+      "target": "JSB-CW25-006"
+    },
+    {
+      "source": "s7",
+      "target": "JSB-CW25-007"
+    },
+    {
+      "source": "s8",
+      "target": "JSB-CW25-008"
+    },
+    {
+      "source": "s9",
+      "target": "JSB-CW25-009"
+    },
+    {
+      "source": "s10",
+      "target": "JSB-CW25-010"
+    },
+    {
+      "source": "s11",
+      "target": "JSB-CW25-011"
+    },
+    {
+      "source": "s12",
+      "target": "JSB-CW25-012"
+    },
+    {
+      "source": "s13",
+      "target": "JSB-CW25-013"
+    },
+    {
+      "source": "s14",
+      "target": "JSB-CW25-014"
+    },
+    {
+      "source": "s15",
+      "target": "JSB-CW25-015"
+    },
+    {
+      "source": "s16",
+      "target": "JSB-CW25-016"
+    },
+    {
+      "source": "s17",
+      "target": "JSB-CW25-017"
+    },
+    {
+      "source": "s18",
+      "target": "JSB-CW25-018"
+    },
+    {
+      "source": "s19",
+      "target": "JSB-CW25-019"
+    },
+    {
+      "source": "s20",
+      "target": "JSB-CW25-020"
+    },
+    {
+      "source": "s21",
+      "target": "JSB-CW25-021"
+    },
+    {
+      "source": "s22",
+      "target": "JSB-CW25-022"
+    },
+    {
+      "source": "s23",
+      "target": "JSB-CW25-023"
+    },
+    {
+      "source": "s24",
+      "target": "JSB-CW25-024"
+    },
+    {
+      "source": "s25",
+      "target": "JSB-CW25-025"
+    },
+    {
+      "source": "s26",
+      "target": "JSB-CW25-026"
+    },
+    {
+      "source": "s27",
+      "target": "JSB-CW25-027"
+    },
+    {
+      "source": "s28",
+      "target": "JSB-CW25-028"
+    },
+    {
+      "source": "s29",
+      "target": "JSB-CW25-029"
+    },
+    {
+      "source": "s30",
+      "target": "JSB-CW25-030"
+    },
+    {
+      "source": "s31",
+      "target": "JSB-CW25-031"
+    },
+    {
+      "source": "s32",
+      "target": "JSB-CW25-032"
+    },
+    {
+      "source": "s33",
+      "target": "JSB-CW25-033"
+    },
+    {
+      "source": "s34",
+      "target": "JSB-CW25-034"
+    },
+    {
+      "source": "s35",
+      "target": "JSB-CW25-035"
+    },
+    {
+      "source": "s36",
+      "target": "JSB-CW25-036"
+    },
+    {
+      "source": "s37",
+      "target": "JSB-CW25-037"
+    },
+    {
+      "source": "s38",
+      "target": "JSB-CW25-038"
+    },
+    {
+      "source": "s39",
+      "target": "JSB-CW25-039"
+    },
+    {
+      "source": "s40",
+      "target": "JSB-CW25-040"
+    },
+    {
+      "source": "s41",
+      "target": "JSB-CW25-041"
+    },
+    {
+      "source": "s42",
+      "target": "JSB-CW25-042"
+    },
+    {
+      "source": "s43",
+      "target": "JSB-CW25-043"
+    },
+    {
+      "source": "s44",
+      "target": "JSB-CW25-044"
+    },
+    {
+      "source": "s45",
+      "target": "JSB-CW25-045"
+    },
+    {
+      "source": "s46",
+      "target": "JSB-CW25-046"
+    },
+    {
+      "source": "s47",
+      "target": "JSB-CW25-047"
+    },
+    {
+      "source": "s48",
+      "target": "JSB-CW25-048"
+    },
+    {
+      "source": "s49",
+      "target": "JSB-CW25-049"
+    },
+    {
+      "source": "s50",
+      "target": "JSB-CW25-050"
+    },
+    {
+      "source": "s51",
+      "target": "JSB-CW25-051"
+    },
+    {
+      "source": "s52",
+      "target": "JSB-CW25-052"
+    },
+    {
+      "source": "s53",
+      "target": "JSB-CW25-053"
+    },
+    {
+      "source": "s54",
+      "target": "JSB-CW25-054"
+    },
+    {
+      "source": "s55",
+      "target": "JSB-CW25-055"
+    },
+    {
+      "source": "s56",
+      "target": "JSB-CW25-056"
+    },
+    {
+      "source": "s57",
+      "target": "JSB-CW25-057"
+    },
+    {
+      "source": "s58",
+      "target": "JSB-CW25-058"
+    },
+    {
+      "source": "s59",
+      "target": "JSB-CW25-059"
+    },
+    {
+      "source": "s60",
+      "target": "JSB-CW25-060"
+    },
+    {
+      "source": "s61",
+      "target": "JSB-CW25-061"
+    },
+    {
+      "source": "s62",
+      "target": "JSB-CW25-062"
+    },
+    {
+      "source": "s63",
+      "target": "JSB-CW25-063"
+    },
+    {
+      "source": "s64",
+      "target": "JSB-CW25-064"
+    },
+    {
+      "source": "s65",
+      "target": "JSB-CW25-065"
+    },
+    {
+      "source": "s66",
+      "target": "JSB-CW25-066"
+    },
+    {
+      "source": "s67",
+      "target": "JSB-CW25-067"
+    },
+    {
+      "source": "s68",
+      "target": "JSB-CW25-068"
+    },
+    {
+      "source": "s69",
+      "target": "JSB-CW25-069"
+    },
+    {
+      "source": "s70",
+      "target": "JSB-CW25-070"
+    },
+    {
+      "source": "s71",
+      "target": "JSB-CW25-071"
+    },
+    {
+      "source": "s72",
+      "target": "JSB-CW25-072"
+    },
+    {
+      "source": "s73",
+      "target": "JSB-CW25-073"
+    },
+    {
+      "source": "s74",
+      "target": "JSB-CW25-074"
+    },
+    {
+      "source": "s75",
+      "target": "JSB-CW25-075"
+    },
+    {
+      "source": "s76",
+      "target": "JSB-CW25-076"
+    },
+    {
+      "source": "s77",
+      "target": "JSB-CW25-077"
+    },
+    {
+      "source": "s78",
+      "target": "JSB-CW25-078"
+    },
+    {
+      "source": "s79",
+      "target": "JSB-CW25-079"
+    },
+    {
+      "source": "s80",
+      "target": "JSB-CW25-080"
+    },
+    {
+      "source": "s81",
+      "target": "JSB-CW25-081"
+    },
+    {
+      "source": "s82",
+      "target": "JSB-CW25-082"
+    },
+    {
+      "source": "s83",
+      "target": "JSB-CW25-083"
+    },
+    {
+      "source": "s84",
+      "target": "JSB-CW25-084"
+    },
+    {
+      "source": "s85",
+      "target": "JSB-CW25-085"
+    },
+    {
+      "source": "s86",
+      "target": "JSB-CW25-086"
+    },
+    {
+      "source": "s87",
+      "target": "JSB-CW25-087"
+    },
+    {
+      "source": "s88",
+      "target": "JSB-CW25-088"
+    },
+    {
+      "source": "s89",
+      "target": "JSB-CW25-089"
+    },
+    {
+      "source": "s90",
+      "target": "JSB-CW25-090"
+    },
+    {
+      "source": "s91",
+      "target": "JSB-CW25-091"
+    },
+    {
+      "source": "s92",
+      "target": "JSB-CW25-092"
+    },
+    {
+      "source": "s93",
+      "target": "JSB-CW25-093"
+    },
+    {
+      "source": "s94",
+      "target": "JSB-CW25-094"
+    },
+    {
+      "source": "s95",
+      "target": "JSB-CW25-095"
+    },
+    {
+      "source": "s96",
+      "target": "JSB-CW25-096"
+    },
+    {
+      "source": "s97",
+      "target": "JSB-CW25-097"
+    },
+    {
+      "source": "s98",
+      "target": "JSB-CW25-098"
+    },
+    {
+      "source": "s99",
+      "target": "JSB-CW25-099"
+    },
+    {
+      "source": "s100",
+      "target": "JSB-CW25-100"
+    },
+    {
+      "source": "s101",
+      "target": "JSB-CW25-101"
+    },
+    {
+      "source": "s102",
+      "target": "JSB-CW25-102"
+    }
+  ]
+}

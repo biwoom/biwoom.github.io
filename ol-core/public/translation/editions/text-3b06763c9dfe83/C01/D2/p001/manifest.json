@@ -1,0 +1,22 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-3b06763c9dfe83",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW12-001": "민국기 합본 제4책 · PDF 667면 · 금강경실무유법발보리심설 · 001",
+      "JSB-CW12-002": "민국기 합본 제4책 · PDF 667면 · 금강경실무유법발보리심설 · 002",
+      "JSB-CW12-003": "민국기 합본 제4책 · PDF 667–668면 · 금강경실무유법발보리심설 · 003"
+    }
+  },
+  "url": "/text/read/3b06763c9dfe83/",
+  "files": {
+    "edition.json": "febcf2d043d596235d3f37440684e3a471a435c7274058cca49ac3f2be2d8080",
+    "checks.json": "6d6c630d469e107f8151748502673abd343569000c3c01d513863f3c4754ef42",
+    "source.json": "637a508b1156fa3c46acfcbdc158f12dc7278133b9ccc2eb8f815805c523f40b",
+    "alignment.json": "7c4d0ef9d21a0b05f183cbdc5be32ab44d1a2ab42ba2cb1aefa7c885e2b78b6c"
+  }
+}

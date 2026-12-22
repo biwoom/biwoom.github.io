@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JSB-X10-001"
+    },
+    {
+      "source": "s2",
+      "target": "JSB-X10-002"
+    },
+    {
+      "source": "s3",
+      "target": "JSB-X10-003"
+    },
+    {
+      "source": "s4",
+      "target": "JSB-X10-004"
+    },
+    {
+      "source": "s5",
+      "target": "JSB-X10-005"
+    },
+    {
+      "source": "s6",
+      "target": "JSB-X10-006"
+    },
+    {
+      "source": "s7",
+      "target": "JSB-X10-007"
+    },
+    {
+      "source": "s8",
+      "target": "JSB-X10-008"
+    }
+  ]
+}

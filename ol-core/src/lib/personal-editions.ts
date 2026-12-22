@@ -13,7 +13,7 @@ const load=(name:string,sha?:string)=>{
   return JSON.parse(bytes.toString());
 };
 const roles=load('pali-roles.json');
-interface Version { id:string;key:string;url:string;path:string;label:string;work:string;manifest:string;archiveHash?:string;sourceKey?:string;formerKey?:string }
+interface Version { jungto?:{section:number;order:number;work:number;basis:"A"|"B";main:boolean;supplement?:boolean}; id:string;key:string;url:string;path:string;label:string;work:string;manifest:string;archiveHash?:string;sourceKey?:string;formerKey?:string }
 interface ModelPair {draft:string;reviewed:string}
 interface WorkModels extends ModelPair {
   title:string; basis:string; editionsHash:string; parts?:Record<string, ModelPair>;

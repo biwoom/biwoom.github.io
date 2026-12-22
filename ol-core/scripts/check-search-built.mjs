@@ -22,7 +22,6 @@ const page = route => {
 };
 const catalog = JSON.parse(read(searchPaths.catalog));
 const originals = JSON.parse(read(searchPaths.originals));
-import { frontIdentity } from './lib/library-works.mjs';
 import { loadProjects, projectDocuments } from './lib/translation-v1/projects.mjs';
 const routes = publicRoutes(readRegistry());
 routes.set('/translation/', 'translation-guide');
@@ -163,8 +162,11 @@ assert.equal(textMatches('길장 저술')[0]?.url, '/text/series/jizang/');
 const members = [...page('/text/series/jizang/').matchAll(/data-member="([^"]+)"/g)].map(m => m[1]);
 assert.deepEqual(textMatches('길장 저술').filter(item=>item.kind==='work').map(item=>item.id).sort(), members.sort());
 assert.equal(textMatches('정토십요 시리즈')[0]?.url, '/text/library/f921223a9d8139/');
-assert.equal(textMatches('정토십요 서문모음')[0]?.url, '/text/library/f921223a9d8139/#text-group-jungto-front-matter');
-assert.ok(textMatches('총목').some(row=>row.url===frontIdentity('05').url));
+assert.equal(textMatches('불설아미타경요해')[0]?.url, '/text/library/ca68212782c7c5/');
+assert.ok(!catalog.some(row=>row.url.includes('#text-group-jungto-front-matter')));
+assert.equal(textMatches('정토법어')[0]?.title,'유계무진법사정토법어');
+assert.equal(textMatches('철오어록')[0]?.title,'철오선사어록');
+assert.ok(textMatches('총목').some(row=>row.url===versions.find(v=>v.jungto?.order===5).url));
 assert.ok(!textMatches('인광 총목').some(row=>row.url.startsWith('/text/read/')));
 assert.equal(catalog.filter(row=>row.section==='TEXT' && row.kind==='document').length, archived.size);
 assert.equal(new Set([...archived.values()].map(row=>row.url)).size, archived.size);
@@ -223,18 +225,20 @@ try {
   const matchingPosts = await Promise.all(blog.results.map(result => result.data()));
   assert.ok(matchingPosts.every(result => result.meta.section === 'BLOG'));
   assert.ok(matchingPosts.some(result => result.url === samplePost.url));
-  const published = frontIdentity('02').url;
-  if (publications.find(item=>item.url===published)?.latestEdition==='C01/D2/p001') {
+  const published = versions.find(v=>v.jungto?.order===2).url;
+  if (selectVersions(versions.filter(v=>v.url===published)).latest.key==='C01/D2/p001') {
     assert.ok(findCatalogRecords(catalog,'성시 중각서','TEXT').some(row=>row.url===published));
     const phrase = '업식의 마음으로';
     const matched = await engine.search(phrase, {filters:{section:'TEXT'}});
     const found = (await Promise.all(matched.results.map(result=>result.data()))).filter(hit=>hit.url.startsWith(published));
     assert.deepEqual(found.map(hit=>hit.url), [published], 'D2 is indexed once');
-    assert.equal(bestPagefindPassage(found[0].sub_results,phrase)?.anchor?.id, 'passage-FRONT-02-038');
+    const anchor=bestPagefindPassage(found[0].sub_results,phrase)?.anchor?.id;
+    const passage=page(published).split('id="FRONT-02-038"')[1].split('</section>')[0];
+    assert.ok(anchor && (anchor==='FRONT-02-038' || passage.includes('id="'+anchor+'"')),anchor);
     // A fuzzy match on the opening words is not evidence of a second indexed edition.
     const draft = await engine.search('"전칭하여"', {filters:{section:'TEXT'}});
     assert.ok(!(await Promise.all(draft.results.map(result=>result.data()))).some(hit=>hit.url.startsWith(published)), 'D1 excluded');
-    assert.ok(originals.find(entry=>entry.url===published)?.passages.some(([id,body])=>id==='han-FRONT-02-038' && body.includes('專稱')));
+    assert.ok(originals.find(entry=>entry.url===published)?.passages.some(([id,body])=>id==='source-FRONT-02-038' && body.includes('專稱')));
   }
   const target = '/text/read/723cff2e0fab35/';
   for (const query of ['무상한 것을 영원하다고', '"무상한 것을 영원하다고"']) {

@@ -1,0 +1,136 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "W005-03-S001"
+    },
+    {
+      "source": "s2",
+      "target": "W005-03-SN001"
+    },
+    {
+      "source": "s3",
+      "target": "W005-03-SN002"
+    },
+    {
+      "source": "s4",
+      "target": "W005-03-SN003"
+    },
+    {
+      "source": "s5",
+      "target": "W005-03-SN004"
+    },
+    {
+      "source": "s6",
+      "target": "W005-03-SN005"
+    },
+    {
+      "source": "s7",
+      "target": "W005-03-S002"
+    },
+    {
+      "source": "s8",
+      "target": "W005-03-S003"
+    },
+    {
+      "source": "s9",
+      "target": "W005-03-S004"
+    },
+    {
+      "source": "s10",
+      "target": "W005-03-S005"
+    },
+    {
+      "source": "s11",
+      "target": "W005-03-S006"
+    },
+    {
+      "source": "s12",
+      "target": "W005-03-S007"
+    },
+    {
+      "source": "s13",
+      "target": "W005-03-S008"
+    },
+    {
+      "source": "s14",
+      "target": "W005-03-SN006"
+    },
+    {
+      "source": "s15",
+      "target": "W005-03-S009"
+    },
+    {
+      "source": "s16",
+      "target": "W005-03-SN007"
+    },
+    {
+      "source": "s17",
+      "target": "W005-03-S010"
+    },
+    {
+      "source": "s18",
+      "target": "W005-03-SN008"
+    },
+    {
+      "source": "s19",
+      "target": "W005-03-S011"
+    },
+    {
+      "source": "s20",
+      "target": "W005-03-SN009"
+    },
+    {
+      "source": "s21",
+      "target": "W005-03-S012"
+    },
+    {
+      "source": "s22",
+      "target": "W005-03-SN010"
+    },
+    {
+      "source": "s23",
+      "target": "W005-03-S013"
+    },
+    {
+      "source": "s24",
+      "target": "W005-03-S014"
+    },
+    {
+      "source": "s25",
+      "target": "W005-03-S015"
+    },
+    {
+      "source": "s26",
+      "target": "W005-03-S016"
+    },
+    {
+      "source": "s27",
+      "target": "W005-03-S017"
+    },
+    {
+      "source": "s28",
+      "target": "W005-03-SN011"
+    },
+    {
+      "source": "s29",
+      "target": "W005-03-S018"
+    },
+    {
+      "source": "s30",
+      "target": "W005-03-S019"
+    },
+    {
+      "source": "s31",
+      "target": "W005-03-S020"
+    },
+    {
+      "source": "s32",
+      "target": "W005-03-S021"
+    },
+    {
+      "source": "s33",
+      "target": "W005-03-SN012"
+    }
+  ]
+}

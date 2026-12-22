@@ -620,22 +620,29 @@ test('권두의 고정 위치를 열면 순서에 관계없이 해당 묶음만 
   const document = new El(), search = new El();
   document.select = {'#text-material-search':search};
   document.lists = {'[data-text-material-group]':groups};
-  document.getElementById = id => id==='text-group-jungto-front-matter' ? anchor : null;
-  const window = Object.assign(new El(),{location:{hash:'#text-group-jungto-front-matter'}});
+  document.getElementById = id => id==='text-group-0' ? anchor : null;
+  const window = Object.assign(new El(),{location:{hash:'#text-group-0'}});
   evaluate('ol-core/src/lib/client/text-library.ts',{document,window}).initTextLibrary();
   assert.ok(!groups[0].open && groups[1].open && groups[1].scrolled);
 });
 
-test('시리즈 소속과 문헌별 리더를 분리하고 권두·관련 자료·저술을 구별한다', () => {
-  const api=evaluate('ol-core/src/lib/library-series.ts',{}, {'../../scripts/lib/library-works.mjs':libraryWorks});
-  const {jungtoWorkId,frontIdentity}=libraryWorks;
+test('정토십요 시리즈에서 24종과 공통 자료를 중복 없이 집계한다', () => {
+  const editions=JSON.parse(fs.readFileSync('ol-core/public/translation/editions/catalog.json'));
+  const byWork=new Map(), index=new Map();
+  for (const r of editions.filter(r=>r.jungto && r.label==='검토본')) {
+    index.set(r.url,r);
+    if(!byWork.has(r.work)) byWork.set(r.work,[]);
+    byWork.get(r.work).push({id:r.id,data:{url:r.url}});
+  }
+  const api=evaluate('ol-core/src/lib/library-series.ts',{}, {'../../scripts/lib/library-works.mjs':libraryWorks,
+    './personal-editions':{defaultVersion:href=>index.get(href)}});
+  const {jungtoWorkId}=libraryWorks;
   const work=(id,entries)=>({label:id,meta:{id},url:'/'+id+'/',count:entries.length,entries});
-  const front=['01','02','03','04','05'].map(unit=>frontIdentity(unit));
-  const published=unit=>({collection:'published',projectId:'jungto-front',unit,id:'published-'+unit});
-  const entries=Array.from({length:9},(_,i)=>published(String(i+6).padStart(2,'0')));
-  const host=work(jungtoWorkId,front);
-  const [a,b]=api.authorSeries[0].members.map(id=>work(id,[{id}]));
-  const added=work("text-new",[{id:"unit"}]);
+  const all=Array.from(byWork,([id,entries])=>work(id,entries));
+  const host=all.find(w=>w.meta.id===jungtoWorkId);
+  host.url=api.jungtoSeries.url;
+  const [a,b]=api.authorSeries[0].members.map(id=>work(id,[{id,data:{url:id}}]));
+  const added=work("text-new",[{id:"unit",data:{url:"/unit/"}}]);
   added.meta.data={seriesIds:["jizang"]};
   a.meta.data={seriesIds:["jizang"]};
   assert.equal(api.memberships(added)[0].id,"jizang");
@@ -644,15 +651,17 @@ test('시리즈 소속과 문헌별 리더를 분리하고 권두·관련 자료
   assert.equal(members[2],added);
   added.meta.data.seriesIds=["missing"];
   assert.throws(()=>api.seriesDirectory([added]),/시리즈 ID/);
-  assert.equal(api.seriesDirectory([host]).authors.length,0);
+  assert.throws(()=>api.compilation([host]));
+  const whole=api.compilation(all);
+  assert.equal(whole.members.length,24);
+  assert.deepEqual(Array.from(whole.parts,p=>p.entries.length),[14,9,10,17,24,36,36,41,46,88,28,32,10]);
+  assert.equal(whole.entries.filter(e=>api.editionBasis(e).includes("추가 수록")).length,14);
   assert.equal(api.seriesDirectory([a,work(b.meta.id,[])]).authors[0].works.length,1);
   assert.equal(api.seriesDirectory([b,a]).authors[0].works[0],a);
-  const rows=api.catalogRows([host,a,b]);
-  assert.equal(rows[0].description,'서문 4편 · 총목 1편');
-  assert.equal(api.memberships(rows[0])[0].url,host.url);
-  assert.equal(api.memberships(rows[0])[0].label,host.label);
-  assert.equal(rows[0].url,host.url+'#text-group-jungto-front-matter');
-  assert.equal(api.catalogSummary(rows).label,'2종 문헌 · 권두 자료 1묶음 · 7개 문서');
+  const rows=api.catalogRows(all);
+  assert.equal(rows.length,24);
+  assert.ok(rows.every(row=>api.memberships(row)[0].url===host.url && row.url!==host.url));
+  assert.equal(api.catalogSummary(rows,all).label,'24종 문헌 · 391개 문서');
   const author=api.authorSeries[0];
   assert.throws(()=>api.validateSeries([author,author]));
   assert.throws(()=>api.validateSeries([author],new Set([a.meta.id])));
@@ -661,14 +670,6 @@ test('시리즈 소속과 문헌별 리더를 분리하고 권두·관련 자료
   assert.equal(api.memberships(a).length,2);
   assert.equal(api.catalogSummary(api.catalogRows([a,b])).works,2);
   assert.equal(api.catalogSummary(api.catalogRows([a,b])).documents,2);
-  const withoutBody=api.catalogRows([work(jungtoWorkId,[...front,entries[0],entries[1],entries[8]])]);
-  assert.equal(api.catalogSummary(withoutBody).works,0);
-  const later=api.catalogRows([work(jungtoWorkId,[...front,...entries])]);
-  assert.equal(api.catalogSummary(later).label,'1종 문헌 · 권두 자료 1묶음 · 14개 문서');
-  assert.equal(later[0].count,9);
-  assert.equal(later[1].count,5);
-  assert.throws(()=>api.catalogRows([work(jungtoWorkId,[published('15')])]));
-  assert.equal(host.url,'/'+jungtoWorkId+'/');
 });
 
 test('문헌의 단계별 공개 편수는 재발행을 중복 집계하지 않고 일부 공개와 편별 최신연구본을 구분한다', () => {
@@ -761,35 +762,13 @@ test('문헌 선택 패널의 키보드, 복합 필터, 판 표시, 정렬과 �
   query.value='성시 중각서';
   query.fire('input');
   assert.ok(old.hidden && !current.hidden);
-  const hits = new El();
-  current.dataset.name='정토십요 서문 모음';
-  current.dataset.search='정토십요 시리즈 권두 자료';
-  current.select={'[data-front-hits]':hits};
-  const items=['인광 발간서 서문','성시 중각서 서문','고곤 항주 중각서 서문','관여 양주 중각서 서문','총목'].map((terms,i)=>{
-    const item=new El(),link=new El();
-    item.dataset={terms,editions:JSON.stringify({D1:'/'+i+'/D1',...(i!==2?{D2:'/'+i+'/D2'}:{})})};
-    link.dataset.default='/'+i;
-    item.select={a:link};
-    return item;
-  });
-  hits.lists={'[data-front-item]':items};
-  for (const [keyword,n] of [['인광',1],['서문',4],['중각서',3],['총목',1],['인광 총목',0],['성시 항주',0],['정토부 항주',1]]) {
-    current.dataset.search='정토부 정토십요 시리즈 권두 자료';
-    query.value=keyword; query.fire('input');
-    assert.equal(items.filter(i=>!i.hidden).length,n,keyword);
-    assert.equal(current.hidden,!n);
-    assert.equal(hits.hidden,!n);
-  }
-  query.value='중각서'; query.fire('input');
+  current.dataset.search='정토부 정토십요 시리즈 불설아미타경요해';
+  query.value='정토십요 요해'; query.fire('input');
   stage.options[3].fire('click');
-  assert.equal(status.textContent,'목록 1건 · 권두 일치 2편');
-  assert.ok(items[2].hidden);
-  assert.equal(items[1].select.a.href,'/1/D2');
-  stage.options[2].fire('click');
-  assert.equal(items[2].select.a.href,'/2/D1');
+  assert.equal(status.textContent,'목록 1건');
+  query.value='인광 발간서'; query.fire('input');
+  assert.equal(status.textContent,'목록 0건');
   form.fire('reset');
-  assert.equal(items[2].select.a.href,'/2');
-  assert.ok(hits.hidden);
   byDate.fire('click');
   assert.equal(body.children[0],current);
   assert.equal(th.attrs['aria-sort'],'descending');

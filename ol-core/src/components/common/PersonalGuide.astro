@@ -15,6 +15,8 @@ const base='/translation/editions/'+item.path+'/';
     </header>
     <div class="reader-guide-body" tabindex="0" role="region" aria-label={item.label}>
       {panel === 'help' && <slot />}
+      {item.jungto && <p>{Astro.props.edition.location.edition} · <a href={Astro.props.edition.notice.url}>저본 보기 ↗</a></p>}
+      {item.jungto && <p>{Astro.props.edition.notice.rights}</p>}
       <h3>{item.label} · {checks.detail}</h3>
       <p>{item.key} · {checks.human?'인간 감수 완료':'인간 전편 감수 전'}</p>
       {panel==='history'?<>

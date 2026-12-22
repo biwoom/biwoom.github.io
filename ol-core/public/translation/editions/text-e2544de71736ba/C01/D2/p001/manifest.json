@@ -1,0 +1,24 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-e2544de71736ba",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW17-001": "민국기 합본 제4책 · PDF 671면 · 발덕전선인혈서연화경 · 001",
+      "JSB-CW17-002": "민국기 합본 제4책 · PDF 671면 · 발덕전선인혈서연화경 · 002",
+      "JSB-CW17-003": "민국기 합본 제4책 · PDF 671면 · 발덕전선인혈서연화경 · 003",
+      "JSB-CW17-004": "민국기 합본 제4책 · PDF 672면 · 발덕전선인혈서연화경 · 004",
+      "JSB-CW17-005": "민국기 합본 제4책 · PDF 672면 · 발덕전선인혈서연화경 · 005"
+    }
+  },
+  "url": "/text/read/e2544de71736ba/",
+  "files": {
+    "edition.json": "e5ac78f2d050c995cd60cad82274eac117df81a50655401e92cbbcb017a3b2fa",
+    "checks.json": "6d6c630d469e107f8151748502673abd343569000c3c01d513863f3c4754ef42",
+    "source.json": "20ba098c095127391da66c524df67657299852b54a1784c82b95d47cefdb7a53",
+    "alignment.json": "e0593d195e1cc26f449981b44e4e6f2c049e50390380e6e78fe5b8774ef41291"
+  }
+}

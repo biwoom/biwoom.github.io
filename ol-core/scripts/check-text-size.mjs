@@ -9,7 +9,7 @@ import {readerVersion,selectVersions,matchingEdition} from './lib/reader-edition
 import {stageOf} from './lib/translation-v1/edition-label.mjs';
 import {editionTitle} from './lib/translation-v1/stage-terms.mjs';
 import {loadProjects,projectDocuments} from './lib/translation-v1/projects.mjs';
-import { isLiterature } from "./lib/library-works.mjs";
+import { isLiterature, jungtoWorkId } from "./lib/library-works.mjs";
 import { walk, readRegistry } from "./lib/content.mjs";
 import { projectPaths } from "./lib/paths.mjs";
 import { searchPaths } from "../src/lib/search.mjs";
@@ -26,6 +26,7 @@ for (const [url,versions] of Map.groupBy(personal,v=>v.url)) {
   stageLists.set(url,{keys:current.map(v=>v.key),primary:latest.key});
 }
 for(const doc of projectDocuments(loadProjects())) stageLists.set(doc.url,{keys:doc.readerEditions,primary:doc.latestEdition});
+const compilation=Object.values(readRegistry().files).find(row=>row.id===jungtoWorkId).url;
 const displayed=new Map();
 const seen = new Set();
 const books=new Map();
@@ -84,6 +85,9 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
   const nodes = tree(parse(html, { sourceCodeLocationInfo: true }));
   const materialSection = nodes.find(node => has(node, "id", "text-materials"));
   if (materialSection) {
+    const directory='/'+path.relative(dist,path.dirname(file)).split(path.sep).join('/')+'/';
+    const master=directory===compilation;
+    const owns=url=>!master || documentByUrl.get(url)?.workId===jungtoWorkId;
     const groups = tree(materialSection).filter(node=>has(node,'data-text-material-group'));
     const entries = tree(materialSection).filter(rows);
     assert.equal(groups.flatMap(tree).filter(rows).length,entries.length,file);
@@ -99,7 +103,8 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
     const counts=new Map();
     for(const entry of entries) {
       const id = attr(entry,'id');
-      assert.ok(expected.has(id) && !seen.has(id),id);
+      const owned=owns(expected.get(id));
+      assert.ok(expected.has(id) && (!owned || !seen.has(id)),id);
       assert.equal(attr(tree(entry).find(links),'href'),expected.get(id),id);
       const href=expected.get(id);
       const {keys,primary}=stageLists.get(href)??{keys:[]};
@@ -111,9 +116,9 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
         assert.equal(attr(a,'href'),href+'editions/'+key+'/',id);
         assert.ok(attr(a,'aria-label').includes(editionTitle(key.split('/')[1])),id);
         counts.set(code,(counts.get(code)??0)+1);
-        displayed.set(code,(displayed.get(code)??0)+1);
+        if(owned) displayed.set(code,(displayed.get(code)??0)+1);
       }
-      seen.add(id);
+      if(owned) seen.add(id);
     }
     const totals=nodes.filter(n=>has(n,'data-stage-count'));
     assert.deepEqual(new Set(totals.map(n=>attr(n,'data-stage-count'))),new Set(counts.keys()),file);
@@ -121,11 +126,14 @@ for (const file of pages.sort((a,b)=>Number(a.startsWith(readers))-Number(b.star
       const code=attr(total,'data-stage-count');
       assert.ok(tree(total).map(n=>n.value??'').join('').includes(counts.get(code)+'편'),file+' '+code);
     }
-    const parts=groups.map(group=>tree(group).filter(rows).map(row=>expected.get(attr(row,'id'))));
+    // The compilation interleaves other works. Its own readers use only common apparatus parts.
+    const ordered=groups.map(group=>tree(group).filter(rows).map(row=>expected.get(attr(row,'id'))));
+    const parts=master ? [...Map.groupBy(ordered.flat().filter(owns),href=>
+      personal.find(v=>v.url===href).sourceKey.split('/')[3]).values()] : ordered;
     const order=parts.flat();
     const {workId}=documentByUrl.get(order[0]);
     const book={parts,order,literature:isLiterature(workId,kinds.get(workId)),
-      directory:'/'+path.relative(dist,path.dirname(file)).split(path.sep).join('/')+'/'};
+      directory};
     if (order.some(url => stageLists.has(url)) || nodes.some(n => has(n, 'data-work-guide'))) {
       const headings = ['문헌 개요', ...workHeadings, '자료 목록'];
       assert.deepEqual(nodes.filter(n => n.tagName === 'h2').map(text).filter(h => headings.includes(h)), headings, file);

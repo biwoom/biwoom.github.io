@@ -7165,7 +7165,7 @@
       "url": "/text/library/f921223a9d8139/",
       "date": "2026-12-13",
       "seriesKey": "text/003.정토부/001.정토십요",
-      "hash": "2c6245ed58ed0becc415d2c3df5d1db762051349847b0075d194aa131e18465c",
+      "hash": "2d9d482d297b5d91f4482dc275788541a0b2d335c068ee31968fc3b4a1fcc8f8",
       "updated": "2026-12-22",
       "libraryKind": "text"
     },
@@ -7181,14 +7181,14 @@
       "url": "/pages/translation-philosophy/",
       "date": "2026-12-13",
       "seriesKey": "pages/standalone",
-      "hash": "ea7b05a4a3c1a21ad5b66b3614f0e6a8669c0b23619ab4c7cb8272ad715d1b41"
+      "hash": "8a348e05bcdc84e6b3d2573e96f6c1928625e37dccbb5af143fe68beebac8601"
     },
     "pages/translation-plan.md": {
       "id": "pages-9e09d0f51c35ae",
       "url": "/pages/translation-plan/",
       "date": "2026-12-14",
       "seriesKey": "pages/standalone",
-      "hash": "15540c6ec5e9c957f6bee1eaf2b8f698ef7d66c7fe599436d04c190a6639fcd0"
+      "hash": "0228beaf271f11b351395eb90d9e952343a5683b75e2df23e404b385d408976e"
     },
     "text/001.중관부/003.중관론소/index.md": {
       "id": "text-9058888fb75b3c",
@@ -9358,6 +9358,2959 @@
       "date": "2026-12-22",
       "seriesKey": "text/001.중관부/003.중관론소",
       "hash": "a35c41a58d4e14ddf95582431e9b21408c887144d4990ccb0000fdff3b577da2"
+    },
+    "text/003.정토부/002.불설아미타경요해/index.md": {
+      "id": "text-b862d060014e38",
+      "url": "/text/library/ca68212782c7c5/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "ea49a5d9cf08bb54032b5dfb012ed0912dc9e9964a8057c5fe061d410720a6ea",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/003.왕생정토참원의/index.md": {
+      "id": "text-133cf6a596092e",
+      "url": "/text/library/b09e6e1766bf89/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/003.왕생정토참원의",
+      "hash": "d079ba65e38d9f84ce82aea8dd69bdfada7c0c6450eec95ec967de63d094d08b",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/004.왕생정토결의행원이문/index.md": {
+      "id": "text-5adc6fbe344064",
+      "url": "/text/library/a140ee08638aeb/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/004.왕생정토결의행원이문",
+      "hash": "97d32900e9bbe0a40defabf2033873510fdcca52c4107ec0c37d8407a0b87d46",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/005.관무량수불경초심삼매문/index.md": {
+      "id": "text-b2011f19e14fd9",
+      "url": "/text/library/70e2fe2029cf3a/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/005.관무량수불경초심삼매문",
+      "hash": "1e0218d4fb2f5eac95739821e28c59fd3a93beb2f7ea1c65be6230245aee869e",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/006.수지불설아미타경행원의/index.md": {
+      "id": "text-940b65b7948fef",
+      "url": "/text/library/293a9163eacdad/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/006.수지불설아미타경행원의",
+      "hash": "7f13260f3a73b3840fff40116ae878d4335eb36e47c75bf54b487bebb44b30b4",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/007.정토십의론/index.md": {
+      "id": "text-d665b2f5af6f6b",
+      "url": "/text/library/6166de04080b63/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "adc3b4127b45243d26405af0a2d9e179be9fc8a5f74e2a990cf0eb17234de38c",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/008.연화승회록문/index.md": {
+      "id": "text-8b106553a788bf",
+      "url": "/text/library/6d56c8e1056956/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/008.연화승회록문",
+      "hash": "7dfcef4ba1355910137cc2a3694495897720c16241288d8a25dc9ae30453a302",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/009.염불삼매보왕론/index.md": {
+      "id": "text-d8b3e8d28bdd0d",
+      "url": "/text/library/26c4fccbebd12b/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "5ca8b843d2c67fff90268303d59a4f4162bcfb7ec382422e37761c5d4cccf730",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/010.정토혹문/index.md": {
+      "id": "text-b15cf0adcff35a",
+      "url": "/text/library/1dcde0ec626967/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "3e199636f2db628dd17d1456bb1f4ddce4d8b2a12fbf3dee780d7fe3847b68f2",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/011.서재정토시/index.md": {
+      "id": "text-4ade6cfe7d1e09",
+      "url": "/text/library/8b587c256b0dcd/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "e2664cd4910308847b3616fb0ae0db0181efdbac048f5ad6f73ae020251dce6c",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/index.md": {
+      "id": "text-2720a8492b5f03",
+      "url": "/text/library/a1bad10ee4644e/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "b70f0edc25c15553abc3af1f2b878c8580cccb3baaa3235c491ab94ab7c9d408",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/013.정토생무생론/index.md": {
+      "id": "text-3c8b1a726d7fa1",
+      "url": "/text/library/46c8b90b9cd56d/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "ed2b95baa25a959cb1be55d726d3eb127309a172d5129b45865de3f3d2e6f521",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/014.속정토생무생론/index.md": {
+      "id": "text-26ff963bd94349",
+      "url": "/text/library/638acbb6650b12/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "eb2a6e06271d919b7ef51ebe184438e71156add800f63fd00cc1fd96c1fcf6e4",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/015.유계무진법사정토법어/index.md": {
+      "id": "text-d6decf462beb68",
+      "url": "/text/library/703b8187920ed1/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/015.유계무진법사정토법어",
+      "hash": "5d590f42e82c9ef214217049211a439b9f94a395c27ff5f98e3d5a8d14873410",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/016.권발보리심문/index.md": {
+      "id": "text-993ce8f1ba082e",
+      "url": "/text/library/a0a9cd947eb435/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/016.권발보리심문",
+      "hash": "4ee4f1fe9209f13fd6885a02dd0fc814fa06f3edf450a2fa6cf2a63aacd5b952",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/017.서방합론/index.md": {
+      "id": "text-80c6f9d455f7e3",
+      "url": "/text/library/8e5667197e8023/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "65a15baf58d01d4e71fa1d6093f2d287e93109ef6feab988ce4c78db1697d386",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/018.철오선사어록/index.md": {
+      "id": "text-580497af61b34d",
+      "url": "/text/library/ce6cfa11414544/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "146146f49a1f6ef513a54964528c972a7361f77065a3d78bcc5899ea672c550e",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/019.염불가타/index.md": {
+      "id": "text-038318cfbc1ddd",
+      "url": "/text/library/c984fcbc46d7ac/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/019.염불가타",
+      "hash": "45f39d9a08e00db9e41597a922e6308518d068dcbcffb3e0ad1f7f76c08af2d9",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/020.왕생론/index.md": {
+      "id": "text-cfe9355b1ac050",
+      "url": "/text/library/c5960ae31f45ec/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/020.왕생론",
+      "hash": "96ffc34f93167e94b7f034f469a55b27c181994fa221fd4879cb110a5a87f278",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/021.왕생론주/index.md": {
+      "id": "text-5baa22ccd15d0e",
+      "url": "/text/library/08ff2311cc7e33/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/021.왕생론주",
+      "hash": "80316f0263cbe6972f508da09dffebff08ea7dd58e231be078a155f666fc2079",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/022.약론안락정토의/index.md": {
+      "id": "text-814b1fa39b0d7e",
+      "url": "/text/library/b70f7a663d41ad/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/022.약론안락정토의",
+      "hash": "bfd89522cee4cac03c7ea4fa3359777f3a96f91c1a43ce6d61ed163774a58dbf",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/023.연화세계시/index.md": {
+      "id": "text-9fa0c70a8209f2",
+      "url": "/text/library/a47c837be2d16d/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "020f7370fc5aac08c93f98d26422142a5f169c47002754ade15773a6678d0f1c",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/024.권수정토시/index.md": {
+      "id": "text-230c87b9773779",
+      "url": "/text/library/5ba0e6dcf5684f/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/024.권수정토시",
+      "hash": "c5016732f1e27196e5c5bd452e7fac0623d0f3dcd7003f63a0149f454783a828",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/025.아미타불백송/index.md": {
+      "id": "text-71ed8c74e7d0b0",
+      "url": "/text/library/634a0268c2a550/",
+      "date": "2026-12-22",
+      "libraryKind": "text",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "5269098ce2aedcd6a4c3f8329bce17255f2a82ae5f470b395a8de30fd56aea34",
+      "updated": "2026-12-22"
+    },
+    "text/003.정토부/002.불설아미타경요해/001.정토십요 권두/001.md": {
+      "id": "text-3cedc3794c51dc",
+      "url": "/text/read/3cedc3794c51dc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "bb422d654281deac7475c9ff710a32ca70a308dd141348fdeb41b1a261205fe4"
+    },
+    "text/003.정토부/002.불설아미타경요해/001.정토십요 권두/002.md": {
+      "id": "text-845ba672092f01",
+      "url": "/text/read/845ba672092f01/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "edda23828fdf9f044efd5c176c935aba162b1610a419ed6848c79a6aa2f27699"
+    },
+    "text/003.정토부/002.불설아미타경요해/001.정토십요 권두/003.md": {
+      "id": "text-06d9e6030e1703",
+      "url": "/text/read/06d9e6030e1703/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "296e4211decbb12f63fbb29aa41413ec817911b0a8a0c54df1b175b921f6149d"
+    },
+    "text/003.정토부/002.불설아미타경요해/001.정토십요 권두/004.md": {
+      "id": "text-54deb559b7990d",
+      "url": "/text/read/54deb559b7990d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "676460596ea0ca1f5f9d1cede6519fe25478251d070e8d033d413de2e85bfca1"
+    },
+    "text/003.정토부/002.불설아미타경요해/001.정토십요 권두/005.md": {
+      "id": "text-63e7f6d00935a7",
+      "url": "/text/read/63e7f6d00935a7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "4a8f8bf045f7a60ab3461b8fad16bf7fe5522d5fac1d6547457576bfdb7e228a"
+    },
+    "text/003.정토부/002.불설아미타경요해/002.권제와 서문/001.md": {
+      "id": "text-ebe68e68b2d33a",
+      "url": "/text/read/ebe68e68b2d33a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "74efced44e765c7ab363acb5fd69e6ba74f54c505fade16b70df9f993c01fdf7"
+    },
+    "text/003.정토부/002.불설아미타경요해/002.권제와 서문/002.md": {
+      "id": "text-45f3a9ea507c2f",
+      "url": "/text/read/45f3a9ea507c2f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "291f9a6ad63e822b04ad6f30f1cd1c67dd1d9dcf09d80c7d5bbf760fb9978bc5"
+    },
+    "text/003.정토부/002.불설아미타경요해/003.요해/001.md": {
+      "id": "text-1850daccdcbe5f",
+      "url": "/text/read/1850daccdcbe5f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "cabc0505bf004137a913e0df3bd04065209f2fc459f6ec2baafc812599e574c5"
+    },
+    "text/003.정토부/002.불설아미타경요해/003.요해/002.md": {
+      "id": "text-36a24b92d1afd8",
+      "url": "/text/read/36a24b92d1afd8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "0232f33f8930630292088122201d3fa1b4e1bcf3c96ef739056c07de39bbc806"
+    },
+    "text/003.정토부/002.불설아미타경요해/003.요해/003.md": {
+      "id": "text-a09c15cdb59439",
+      "url": "/text/read/a09c15cdb59439/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "cf30af7b964136eca69caf277a74d02bb122809e28fc65502b3ae423d5d55c5f"
+    },
+    "text/003.정토부/002.불설아미타경요해/003.요해/004.md": {
+      "id": "text-eee474f9009624",
+      "url": "/text/read/eee474f9009624/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "f04f59ec1d8fcbc4e74434993c5010553723560dcbeb7c342e285ca9e86ae014"
+    },
+    "text/003.정토부/002.불설아미타경요해/003.요해/005.md": {
+      "id": "text-81ed5ac5b5e82e",
+      "url": "/text/read/81ed5ac5b5e82e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "77a9435bbdf71c7fb62a19f4228065aba6e2ba564745025c74ea48acafff177d"
+    },
+    "text/003.정토부/002.불설아미타경요해/003.요해/006.md": {
+      "id": "text-8727fe8c4ae0a2",
+      "url": "/text/read/8727fe8c4ae0a2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "554a0a5ee8d3b22b44effa618e86abc4a8c31f948cdf94c4a82f657104186d46"
+    },
+    "text/003.정토부/002.불설아미타경요해/004.부록/001.md": {
+      "id": "text-618ce554601129",
+      "url": "/text/read/618ce554601129/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/002.불설아미타경요해",
+      "hash": "9198fb2bb6c4406b8a7462ac76e802090cae139e737b1ec51b94cb9cb2cc77e4"
+    },
+    "text/003.정토부/003.왕생정토참원의/001.수록 자료/001.md": {
+      "id": "text-4c92d47d4f0de4",
+      "url": "/text/read/4c92d47d4f0de4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/003.왕생정토참원의",
+      "hash": "56aa9c3b2d338eac9f71258555718ab13d04a004b6d047709adb20b7502263df"
+    },
+    "text/003.정토부/003.왕생정토참원의/001.수록 자료/002.md": {
+      "id": "text-41a7484567c898",
+      "url": "/text/read/41a7484567c898/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/003.왕생정토참원의",
+      "hash": "034918ee947643e27be9d126ea24af903f8a899d297eee232107da4322c0cda4"
+    },
+    "text/003.정토부/003.왕생정토참원의/001.수록 자료/003.md": {
+      "id": "text-71f442837b9eed",
+      "url": "/text/read/71f442837b9eed/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/003.왕생정토참원의",
+      "hash": "0cea06b7ae226e7860d5adb08288c79ea68a7743673b6a6841a3dc891f67a4c1"
+    },
+    "text/003.정토부/003.왕생정토참원의/001.수록 자료/004.md": {
+      "id": "text-d145a06337f3ba",
+      "url": "/text/read/d145a06337f3ba/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/003.왕생정토참원의",
+      "hash": "ccfeb359ccb3ea09900286d1dd71f11b88aa681c15d43fa41006ed9aced82e31"
+    },
+    "text/003.정토부/003.왕생정토참원의/001.수록 자료/005.md": {
+      "id": "text-7bb3a279a113cc",
+      "url": "/text/read/7bb3a279a113cc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/003.왕생정토참원의",
+      "hash": "50e7e7aafdcb00c59fddcd1bdbd9f61e96b1dadeace9330e2022c29fd8e28f58"
+    },
+    "text/003.정토부/004.왕생정토결의행원이문/001.수록 자료/001.md": {
+      "id": "text-8d89dbed32f45d",
+      "url": "/text/read/8d89dbed32f45d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/004.왕생정토결의행원이문",
+      "hash": "ca96150940598be7175cad170b7739adc950de06e5b257b54a8b6c9df2fef71f"
+    },
+    "text/003.정토부/004.왕생정토결의행원이문/001.수록 자료/002.md": {
+      "id": "text-949a525c3f85fe",
+      "url": "/text/read/949a525c3f85fe/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/004.왕생정토결의행원이문",
+      "hash": "5cbe983ea2fcf88a603da28d2c21cc9325214bcf07f6a57bb27bdf1bfcfc2f4e"
+    },
+    "text/003.정토부/004.왕생정토결의행원이문/001.수록 자료/003.md": {
+      "id": "text-a2a5237e197eee",
+      "url": "/text/read/a2a5237e197eee/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/004.왕생정토결의행원이문",
+      "hash": "d6cb1fbb39374cf3946205ec3b9c84d74531e44289f3c0753398e6e025c20a6e"
+    },
+    "text/003.정토부/004.왕생정토결의행원이문/001.수록 자료/004.md": {
+      "id": "text-85d46fbbfa43d8",
+      "url": "/text/read/85d46fbbfa43d8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/004.왕생정토결의행원이문",
+      "hash": "6f507450d2f8439ae5d1999feccf78e42b61c901b5aced2432193bf9680d2bd2"
+    },
+    "text/003.정토부/005.관무량수불경초심삼매문/001.수록 자료/001.md": {
+      "id": "text-b9ebfd8bc3d3ab",
+      "url": "/text/read/b9ebfd8bc3d3ab/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/005.관무량수불경초심삼매문",
+      "hash": "4594f14b3685dfc548e3f58f6cd684003f56692e7ff7130abdc822887da393b8"
+    },
+    "text/003.정토부/005.관무량수불경초심삼매문/001.수록 자료/002.md": {
+      "id": "text-ac68f0cded0fa7",
+      "url": "/text/read/ac68f0cded0fa7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/005.관무량수불경초심삼매문",
+      "hash": "3429049650288f460f6e5140bc233943500e455245c85fb9afc5bed76f8d1ae3"
+    },
+    "text/003.정토부/005.관무량수불경초심삼매문/001.수록 자료/003.md": {
+      "id": "text-36fd5804260819",
+      "url": "/text/read/36fd5804260819/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/005.관무량수불경초심삼매문",
+      "hash": "a124d2366bb9e8a36eecc19d3005a530b4308afa6010148006a7520a7a686685"
+    },
+    "text/003.정토부/005.관무량수불경초심삼매문/001.수록 자료/004.md": {
+      "id": "text-e45625d1941562",
+      "url": "/text/read/e45625d1941562/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/005.관무량수불경초심삼매문",
+      "hash": "3a3e15676060ad4837b7823670e26abf9324bf3fe4c0deb6224a83e6cc722422"
+    },
+    "text/003.정토부/006.수지불설아미타경행원의/001.수록 자료/001.md": {
+      "id": "text-22fd6d755ebf72",
+      "url": "/text/read/22fd6d755ebf72/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/006.수지불설아미타경행원의",
+      "hash": "016adb013edb756727262849682adbf5ce61a3dc256a9e6bb4f519656a8e8523"
+    },
+    "text/003.정토부/006.수지불설아미타경행원의/001.수록 자료/002.md": {
+      "id": "text-8fce067acd4f93",
+      "url": "/text/read/8fce067acd4f93/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/006.수지불설아미타경행원의",
+      "hash": "9da859a785fa24ec86405a8c67f0c9ae3abd6a3ab9fdaa4f783860138f693cf2"
+    },
+    "text/003.정토부/006.수지불설아미타경행원의/001.수록 자료/003.md": {
+      "id": "text-4bbeae03ac0660",
+      "url": "/text/read/4bbeae03ac0660/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/006.수지불설아미타경행원의",
+      "hash": "227315b414e44afebbf0213bb63302c20b1b45c86dd737fa3c43dba506085641"
+    },
+    "text/003.정토부/006.수지불설아미타경행원의/001.수록 자료/004.md": {
+      "id": "text-e92375dcbd5372",
+      "url": "/text/read/e92375dcbd5372/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/006.수지불설아미타경행원의",
+      "hash": "df8a8fb56cd03e6f95c4f9c0aeb7a62587f9a32d06e17726cee0823c89ec1141"
+    },
+    "text/003.정토부/006.수지불설아미타경행원의/001.수록 자료/005.md": {
+      "id": "text-f02a18461767f8",
+      "url": "/text/read/f02a18461767f8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/006.수지불설아미타경행원의",
+      "hash": "a99104bd04995fbfcf3e502e1fa6d02cf41567043e1dea22eac039cb1fb5490f"
+    },
+    "text/003.정토부/006.수지불설아미타경행원의/001.수록 자료/006.md": {
+      "id": "text-d795ad7a9b9dd0",
+      "url": "/text/read/d795ad7a9b9dd0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/006.수지불설아미타경행원의",
+      "hash": "c08903701cd38a5ab672950baee250843074b7c9c63e3af39a0ac2122ddbf7aa"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/001.md": {
+      "id": "text-5ce5f0331db113",
+      "url": "/text/read/5ce5f0331db113/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "49bd6002f21cf714f08759db55876c2463be97f9515562f760b0293ed9b22713"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/002.md": {
+      "id": "text-a76723904c9cb9",
+      "url": "/text/read/a76723904c9cb9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "e5b4e02bd2ea29f3c12b7c60d6210f7f124b95f88d3152bf13308454cdc2081b"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/003.md": {
+      "id": "text-4386efa7976a1d",
+      "url": "/text/read/4386efa7976a1d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "278d44250ccb1c1e940ed2259034de0dfb4392ed8c8efa8ab9c8db684bb1789a"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/004.md": {
+      "id": "text-79eeca7c3dd1ae",
+      "url": "/text/read/79eeca7c3dd1ae/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "95e41f7e6225c9d807d6fb1730b3c4092d95a02e1e26597ad209f4ef54e55cf0"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/005.md": {
+      "id": "text-7b09d9261640ef",
+      "url": "/text/read/7b09d9261640ef/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "1f7029ab7ab8b5acd3fa09157c080023a64a63e138fc7b5c47c16c12f5308b5f"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/006.md": {
+      "id": "text-14e46ab43e246f",
+      "url": "/text/read/14e46ab43e246f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "20e3bb18b2556403878d6ca29605a4896acf6e6124623424ea1a985ff7f91282"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/007.md": {
+      "id": "text-9a3e542d5f0929",
+      "url": "/text/read/9a3e542d5f0929/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "fcfe32e1c1bbab548672d259c16e14319eef9cfef0c8888668c4ad0c6d94d2d4"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/008.md": {
+      "id": "text-2557b97ea2d426",
+      "url": "/text/read/2557b97ea2d426/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "3f6baca7193d10927e467ef09ebeb63ff2fa1137b580fd0496759342d7ea6882"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/009.md": {
+      "id": "text-0018eb7ea08fe3",
+      "url": "/text/read/0018eb7ea08fe3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "bca3e20a33f12a4423faf0a1ec6dcd367902f4c623cd541dbc7e487083190a56"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/010.md": {
+      "id": "text-2e8fbb479cc0a7",
+      "url": "/text/read/2e8fbb479cc0a7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "a18e678500e54079561831f6f0291a58696f898d7d03ebd22bac27b64e0ecdd0"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/011.md": {
+      "id": "text-76e714c1face58",
+      "url": "/text/read/76e714c1face58/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "874f0ab34d9ecf32046577c4b2bda63a080d7f766ed41c99af607d2d3c40920b"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/012.md": {
+      "id": "text-0f31be44ebeb51",
+      "url": "/text/read/0f31be44ebeb51/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "3dd96414969250f30aa130e9c669a3693fa5a33e291b399202b58a5290c4e663"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/013.md": {
+      "id": "text-70e3d72b373f30",
+      "url": "/text/read/70e3d72b373f30/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "f0130b203b07835b6d116e5c467dd293cc8c71761ad250d00c605947c545580a"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/014.md": {
+      "id": "text-a38c5b6f0d0887",
+      "url": "/text/read/a38c5b6f0d0887/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "30cfc5603a2c543083b75b1663f4035c39c47d0607893ff68fcca60370ffa952"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/015.md": {
+      "id": "text-b621153f2517d5",
+      "url": "/text/read/b621153f2517d5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "01a01e45c6b703002e21f5202ab17e05aff43100f9a17326bbfd3431d4e881eb"
+    },
+    "text/003.정토부/008.연화승회록문/001.수록 자료/001.md": {
+      "id": "text-e1d831c760ac3b",
+      "url": "/text/read/e1d831c760ac3b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/008.연화승회록문",
+      "hash": "cc2032578aa2eb5af9409c9f648e4a9a18007ef013088131528f54b70bf57d21"
+    },
+    "text/003.정토부/007.정토십의론/001.수록 자료/016.md": {
+      "id": "text-05df0978a2f41a",
+      "url": "/text/read/05df0978a2f41a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/007.정토십의론",
+      "hash": "aade42e5d19d964bad8ec8b4e4d8a32211f487a0b40bd38ca42d04cd0278560f"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/001.md": {
+      "id": "text-bfc0bca2755981",
+      "url": "/text/read/bfc0bca2755981/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "f3a19132644e8db573ebef6d14e5d73f0e3354303e91e3513860c353c6e7fe92"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/002.md": {
+      "id": "text-d7e46c44631ea2",
+      "url": "/text/read/d7e46c44631ea2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "6ac84b09444e1eafefd332716392fc9ff891b3d905fa41278ef93dc6280b7965"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/003.md": {
+      "id": "text-48c11ccef908bf",
+      "url": "/text/read/48c11ccef908bf/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "54d0858fab3941110333d6aba29576c6eaaa166e6d0ae45d8444c0ccfec0411d"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/004.md": {
+      "id": "text-a8418756d966e3",
+      "url": "/text/read/a8418756d966e3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "8c5fa8efb1f34733e37cefdc056fea72e410f06c2ef79c46aa5ca4d1dc7a9ba8"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/005.md": {
+      "id": "text-1b8a04117b9683",
+      "url": "/text/read/1b8a04117b9683/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "703cd5d826e5e66b2031bcaeb79be62e72104e1c5e5713881f66720a22c0b2ff"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/006.md": {
+      "id": "text-1d3dca8522c864",
+      "url": "/text/read/1d3dca8522c864/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "58c69c156ae74979b3d481333b7a7ffa3d77405c3bcbefe0c962e014d702c048"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/007.md": {
+      "id": "text-c41892863516fc",
+      "url": "/text/read/c41892863516fc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "228ca652b7eec8b34af448adb8ec71d5a786c7afab8d4b0c6711f18e69309362"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/008.md": {
+      "id": "text-9a5b3c80929d1f",
+      "url": "/text/read/9a5b3c80929d1f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "949f071e379382a721249e9274327d7f4d5f5dcf0ec62a161442681f3c975514"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/009.md": {
+      "id": "text-d8b9c60943abef",
+      "url": "/text/read/d8b9c60943abef/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "ce41dca78094f08b3a2f17d11bf2be779208fdbd0b3fcc76816d631335015a41"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/010.md": {
+      "id": "text-373da458be1803",
+      "url": "/text/read/373da458be1803/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "10d7e23b1c3e7a79b2ca8ba5409c728af304da46461eb645735036db406851a5"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/011.md": {
+      "id": "text-d301ccc33caaa2",
+      "url": "/text/read/d301ccc33caaa2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "80c429a81e3103b9ed887034be7d0de4f6d7926b001cea60f9d74804d030ae83"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/012.md": {
+      "id": "text-95f69c96cef94a",
+      "url": "/text/read/95f69c96cef94a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "d14522e2b5a4776923a3392a0532dad6ef74896416e4ec4132d06e535411de59"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/013.md": {
+      "id": "text-608db6a75456b8",
+      "url": "/text/read/608db6a75456b8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "2d711172bc3eea29994e1e90112f133c49e877b4d8c937180173f30a08a4a239"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/014.md": {
+      "id": "text-d3bc105fbb0a4c",
+      "url": "/text/read/d3bc105fbb0a4c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "08f4bee8ba3c94e4b6237e234462a4dc73684c4254f5265cb414707c42b9d075"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/015.md": {
+      "id": "text-f8d94f81510446",
+      "url": "/text/read/f8d94f81510446/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "496dd06dad50c3449f8616527f191cd89d8aa08d25d1ebf7c61eb322373af9a3"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/016.md": {
+      "id": "text-f476e306a68f4a",
+      "url": "/text/read/f476e306a68f4a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "ac8a13cf9e01b6532e214fc231f2c584d2d95d6f0c8a5b20459a9ab0e1acb378"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/017.md": {
+      "id": "text-598f4d00993e4d",
+      "url": "/text/read/598f4d00993e4d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "8e28f3d56ef049ecd1f542fad8901f0c2086c51eb72bf69f0c0d0567bb0ab85d"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/018.md": {
+      "id": "text-a1ca1af7c6e8d4",
+      "url": "/text/read/a1ca1af7c6e8d4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "1a8167f5221a3aa13afcc54ddd14e84c7a35d730eb1f86608fe40b24ccf99f08"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/019.md": {
+      "id": "text-9a64684619910b",
+      "url": "/text/read/9a64684619910b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "bce4ba09254be14dcdef62645664de183cc0d30b7f997128ba1004c79726d460"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/020.md": {
+      "id": "text-c858f336a49789",
+      "url": "/text/read/c858f336a49789/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "9650dc7df6bac211044aa091461c45a7b9d1297a51306cdaf7a5e25e8438c2b1"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/021.md": {
+      "id": "text-5a1f5f73cc7307",
+      "url": "/text/read/5a1f5f73cc7307/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "605592df72e081b917ab12b3f41cc7ce2aab23fe037a7905543964586f74c691"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/022.md": {
+      "id": "text-98d11498cfb386",
+      "url": "/text/read/98d11498cfb386/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "411b3ffb290ac06063bd0d9f02180007ef09a20869e3fa9295320b057a257a01"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/023.md": {
+      "id": "text-f11549d35df881",
+      "url": "/text/read/f11549d35df881/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "a0d054ff8855b0bce06a346499826321386e3a8bfd236eb9084b9864bf6b9a2d"
+    },
+    "text/003.정토부/009.염불삼매보왕론/001.수록 자료/024.md": {
+      "id": "text-d68c3c75c979d7",
+      "url": "/text/read/d68c3c75c979d7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/009.염불삼매보왕론",
+      "hash": "d0f887f05750a5d1458eb5b4b618c6387979c4f188e815505a75eb2d4e626e02"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/001.md": {
+      "id": "text-7d0d8754740106",
+      "url": "/text/read/7d0d8754740106/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "c5163e0c1d52967b5cf819f43aec24848cbab9e6d79376b17524e32ee77795ad"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/002.md": {
+      "id": "text-9f0442c24bb816",
+      "url": "/text/read/9f0442c24bb816/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "139542eb5220644d901e8d5c66c5a811667310651d5b0b4e0c026e1812261004"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/003.md": {
+      "id": "text-179e0901fcfacd",
+      "url": "/text/read/179e0901fcfacd/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "15421287d74fa46b5688547e37450b32a88d18c15d91b28e9bfc17923f1e2923"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/004.md": {
+      "id": "text-96f6f87dca93ff",
+      "url": "/text/read/96f6f87dca93ff/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "a88fd43c9d92259d97a999b9f5c808a9b6f855740d8ac365ca7b44113b46db20"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/005.md": {
+      "id": "text-b5535b07417851",
+      "url": "/text/read/b5535b07417851/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "2cf2869c3ded170297c80c393795a642f65ba725d037e8cabe4f97882ae800ec"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/006.md": {
+      "id": "text-29a6d2643d1d2b",
+      "url": "/text/read/29a6d2643d1d2b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "6a8929cfa3afb688866e4f6c39768fda4051e4d38a8a3af4017c62a58b6c533a"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/007.md": {
+      "id": "text-692daba7f379c0",
+      "url": "/text/read/692daba7f379c0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "4e176b8211331825cc82710d31bdb8bceb47d3d1cc3b31a104c56728be54f6e6"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/008.md": {
+      "id": "text-3dfae00e647177",
+      "url": "/text/read/3dfae00e647177/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "ee6647762c1c208b48a5a024c9764ecd883b6f300e841dcfb6195a9cefa73e6d"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/009.md": {
+      "id": "text-ae279e3b1acf35",
+      "url": "/text/read/ae279e3b1acf35/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "150d0490b97bf4f06e9c071a41348d1bbea81f7197a08e7af1321751ff1badf4"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/010.md": {
+      "id": "text-9166f2cd07f970",
+      "url": "/text/read/9166f2cd07f970/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "0865f1fb8c032dbe9b9d64fab63131fcce9127ecfeb8bb4b4c7ee0235dbbee85"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/011.md": {
+      "id": "text-b30ae6df4dc4fd",
+      "url": "/text/read/b30ae6df4dc4fd/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "5a5d872eb5b087d403d97f724e7758c7e227baa7c86a18e619f9eaf0c6ee63a5"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/012.md": {
+      "id": "text-1c0ffd10d542cf",
+      "url": "/text/read/1c0ffd10d542cf/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "9a0d73f5ec46886ab16a4816b2ee9b3c60cf85f3555c682a69822f2f5064ee52"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/013.md": {
+      "id": "text-d0f4f2ff1e5b15",
+      "url": "/text/read/d0f4f2ff1e5b15/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "b398aee07e41685a0a0c889e4e25836ab5251a9ababaa647a6149c52c376b7b3"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/014.md": {
+      "id": "text-6fe789847f8ec1",
+      "url": "/text/read/6fe789847f8ec1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "1cb8873707e0b5912a8de7b6c4e0b03ba8013ad0d18677beee333cd15b86ae23"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/015.md": {
+      "id": "text-0cab330564ce09",
+      "url": "/text/read/0cab330564ce09/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "6b662dbfffd5f8ecaaab55e01c0090755adceefbb3325be8194bdb81033a1317"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/016.md": {
+      "id": "text-38b23bf7d0bad6",
+      "url": "/text/read/38b23bf7d0bad6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "928d1f6a90fe08b4b996f01056e1e104254bcc83baf8cea0343ff9362caddef2"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/017.md": {
+      "id": "text-b8cd8bf6208b4f",
+      "url": "/text/read/b8cd8bf6208b4f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "d3272abe87eb19ff638a9db9159947729d7bd38caa48669946e4d65170d54672"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/018.md": {
+      "id": "text-e4a6ebebb7bfa6",
+      "url": "/text/read/e4a6ebebb7bfa6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "d5b1336787c4f764dae7060b5d4567a663f77b4cdd4eb60f21ebe337c97b2ffe"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/019.md": {
+      "id": "text-af880da272de53",
+      "url": "/text/read/af880da272de53/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "76cba71837b81a7f3d3b0b2d48993c2838efe2f52fb8f4eaa2fb324a4a7c35bf"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/020.md": {
+      "id": "text-4f2e532f2945a8",
+      "url": "/text/read/4f2e532f2945a8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "22cd93ce1528f3dc79d1d66958dc81d6e1ae2a0cd7b0e48f5665607dad1e0190"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/021.md": {
+      "id": "text-2cb477ec2d5cf0",
+      "url": "/text/read/2cb477ec2d5cf0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "f2a40bacd6186f282ff559be01e4cd28e1eca933ecb36d65fdc5587b3c367291"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/022.md": {
+      "id": "text-556bd07e0bff67",
+      "url": "/text/read/556bd07e0bff67/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "e70cf5991daa9a61dc4d5a5abdd5e7d85f205a856401678106fd9ec3da2f0f59"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/023.md": {
+      "id": "text-71425117100697",
+      "url": "/text/read/71425117100697/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "3ddbe132933e78d4bcee3c5bb4f0dd3b1044137a25db6d5cae4833acfcad937f"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/024.md": {
+      "id": "text-bb0b14c3f645f2",
+      "url": "/text/read/bb0b14c3f645f2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "1c58426fc7393bbc2f03e6b7acd557f943d53b069f498b54ac0304b6dce9d26f"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/025.md": {
+      "id": "text-77b254b0737023",
+      "url": "/text/read/77b254b0737023/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "785c26c721edbde16eae81d4263fc6ec0f6ecc34c3dde1034b713455cab9032a"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/026.md": {
+      "id": "text-ba17b1f9a4629d",
+      "url": "/text/read/ba17b1f9a4629d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "3f016eb84cbe8fa84d7d879f16e10504d2da3b4ca3111948da3410b54c1b247c"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/027.md": {
+      "id": "text-077cfd4639c3e5",
+      "url": "/text/read/077cfd4639c3e5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "bcecdf697af5b2bc69ac13ce30328b95b50dccc8bd714bbff91fbed4f34b8826"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/028.md": {
+      "id": "text-640392cc3a6275",
+      "url": "/text/read/640392cc3a6275/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "0f4356ef89520412ceeedec31b184851535c292f1a3bc8f6cd53cd9a595f85c8"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/029.md": {
+      "id": "text-76425ae69d5023",
+      "url": "/text/read/76425ae69d5023/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "bf0af210254249deb7544c8391a9659679ba419dcbe4be54e6cd1bf12661bef3"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/030.md": {
+      "id": "text-ca3614eea390bc",
+      "url": "/text/read/ca3614eea390bc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "ce98fcf7d5e2ed1473506169fd8286b18da14d3d371ca4ad2e9b494fd8677f6f"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/031.md": {
+      "id": "text-315c69916ff1ff",
+      "url": "/text/read/315c69916ff1ff/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "be807b16041221a5df386699c165c7f70573f9e246afe144d95ddca9abcd612f"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/032.md": {
+      "id": "text-b5caed39c45bf6",
+      "url": "/text/read/b5caed39c45bf6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "9f2f215a4ad6a4118a90f254a596b5ec8316b8447cd0309d2ac99d50ea7c9d71"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/033.md": {
+      "id": "text-621fa83571caba",
+      "url": "/text/read/621fa83571caba/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "70d862490ac79851d30353e7c8900a4606c11631d2c73c583d873f4df3689382"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/034.md": {
+      "id": "text-6a32aac0db6ad6",
+      "url": "/text/read/6a32aac0db6ad6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "9ed1516bb562eed74c5b0270ff61dd55dae0824ffe469d8e189592dbb350670c"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/035.md": {
+      "id": "text-30be2ea5df10a7",
+      "url": "/text/read/30be2ea5df10a7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "9ba6928ccb434871034841b2d29f5b7f9b82923e093f6bb02aa37ff94089dbb3"
+    },
+    "text/003.정토부/010.정토혹문/001.수록 자료/036.md": {
+      "id": "text-2d8a09e3575847",
+      "url": "/text/read/2d8a09e3575847/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/010.정토혹문",
+      "hash": "38c9ebb0b9d64aff5d901eb2804971226fda57a22e7f6ab7a32939c46763e0a5"
+    },
+    "text/003.정토부/011.서재정토시/001.권제와 찬/001.md": {
+      "id": "text-1b8f9471a4e597",
+      "url": "/text/read/1b8f9471a4e597/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "4301dba28b4f548afa9c03915e3fbe1aef02466b038d131b396e7bbb543648ea"
+    },
+    "text/003.정토부/011.서재정토시/001.권제와 찬/002.md": {
+      "id": "text-a58aa86a9e47d6",
+      "url": "/text/read/a58aa86a9e47d6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "0a7220ea5ccbaa55342ff72e113a9394ee18d9fa7478bd972bc04b72577a041c"
+    },
+    "text/003.정토부/011.서재정토시/001.권제와 찬/003.md": {
+      "id": "text-d3280c6f4a2443",
+      "url": "/text/read/d3280c6f4a2443/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "9fb234c13a628d41e141e85e08f719f82ff5dbd6c7c480aaf28eee8706c45e7e"
+    },
+    "text/003.정토부/011.서재정토시/002.권1/001.md": {
+      "id": "text-8401191673927f",
+      "url": "/text/read/8401191673927f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "07d267a1224b39f8c6352391b4cadc74a84c97ca1e133ecc281d08cf3558c018"
+    },
+    "text/003.정토부/011.서재정토시/002.권1/002.md": {
+      "id": "text-66e6f2c1fe483a",
+      "url": "/text/read/66e6f2c1fe483a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "3a290cf079aadd1e9bf7205827ecb0dfce8a9d39968025980c1f8b5b7c8229e4"
+    },
+    "text/003.정토부/011.서재정토시/002.권1/003.md": {
+      "id": "text-2bcf5fc40ca35a",
+      "url": "/text/read/2bcf5fc40ca35a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "8dbf42a3704319c9b1ff80e3109b05e410cdb388f8d63fe62d51c5a55a500000"
+    },
+    "text/003.정토부/011.서재정토시/002.권1/004.md": {
+      "id": "text-e5b7bd49c6e110",
+      "url": "/text/read/e5b7bd49c6e110/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "893f6186de64cf267407a5ac78196312388b8ba70545f82425e6b4582d9a13ec"
+    },
+    "text/003.정토부/011.서재정토시/002.권1/005.md": {
+      "id": "text-2085e6307a3666",
+      "url": "/text/read/2085e6307a3666/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "a1288effa963873c24c996136ea0d7b36cfc59535ac7d9da62a43892c533a434"
+    },
+    "text/003.정토부/011.서재정토시/002.권1/006.md": {
+      "id": "text-612d81c96e151a",
+      "url": "/text/read/612d81c96e151a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "0796785663fd7c4bf814d4906f2cddec775c095a2d96e87334e4b162bfb72314"
+    },
+    "text/003.정토부/011.서재정토시/002.권1/007.md": {
+      "id": "text-e506149026903c",
+      "url": "/text/read/e506149026903c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "27a4f29b2e166f8b2fbc2636c07a6d11349f1abec04cb8fc0b70f081e2f7c915"
+    },
+    "text/003.정토부/011.서재정토시/002.권1/008.md": {
+      "id": "text-9b27e5bb2347e4",
+      "url": "/text/read/9b27e5bb2347e4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "63493dc09d66c75e42ddd28a15a14aa55dd7d6d3dfeb6c0163be56ec4f342178"
+    },
+    "text/003.정토부/011.서재정토시/002.권1/009.md": {
+      "id": "text-a5175ec965d3f1",
+      "url": "/text/read/a5175ec965d3f1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "ff49bc08b4f4e2d60a37a03f324b2ad4fe098c427d3567a52efb06f36fd9f4b2"
+    },
+    "text/003.정토부/011.서재정토시/002.권1/010.md": {
+      "id": "text-396ff4a89487d5",
+      "url": "/text/read/396ff4a89487d5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "8651c32db87e9b031ab517071ebcb0745e8a6eb8e72544920e66e3ffc1d4dce6"
+    },
+    "text/003.정토부/011.서재정토시/003.권2 · 성시본 추가 수록/001.md": {
+      "id": "text-ccd0a8adaee41b",
+      "url": "/text/read/ccd0a8adaee41b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "964f39ac79752c9de67b69ce435e7c6a0d79957e2cf2f3f96be69b9d5d01621c"
+    },
+    "text/003.정토부/011.서재정토시/003.권2 · 성시본 추가 수록/002.md": {
+      "id": "text-bc943c162faa27",
+      "url": "/text/read/bc943c162faa27/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "34e4cf933f53b999865017addeba453fad4c62962f29a767d979906ba811d47a"
+    },
+    "text/003.정토부/011.서재정토시/003.권2 · 성시본 추가 수록/003.md": {
+      "id": "text-cdf37fdeda30f2",
+      "url": "/text/read/cdf37fdeda30f2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "b2a93ae9483233d3eaade1cf9c09e8402a9923cf7a2f18895a9279fdfef8effa"
+    },
+    "text/003.정토부/011.서재정토시/003.권2 · 성시본 추가 수록/004.md": {
+      "id": "text-233edf09a2c888",
+      "url": "/text/read/233edf09a2c888/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "6ecf6616e3aff182dccac109134d99658c7f90e164e6e4255a35751abb566fe6"
+    },
+    "text/003.정토부/011.서재정토시/003.권2 · 성시본 추가 수록/005.md": {
+      "id": "text-d7629edd370b9a",
+      "url": "/text/read/d7629edd370b9a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "2d6a5f5770abdbfe5006665ab60ade6694f0408d329f91fdf632a0d334779f38"
+    },
+    "text/003.정토부/011.서재정토시/003.권2 · 성시본 추가 수록/006.md": {
+      "id": "text-dd628923b49d12",
+      "url": "/text/read/dd628923b49d12/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "ac03ed31e27c37069bbec040679dd763a8e0f05953b024b905a8928077bf0e89"
+    },
+    "text/003.정토부/011.서재정토시/003.권2 · 성시본 추가 수록/007.md": {
+      "id": "text-31648158e597d6",
+      "url": "/text/read/31648158e597d6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "72e96ddd756d237b5294543a778c89e4a925dddf28583bc891f6fbd511aa07f6"
+    },
+    "text/003.정토부/011.서재정토시/003.권2 · 성시본 추가 수록/008.md": {
+      "id": "text-7503765a003108",
+      "url": "/text/read/7503765a003108/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "629165584b9a2726f7a4030f915b372ebb8e4af447d667f3ad4985f72da4e02b"
+    },
+    "text/003.정토부/011.서재정토시/003.권2 · 성시본 추가 수록/009.md": {
+      "id": "text-43086311f932b8",
+      "url": "/text/read/43086311f932b8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "2d2abb679c63549ae668e24d6672a219282cd68fe5043f35ba8cdba33f5e23cd"
+    },
+    "text/003.정토부/011.서재정토시/003.권2 · 성시본 추가 수록/010.md": {
+      "id": "text-a382a69ef59e03",
+      "url": "/text/read/a382a69ef59e03/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "525c9d78e9942e2284ee798329b776386abcd7f676e10b9ec2761c9e0e95ac94"
+    },
+    "text/003.정토부/011.서재정토시/004.권3과 발문/001.md": {
+      "id": "text-75852f1462f25e",
+      "url": "/text/read/75852f1462f25e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "7ce42e9d17a953cd5e27cf95efa6e00a1b4550ff16478ec5f775c396a0b9cc01"
+    },
+    "text/003.정토부/011.서재정토시/004.권3과 발문/002.md": {
+      "id": "text-fdb2b980aa12a4",
+      "url": "/text/read/fdb2b980aa12a4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "645642d26ffe250309514fda2e35028aa1b544abbda9ee35c2957b646e19d9a7"
+    },
+    "text/003.정토부/011.서재정토시/004.권3과 발문/003.md": {
+      "id": "text-2e2767c62d80da",
+      "url": "/text/read/2e2767c62d80da/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "8e498129b726298d17d1519c0f31b825bdba4e43b06d6161aea6d73d7c108ffa"
+    },
+    "text/003.정토부/011.서재정토시/004.권3과 발문/004.md": {
+      "id": "text-2b765d94a4b94a",
+      "url": "/text/read/2b765d94a4b94a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "9918ad752358721850e51d8dc272cd1b7ebba87f7ef4c9babc246369685cebcb"
+    },
+    "text/003.정토부/011.서재정토시/004.권3과 발문/005.md": {
+      "id": "text-b6cec0bafc7ee5",
+      "url": "/text/read/b6cec0bafc7ee5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "feef6ce1957bf5b14c92e3b8181d2a433944d9ca41ec23a284f2151b0c0640bb"
+    },
+    "text/003.정토부/011.서재정토시/004.권3과 발문/006.md": {
+      "id": "text-15525ab39a3bec",
+      "url": "/text/read/15525ab39a3bec/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "87d09391bb2032098c5147fe305a9a86a3d3d6e42251f41529ec2236aaeedde4"
+    },
+    "text/003.정토부/011.서재정토시/004.권3과 발문/007.md": {
+      "id": "text-899927f0a8fa80",
+      "url": "/text/read/899927f0a8fa80/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "eb8aeaba2cb1d3007d1cc183070742b298400c6f2f44eaea0e247a0e4b119f57"
+    },
+    "text/003.정토부/011.서재정토시/004.권3과 발문/008.md": {
+      "id": "text-a5979b5cd9a782",
+      "url": "/text/read/a5979b5cd9a782/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "5f0bbcf9d5ecec0a7c3f07e446e5a0d6326815c061295b957faac88ff7a48421"
+    },
+    "text/003.정토부/011.서재정토시/004.권3과 발문/009.md": {
+      "id": "text-d266bb7158fe1a",
+      "url": "/text/read/d266bb7158fe1a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "eeffdc162a8002ab5816885216d1305eb82cf656cddb983d5913ffc06762fa33"
+    },
+    "text/003.정토부/011.서재정토시/004.권3과 발문/010.md": {
+      "id": "text-d1f7efc7938d7e",
+      "url": "/text/read/d1f7efc7938d7e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "e7880732bfb7332fcd0a4d40511e17c2aca94e38c1cb5f10604547707781bb67"
+    },
+    "text/003.정토부/011.서재정토시/005.부록/001.md": {
+      "id": "text-9b1adda949d094",
+      "url": "/text/read/9b1adda949d094/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "4a528220d8f7453443f46fdad96964b688cfccddfdc44590c4899a78fa684e5c"
+    },
+    "text/003.정토부/011.서재정토시/005.부록/002.md": {
+      "id": "text-dd00f9c6ddf4a0",
+      "url": "/text/read/dd00f9c6ddf4a0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "6804c37457f241cd0dd49cc693b01c0c588ae126412275b46635e27326bdf3d4"
+    },
+    "text/003.정토부/011.서재정토시/005.부록/003.md": {
+      "id": "text-a92b85c43e8f4c",
+      "url": "/text/read/a92b85c43e8f4c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/011.서재정토시",
+      "hash": "d55db56f42ee6323d48669b394cd29ff0dda8f4908eea8f2cfb014f87de6b17e"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/001.권제와 서문/001.md": {
+      "id": "text-3fe79ebeb807ca",
+      "url": "/text/read/3fe79ebeb807ca/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "604776faa3bda1367ad87a9013abf76d8d5efc8d35e7a0606877e86dfd49bcda"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/001.권제와 서문/002.md": {
+      "id": "text-707209692110e1",
+      "url": "/text/read/707209692110e1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "1e0995e97120163a4ed72544caec69214afc8a9892d339e7015f0b84acd5d73d"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/001.권제와 서문/003.md": {
+      "id": "text-5eaeb82acb756a",
+      "url": "/text/read/5eaeb82acb756a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "4f8b91b3c9a96629cde1729808b3d676b8c02cb4fe4d773b80e3ca344d7ee025"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/001.권제와 서문/004.md": {
+      "id": "text-2e3f80c5cee229",
+      "url": "/text/read/2e3f80c5cee229/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "670bdb06c0b35c75157b122b521ad42d8046b0e7cc31c790d958a6233418396a"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/001.권제와 서문/005.md": {
+      "id": "text-668d952968f6bc",
+      "url": "/text/read/668d952968f6bc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "e14f5e6aead9e18375e6026724124926ee30ddf59cdf32f6045ab1238f1fb9c6"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/001.md": {
+      "id": "text-10f33a5a2e5517",
+      "url": "/text/read/10f33a5a2e5517/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "20e4d469f0afeb5ad3c0214bb2a4524cb83f665362e3a8ca78dc3a3aa16941a8"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/002.md": {
+      "id": "text-5de08bd9bf597f",
+      "url": "/text/read/5de08bd9bf597f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "77edb679f6c418b0020be051886b10a68c42f961aa759a2d032f4f197da27dda"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/003.md": {
+      "id": "text-a9071ba8900f16",
+      "url": "/text/read/a9071ba8900f16/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "22f2185be8aecab724276501747fe189c7995f315de97f42de65e6b2040a095e"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/004.md": {
+      "id": "text-cfe623cc269bba",
+      "url": "/text/read/cfe623cc269bba/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "83bb283e3f0ee0fdd1b56443c9da7d31ce8409eb6e3f53c329909066bb2af170"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/005.md": {
+      "id": "text-1c5970b9f31b3b",
+      "url": "/text/read/1c5970b9f31b3b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "7592bbb0760c7195d5656e96a10ac29c11c4d1c5682560403626f72284def5e8"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/006.md": {
+      "id": "text-16028bd7324934",
+      "url": "/text/read/16028bd7324934/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "6c14f24fdcc2929c1c604657535df821abbd78009eeaee9fcc27ac3db562da72"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/007.md": {
+      "id": "text-3d2378316f32e1",
+      "url": "/text/read/3d2378316f32e1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "3e402a4afb8d0d752e5ad4458cfbde07819d6cf66976517dfee498213e853e45"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/008.md": {
+      "id": "text-02a03e4f425c7a",
+      "url": "/text/read/02a03e4f425c7a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "87e9dad2dfee253b311433f0a6b7be5057ba3d3766248896d617b292ac1eb558"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/009.md": {
+      "id": "text-7a8fc613396f19",
+      "url": "/text/read/7a8fc613396f19/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "1a33ba01c662ebf0572691ab8026918898d9a343c5e95fd50034cffb7c33e504"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/010.md": {
+      "id": "text-15ac51870964e2",
+      "url": "/text/read/15ac51870964e2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "9b251c4f5821c698d0d20424f66428dbff7bda048070476963accf5167b5ff11"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/011.md": {
+      "id": "text-9645718ee4c9f3",
+      "url": "/text/read/9645718ee4c9f3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "07e0cce72a46ec30847acaeceaf0188aab68badb50b96f8550cd37893c4a37a6"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/012.md": {
+      "id": "text-d9e16745c20003",
+      "url": "/text/read/d9e16745c20003/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "1f33cf67feabb27ca2ee4cb0818ed0e63986fc75ea9ed2a8112bd82b6f0ec440"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/013.md": {
+      "id": "text-6b82c6ac7eed9f",
+      "url": "/text/read/6b82c6ac7eed9f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "3f8af00655e0403bd6df93ab01886f1d4f76c3bc26fb7ab9516b53f92fadc2e4"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/014.md": {
+      "id": "text-b8b64cc828469d",
+      "url": "/text/read/b8b64cc828469d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "e7179932b05911d3a433c81c5b1db9104e76616c55626873468239b27eac2100"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/015.md": {
+      "id": "text-53b81700278538",
+      "url": "/text/read/53b81700278538/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "548d194df97ba70d6b302c9c9027b6a81216c66da7984f13c02cedccb31cf6c2"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/016.md": {
+      "id": "text-e11be5612332f1",
+      "url": "/text/read/e11be5612332f1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "893d6293b5d7be3c2458889d7e646217807bb588ae5522c4177008dba734858e"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/017.md": {
+      "id": "text-5a0e8af057693b",
+      "url": "/text/read/5a0e8af057693b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "bdfc57979a6a5120faf1294bc972bbc95f11fa0376df8edb000b81c68d5dcd58"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/018.md": {
+      "id": "text-c125e906d9d676",
+      "url": "/text/read/c125e906d9d676/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "3b8d866499b24815ab45173609ed7cc2435856549e9cc2f582d65d2d680d8e10"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/019.md": {
+      "id": "text-cfa87a41795a23",
+      "url": "/text/read/cfa87a41795a23/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "b42ef8ac025a8dd0c372240f3ed0bf15830e9e54d9ccf744d1e18b6827b433bf"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/020.md": {
+      "id": "text-f23be0c521d620",
+      "url": "/text/read/f23be0c521d620/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "a7e4b8569d442afbad49a30c3106e8ec7802f3aa1d0b6233a6021e9575a0eb30"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/021.md": {
+      "id": "text-d3e690d82c74db",
+      "url": "/text/read/d3e690d82c74db/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "6e69a72ce23fbfea25ead505b7e47a14aab8b1ff1115cccc972a708e8d407372"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/022.md": {
+      "id": "text-8970d5929e125e",
+      "url": "/text/read/8970d5929e125e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "1b68f0bd0a9fc93233dd33f48b628978b82d220c180f0f77f202efd7b4271fb1"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/023.md": {
+      "id": "text-7d4e682242ee70",
+      "url": "/text/read/7d4e682242ee70/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "87a41c5d995de900374049ad7695a829a36fec3cc2726911573e7a3a47f97824"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/024.md": {
+      "id": "text-93b077d82386b5",
+      "url": "/text/read/93b077d82386b5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "1d8315ba963322eff1e29a2294ebe7549d575cb0b431729a4c5015e8d84eb7e3"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/025.md": {
+      "id": "text-ed6e29a0ef0a6f",
+      "url": "/text/read/ed6e29a0ef0a6f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "d29f33327132e1a13c1dfaf2974e7a43748393f8f27ec7f428fb64bb08c995cf"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/026.md": {
+      "id": "text-37e2d141f92925",
+      "url": "/text/read/37e2d141f92925/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "ae9ff9b63298251555b082e84088f4034ed6f5896d754f6d999b9ca9a31f030a"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/027.md": {
+      "id": "text-43c0feabca520e",
+      "url": "/text/read/43c0feabca520e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "8920b3dabe8a4b5ea35a9ed4216a06ed8c07e04fe0a174c25e594913ca9a717b"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/028.md": {
+      "id": "text-e8525bfbab19c7",
+      "url": "/text/read/e8525bfbab19c7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "a3a6c02b4b15c4ef1f8dbb5ea5ecc326dc507105548bfbe831600c2bdda137a6"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/029.md": {
+      "id": "text-0db0f62f2120a0",
+      "url": "/text/read/0db0f62f2120a0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "29ca1fcff55c561990e2d183167ed0c604476802225b417541190f3177c5cbc9"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/030.md": {
+      "id": "text-a1589617347ae1",
+      "url": "/text/read/a1589617347ae1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "c5859eb4f69971ad8b0bd4b86180c4243608ce2a151f5dde3f01de5105c1aa1f"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/002.본문/031.md": {
+      "id": "text-acb4706bae485b",
+      "url": "/text/read/acb4706bae485b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "280dd34206daba084f62d591e77f986dae02e57dcacb44de4ec124b5c05b51a4"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/003.도설과 발문/001.md": {
+      "id": "text-4da4f5e6ba40ca",
+      "url": "/text/read/4da4f5e6ba40ca/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "803deefad1e810a7a2f4c7e9386f5dcb5d6e956552c196e1e3baeeb17ea3d615"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/003.도설과 발문/002.md": {
+      "id": "text-1b8eb71b9c2523",
+      "url": "/text/read/1b8eb71b9c2523/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "193eed6c65bb01adede848a9c3c916dbb3fb8baecc9bbbfff03d746da5a200c3"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/003.도설과 발문/003.md": {
+      "id": "text-31986c02577bf4",
+      "url": "/text/read/31986c02577bf4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "0c078226ff6601f43c1f7663a3a53020a9cbaca6094b7e2c8f81c0d68256c8a6"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/003.도설과 발문/004.md": {
+      "id": "text-92d461eede2799",
+      "url": "/text/read/92d461eede2799/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "f5433c50fbd3e209fab9a2afb712c242f191522675a35f0756c04d1d03eca481"
+    },
+    "text/003.정토부/012.보왕삼매염불직지/003.도설과 발문/005.md": {
+      "id": "text-28bd8da0cdf570",
+      "url": "/text/read/28bd8da0cdf570/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/012.보왕삼매염불직지",
+      "hash": "f9321b7fdbcfe60adab9e5dc7a3683745459452117a065039214406afd468780"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/001.md": {
+      "id": "text-f755a93cf823a8",
+      "url": "/text/read/f755a93cf823a8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "fcda794c110ff9136ce22d57f94600673e6d5d47e3cdea1df4640dd87956bf57"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/002.md": {
+      "id": "text-2ee9bf5e175754",
+      "url": "/text/read/2ee9bf5e175754/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "379109eb5d58800a0ca397b4a9813bacaf5eaba5304c631dabb62244753b4d8e"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/003.md": {
+      "id": "text-82ee9c7eee9e3e",
+      "url": "/text/read/82ee9c7eee9e3e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "1e08766759454fd53e8f6331baf39f8b7d811735a3f898784a24d96436fc4eb3"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/004.md": {
+      "id": "text-5c1f184a6ead8c",
+      "url": "/text/read/5c1f184a6ead8c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "b890fb6a416348bc9b1f43282889ae4095e27122096f89856a5ef73401e76006"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/005.md": {
+      "id": "text-e40020432db046",
+      "url": "/text/read/e40020432db046/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "632b205c303f8adfdd7fab55f2fe088e2cca095a8c1abfd061077f67fc352a6c"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/006.md": {
+      "id": "text-24c79c40b03b0e",
+      "url": "/text/read/24c79c40b03b0e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "8ee8832eefff684b7ed0ff7414f8a7ccc74dee7a700a0256eb7cb01254be01e2"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/007.md": {
+      "id": "text-2ac3130950563c",
+      "url": "/text/read/2ac3130950563c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "8e907dba999e241a0df37694809930840983d91c45e315c4fe6295cf92c7d9f8"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/008.md": {
+      "id": "text-3e2a4794d1cd70",
+      "url": "/text/read/3e2a4794d1cd70/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "757841715fda4e67d8e7e36da5ed3d4c2d21cb22f1589c235e9c370bd904138c"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/009.md": {
+      "id": "text-f542eb3a6b1bba",
+      "url": "/text/read/f542eb3a6b1bba/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "4fb2ecae2b1bbaad5961ecb82bf5d0b7da520018d6e65bcefdca6af3abab8e0b"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/010.md": {
+      "id": "text-85856c2f3a3e92",
+      "url": "/text/read/85856c2f3a3e92/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "7ec7d11b47217d573bb11a69d0e23b9c504da32e9e95ab94d821d29b1c2a6898"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/011.md": {
+      "id": "text-c749ec994df2d9",
+      "url": "/text/read/c749ec994df2d9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "c77273a29c3a9c5a5a30a96fc22c9747ab57b9755b2fee28a1747a997ae9671b"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/012.md": {
+      "id": "text-febe6ae0e7886b",
+      "url": "/text/read/febe6ae0e7886b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "06dbaae4e2e57bfbad39f047e2f9196b570895cd06b8e47ad61bb78793a70ce1"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/013.md": {
+      "id": "text-74684582496f97",
+      "url": "/text/read/74684582496f97/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "cbfd880cfa1d1f65a5286431acc99932a5d8db2e54c62f60397002567813b7ea"
+    },
+    "text/003.정토부/013.정토생무생론/001.수록 자료/014.md": {
+      "id": "text-1a60759da5fb27",
+      "url": "/text/read/1a60759da5fb27/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/013.정토생무생론",
+      "hash": "b6f8f71b98c05845e611c0e0e12fbc20f6b8b128f4d75f41a445024396e85a1b"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/001.md": {
+      "id": "text-f18c01cdb62597",
+      "url": "/text/read/f18c01cdb62597/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "45434343bffc2fcec94f5e45b9b7076400b2aae8d21a8f8ed16585616a578c49"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/002.md": {
+      "id": "text-65c8db49fb20c1",
+      "url": "/text/read/65c8db49fb20c1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "ed815fd5bfb7706a7508543a15a220c7567bda17ac1b49af58f31c73cb245800"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/003.md": {
+      "id": "text-41eeb377266a70",
+      "url": "/text/read/41eeb377266a70/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "d2f2b8d04a7a949730b5f0b741138992f06dd98d17a1e32e0f24ad6c6546b5b9"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/004.md": {
+      "id": "text-bcea30084b7228",
+      "url": "/text/read/bcea30084b7228/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "febc47ef9bf023b6bc3ee466fed4a6a62bd2df97e70c7b6603761b37d4a68d47"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/005.md": {
+      "id": "text-2ee2853025e4f7",
+      "url": "/text/read/2ee2853025e4f7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "6edb236179b81629a0d8b1c7e6f45564bf93b36e83fa8e81a774ee557d9e91d0"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/006.md": {
+      "id": "text-ccccca3068803f",
+      "url": "/text/read/ccccca3068803f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "d8d03fa26b8c769f35480f88090a2a62e2304854fc92153f454b863c9e6fc267"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/007.md": {
+      "id": "text-916480789e0344",
+      "url": "/text/read/916480789e0344/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "b8f2e349f0c95fde2494234769fe63d1ec535704cc58c3c4f6e580c4f5a47ef4"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/008.md": {
+      "id": "text-5494b2196ccbff",
+      "url": "/text/read/5494b2196ccbff/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "47fa8b7aad12c61ed46478112187f2e7bb6d78d01a33be89659140b28c721d15"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/009.md": {
+      "id": "text-768f6944e181e7",
+      "url": "/text/read/768f6944e181e7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "244145913470b1dad09dd3d526e30dc810b2da3aced78cae760061ae5acf8ac9"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/010.md": {
+      "id": "text-baee2ea713dcd3",
+      "url": "/text/read/baee2ea713dcd3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "fdcbf95c7587f13aede0f95b9bfa4358d43cee9027c21cb634d8a963ecb2925b"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/011.md": {
+      "id": "text-1cd8e24f81eae3",
+      "url": "/text/read/1cd8e24f81eae3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "6234589fa9ac7a054e762f1620e3ac678f850e6d613c87c93344aa3ee7cfaa81"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/012.md": {
+      "id": "text-04270ae9e2c9e5",
+      "url": "/text/read/04270ae9e2c9e5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "75ac91d9b9cd3e128cd2f3b615a979eae39e0e6c7b3af69aeb0bca46cba5c540"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/013.md": {
+      "id": "text-a16d7996bef40a",
+      "url": "/text/read/a16d7996bef40a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "78c0200a8b4e7298c14998e950443a20d1293710164d25d50e4a05b5e2520657"
+    },
+    "text/003.정토부/014.속정토생무생론/001.수록 자료/014.md": {
+      "id": "text-1d92d5cf99cd07",
+      "url": "/text/read/1d92d5cf99cd07/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/014.속정토생무생론",
+      "hash": "6b651350ead2be54783857f23ed609e9a88b516fcec6d0e16b8e883534cb62c1"
+    },
+    "text/003.정토부/015.유계무진법사정토법어/001.수록 자료/001.md": {
+      "id": "text-3ae8d5573ae0de",
+      "url": "/text/read/3ae8d5573ae0de/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/015.유계무진법사정토법어",
+      "hash": "efc4a8ae84e33299d99ab2a915737a9e113eed194435972a17beb050bd08dc3b"
+    },
+    "text/003.정토부/015.유계무진법사정토법어/001.수록 자료/002.md": {
+      "id": "text-88a919ded8f4ca",
+      "url": "/text/read/88a919ded8f4ca/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/015.유계무진법사정토법어",
+      "hash": "8a36ec7d783df8998f0feeaadecbbf502d743bebf57ec4931fdff37d0151bccf"
+    },
+    "text/003.정토부/015.유계무진법사정토법어/001.수록 자료/003.md": {
+      "id": "text-9d179b90211512",
+      "url": "/text/read/9d179b90211512/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/015.유계무진법사정토법어",
+      "hash": "cdf0e0e47522c222162a9a5a6b07625f3c696134ace1c3605afdd5c2256e97ce"
+    },
+    "text/003.정토부/015.유계무진법사정토법어/001.수록 자료/004.md": {
+      "id": "text-37993c99f523db",
+      "url": "/text/read/37993c99f523db/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/015.유계무진법사정토법어",
+      "hash": "d2702b0bbcf32bea8a9f2e69a3ae1cfb6870cc1a64459b8187fd5369da090801"
+    },
+    "text/003.정토부/015.유계무진법사정토법어/001.수록 자료/005.md": {
+      "id": "text-fa36caee0aa4a0",
+      "url": "/text/read/fa36caee0aa4a0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/015.유계무진법사정토법어",
+      "hash": "73ba9453c394f2729c0cfc22a21949678641e561719a993852d4cd8780cc5237"
+    },
+    "text/003.정토부/015.유계무진법사정토법어/001.수록 자료/006.md": {
+      "id": "text-eab19017d9b02b",
+      "url": "/text/read/eab19017d9b02b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/015.유계무진법사정토법어",
+      "hash": "576964c7444088eed2259e80930e2440af5698ab9400a0314de2eec5e0aa1e5d"
+    },
+    "text/003.정토부/016.권발보리심문/001.수록 자료/001.md": {
+      "id": "text-3af54e5f907dc2",
+      "url": "/text/read/3af54e5f907dc2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/016.권발보리심문",
+      "hash": "7eb4b66b47a81019195b08620e17554629185d6ccf55cb401cb32ed8933750e8"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/001.md": {
+      "id": "text-665b45d1a28b6a",
+      "url": "/text/read/665b45d1a28b6a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "4a51d5a5ad5f50e716ad2bb732d02fd8825b700f37e2dcfe0a26f72f60f78bcb"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/002.md": {
+      "id": "text-14062c976f4c65",
+      "url": "/text/read/14062c976f4c65/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "a4aa481536b8601c4948499c41903e780962e5b44737cd569f5639e2cf50a79c"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/003.md": {
+      "id": "text-525907755dd74b",
+      "url": "/text/read/525907755dd74b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "592b96f7bd0f588e759c760d5f87a43854d338d8994cac81de76be98bdc41eb6"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/004.md": {
+      "id": "text-ea48806c89c91e",
+      "url": "/text/read/ea48806c89c91e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "fb1d2185efa95d1d2082122b918570d6c29e3dcb88056333864c95dff261ddd9"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/005.md": {
+      "id": "text-bbe1f1d069bc37",
+      "url": "/text/read/bbe1f1d069bc37/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "e01424666470a6cc34f8f4524baff76b0b321024f37c4857a5ba1739a3f32786"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/006.md": {
+      "id": "text-d4ef1429e932dd",
+      "url": "/text/read/d4ef1429e932dd/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "18a2f0e94c835e80c4681963fe2f82af032b18b6bfc88c3ab837be527069f66d"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/007.md": {
+      "id": "text-c47d3bb1ffe248",
+      "url": "/text/read/c47d3bb1ffe248/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "9f413aa14dfbdd23e1ae4fd0d69d3b13b971ee01dab0d8a7a2e0fa7153dbe550"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/008.md": {
+      "id": "text-9f263e50d86645",
+      "url": "/text/read/9f263e50d86645/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "003732089e096415c9286108df6364077b72c55b215257d64463f4a2738433a9"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/009.md": {
+      "id": "text-a45de86b20b2dc",
+      "url": "/text/read/a45de86b20b2dc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "8c8ce432e8eb6dd5c9ad133823950cd16e7c71f1290a521b897ae03581b0b645"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/010.md": {
+      "id": "text-134b60adf534df",
+      "url": "/text/read/134b60adf534df/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "6b47f53294844d3d1ecf25f35d0b88551c8613b0909a917de8360a60068d283c"
+    },
+    "text/003.정토부/001.정토십요/001.제9요 공통 부록/011.md": {
+      "id": "text-409f551e6980b7",
+      "url": "/text/read/409f551e6980b7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "dff917a6f245037b6990eca3b7762f8399b5bbe301f0a36d14edbeef721490ec"
+    },
+    "text/003.정토부/017.서방합론/001.서문과 강요/001.md": {
+      "id": "text-8f7b8d123d8395",
+      "url": "/text/read/8f7b8d123d8395/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "e44df07d5ff0a6ce5aa50e8cf5eb28b85a63754fc4db32f54eaeb5496bf83de9"
+    },
+    "text/003.정토부/017.서방합론/001.서문과 강요/002.md": {
+      "id": "text-34c13cd775ad75",
+      "url": "/text/read/34c13cd775ad75/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "732b9dd679a738c9ba4acb044176b4f82cc2e2d9d9a584befcd64ba27b401932"
+    },
+    "text/003.정토부/017.서방합론/001.서문과 강요/003.md": {
+      "id": "text-2b55c9367c0c07",
+      "url": "/text/read/2b55c9367c0c07/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "09883971181dc630c0ddb4477e5a40586beabaa9d621330b5e6f2e4fdadc0c2f"
+    },
+    "text/003.정토부/017.서방합론/001.서문과 강요/004.md": {
+      "id": "text-9e8d5e3714d121",
+      "url": "/text/read/9e8d5e3714d121/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "f8f52d82fe51837a898c680d94e0f8520cb7c18fb713b6541a4b08cb1f9e5f08"
+    },
+    "text/003.정토부/017.서방합론/001.서문과 강요/005.md": {
+      "id": "text-5b7dbbe373bd79",
+      "url": "/text/read/5b7dbbe373bd79/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "712d274da1f90c147eca33a3f1de788a953647ee71388d184f48da8bed2a2405"
+    },
+    "text/003.정토부/017.서방합론/001.서문과 강요/006.md": {
+      "id": "text-63e62af7b458c6",
+      "url": "/text/read/63e62af7b458c6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "1245f5f68f2ce3b8961eba0d2b67a787e2257171ab500419731f2b229e3e3293"
+    },
+    "text/003.정토부/017.서방합론/001.서문과 강요/007.md": {
+      "id": "text-516d407d0698fa",
+      "url": "/text/read/516d407d0698fa/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "d2cc1438bcd74712a385291f302143244c6f70f92706721ef5dce01a0a57e33c"
+    },
+    "text/003.정토부/017.서방합론/002.제1 찰토문/001.md": {
+      "id": "text-49020cd12c911f",
+      "url": "/text/read/49020cd12c911f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "c361f516f18976114082fb7053aa807ff7211a95de35a919dd97bd5682ea7266"
+    },
+    "text/003.정토부/017.서방합론/002.제1 찰토문/002.md": {
+      "id": "text-c6d361c28aef0f",
+      "url": "/text/read/c6d361c28aef0f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "a58c57283e00e4318f190c0f14acd4ddd11891ff16bfa4fa753b436deeb80406"
+    },
+    "text/003.정토부/017.서방합론/002.제1 찰토문/003.md": {
+      "id": "text-bf46866777b199",
+      "url": "/text/read/bf46866777b199/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "1c947ca3b062fa85979f07886c87de6dad4c6e3eef8a9b87e09b530ddcfb965f"
+    },
+    "text/003.정토부/017.서방합론/002.제1 찰토문/004.md": {
+      "id": "text-b7a43565293afc",
+      "url": "/text/read/b7a43565293afc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "a4bee672ea4338e73257a769cfa011c69bd3008f36d6b64a2c422c0ba83bdbce"
+    },
+    "text/003.정토부/017.서방합론/002.제1 찰토문/005.md": {
+      "id": "text-da08cb5dcf6e41",
+      "url": "/text/read/da08cb5dcf6e41/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "07bfb3fdc124d74cd6e4e75d98da16c34da465062c0103e88225da4b02ff3371"
+    },
+    "text/003.정토부/017.서방합론/002.제1 찰토문/006.md": {
+      "id": "text-e8951147e6d062",
+      "url": "/text/read/e8951147e6d062/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "383cefec44b724a2b8c9ada505dc94632043b184da71ee4cd1283290a38bd2c6"
+    },
+    "text/003.정토부/017.서방합론/002.제1 찰토문/007.md": {
+      "id": "text-9f5d53a95f531e",
+      "url": "/text/read/9f5d53a95f531e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "0b0493724d7b1a6264d64a2fb8977c5033e2de98bbdfc41465db2ff1740253d8"
+    },
+    "text/003.정토부/017.서방합론/002.제1 찰토문/008.md": {
+      "id": "text-31954c4dbe9917",
+      "url": "/text/read/31954c4dbe9917/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "dd85a88e4e82ee741251ffc624d311757fe273ab402425f183fa56cf8703f8ce"
+    },
+    "text/003.정토부/017.서방합론/002.제1 찰토문/009.md": {
+      "id": "text-f5a347caa516d1",
+      "url": "/text/read/f5a347caa516d1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "140878c15a0fda98edff4a0781993006858f40594883ee3ee33eef680f67144b"
+    },
+    "text/003.정토부/017.서방합론/002.제1 찰토문/010.md": {
+      "id": "text-fe05023714af2a",
+      "url": "/text/read/fe05023714af2a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "03caf9051065aa2def10e91ac5994db17e804637de4b66a551ce5f15d9a951d3"
+    },
+    "text/003.정토부/017.서방합론/003.제2 연기문/001.md": {
+      "id": "text-45c7f4569e5fa8",
+      "url": "/text/read/45c7f4569e5fa8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "86a018c70f73d894821430cd8b887bff17ab55aa1630f1cad7cdca94e8edba2c"
+    },
+    "text/003.정토부/017.서방합론/003.제2 연기문/002.md": {
+      "id": "text-136358d0b78274",
+      "url": "/text/read/136358d0b78274/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "da378f2a62fc27ded42a01a863f63084e6f570d4bf09c279dff12e1e87900807"
+    },
+    "text/003.정토부/017.서방합론/003.제2 연기문/003.md": {
+      "id": "text-7f09d2932de211",
+      "url": "/text/read/7f09d2932de211/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "c7620356d39b1e37c8e25274dd128636103271a83d580805935183c1ec3f3b81"
+    },
+    "text/003.정토부/017.서방합론/003.제2 연기문/004.md": {
+      "id": "text-96ab15234344a1",
+      "url": "/text/read/96ab15234344a1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "64f351d807e24de5caf5c0f7f41b7c0ab4ffa1864a26476e424258e1f11a366d"
+    },
+    "text/003.정토부/017.서방합론/003.제2 연기문/005.md": {
+      "id": "text-d9ab33d740055a",
+      "url": "/text/read/d9ab33d740055a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "b2aac5b4916a915006790ae76f6d6321142383acbd7b4ed48a5d7ef24f8ada80"
+    },
+    "text/003.정토부/017.서방합론/003.제2 연기문/006.md": {
+      "id": "text-0ea6a558305bc3",
+      "url": "/text/read/0ea6a558305bc3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "13edf9d145ff9ec1d0469efae01747999b2cc9027a2612a57572396e0658137f"
+    },
+    "text/003.정토부/017.서방합론/003.제2 연기문/007.md": {
+      "id": "text-bc636c58c813cf",
+      "url": "/text/read/bc636c58c813cf/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "8fdc3d4f478d65edf6d5b0239d26913bde9c6542e02e8f0b3a34dcae93c666a8"
+    },
+    "text/003.정토부/017.서방합론/003.제2 연기문/008.md": {
+      "id": "text-7ac96d32bd8711",
+      "url": "/text/read/7ac96d32bd8711/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "4246b7e0127a291bd8ba5f1a10cc324b08b324f4cd9a9fc5ebb509aa80901ae0"
+    },
+    "text/003.정토부/017.서방합론/003.제2 연기문/009.md": {
+      "id": "text-f50d5f40ff7cf0",
+      "url": "/text/read/f50d5f40ff7cf0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "1aaf2336634044e48939e1869368ba074171236b611f64d7512e91f2b9659a2e"
+    },
+    "text/003.정토부/017.서방합론/003.제2 연기문/010.md": {
+      "id": "text-33d68e25f6792a",
+      "url": "/text/read/33d68e25f6792a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "d52278fed233b952891e9f7351174cc5dfbdb173ad478672e2126d2a073bfbc9"
+    },
+    "text/003.정토부/017.서방합론/004.제3 부류문/001.md": {
+      "id": "text-492ce377bf6b2d",
+      "url": "/text/read/492ce377bf6b2d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "6274a27a20d28cc43463639c2f8c69dbe36189c27d077d60de90011eb2e78e23"
+    },
+    "text/003.정토부/017.서방합론/004.제3 부류문/002.md": {
+      "id": "text-0863966bf0e212",
+      "url": "/text/read/0863966bf0e212/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "c012482e751683c32929cc169b6fa831be97c2ec16062be84ec987f4d6c053a1"
+    },
+    "text/003.정토부/017.서방합론/004.제3 부류문/003.md": {
+      "id": "text-322dcd3cd3d94f",
+      "url": "/text/read/322dcd3cd3d94f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "aac166b783860da3adcd6abc1b944dbf1a720245bb834b1e15b2ab772111a33a"
+    },
+    "text/003.정토부/017.서방합론/004.제3 부류문/004.md": {
+      "id": "text-9be0adbd04383c",
+      "url": "/text/read/9be0adbd04383c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "bd2b1121ce7a7c5e959edcbdaab08b2ad44cf0aa1f08ca98282fffeb469bc7cf"
+    },
+    "text/003.정토부/017.서방합론/004.제3 부류문/005.md": {
+      "id": "text-d0c497df1e3ac7",
+      "url": "/text/read/d0c497df1e3ac7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "4f5d19fb2e310777a97aedd14dc886c0ad08bda11cb6e16240dce0914b80257c"
+    },
+    "text/003.정토부/017.서방합론/005.제4 교상문/001.md": {
+      "id": "text-3fcc81da58ac2b",
+      "url": "/text/read/3fcc81da58ac2b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "2b99157dd147ede22f5eebf0cca85b459d71f2e7ebe02e9531fee7ad073369e4"
+    },
+    "text/003.정토부/017.서방합론/005.제4 교상문/002.md": {
+      "id": "text-5d7d44d41c823f",
+      "url": "/text/read/5d7d44d41c823f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "c1b9b00042d0217025229b92020bba1c235fd8bbd20ecab2378c448574a40e3e"
+    },
+    "text/003.정토부/017.서방합론/005.제4 교상문/003.md": {
+      "id": "text-d6c503a7827b79",
+      "url": "/text/read/d6c503a7827b79/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "bd7d755de8de3007e65ff19a241a09f22aa5463d788d13cf51aed4e7c5bce182"
+    },
+    "text/003.정토부/017.서방합론/005.제4 교상문/004.md": {
+      "id": "text-43ecb105015d1d",
+      "url": "/text/read/43ecb105015d1d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "9ac9acb044499c315fb421d548ddd68dbc2386d79b84eecb8c63e50229513a78"
+    },
+    "text/003.정토부/017.서방합론/005.제4 교상문/005.md": {
+      "id": "text-5a8d9a29ec0a6a",
+      "url": "/text/read/5a8d9a29ec0a6a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "e3d8eefa1a42443cc4494a6a192346449602bcbfb83663d57ff36910fe0de92f"
+    },
+    "text/003.정토부/017.서방합론/005.제4 교상문/006.md": {
+      "id": "text-ea1a976c2bbb2f",
+      "url": "/text/read/ea1a976c2bbb2f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "4c022e5de29c38dea240df92e55a2d547ce5cf01623615730ba10246882ae916"
+    },
+    "text/003.정토부/017.서방합론/005.제4 교상문/007.md": {
+      "id": "text-f81b2f3ea32d35",
+      "url": "/text/read/f81b2f3ea32d35/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "4022286dd4df9443987915f30206d9e0cfc505458ccb7836a031b0e9c06fbb93"
+    },
+    "text/003.정토부/017.서방합론/006.제5 이제문/001.md": {
+      "id": "text-202f97a983024d",
+      "url": "/text/read/202f97a983024d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "cee988a3aa93e9497dfaf2d6fb115dccecafc7f424bfa6fc7f8e7af3f92d59e3"
+    },
+    "text/003.정토부/017.서방합론/006.제5 이제문/002.md": {
+      "id": "text-66394cff872cda",
+      "url": "/text/read/66394cff872cda/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "aacf7dff1bfdb79096d887a0250c9b6f02786d35b58a03c3b543e416ef7ef166"
+    },
+    "text/003.정토부/017.서방합론/006.제5 이제문/003.md": {
+      "id": "text-c43747978c5dc4",
+      "url": "/text/read/c43747978c5dc4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "e0ea0dc418f6fbf22fe611d73d7b3e623f98252025e71ae1e036f6330d1ca0d6"
+    },
+    "text/003.정토부/017.서방합론/006.제5 이제문/004.md": {
+      "id": "text-185a417a56c21c",
+      "url": "/text/read/185a417a56c21c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "7b8e0ee008f3b4948e70e3c76f7c7435ab7c3749bb8449b0a25f7ad227c4314a"
+    },
+    "text/003.정토부/017.서방합론/007.제6 칭성문/001.md": {
+      "id": "text-d692aefdee40a9",
+      "url": "/text/read/d692aefdee40a9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "8657d3f1518853bf4ac39e1e8e9cc67f2ee1b5cc131343c7432aae8acaa92ff1"
+    },
+    "text/003.정토부/017.서방합론/007.제6 칭성문/002.md": {
+      "id": "text-73ba3076347d7a",
+      "url": "/text/read/73ba3076347d7a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "f93b03f6491fe35c7a5016985315657c4799d29577210e1edd8b7f43ddd943e2"
+    },
+    "text/003.정토부/017.서방합론/007.제6 칭성문/003.md": {
+      "id": "text-5c8f1cda9a8179",
+      "url": "/text/read/5c8f1cda9a8179/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "418c2fe55ffaeaea034ac19a6016bd02582b901fee9319ff6e708095b39a0225"
+    },
+    "text/003.정토부/017.서방합론/007.제6 칭성문/004.md": {
+      "id": "text-d16ba546afceb8",
+      "url": "/text/read/d16ba546afceb8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "305d7e4c69e6f4b27e93600085eb091dfaa9754c33771975fa10590cd159a4da"
+    },
+    "text/003.정토부/017.서방합론/007.제6 칭성문/005.md": {
+      "id": "text-8868fbb9812cb0",
+      "url": "/text/read/8868fbb9812cb0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "69e93346d90cdd8873129358e8d3cbc18b1f8105bde6819f1e27ec4a4d0956b9"
+    },
+    "text/003.정토부/017.서방합론/008.제7 왕생문/001.md": {
+      "id": "text-845977e6a64abf",
+      "url": "/text/read/845977e6a64abf/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "9a6cc3905cadf31f7dc9e5ad7cabe292bf606631c96738eb9fd7c662769804a0"
+    },
+    "text/003.정토부/017.서방합론/008.제7 왕생문/002.md": {
+      "id": "text-2c9ed1cdc07a53",
+      "url": "/text/read/2c9ed1cdc07a53/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "9d4e88af7539ce42c07000bf95d118ebb5e11335e825f2caa7b3f1d0819a3bb1"
+    },
+    "text/003.정토부/017.서방합론/008.제7 왕생문/003.md": {
+      "id": "text-2d51dc23036a20",
+      "url": "/text/read/2d51dc23036a20/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "c16ee6670535b5388b9fd739ad2f52c3a11f68e1abdd5e5d4ce4b819ad566998"
+    },
+    "text/003.정토부/017.서방합론/008.제7 왕생문/004.md": {
+      "id": "text-78205cc7ca6a98",
+      "url": "/text/read/78205cc7ca6a98/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "7b266889456f745661a6b89138a8114eca63673bc0171f3fef86d94e111cea59"
+    },
+    "text/003.정토부/017.서방합론/008.제7 왕생문/005.md": {
+      "id": "text-be26a8f9b732ca",
+      "url": "/text/read/be26a8f9b732ca/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "65214b526e01f580cdd91fb234a589c9e5d223394eac26bfedf3388db55d2410"
+    },
+    "text/003.정토부/017.서방합론/008.제7 왕생문/006.md": {
+      "id": "text-af872b240102fd",
+      "url": "/text/read/af872b240102fd/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "ea1493e936a14e03203242400219540ebb2c9bb8cc6ea664033e3368f0b6f7de"
+    },
+    "text/003.정토부/017.서방합론/009.제8 견망문/001.md": {
+      "id": "text-9b4dfa1b3218f7",
+      "url": "/text/read/9b4dfa1b3218f7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "810a2ea092a97eb3f5e878c661fc14a601e882474a56fb5e239bfc041034ebae"
+    },
+    "text/003.정토부/017.서방합론/009.제8 견망문/002.md": {
+      "id": "text-ba759c02421aed",
+      "url": "/text/read/ba759c02421aed/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "05cf757bc00526067eaa17d099bb5221d83f0d332804d44fb7d137760da0ca94"
+    },
+    "text/003.정토부/017.서방합론/009.제8 견망문/003.md": {
+      "id": "text-6310492eecea0e",
+      "url": "/text/read/6310492eecea0e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "06e44b147e7ffe8643bf02b99ccc375d9e8c74ab0d855c5783ef5233ec1d05ae"
+    },
+    "text/003.정토부/017.서방합론/009.제8 견망문/004.md": {
+      "id": "text-85fd5e5700c170",
+      "url": "/text/read/85fd5e5700c170/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "feab10ae8c9c9821da9b0351e49f0c4dd595976ba626bd10dea5931e3437d906"
+    },
+    "text/003.정토부/017.서방합론/009.제8 견망문/005.md": {
+      "id": "text-cf3e7c136065e8",
+      "url": "/text/read/cf3e7c136065e8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "2b4acac313429f06a560b248f5e92eb6eceb27b62e583731fdeafae727989b4e"
+    },
+    "text/003.정토부/017.서방합론/009.제8 견망문/006.md": {
+      "id": "text-fe924912bfea5f",
+      "url": "/text/read/fe924912bfea5f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "0bd1551993b26876b4c71fc4e1d00a7e94b7f4af7156269ebb43e4f34f0f8b28"
+    },
+    "text/003.정토부/017.서방합론/009.제8 견망문/007.md": {
+      "id": "text-b36d1c805be4e0",
+      "url": "/text/read/b36d1c805be4e0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "9d2c5359e284876962a6401e644f429f08c5df8f25bf97ec77e76ffe6ca0727e"
+    },
+    "text/003.정토부/017.서방합론/009.제8 견망문/008.md": {
+      "id": "text-6bc3fca73639f9",
+      "url": "/text/read/6bc3fca73639f9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "cc853761f3d570095799df4eba29bcf470b5478098372125aebe56cfc0561dd9"
+    },
+    "text/003.정토부/017.서방합론/009.제8 견망문/009.md": {
+      "id": "text-cb26aa5e3adcd7",
+      "url": "/text/read/cb26aa5e3adcd7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "d718fc29f9b7f8f1353730d532c1b1a91fe496c4606eae07c9a8922d33dd6760"
+    },
+    "text/003.정토부/017.서방합론/009.제8 견망문/010.md": {
+      "id": "text-22cf31e46e3a4f",
+      "url": "/text/read/22cf31e46e3a4f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "136381284a8e315748ccb538b0fb78fbca361d348f125ab3370e32db701bd7dd"
+    },
+    "text/003.정토부/017.서방합론/010.제9 수지문/001.md": {
+      "id": "text-ce5c530c415579",
+      "url": "/text/read/ce5c530c415579/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "7a8abc9e77d7ee4ad1eafc84ff2946178e08a2c45e96d2844aded044fe5ee1b0"
+    },
+    "text/003.정토부/017.서방합론/010.제9 수지문/002.md": {
+      "id": "text-b1663f0efa8ff4",
+      "url": "/text/read/b1663f0efa8ff4/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "604174f3a8246ee2ae5c1fba2909b0e963a23b221f9fd8a1352e270223fc5883"
+    },
+    "text/003.정토부/017.서방합론/010.제9 수지문/003.md": {
+      "id": "text-b47cc86060fc3e",
+      "url": "/text/read/b47cc86060fc3e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "0959973d6da1122b32c67c90a8e729d9e0ef9d6ee8756bbb2b736cac82010e56"
+    },
+    "text/003.정토부/017.서방합론/010.제9 수지문/004.md": {
+      "id": "text-e772a579354a2b",
+      "url": "/text/read/e772a579354a2b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "14b92e7289fc040fc047182a062e7ea874aeadf40ed37b1c83cf5ca2775ca637"
+    },
+    "text/003.정토부/017.서방합론/010.제9 수지문/005.md": {
+      "id": "text-740131c71853e2",
+      "url": "/text/read/740131c71853e2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "7890fec3b692a88f644b77db09857393dcfdfc51e0b3fe2fdf7b59ffe5311ca7"
+    },
+    "text/003.정토부/017.서방합론/010.제9 수지문/006.md": {
+      "id": "text-8bbedaf3399cc6",
+      "url": "/text/read/8bbedaf3399cc6/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "2817294344ba0d3b809e0add43217f7e029596e97e4c5ee2fb5ac8af186f315d"
+    },
+    "text/003.정토부/017.서방합론/010.제9 수지문/007.md": {
+      "id": "text-c53bd0844a1559",
+      "url": "/text/read/c53bd0844a1559/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "7859e53d521677c4a4341d1f2ae1dd84db8e04e9ebd2ad952ad35fe0cbe5fa25"
+    },
+    "text/003.정토부/017.서방합론/010.제9 수지문/008.md": {
+      "id": "text-572f57dfd6bfac",
+      "url": "/text/read/572f57dfd6bfac/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "a984c726bf1a838dd8029b2a56a9a4e490f64464d46350c2c5807fa078b52f4b"
+    },
+    "text/003.정토부/017.서방합론/010.제9 수지문/009.md": {
+      "id": "text-3d7238b569d525",
+      "url": "/text/read/3d7238b569d525/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "33c1ba23eb8e6948a966ab42009fb9f87028898b2d9c2a87d0d923b37364281d"
+    },
+    "text/003.정토부/017.서방합론/010.제9 수지문/010.md": {
+      "id": "text-3c0906757ec428",
+      "url": "/text/read/3c0906757ec428/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "dd5e134a14df1098a7de7bc94f53f0c5b6dd7325a9ab09dc7ca308253bf3219d"
+    },
+    "text/003.정토부/017.서방합론/011.제10 석이문/001.md": {
+      "id": "text-1d8b29372b0b46",
+      "url": "/text/read/1d8b29372b0b46/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "029614d6fe7dd82580a7cf4d67414120db138f5d01ba44d5e524a17ed41d14fe"
+    },
+    "text/003.정토부/017.서방합론/011.제10 석이문/002.md": {
+      "id": "text-3bbf29ae9e6c5d",
+      "url": "/text/read/3bbf29ae9e6c5d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "dc9ffa9bb4d6f6c8126d5cdc9784d2dcf0b2ac34353babe97e90e81ff9a2a15f"
+    },
+    "text/003.정토부/017.서방합론/011.제10 석이문/003.md": {
+      "id": "text-e4033ecc3b630f",
+      "url": "/text/read/e4033ecc3b630f/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "0f715232c3409a7f80ea9871bde65aea534c73092a3bd6ec30cc7048edb1293e"
+    },
+    "text/003.정토부/017.서방합론/011.제10 석이문/004.md": {
+      "id": "text-497ab19b2a2d0c",
+      "url": "/text/read/497ab19b2a2d0c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "e1db32f928af39201b70276c708c8148004bdfc62dd619527d49d4342d9060af"
+    },
+    "text/003.정토부/017.서방합론/011.제10 석이문/005.md": {
+      "id": "text-1ad86f5467d2a5",
+      "url": "/text/read/1ad86f5467d2a5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "305ba3c5f26c6ea7c957274e5f2c156d3c84301d3f57d04fecd577be9182231d"
+    },
+    "text/003.정토부/017.서방합론/011.제10 석이문/006.md": {
+      "id": "text-ad284ab66cbfd0",
+      "url": "/text/read/ad284ab66cbfd0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "5d2229ebba412ac6decc6eceb353b7d2c8269762753cb73bc8713a7f229b1cb2"
+    },
+    "text/003.정토부/017.서방합론/011.제10 석이문/007.md": {
+      "id": "text-76ef8f0a38d414",
+      "url": "/text/read/76ef8f0a38d414/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "75cd0aa9b5bbaf5440f11f1ebb67071e5ac12854456ce8b72502375cab6b0e56"
+    },
+    "text/003.정토부/017.서방합론/011.제10 석이문/008.md": {
+      "id": "text-c3419e0bd07afc",
+      "url": "/text/read/c3419e0bd07afc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "bb43b055381e05845e1beee7251bca421ce83b962f956c79c57ed10aa40ba098"
+    },
+    "text/003.정토부/017.서방합론/011.제10 석이문/009.md": {
+      "id": "text-7a5208e3c91c5a",
+      "url": "/text/read/7a5208e3c91c5a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "1c2e0fb652c4735c352c7184e1069d1dc039c81b282ab931caa5c9aa0958d5d3"
+    },
+    "text/003.정토부/017.서방합론/011.제10 석이문/010.md": {
+      "id": "text-97df4fbca2f621",
+      "url": "/text/read/97df4fbca2f621/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "bfd5f9d8c5b93c98298e1b4bfb31f13cd78fbfcdbcd51f006bb64b7aec6da260"
+    },
+    "text/003.정토부/017.서방합론/012.발문과 부록/001.md": {
+      "id": "text-d4daf761929737",
+      "url": "/text/read/d4daf761929737/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "781578f77a0ad1ba9fa64814e374160ebb989e3b144ac0d727a62f38b8777004"
+    },
+    "text/003.정토부/017.서방합론/012.발문과 부록/002.md": {
+      "id": "text-3c1ed37cb2c3fc",
+      "url": "/text/read/3c1ed37cb2c3fc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "1517a2246cd8c74f0c70b182f0b14921891d95936cab3c8d683214fe515c90de"
+    },
+    "text/003.정토부/017.서방합론/012.발문과 부록/003.md": {
+      "id": "text-d9f731fc20db26",
+      "url": "/text/read/d9f731fc20db26/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "4c6aaad0c329f1cf8be7e622ddfc7890692c524ea46905cf5c000f45400c3a9f"
+    },
+    "text/003.정토부/017.서방합론/012.발문과 부록/004.md": {
+      "id": "text-020db1a73a4652",
+      "url": "/text/read/020db1a73a4652/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/017.서방합론",
+      "hash": "89b481d7bc3080b61f0e55b554157fb17988816e36a4e1e7b1918e4070e5f8e4"
+    },
+    "text/003.정토부/018.철오선사어록/001.권두/001.md": {
+      "id": "text-9743394cd80ff8",
+      "url": "/text/read/9743394cd80ff8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "d9d91f1c02906664f50cd977463b1688b4663e601b844d95638ff011dc446447"
+    },
+    "text/003.정토부/018.철오선사어록/001.권두/002.md": {
+      "id": "text-32628e7f0ff7b3",
+      "url": "/text/read/32628e7f0ff7b3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "5e762bdc602b6f7098e2c7548434859939531f7d47e04d70d23b55eff2dce167"
+    },
+    "text/003.정토부/018.철오선사어록/001.권두/003.md": {
+      "id": "text-a5ffcdcd21ef6b",
+      "url": "/text/read/a5ffcdcd21ef6b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "1539e22213af85955e9ce184351ab5f10aca4fc26b502728387997f7f80ea59e"
+    },
+    "text/003.정토부/018.철오선사어록/001.권두/004.md": {
+      "id": "text-b21fc6bda0934e",
+      "url": "/text/read/b21fc6bda0934e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "5196e015f50e516db64a57db26934e9be797e52710aa8500f99c49be49b17099"
+    },
+    "text/003.정토부/019.염불가타/001.수록 자료/001.md": {
+      "id": "text-bb962a6b2f753e",
+      "url": "/text/read/bb962a6b2f753e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/019.염불가타",
+      "hash": "57bf32634b20cf6118ad018f52bde7b2bfb72650a90bec044f11615fb92f278e"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/001.md": {
+      "id": "text-bf53c759dfe085",
+      "url": "/text/read/bf53c759dfe085/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "f4689f39d8f4414b3f606d81c678549062ae8aa0e2a6792eb49f281ca902c338"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/002.md": {
+      "id": "text-158c98829592f8",
+      "url": "/text/read/158c98829592f8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "3640fb784836e0dc31b95fdedde2b5de760612d98f717629b5e2c39979258aed"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/003.md": {
+      "id": "text-6c2186cdad9797",
+      "url": "/text/read/6c2186cdad9797/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "bf668f6dc56c67c3d7c1fc57d95cc978ec32b2bd30c0c8506a30b4d6085b7463"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/004.md": {
+      "id": "text-988af70bdb82d9",
+      "url": "/text/read/988af70bdb82d9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "ebbc3fe2d1c3d293c6c4bc2ac1beeeb2090f202c400dc97254048cad558a43d6"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/005.md": {
+      "id": "text-489c1a6eedf6db",
+      "url": "/text/read/489c1a6eedf6db/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "32de327cc699e9f5ed1fd41bdf6910836ecff78f5dafb06bd205b278079e6f30"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/006.md": {
+      "id": "text-a48dd9013b46b3",
+      "url": "/text/read/a48dd9013b46b3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "de1d4ed69960114fe1f6a8f3a0ccd523f29d36aaaf6967d0d32da25feadd2c97"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/007.md": {
+      "id": "text-3b06763c9dfe83",
+      "url": "/text/read/3b06763c9dfe83/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "b0eeef775d6da9c7415ce7dc65d789de6a44d58f1314c3152af924141339fe8e"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/008.md": {
+      "id": "text-bf6c1eb9a7cba9",
+      "url": "/text/read/bf6c1eb9a7cba9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "8e995bdd80c9b10badc0913a4e1135a26406de890404287b23b86c3122b07a4e"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/009.md": {
+      "id": "text-92f5b0e59a2d75",
+      "url": "/text/read/92f5b0e59a2d75/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "978ff0b3bf6225911abf151cd4729a180395f9b2c96f3e6646f47a320afcfdb0"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/010.md": {
+      "id": "text-0a810238af6c66",
+      "url": "/text/read/0a810238af6c66/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "bfe75af12ba5a741f1c668f11af1c8a91ec4f40dad21ae47ffb1615983ccfb33"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/011.md": {
+      "id": "text-ac5e8fd911dd55",
+      "url": "/text/read/ac5e8fd911dd55/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "db91722e7320df7234ff4a1a07f9f413334c5acc6977e1a2f5c7e6fe02d46dab"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/012.md": {
+      "id": "text-e2544de71736ba",
+      "url": "/text/read/e2544de71736ba/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "2fa889a532e4541d33b1ed9b8a550980e56ed98b17c380a2d17698ffea6f10a0"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/013.md": {
+      "id": "text-92bc9c87e67465",
+      "url": "/text/read/92bc9c87e67465/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "f60af9d41dc93e6428e5fca24de78558964f52839b38ee06fa8a0e45e8d0d1fe"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/014.md": {
+      "id": "text-c53cf0b006791e",
+      "url": "/text/read/c53cf0b006791e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "eb9a3ff03cbdd75cc65621b54faea9ede5f56f53012c0b3defdb142db4504ffc"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/015.md": {
+      "id": "text-38c687dc8d6960",
+      "url": "/text/read/38c687dc8d6960/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "51488cc5ad998bd3ee9b47f6c25b48eb485b3d29c8aad596e22a8da62aadc2c9"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/016.md": {
+      "id": "text-2e8baca66a5fed",
+      "url": "/text/read/2e8baca66a5fed/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "11fdf24cb46ed09520a07e6ef57a368745a74fee83bf27a72d0ef9179416d39e"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/017.md": {
+      "id": "text-e88e36c44bc925",
+      "url": "/text/read/e88e36c44bc925/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "a3583228fc12406598bacdc350728c0136f31732db4548254c2280544aca1850"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/018.md": {
+      "id": "text-994dc370f328c2",
+      "url": "/text/read/994dc370f328c2/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "5f1ff6a51ab531eb8992d2540ff1ae09c21687335a481f86bee8fdecc25ad362"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/019.md": {
+      "id": "text-aabed1dd31e769",
+      "url": "/text/read/aabed1dd31e769/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "17f9247cbc0012709c502d0c79333de21208af72b487400181a00b182fa22692"
+    },
+    "text/003.정토부/019.염불가타/001.수록 자료/002.md": {
+      "id": "text-6ab09da2be877b",
+      "url": "/text/read/6ab09da2be877b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/019.염불가타",
+      "hash": "e93c1d32f659c837a24fdf10094935912e5f503660b379000a384626a717ee9a"
+    },
+    "text/003.정토부/019.염불가타/001.수록 자료/003.md": {
+      "id": "text-ec1e2d5f73c0b3",
+      "url": "/text/read/ec1e2d5f73c0b3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/019.염불가타",
+      "hash": "35b0de68eca54c17a26a0b0eba7a955069e9dc010fae422866725a8da949ce82"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/020.md": {
+      "id": "text-59cfccf64f93d7",
+      "url": "/text/read/59cfccf64f93d7/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "7a42616a4d7d5968b10290f8e24dc16477b1ec72aa117e342c87946482de028a"
+    },
+    "text/003.정토부/018.철오선사어록/002.어록과 부록/021.md": {
+      "id": "text-9439e97cdff65d",
+      "url": "/text/read/9439e97cdff65d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/018.철오선사어록",
+      "hash": "95bf06c91337f49dd3b8d93e50ccfec926093cd52cc18800dbec60a3760aa28a"
+    },
+    "text/003.정토부/021.왕생론주/001.수록 자료/001.md": {
+      "id": "text-95ceac5578221e",
+      "url": "/text/read/95ceac5578221e/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/021.왕생론주",
+      "hash": "eea580754e40e99cb3b1e9ad4c0375e1e58f4b4219ffab319d164e6a0bbc8be0"
+    },
+    "text/003.정토부/021.왕생론주/001.수록 자료/002.md": {
+      "id": "text-3473dafd5aada8",
+      "url": "/text/read/3473dafd5aada8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/021.왕생론주",
+      "hash": "26f2df711559a261a24d469097accc506ccbd9fef950f91092d861b7e0632ee9"
+    },
+    "text/003.정토부/020.왕생론/001.수록 자료/001.md": {
+      "id": "text-f75695c1c72b29",
+      "url": "/text/read/f75695c1c72b29/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/020.왕생론",
+      "hash": "e98394e5114ff6999f1f19280561c594030d12d5b0996a5670902e150cb5b23e"
+    },
+    "text/003.정토부/020.왕생론/001.수록 자료/002.md": {
+      "id": "text-552c1cd380a682",
+      "url": "/text/read/552c1cd380a682/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/020.왕생론",
+      "hash": "1b122aca2ff27f668d6bf4eb783f551019525dd9073f23b858d5293320de464e"
+    },
+    "text/003.정토부/021.왕생론주/001.수록 자료/003.md": {
+      "id": "text-177f7770f661bc",
+      "url": "/text/read/177f7770f661bc/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/021.왕생론주",
+      "hash": "de4b38134ab3a4d3129034ce29595c9083cd3e8b7d1e057e368093cca805569e"
+    },
+    "text/003.정토부/021.왕생론주/001.수록 자료/004.md": {
+      "id": "text-6dd101a9d07e81",
+      "url": "/text/read/6dd101a9d07e81/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/021.왕생론주",
+      "hash": "7814b70a0beeb9e8fa997b404b848de0d7e88a39a64508dd2d1d4570918cf50a"
+    },
+    "text/003.정토부/022.약론안락정토의/001.수록 자료/001.md": {
+      "id": "text-5a61f20642f978",
+      "url": "/text/read/5a61f20642f978/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/022.약론안락정토의",
+      "hash": "da4f5853b9d4a7f329f1142aa94139146eb05dab614d083908bc007275ad9736"
+    },
+    "text/003.정토부/001.정토십요/002.부본 논서부 공통/001.md": {
+      "id": "text-0987c764ee5f15",
+      "url": "/text/read/0987c764ee5f15/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "3bc00bc3a213030ae81e8cf274050fa09c9f21e93710ae15a52517db15e87011"
+    },
+    "text/003.정토부/001.정토십요/002.부본 논서부 공통/002.md": {
+      "id": "text-c8730f04df2332",
+      "url": "/text/read/c8730f04df2332/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "f98be6e821fd0d9d13fea5c8339d05c9474a59713eb9599a944994e935b3cfa3"
+    },
+    "text/003.정토부/001.정토십요/002.부본 논서부 공통/003.md": {
+      "id": "text-d77fb2944ad86b",
+      "url": "/text/read/d77fb2944ad86b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "ead872866ce63cd8ac99aa3aaf8df5b794b9f7922e1c337475213e51ca91ecf4"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/001.md": {
+      "id": "text-b31853fcd8682d",
+      "url": "/text/read/b31853fcd8682d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "b4b3245ec9b914932d920b81f1a1304e6a81974743aec2c1611f2e4b9d2c861c"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/002.md": {
+      "id": "text-313c83c4a8bbf9",
+      "url": "/text/read/313c83c4a8bbf9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "605148332f45e27b154e187e943107a0e3b51ce6f6a65102f1c08a14af25df10"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/003.md": {
+      "id": "text-92bbb7769a80dd",
+      "url": "/text/read/92bbb7769a80dd/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "5961708a9781c10622201701801d5abdb03fc917c78d2ea2e1f59ca2080663c2"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/004.md": {
+      "id": "text-40e8cf55cceb0a",
+      "url": "/text/read/40e8cf55cceb0a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "ba50c482cd78b6b5fcb0422e84ccf2d8a3361cdceec13bc8c84eba28eacaed80"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/005.md": {
+      "id": "text-7f6d74fe98d179",
+      "url": "/text/read/7f6d74fe98d179/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "8b273beb6b7dc83375521aa02fea7a0c1a8311ecb5ab659cc2964b06e150bb88"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/006.md": {
+      "id": "text-30b37309b04c9c",
+      "url": "/text/read/30b37309b04c9c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "b96f3d35aae359d309e89c86d22670c0c4631c48ad8468e66eb1eb869397feb3"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/007.md": {
+      "id": "text-e418b367e7d58a",
+      "url": "/text/read/e418b367e7d58a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "059fb94cf90079ba586ed71200b07682fb505d3e02e68858075ea0dc9016f94f"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/008.md": {
+      "id": "text-371b680cb36343",
+      "url": "/text/read/371b680cb36343/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "e884fbb968c731b9514592d4762fa6fabe1091459639d1048eeb123d865046d2"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/009.md": {
+      "id": "text-2c4de891282f8c",
+      "url": "/text/read/2c4de891282f8c/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "d4b90149fe926d9ff1f8e945620e00832dc61375b38a151b3f7c4d8ff3ea5f5e"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/010.md": {
+      "id": "text-0d3f03c763e6f1",
+      "url": "/text/read/0d3f03c763e6f1/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "5946cbd5136e10cfc610f6a9a86f41980cb775d61e0cfc583093c7347eb0812c"
+    },
+    "text/003.정토부/023.연화세계시/001.연화세계시/011.md": {
+      "id": "text-1b210b5d7a16a0",
+      "url": "/text/read/1b210b5d7a16a0/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "62d3bf2850f2966fa24699f369f2b31ebc60c113b94b2af82ed7232a3705ffc7"
+    },
+    "text/003.정토부/023.연화세계시/002.속각/001.md": {
+      "id": "text-01eed0aca2076d",
+      "url": "/text/read/01eed0aca2076d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "86f1cae50fe1b6666c0b096aa1276c06ecd0e1960afca11b0e55da952c1c2a1e"
+    },
+    "text/003.정토부/023.연화세계시/002.속각/002.md": {
+      "id": "text-0a22082acbdb0b",
+      "url": "/text/read/0a22082acbdb0b/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "61958bfa132d732fde160b4a1e5840d4563c8930c63137de97053d2046bfa65e"
+    },
+    "text/003.정토부/023.연화세계시/002.속각/003.md": {
+      "id": "text-3bc0998978e53d",
+      "url": "/text/read/3bc0998978e53d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "8c5ab383e71e7fccd3edc77557a322ee36836f0edb1f5a80099fc88ffd87e8a3"
+    },
+    "text/003.정토부/023.연화세계시/002.속각/004.md": {
+      "id": "text-5cd8c877719b21",
+      "url": "/text/read/5cd8c877719b21/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/023.연화세계시",
+      "hash": "39eec59b6fc87be985d50cabc969a1c23c00003943f661ef035328b5199e19d7"
+    },
+    "text/003.정토부/024.권수정토시/001.수록 자료/001.md": {
+      "id": "text-c2d69386ff273d",
+      "url": "/text/read/c2d69386ff273d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/024.권수정토시",
+      "hash": "2e86f583cd468c09536c25e8d4299d7da58ee7766a0d695d0feccb2f4e2136db"
+    },
+    "text/003.정토부/024.권수정토시/001.수록 자료/002.md": {
+      "id": "text-0d781404b4a4b9",
+      "url": "/text/read/0d781404b4a4b9/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/024.권수정토시",
+      "hash": "1cf2eaf2399a220495209f616b5eb12176036c2d9a96e4855aebfbf76716f513"
+    },
+    "text/003.정토부/001.정토십요/003.전집 권말/001.md": {
+      "id": "text-e739aeea399aea",
+      "url": "/text/read/e739aeea399aea/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "c3d9cec0938bd6361c314af8f6942cf7e3c12b7eb52f0c280594a43a24afc443"
+    },
+    "text/003.정토부/001.정토십요/003.전집 권말/002.md": {
+      "id": "text-781697a2349e6a",
+      "url": "/text/read/781697a2349e6a/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "8c83a55855d949465d6213f2250c5054a2cde898a05aeb6da36d1e2f6163c377"
+    },
+    "text/003.정토부/001.정토십요/003.전집 권말/003.md": {
+      "id": "text-a187b7d62a043d",
+      "url": "/text/read/a187b7d62a043d/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "2dfa6ec63b49cacc8b32b029d91817494a383d5aed011243a2c0e211346bc3ee"
+    },
+    "text/003.정토부/001.정토십요/003.전집 권말/004.md": {
+      "id": "text-cd14d02e3855ce",
+      "url": "/text/read/cd14d02e3855ce/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "0b1ca68e1b8a9f0d414687ce8d0265d7cc85bd27cca2387e4fc617dd8fb57faa"
+    },
+    "text/003.정토부/001.정토십요/003.전집 권말/005.md": {
+      "id": "text-48bb04ed607550",
+      "url": "/text/read/48bb04ed607550/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/001.정토십요",
+      "hash": "44f99904d0b62ce7dba0cb2a247644e013beaabf30c06aa9485dad2ef7d6968b"
+    },
+    "text/003.정토부/025.아미타불백송/001.수록 자료/001.md": {
+      "id": "text-a8e552e2d47719",
+      "url": "/text/read/a8e552e2d47719/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "b92289299391409e1a98a0cdf925707101e4833d2c28278df6be212e3999a51f"
+    },
+    "text/003.정토부/025.아미타불백송/001.수록 자료/002.md": {
+      "id": "text-c9b1aef5f79f30",
+      "url": "/text/read/c9b1aef5f79f30/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "a1d3ff025035f807c261183fe2bb542843de17a3eccd4ce0047dcedf2adad26e"
+    },
+    "text/003.정토부/025.아미타불백송/001.수록 자료/003.md": {
+      "id": "text-7423444da8c750",
+      "url": "/text/read/7423444da8c750/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "22c7df892fdedf4fc1e907962458121e0ce5a25200b741d5fcc20515848bd414"
+    },
+    "text/003.정토부/025.아미타불백송/001.수록 자료/004.md": {
+      "id": "text-0a5d27e60339a5",
+      "url": "/text/read/0a5d27e60339a5/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "b72f9d0223c23cb6932870b5e687109c8a6d1a021693fb095134f9087942cf30"
+    },
+    "text/003.정토부/025.아미타불백송/001.수록 자료/005.md": {
+      "id": "text-496a5232534f92",
+      "url": "/text/read/496a5232534f92/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "d98c06d8a29677236ad66fd0d3d5bf8916f40ec2823610279e23b07c45a2235e"
+    },
+    "text/003.정토부/025.아미타불백송/001.수록 자료/006.md": {
+      "id": "text-f47879fc071c02",
+      "url": "/text/read/f47879fc071c02/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "2303378d4a87fc52eb6a291ddddb435a4892342915fe4f4e2dbc4788bf6d6697"
+    },
+    "text/003.정토부/025.아미타불백송/001.수록 자료/007.md": {
+      "id": "text-01b363d6a13ce3",
+      "url": "/text/read/01b363d6a13ce3/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "6935d6a5043c6a6746bae4eff2d2a9259a1d7028dacb1e6763d53c5729c29962"
+    },
+    "text/003.정토부/025.아미타불백송/001.수록 자료/008.md": {
+      "id": "text-4f28929f9d9424",
+      "url": "/text/read/4f28929f9d9424/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "bca35b6d04308dbea209a8e825d3ef29c0486ac40d1451f738ab76b217985a2c"
+    },
+    "text/003.정토부/025.아미타불백송/001.수록 자료/009.md": {
+      "id": "text-f83951d54a40a8",
+      "url": "/text/read/f83951d54a40a8/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "ef30194a6b653c5ebd1baafc04d5d762d68af7ea66c7dd3a9710ff7fe89b790c"
+    },
+    "text/003.정토부/025.아미타불백송/001.수록 자료/010.md": {
+      "id": "text-8dd119a1e3b051",
+      "url": "/text/read/8dd119a1e3b051/",
+      "date": "2026-12-22",
+      "seriesKey": "text/003.정토부/025.아미타불백송",
+      "hash": "147372d9a37ef2ddbcde6b6311e0425ce7816e7f008d21394b4e7b6a89c261a2"
     }
   },
   "folders": {
@@ -9653,6 +12606,102 @@
     "text/005.아비달마부/002.아비달마장엄": {
       "title": "아비달마장엄",
       "url": "/text/library/8e89d2c95cb0b3/"
+    },
+    "text/003.정토부/002.불설아미타경요해": {
+      "title": "불설아미타경요해",
+      "url": "/text/library/ca68212782c7c5/"
+    },
+    "text/003.정토부/003.왕생정토참원의": {
+      "title": "왕생정토참원의",
+      "url": "/text/library/b09e6e1766bf89/"
+    },
+    "text/003.정토부/004.왕생정토결의행원이문": {
+      "title": "왕생정토결의행원이문",
+      "url": "/text/library/a140ee08638aeb/"
+    },
+    "text/003.정토부/005.관무량수불경초심삼매문": {
+      "title": "관무량수불경초심삼매문",
+      "url": "/text/library/70e2fe2029cf3a/"
+    },
+    "text/003.정토부/006.수지불설아미타경행원의": {
+      "title": "수지불설아미타경행원의",
+      "url": "/text/library/293a9163eacdad/"
+    },
+    "text/003.정토부/007.정토십의론": {
+      "title": "정토십의론",
+      "url": "/text/library/6166de04080b63/"
+    },
+    "text/003.정토부/008.연화승회록문": {
+      "title": "연화승회록문",
+      "url": "/text/library/6d56c8e1056956/"
+    },
+    "text/003.정토부/009.염불삼매보왕론": {
+      "title": "염불삼매보왕론",
+      "url": "/text/library/26c4fccbebd12b/"
+    },
+    "text/003.정토부/010.정토혹문": {
+      "title": "정토혹문",
+      "url": "/text/library/1dcde0ec626967/"
+    },
+    "text/003.정토부/011.서재정토시": {
+      "title": "서재정토시",
+      "url": "/text/library/8b587c256b0dcd/"
+    },
+    "text/003.정토부/012.보왕삼매염불직지": {
+      "title": "보왕삼매염불직지",
+      "url": "/text/library/a1bad10ee4644e/"
+    },
+    "text/003.정토부/013.정토생무생론": {
+      "title": "정토생무생론",
+      "url": "/text/library/46c8b90b9cd56d/"
+    },
+    "text/003.정토부/014.속정토생무생론": {
+      "title": "속정토생무생론",
+      "url": "/text/library/638acbb6650b12/"
+    },
+    "text/003.정토부/015.유계무진법사정토법어": {
+      "title": "유계무진법사정토법어",
+      "url": "/text/library/703b8187920ed1/"
+    },
+    "text/003.정토부/016.권발보리심문": {
+      "title": "권발보리심문",
+      "url": "/text/library/a0a9cd947eb435/"
+    },
+    "text/003.정토부/017.서방합론": {
+      "title": "서방합론",
+      "url": "/text/library/8e5667197e8023/"
+    },
+    "text/003.정토부/018.철오선사어록": {
+      "title": "철오선사어록",
+      "url": "/text/library/ce6cfa11414544/"
+    },
+    "text/003.정토부/019.염불가타": {
+      "title": "염불가타",
+      "url": "/text/library/c984fcbc46d7ac/"
+    },
+    "text/003.정토부/020.왕생론": {
+      "title": "왕생론",
+      "url": "/text/library/c5960ae31f45ec/"
+    },
+    "text/003.정토부/021.왕생론주": {
+      "title": "왕생론주",
+      "url": "/text/library/08ff2311cc7e33/"
+    },
+    "text/003.정토부/022.약론안락정토의": {
+      "title": "약론안락정토의",
+      "url": "/text/library/b70f7a663d41ad/"
+    },
+    "text/003.정토부/023.연화세계시": {
+      "title": "연화세계시",
+      "url": "/text/library/a47c837be2d16d/"
+    },
+    "text/003.정토부/024.권수정토시": {
+      "title": "권수정토시",
+      "url": "/text/library/5ba0e6dcf5684f/"
+    },
+    "text/003.정토부/025.아미타불백송": {
+      "title": "아미타불백송",
+      "url": "/text/library/634a0268c2a550/"
     }
   },
   "redirects": {
@@ -10363,7 +13412,31 @@
     "/text/read/6f14593ddc5b97/": "/text/library/f921223a9d8139/",
     "/text/read/9058888fb75b3c/": "/text/library/e7be21d931fd84/",
     "/text/read/0284e68bb30588/": "/text/library/9e6197e43a0d8f/",
-    "/text/read/b0f2088e65c9ec/": "/text/library/8e89d2c95cb0b3/"
+    "/text/read/b0f2088e65c9ec/": "/text/library/8e89d2c95cb0b3/",
+    "/text/read/b862d060014e38/": "/text/library/ca68212782c7c5/",
+    "/text/read/133cf6a596092e/": "/text/library/b09e6e1766bf89/",
+    "/text/read/5adc6fbe344064/": "/text/library/a140ee08638aeb/",
+    "/text/read/b2011f19e14fd9/": "/text/library/70e2fe2029cf3a/",
+    "/text/read/940b65b7948fef/": "/text/library/293a9163eacdad/",
+    "/text/read/d665b2f5af6f6b/": "/text/library/6166de04080b63/",
+    "/text/read/8b106553a788bf/": "/text/library/6d56c8e1056956/",
+    "/text/read/d8b3e8d28bdd0d/": "/text/library/26c4fccbebd12b/",
+    "/text/read/b15cf0adcff35a/": "/text/library/1dcde0ec626967/",
+    "/text/read/4ade6cfe7d1e09/": "/text/library/8b587c256b0dcd/",
+    "/text/read/2720a8492b5f03/": "/text/library/a1bad10ee4644e/",
+    "/text/read/3c8b1a726d7fa1/": "/text/library/46c8b90b9cd56d/",
+    "/text/read/26ff963bd94349/": "/text/library/638acbb6650b12/",
+    "/text/read/d6decf462beb68/": "/text/library/703b8187920ed1/",
+    "/text/read/993ce8f1ba082e/": "/text/library/a0a9cd947eb435/",
+    "/text/read/80c6f9d455f7e3/": "/text/library/8e5667197e8023/",
+    "/text/read/580497af61b34d/": "/text/library/ce6cfa11414544/",
+    "/text/read/038318cfbc1ddd/": "/text/library/c984fcbc46d7ac/",
+    "/text/read/cfe9355b1ac050/": "/text/library/c5960ae31f45ec/",
+    "/text/read/5baa22ccd15d0e/": "/text/library/08ff2311cc7e33/",
+    "/text/read/814b1fa39b0d7e/": "/text/library/b70f7a663d41ad/",
+    "/text/read/9fa0c70a8209f2/": "/text/library/a47c837be2d16d/",
+    "/text/read/230c87b9773779/": "/text/library/5ba0e6dcf5684f/",
+    "/text/read/71ed8c74e7d0b0/": "/text/library/634a0268c2a550/"
   },
   "aliases": {
     "text/body-mind-transformation/index.md": "text/900.기존문헌/040.수행연구/index.md",

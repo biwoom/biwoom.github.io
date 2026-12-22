@@ -1,0 +1,24 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-92f5b0e59a2d75",
+  "key": "C01/D2/p001",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW14-001": "민국기 합본 제4책 · PDF 669면 · 일승결의론설 · 001",
+      "JSB-CW14-002": "민국기 합본 제4책 · PDF 669면 · 일승결의론설 · 002",
+      "JSB-CW14-003": "민국기 합본 제4책 · PDF 669면 · 일승결의론설 · 003",
+      "JSB-CW14-004": "민국기 합본 제4책 · PDF 669면 · 일승결의론설 · 004",
+      "JSB-CW14-005": "민국기 합본 제4책 · PDF 669면 · 일승결의론설 · 005"
+    }
+  },
+  "url": "/text/read/92f5b0e59a2d75/",
+  "files": {
+    "edition.json": "e39302703f4b9321e0824b9aad030bdf0eae26b12e5cd9cbc85a3778647e4587",
+    "checks.json": "6d6c630d469e107f8151748502673abd343569000c3c01d513863f3c4754ef42",
+    "source.json": "000dc06d9385177e6237a31e0c8937d117f9de7d996bd751ecabfb7f4ccfc12a",
+    "alignment.json": "26e9fa87672ae57a43d1f2fcdbce91d4da755edfc23b84a9e8f8cfbc9e1a35d2"
+  }
+}

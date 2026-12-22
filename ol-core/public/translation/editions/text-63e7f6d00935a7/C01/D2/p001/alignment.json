@@ -1,0 +1,184 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "FRONT-05-001"
+    },
+    {
+      "source": "s2",
+      "target": "FRONT-05-002"
+    },
+    {
+      "source": "s3",
+      "target": "FRONT-05-003"
+    },
+    {
+      "source": "s4",
+      "target": "FRONT-05-004"
+    },
+    {
+      "source": "s5",
+      "target": "FRONT-05-005"
+    },
+    {
+      "source": "s6",
+      "target": "FRONT-05-006"
+    },
+    {
+      "source": "s7",
+      "target": "FRONT-05-007"
+    },
+    {
+      "source": "s8",
+      "target": "FRONT-05-008"
+    },
+    {
+      "source": "s9",
+      "target": "FRONT-05-009"
+    },
+    {
+      "source": "s10",
+      "target": "FRONT-05-010"
+    },
+    {
+      "source": "s11",
+      "target": "FRONT-05-011"
+    },
+    {
+      "source": "s12",
+      "target": "FRONT-05-012"
+    },
+    {
+      "source": "s13",
+      "target": "FRONT-05-013"
+    },
+    {
+      "source": "s14",
+      "target": "FRONT-05-014"
+    },
+    {
+      "source": "s15",
+      "target": "FRONT-05-015"
+    },
+    {
+      "source": "s16",
+      "target": "FRONT-05-016"
+    },
+    {
+      "source": "s17",
+      "target": "FRONT-05-017"
+    },
+    {
+      "source": "s18",
+      "target": "FRONT-05-018"
+    },
+    {
+      "source": "s19",
+      "target": "FRONT-05-019"
+    },
+    {
+      "source": "s20",
+      "target": "FRONT-05-020"
+    },
+    {
+      "source": "s21",
+      "target": "FRONT-05-021"
+    },
+    {
+      "source": "s22",
+      "target": "FRONT-05-022"
+    },
+    {
+      "source": "s23",
+      "target": "FRONT-05-023"
+    },
+    {
+      "source": "s24",
+      "target": "FRONT-05-024"
+    },
+    {
+      "source": "s25",
+      "target": "FRONT-05-025"
+    },
+    {
+      "source": "s26",
+      "target": "FRONT-05-026"
+    },
+    {
+      "source": "s27",
+      "target": "FRONT-05-027"
+    },
+    {
+      "source": "s28",
+      "target": "FRONT-05-028"
+    },
+    {
+      "source": "s29",
+      "target": "FRONT-05-029"
+    },
+    {
+      "source": "s30",
+      "target": "FRONT-05-030"
+    },
+    {
+      "source": "s31",
+      "target": "FRONT-05-031"
+    },
+    {
+      "source": "s32",
+      "target": "FRONT-05-032"
+    },
+    {
+      "source": "s33",
+      "target": "FRONT-05-033"
+    },
+    {
+      "source": "s34",
+      "target": "FRONT-05-034"
+    },
+    {
+      "source": "s35",
+      "target": "FRONT-05-035"
+    },
+    {
+      "source": "s36",
+      "target": "FRONT-05-036"
+    },
+    {
+      "source": "s37",
+      "target": "FRONT-05-037"
+    },
+    {
+      "source": "s38",
+      "target": "FRONT-05-038"
+    },
+    {
+      "source": "s39",
+      "target": "FRONT-05-039"
+    },
+    {
+      "source": "s40",
+      "target": "FRONT-05-040"
+    },
+    {
+      "source": "s41",
+      "target": "FRONT-05-041"
+    },
+    {
+      "source": "s42",
+      "target": "FRONT-05-042"
+    },
+    {
+      "source": "s43",
+      "target": "FRONT-05-043"
+    },
+    {
+      "source": "s44",
+      "target": "FRONT-05-044"
+    },
+    {
+      "source": "s45",
+      "target": "FRONT-05-045"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "W011-GUBAL-H"
+    },
+    {
+      "source": "s2",
+      "target": "W011-GUBAL-01"
+    }
+  ]
+}

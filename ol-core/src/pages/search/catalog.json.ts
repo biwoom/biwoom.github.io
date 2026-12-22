@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { catalogRows, isCompilation, memberships, seriesDirectory } from '../../lib/library-series';
+import { isCompilation, memberships, titleAliases, seriesDirectory } from '../../lib/library-series';
 import { translationGuide, literatureIndex, textSeriesIndex } from "../../data/nav";
 import { getCollection } from 'astro:content';
 import { readNewsEditions, newsIssuePath } from '../../../scripts/lib/news.mjs';
@@ -40,15 +40,10 @@ export const GET: APIRoute = async () => {
       records.push({
         id: workId, kind: isCompilation(work) ? 'series' : 'work', section,
         title: work.label, url: work.url, context: work.category + (isCompilation(work) ? ' · 편찬 총서' : ''),
-        aliases: [...(work.originalTitle ? [work.originalTitle] : []), ...(isCompilation(work) ? [work.label+' 시리즈'] : [])],
+        aliases: [...titleAliases(work.label), ...(work.originalTitle ? [work.originalTitle] : []), ...(isCompilation(work) ? [work.label+' 시리즈'] : [])],
         searchText: [work.literature ? '불전문학' : '경론', work.category, work.bibliography, work.description,
           ...memberships(work).map(s => s.label+' 시리즈')].filter(Boolean).join(' '),
       });
-      if (isCompilation(work)) for (const group of catalogRows([work])) {
-        records.push({ id: group.rowId, kind: group.rowKind === 'work' ? 'work' : 'group', section,
-          title: group.label, url: group.url, context: work.category+' · '+group.description,
-          aliases: group.rowKind === 'front' ? [work.label+' 서문모음', work.label+' 권두 자료'] : [] });
-      }
       for (const entry of work.entries) {
         const key=primaryKey(entry);
         records.push({

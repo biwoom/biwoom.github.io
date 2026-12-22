@@ -1,0 +1,20 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "W003-BAL-S001"
+    },
+    {
+      "source": "s2",
+      "target": "W003-BAL-S002"
+    },
+    {
+      "source": "s3",
+      "target": "W003-BAL-S003"
+    },
+    {
+      "source": "s4",
+      "target": "W003-BAL-S004"
+    }
+  ]
+}

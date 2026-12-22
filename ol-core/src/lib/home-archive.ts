@@ -22,8 +22,8 @@ export const publicationDay = new Intl.DateTimeFormat("en-CA", {
 export async function getArchiveWorks() {
   const text = await getLibrary("text");
   const rows = catalogRows(text);
-  const totals = catalogSummary(rows.filter(row => row.entries.some(e => e.collection !== "materials" && e.data.kind === "document")));
-  const counts = { text: 0, works: totals.works, series: totals.series };
+  const totals = catalogSummary(rows.filter(row => row.entries.some(e => e.collection !== "materials" && e.data.kind === "document")), text);
+  const counts = { text: totals.documents, works: totals.works, series: totals.series };
   const publishedStages = new Set<string>();
   let hasPilot = false;
   let hasCollectionPilot = false;
@@ -32,7 +32,6 @@ export async function getArchiveWorks() {
     const latest = documents.reduce<typeof documents[number] | undefined>((newest, entry) =>
       !newest || entry.data.date > newest.data.date ? entry : newest, undefined);
     if (!latest) return [];
-    counts.text += documents.length;
     const { publication, units, hasPilot: includesPilot } = getWorkEditions(work);
     hasPilot ||= includesPilot;
     // The historical review notice also covers editions now listed in the archive.
@@ -46,7 +45,7 @@ export async function getArchiveWorks() {
     }
     return [{
       key: work.key, url: work.url, title: work.label, category: work.category,
-      kind: work.rowKind === "front" ? "권두 자료" : work.rowKind === "related" ? "관련 자료" : work.literature ? "문학" : "경론",
+      kind: work.literature ? "문학" : "경론",
       publication: publication ?? (countsByStage.map(e=>e.label+" "+e.count+"편").join(" · ") || undefined),
       count: documents.length, date: latest.data.date, updated,
       originalTitle: work.originalTitle, originalTitleLang: work.originalTitleLang,

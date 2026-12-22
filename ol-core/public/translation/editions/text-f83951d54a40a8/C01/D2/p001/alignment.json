@@ -1,0 +1,60 @@
+{
+  "groups": [
+    {
+      "source": "s1",
+      "target": "JSB-AM09-001"
+    },
+    {
+      "source": "s2",
+      "target": "JSB-AM09-002"
+    },
+    {
+      "source": "s3",
+      "target": "JSB-AM09-003"
+    },
+    {
+      "source": "s4",
+      "target": "JSB-AM09-004"
+    },
+    {
+      "source": "s5",
+      "target": "JSB-AM09-005"
+    },
+    {
+      "source": "s6",
+      "target": "JSB-AM09-006"
+    },
+    {
+      "source": "s7",
+      "target": "JSB-AM09-007"
+    },
+    {
+      "source": "s8",
+      "target": "JSB-AM09-008"
+    },
+    {
+      "source": "s9",
+      "target": "JSB-AM09-009"
+    },
+    {
+      "source": "s10",
+      "target": "JSB-AM09-010"
+    },
+    {
+      "source": "s11",
+      "target": "JSB-AM09-011"
+    },
+    {
+      "source": "s12",
+      "target": "JSB-AM09-012"
+    },
+    {
+      "source": "s13",
+      "target": "JSB-AM09-013"
+    },
+    {
+      "source": "s14",
+      "target": "JSB-AM09-014"
+    }
+  ]
+}

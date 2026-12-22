@@ -1,8 +1,7 @@
 ---
 import SeriesShelf from "./SeriesShelf.astro";
-import { catalogRows, catalogSummary, memberships, frontRole, type AuthorSeries } from "../../lib/library-series";
+import { catalogRows, catalogSummary, memberships, titleAliases, type AuthorSeries } from "../../lib/library-series";
 import { stageOf } from '../../../scripts/lib/translation-v1/edition-label.mjs';
-import { editionUrl } from "../../lib/translation";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCategories, getLibrary, getWorkEditions, getRecentLibraryDocuments, stageCounts, primaryKey, type Category } from "../../lib/library";
 import { publicationDay } from "../../lib/home-archive";
@@ -25,7 +24,7 @@ const literature = collection.filter(work => work.literature && work.count);
 const works = literary ? literature : author?.works ??
   (collections ? collection.filter(work => memberships(work).length) : collection);
 const rows = catalogRows(works);
-const totals = catalogSummary(rows);
+const totals = catalogSummary(rows,works);
 const recent = getRecentLibraryDocuments(rows);
 const categories = [...new Set(works.map(work=>work.category))];
 const listed = directory ? getCategories("text", works).map(group=>({
@@ -41,18 +40,17 @@ const cards = (literary || directory || collections ? [] : rows).map(work => {
   const series = memberships(work);
   const { units, codes, primary, editions, publication, sharedScope } = getWorkEditions(work);
   const date = work.meta?.data.date ?? work.entries[0].data.date;
-  const front = work.rowKind === "front";
   const archiveEntries=work.entries.filter(e=>e.data.archived);
   const archiveCounts=stageCounts(archiveEntries);
   const archiveStages=archiveCounts.map(e=>e.code);
   const defaults=new Set(archiveEntries.map(e=>stageOf(primaryKey(e))));
-  const search = [work.originalTitle,work.category,work.bibliography, ...series.map(s=>s.label+' 시리즈'),
-    work.literature ? '불전문학' : '경론', front ? '권두 자료' : [work.label,work.description,...codes,
+  const search = [...titleAliases(work.label),work.originalTitle,work.category,work.bibliography, ...series.map(s=>s.label+' 시리즈'),
+    work.literature ? '불전문학' : '경론', [work.label,work.description,...codes,
       ...editions.flatMap(e=>[...e.rules.map(rule=>stageName(e.code,rule)),e.hasPilot && '시범본 예외 공개']),
       ...archiveStages.map(code=>stageName(code)),...units.flatMap(e=>[e.data.part,e.data.title,e.data.description])].filter(Boolean).join(' ')].filter(Boolean).join(' ');
   const sharedCodes = sharedScope ? codes.join('·') : undefined;
   const legacy = archiveStages.length>0;
-  return {work,date,editions,publication,sharedCodes,search,series,front,units,legacy,
+  return {work,date,editions,publication,sharedCodes,search,series,legacy,
     archiveCounts,archiveStages,filter:[...new Set([...codes,...archiveStages])].join(' '),primary:codes.length?primary:defaults.size>1?'mixed':[...defaults][0]};
 });
 const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.archiveStages]))]
@@ -75,8 +73,6 @@ const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.
         <div class="c-summary">
           {author && <span class="meta">시리즈 전체</span>}
           {totals.works > 0 && <span><b>{totals.works}</b>종 문헌</span>}
-          {totals.front > 0 && <span>권두 자료 <b>{totals.front}</b>묶음</span>}
-          {totals.related > 0 && <span>관련 자료 <b>{totals.related}</b>묶음</span>}
           <span><b>{count}</b>개 문서</span>
           {!author && totals.series > 0 && <span>시리즈 <b>{totals.series}</b>개</span>}
           {recent[0] && <span class="meta">최근 등록 · {displayDay(recent[0].document.data.date)}</span>}
@@ -138,7 +134,7 @@ const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.
             <div class="kicker">TEXT CATEGORY · 공개</div>
             <h3>{group.label}</h3><p>{group.description}</p>
             <p>{group.rows.map(item=>item.label).join(' · ')}</p>
-            <span class="meta">{catalogSummary(group.rows).label} →</span>
+            <span class="meta">{catalogSummary(group.rows,group.series).label} →</span>
           </a>)}
         </div>
         {!listed.length && <p class="empty">공개 문헌을 준비 중입니다.</p>}
@@ -174,21 +170,15 @@ const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.
                 <th scope="col"><button type="button" data-sort="date">자료 / 등록일</button></th><th scope="col">열람</th>
               </tr></thead>
               <tbody>
-                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search,front,units,series,legacy,archiveStages,archiveCounts})=>(
+                {cards.map(({work,date,editions,publication,sharedCodes,primary,filter,search,series,legacy,archiveStages,archiveCounts})=>(
                   <tr data-library-item data-work-row data-row-kind={work.rowKind} data-category={work.category} data-stage={filter} data-latest-stage={primary}
                     data-search={search} data-name={work.label} data-date={date.toISOString()}>
                     <td>
-                      <div class="meta"><span class="dot"></span> {work.category}{front && ' · 권두 자료'}</div>
+                      <div class="meta"><span class="dot"></span> {work.category}</div>
                       <h3><a data-work-link href={url(work.url)}>{work.label}</a></h3>
                       {work.originalTitle && <p class="original" lang={work.originalTitleLang}>{work.originalTitle}</p>}
                       {work.description && <p class="desc">{work.description}</p>}
                       {series.map(s => <a class="series-tag" href={url(s.url)}>{s.label} 시리즈</a>)}
-                      {front && <ul class="front-hits" data-front-hits hidden>
-                        {units.map(entry => <li data-front-item data-terms={[entry.data.title,entry.data.description,frontRole(entry.id)].join(' ')}
-                          data-editions={JSON.stringify(Object.fromEntries(entry.readerEditions.map(key=>[key.split('/')[1],url(editionUrl(entry.data.url,key))])))}>
-                          <a href={url(entry.data.url)} data-default={url(entry.data.url)}>{entry.data.title}</a>
-                        </li>)}
-                      </ul>}
                     </td>
                     <td>{work.bibliography || '—'}</td>
                     <td>
@@ -208,7 +198,7 @@ const choices = [...new Set(cards.flatMap(c=>[...c.editions.map(e=>e.code),...c.
                       </div>) : <span class="chip">문헌정보</span>}
                     </td>
                     <td>{work.count}개<br/><time class="meta" datetime={date.toISOString()}>{displayDay(date)}</time></td>
-                    <td><a class="tablelink" href={url(work.url)} aria-label={work.label+' 목차'}>{front ? work.count+'편 목차' : '목차'} →</a></td>
+                    <td><a class="tablelink" href={url(work.url)} aria-label={work.label+' 목차'}>목차 →</a></td>
                   </tr>
                 ))}
               </tbody>

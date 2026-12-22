@@ -1,7 +1,7 @@
 import {readerVersion,selectVersions} from './lib/reader-editions.mjs';
 import {editionLabel} from './lib/translation-v1/edition-label.mjs';
 import { projectPaths, contentFile, editionPaths } from './lib/paths.mjs';
-import { frontIdentity, isLiterature, jungtoWorkId, summarizeEditions } from './lib/library-works.mjs';
+import { isLiterature, jungtoWorkId, summarizeEditions } from './lib/library-works.mjs';
 import { loadProjects, projectDocuments, readerDocument } from './lib/translation-v1/projects.mjs';
 const projects=loadProjects(), publications=projectDocuments(projects);
 const { dist } = projectPaths();
@@ -450,18 +450,8 @@ const workIntroductions = new Map();
 const workPublications = new Map();
 const documentCounts = new Map();
 const compilation = Object.values(registry.files).find(item=>item.id===jungtoWorkId).url;
-const frontHref = compilation+'#text-group-jungto-front-matter';
-const firstHref = compilation+'#text-group-jungto-w001';
-const frontUnits = publications.filter(d=>d.workId===jungtoWorkId && ['01','02','03','04','05'].some(u=>frontIdentity(u).id===d.id));
-const firstUnits = publications.filter(d=>d.workId===jungtoWorkId && !frontUnits.includes(d));
-const firstHasBody = firstUnits.some(e=>/^(0[89]|1[0-3])$/.test(e.unit));
-const rowTargets = href => href!==compilation ? [href] : [...(firstUnits.length ? [firstHref] : []),frontHref];
-const groupOf = doc => doc.seriesUrl!==compilation ? sitePath(doc.seriesUrl) :
-  frontUnits.some(unit=>unit.url===doc.url) ? frontHref : firstHref;
-const groupedEditions = docs => summarizeEditions(docs.map(unit=>({...unit,data:{part:unit.part}})));
-workPublications.set(frontHref,groupedEditions(frontUnits));
-workPublications.set(firstHref,groupedEditions(firstUnits));
-const frontScope = '서문 '+frontUnits.filter(e=>e.id!==frontIdentity('05').id).length+'편 · 총목 1편';
+const rowTargets = href => href===compilation ? [] : [href];
+const groupOf = doc => sitePath(doc.seriesUrl);
 const seoulDay = new Intl.DateTimeFormat("en-CA", { dateStyle: "short", timeZone: "Asia/Seoul" });
 // Menu roots list works and recent documents; category tabs list public categories.
 const literaryWorks = new Set();
@@ -490,7 +480,7 @@ for (const section of ["text"]) {
   assert.doesNotMatch(filters, /<select\b/);
   assert.equal(filters.match(/role="listbox"/g)?.length, 2);
   assert.equal(filters.match(/aria-haspopup="listbox"/g)?.length, 2);
-  assert.deepEqual([...filters.matchAll(/data-value="(legacy|[DR]\d+)"/g)].map(m=>m[1]), [...new Set(publications.flatMap(x=>x.readerEditions.map(k=>k.split("/")[1])).sort((a,b)=>a.localeCompare(b,"en",{numeric:true})))]);
+  assert.deepEqual([...filters.matchAll(/data-value="(legacy|[DR]\d+)"/g)].map(m=>m[1]), [...new Set([...personalCatalog.map(row=>row.key.split("/")[1]), ...publications.flatMap(x=>x.readerEditions.map(k=>k.split("/")[1]))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true})))]);
   assert.match(index, /비움 번역과정 안내[\s\S]+?href="\/translation\/">역경안내/);
   classes(guide, ["stage-history", "stage-timeline", "edition-key"], "edition history");
   assert.match(guide, /초역본과 검토본도 연구와 대조/);
@@ -599,13 +589,12 @@ for (const section of ["text"]) {
   assert.ok(author.includes('CBETA 서지상 길장 찬'));
   assert.ok(author.includes('인간 전편 감수 전'));
   assert.ok(index.includes('class="series-tag" href="'+compilation+'">정토십요 시리즈</a>'));
-  assert.ok(index.includes(frontScope) && index.includes('정토십요 서문 모음'));
-  assert.equal((index.match(/data-row-kind="front"/g)??[]).length,1);
-  assert.equal((index.match(/data-front-item[ >]/g)??[]).length,frontUnits.length);
+  assert.doesNotMatch(index,/정토십요 서문 모음|data-front-item|data-row-kind="front"/);
+  assert.equal((index.match(/>정토십요 시리즈<\/a>/g)??[]).length,24);
   const rows = [...series.values()].map(sitePath).flatMap(rowTargets);
   assert.ok(index.includes('목록 '+rows.length+'건'));
-  assert.ok(index.includes('<b>'+(series.size-1+Number(firstHasBody))+'</b>종 문헌'));
-  assert.ok(index.includes('권두 자료 <b>1</b>묶음'));
+  assert.ok(index.includes('<b>'+(series.size-1)+'</b>종 문헌'));
+  assert.ok(!index.includes('권두 자료 <b>'));
   for (const id of ['text-2232d4ff6b88a8','text-cf06bceeef0f8e']) {
     const href = Object.values(registry.files).find(item=>item.id===id).url;
     assert.ok(author.includes('data-member="'+id+'"') && author.includes('href="'+href+'"'),href);
@@ -644,7 +633,7 @@ for (const section of ["text"]) {
     const intro = workIntroductions.get(sitePath(url));
     if (intro?.originalTitle) assert.ok(decode(overview).includes(intro.originalTitle),url);
     if (intro?.bibliography) assert.ok(decode(overview).includes(intro.bibliography),url);
-    const entries = [...documents.values()].filter(doc => sitePath(doc.seriesUrl) === sitePath(url));
+    const entries = [...documents.values()].filter(doc => sitePath(url)===compilation ? personalCatalog.some(r=>r.jungto && r.url===doc.url) : sitePath(doc.seriesUrl) === sitePath(url));
     assert.ok(overview.includes(entries.length + "개 문서"), url);
     assert.doesNotMatch(overview, /시뮬레이션|발행 미확인|시범 단위/);
     const matched=publications.filter(item=>entries.some(doc=>doc.url===item.url));
@@ -672,15 +661,6 @@ for (const section of ["text"]) {
         }
       }
       assert.ok(decode(overview).includes(summary.publication),url);
-      if (matched.some(d=>d.url===frontIdentity('01').url)) {
-        if (matched.some(d=>Object.values(d.editionMeta).some(meta=>meta.pilot))) {
-          const row = items.find(row=>row.includes('data-work-link href="'+frontHref+'"'));
-          assert.ok(row.includes('시범본') && row.includes('예외 공개') && overview.includes('권두의 시범본은 모두 인간 전편 감수 전입니다.'));
-        }
-        if (matched.every(d=>d.editions.every(k=>/\/D[12]\//.test(k)))) assert.match(overview, /인간 전편 감수 전/);
-        assert.equal(detail.match(/<h2\b[^>]*>(?:<span[^>]*>)?서지정보(?:<\/span>)?<\/h2>/g)?.length, 1, url);
-        assert.ok(detail.includes('id="서지정보"'), url);
-      }
       for (const doc of matched) {
         const record=projects.find(p=>p.id===doc.projectId).library.catalog.units[doc.unit];
         assert.equal(doc.latestEdition,record.default);
@@ -718,10 +698,11 @@ for (const section of ["text"]) {
   const recentLinks = [...index.matchAll(/<a class="recent-row" href="([^"]+)"/g)].map(([, href]) => href);
   assert.equal(new Set(recentLinks).size, recentLinks.length);
   assert.equal(recentLinks.length, Math.min(3, documents.size));
-  assert.ok(recentLinks.every((href) => documents.has(href) || href===frontHref), `${section}: recent links must open public reading pages`);
+  assert.ok(recentLinks.every((href) => documents.has(href)), `${section}: recent links must open public reading pages`);
   for (const data of documents.values()) {
     const href = groupOf(data);
     documentCounts.set(href, (documentCounts.get(href) ?? 0) + 1);
+    if (href===compilation) continue;
     const latest = latestPublicWorks.get(href);
     if (!latest || data.date > latest.date) latestPublicWorks.set(href, data);
   }
@@ -881,7 +862,7 @@ const channels = [...homeHtml.matchAll(/<a class="channel (text|translation)" hr
 assert.deepEqual(channels.map(([, , href]) => href), ["/text/", "/translation/"]);
 assert.match(channels[0][3], /<h3>불교문헌<\/h3>/);
 assert.match(channels[1][3], /<h3>역경안내<\/h3>/);
-const countedWorks = [...documentCounts.keys()].filter(href=>href!==frontHref && (href!==firstHref || firstHasBody));
+const countedWorks = [...documentCounts.keys()].filter(href=>href!==compilation);
 assert.ok(channels[0][3].includes(`<b>${countedWorks.length}</b>종 문헌`));
 const seriesCards = fs.readFileSync(path.join(dist,'text/series/index.html'),'utf8').match(/data-series="/g) ?? [];
 assert.ok(channels[0][3].includes(`시리즈 <b>${seriesCards.length}</b>개`));
@@ -901,7 +882,7 @@ if (recent) {
   for (const [index, [, kind, card]] of cards.entries()) {
     const [href, data] = expected[index];
     const hub = data.seriesUrl;
-    assert.equal(kind, href===frontHref ? "권두 자료" : href===firstHref && !firstHasBody ? "관련 자료" : literaryWorks.has(href) ? "문학" : "경론");
+    assert.equal(kind, literaryWorks.has(href) ? "문학" : "경론");
     assert.deepEqual([...card.matchAll(/href="([^"]+)"/g)].map(([, url]) => url), [href, href]);
     const intro = workIntroductions.get(hub);
     const work=Object.values(registry.files).find(row=>row.url===hub);
@@ -919,7 +900,7 @@ if (recent) {
     assert.equal(decode(original?.[2] ?? ""), hub===compilation ? "" : intro?.originalTitle ?? "", href);
     assert.equal(original?.[1], hub!==compilation && intro?.originalTitle ? intro.originalTitleLang : undefined, href);
     assert.equal(decode(card.match(/<p class="detail">([^<]*)<\/p>/)?.[1] ?? ""), intro?.bibliography ?? "", href);
-    assert.equal(decode(card.match(/<p class="desc">([^<]*)<\/p>/)?.[1] ?? ""), href===frontHref ? frontScope : href===firstHref ? '정토십요 제1요 · 공개 자료 '+firstUnits.length+'편' : intro?.description ?? "", href);
+    assert.equal(decode(card.match(/<p class="desc">([^<]*)<\/p>/)?.[1] ?? ""), intro?.description ?? "", href);
     assert.ok(card.includes(`${documentCounts.get(href)}개 문서 · 등록 <time datetime="${seoulDay.format(data.date)}"`));
     assert.equal(card.match(/수정 <time datetime="([^"]+)"/)?.[1], workRevisionDays.get(hub));
   }
