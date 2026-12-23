@@ -1,3 +1,4 @@
+import { jungtoEdition } from './jungto-edition.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import fs from 'node:fs';
@@ -125,15 +126,17 @@ export function editionPaths(root = PROJECT_ROOT) {
         || row.path !== row.id+'/'+row.key || !personalStage(row.key)
         || ids.has(row.path)) throw Error('Invalid edition route: '+key);
     ids.add(row.path);
-    const load = (file, expected) => {
-      const bytes = fs.readFileSync(path.join(folder,row.path,file));
+    const read = (file, expected) => {
+      const bytes = fs.readFileSync(path.join(folder,file));
       if (sha(bytes)!==expected) throw Error('Edition hash mismatch: '+row.path+'/'+file);
       return JSON.parse(bytes.toString());
     };
+    const load = (file, expected) => read(row.path+'/'+file,expected);
     const manifest = load('manifest.json',row.manifest);
     const doc = load('edition.json',manifest.files['edition.json']);
     const sources = manifest.files['source.json'] ? load('source.json',manifest.files['source.json']).rows : [];
-    const markdown = doc.body.replace(/<!-- source:(\d+) -->/g,(_,n)=>'```original\n'+sources[n-1].text+'\n```');
+    const joined = jungtoEdition(row,manifest,doc,read);
+    const markdown = joined?.body ?? doc.body.replace(/<!-- source:(\d+) -->/g,(_,n)=>'```original\n'+sources[n-1].text+'\n```');
     if (sha(markdown)!==row.bodyHash || doc.id!==row.id || row.key!==doc.key || doc.work!==row.work)
       throw Error('Edition content mismatch: '+row.path);
     const stage = personalStage(row.key);

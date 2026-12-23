@@ -44,17 +44,43 @@ export function initReaderTools() {
       reference.setAttribute("data-active-footnote-ref", "");
     };
     const controller = createReaderDrawer(drawer, trigger, drawer.querySelector("[data-reader-footnotes-close]"));
+    const filter = drawer.querySelector<HTMLInputElement>('[data-note-search]');
+    const searchNotes = () => {
+      if (!filter) return;
+      const query = filter.value.trim().toLocaleLowerCase();
+      let found = 0;
+      for (const list of drawer.querySelectorAll<HTMLOListElement>('.edition-notes > ol')) {
+        const visible = list.getClientRects().length > 0;
+        [...list.children].forEach((item,i) => {
+          if (!(item instanceof HTMLLIElement)) return;
+          item.value=i+1;
+          const text = Array.from(item.querySelectorAll('.note-prose, .note-original, .note-meta'),el=>el.textContent).join(' ');
+          item.hidden=!!query && !text.toLocaleLowerCase().includes(query);
+          const detail = item.querySelector<HTMLDetailsElement>('details.note-full');
+          if (detail && query && !item.hidden) detail.open = true;
+          if (visible && !item.hidden) found++;
+        });
+      }
+      const count=drawer.querySelector<HTMLElement>('[data-note-count]');
+      if (count) count.textContent=query ? found+'개' : '';
+    };
+    filter?.addEventListener('input',searchNotes);
     const open = (source: HTMLElement, note?: HTMLElement) => {
       if (!controller.open(source)) return;
       drawer.querySelectorAll("[data-active-note]").forEach(el => el.removeAttribute("data-active-note"));
       if (note) {
+        if (filter) {
+          if (filter.value) { filter.value=''; searchNotes(); }
+          const full = note.closest('details.note-full') ?? note.querySelector('details.note-full');
+          if (full) full.setAttribute('open','');
+        }
         note.setAttribute("data-active-note", "");
         if (!note.hasAttribute("tabindex")) note.tabIndex = -1;
         const scroller = drawer.querySelector<HTMLElement>(".ol-reader-footnotes-content");
         if (scroller) {
           // Scroll only the note list, never the viewport/translated dialog.
           scroller.scrollTop += note.getBoundingClientRect().top - scroller.getBoundingClientRect().top
-            - (scroller.clientHeight - note.offsetHeight) / 2;
+            - Math.max(0, (scroller.clientHeight - note.offsetHeight) / 2);
         }
         note.focus({ preventScroll: true });
       }
@@ -82,6 +108,43 @@ export function initReaderTools() {
         open(link, note);
       });
     });
+    if (filter) {
+      // One copy in the published markup. Show the same Chinese passage beside
+      // its translation only in the comparison drawer, without re-parsing HTML.
+      for (const link of reader.querySelectorAll<HTMLAnchorElement>('a[data-source-note]')) {
+        const note = hashTarget(link.hash);
+        const prose = note?.querySelector<HTMLElement>('.note-prose');
+        if (!note || !prose) continue;
+        const text=document.createElement('p');
+        text.className='note-original';
+        text.lang='lzh';
+        text.textContent=link.textContent;
+        prose.before(text);
+        link.addEventListener('click',event=>{
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          lastReferences.set(note.id,link);
+          open(link,note);
+        });
+      }
+      drawer.addEventListener('click',async event=>{
+        if (!(event.target instanceof Element)) return;
+        const button=event.target.closest<HTMLButtonElement>('[data-copy-note]');
+        if (!button) return;
+        const parent=button.closest<HTMLElement>('.note-copy');
+        const response=parent?.querySelector<HTMLElement>('[role=status]');
+        if (!parent || !response) return;
+        const link=parent.querySelector<HTMLAnchorElement>('.note-actions a')!;
+        const original = reader.matches('[data-mode=compare][data-pair=source]')
+          ? Array.from(parent.querySelectorAll('.note-original'),n=>n.textContent) : [];
+        const value=[...original,parent.querySelector('.note-prose')?.textContent?.trim(),link.href].join('\n\n');
+        try {
+          await navigator.clipboard.writeText(value);
+          response.textContent='복사했습니다.';
+        } catch { response.textContent='내용을 직접 선택해 복사해 주세요.'; }
+      });
+      reader.addEventListener('reader:comparison-ready',searchNotes);
+    }
     const returnToReference = (event: MouseEvent | KeyboardEvent) => {
       if (!drawer.open || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = event.target;
@@ -101,6 +164,10 @@ export function initReaderTools() {
         : prior ?? hashTarget(note.dataset.footnoteReturn ?? "");
       if (!reference) return;
       event.preventDefault();
+      if (filter && drawer.contains(reference)) {
+        const parent=reference.closest<HTMLElement>('li[data-footnote-return]');
+        if (parent) { open(trigger,parent); reference.focus(); return; }
+      }
       history.replaceState(null, "", `#${encodeURIComponent(reference.id)}`);
       const restore = () => {
         reference.scrollIntoView({block:'center'});

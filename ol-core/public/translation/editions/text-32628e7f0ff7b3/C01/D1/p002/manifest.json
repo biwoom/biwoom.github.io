@@ -1,0 +1,29 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-32628e7f0ff7b3",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW02-001": "민국기 합본 제4책 · PDF 616–617면 · 인광의 간행 부기 · 001",
+      "JSB-CW02-002": "민국기 합본 제4책 · PDF 617면 · 인광의 간행 부기 · 002",
+      "JSB-CW02-003": "민국기 합본 제4책 · PDF 617면 · 인광의 간행 부기 · 003",
+      "JSB-CW02-004": "민국기 합본 제4책 · PDF 617면 · 인광의 간행 부기 · 004"
+    }
+  },
+  "url": "/text/read/32628e7f0ff7b3/",
+  "files": {
+    "edition.json": "05c7a6db795dcd2ca898d929da04c85a99661a2335966e6c64865276af3afcc6",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-32628e7f0ff7b3",
+    "files": {
+      "source.json": "53c1a6c2715579be2175d3890af410d669cae838b9c2b92c505c8ed8cfb69bae",
+      "alignment.json": "37eb915ef17974fae10531f5126470f5b096c6815792f8edffa6521ad8cae843",
+      "common.json": "a61d2f1b8553d470df508a8f8d87e3d4cfe51a14d3e70b29f7d14aa6dbebb8f9"
+    }
+  }
+}

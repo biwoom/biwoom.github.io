@@ -1,0 +1,39 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-4f28929f9d9424",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-AM08-001": "민국기 합본 제4책 · PDF 480면 1열 · 오른쪽부터 · 001",
+      "JSB-AM08-002": "민국기 합본 제4책 · PDF 480면 2열 · 오른쪽부터 · 002",
+      "JSB-AM08-003": "민국기 합본 제4책 · PDF 480면 2열–3열 · 오른쪽부터 · 003",
+      "JSB-AM08-004": "민국기 합본 제4책 · PDF 480면 3열 · 오른쪽부터 · 004",
+      "JSB-AM08-005": "민국기 합본 제4책 · PDF 480면 4열 · 오른쪽부터 · 005",
+      "JSB-AM08-006": "민국기 합본 제4책 · PDF 480면 4열–5열 · 오른쪽부터 · 006",
+      "JSB-AM08-007": "민국기 합본 제4책 · PDF 480면 5열 · 오른쪽부터 · 007",
+      "JSB-AM08-008": "민국기 합본 제4책 · PDF 480면 6열 · 오른쪽부터 · 008",
+      "JSB-AM08-009": "민국기 합본 제4책 · PDF 480면 6열–7열 · 오른쪽부터 · 009",
+      "JSB-AM08-010": "민국기 합본 제4책 · PDF 480면 7열 · 오른쪽부터 · 010",
+      "JSB-AM08-011": "민국기 합본 제4책 · PDF 480면 8열 · 오른쪽부터 · 011",
+      "JSB-AM08-012": "민국기 합본 제4책 · PDF 480면 8열–9열 · 오른쪽부터 · 012",
+      "JSB-AM08-013": "민국기 합본 제4책 · PDF 480면 9열 · 오른쪽부터 · 013",
+      "JSB-AM08-014": "민국기 합본 제4책 · PDF 480면 10열 · 오른쪽부터 · 014"
+    }
+  },
+  "url": "/text/read/4f28929f9d9424/",
+  "files": {
+    "edition.json": "fe15d22df59b8c94546f4b1d321510b1d0e697620d45b8ecb58be6c9e5f419ee",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-4f28929f9d9424",
+    "files": {
+      "source.json": "52b11037fe70177d86eb98f23b0e603090d96b64f516a9ec08b86c77c03fb7eb",
+      "alignment.json": "145a685b319cce9b7cdd6a02b5137deeb4a984952b37c9b3581f4d8e1879b8bc",
+      "common.json": "babfdb929a0110bb79342d116adf8e158889b8772cab12ea7206d388a218334c"
+    }
+  }
+}

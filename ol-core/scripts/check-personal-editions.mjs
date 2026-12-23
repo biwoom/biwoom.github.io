@@ -1,4 +1,5 @@
 // Verify the actual built pages and downloadable files against the locked archive.
+import {jungtoEdition} from './lib/jungto-edition.mjs';
 import {personalStage, readerVersion, selectVersions} from './lib/reader-editions.mjs';
 import fs from 'node:fs';
 import {readerDocument} from './lib/reader-document.mjs';
@@ -52,7 +53,7 @@ for (const record of records) {
 }
 const selected=new Map([...byUnit].map(([id,rows])=>[id,selectVersions(rows)]));
 // Keep the regression counts tied to the first import, even after corrected printings arrive.
-const baseline=row=>/^C01\/D[12]\/p001$/.test(row.key);
+const baseline=row=>row.jungto ? /^C01\/D[12]\/p002$/.test(row.key) : /^C01\/D[12]\/p001$/.test(row.key);
 const models=load('models.json');
 assert.equal(models.schema,'biwoom.edition-models/1');
 assert.deepEqual(new Set(Object.keys(models.works)),new Set(records.map(r=>r.work)));
@@ -113,7 +114,8 @@ function checkReader(html,route,doc,rows) {
     assert.equal(id,row.target,route);
     assert.equal(lang,row.lang,route);
     const text=lang==='lzh'?row.text.replace(/^\[[^\n]+\]\n/,''):row.text;
-    assert.equal(value.replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'),text,route+' '+id);
+    const sourceOnly=value.replace(/<a\b[^>]*data-source-note[^>]*>([\s\S]*?)<\/a>/g,'$1');
+    assert.equal(sourceOnly.replaceAll('&#39;',"'").replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'),text,route+' '+id);
   }
   const {notes,kinds}=readerDocument(doc.body);
   assert.equal((html.match(/data-note-kind=/g)??[]).length,kinds.size,route);
@@ -141,6 +143,8 @@ for(const item of records){
   assert.equal(manifest.url,url);
   assert.equal(manifest.newTranslation,false);
   const doc=file('edition.json'), info=file('checks.json');
+  const joined=jungtoEdition(item,manifest,doc,load);
+  if(joined) doc.body=joined.body;
   const def=personalStage(key);
   const reader=readerVersion(item);
   const displayed=personalStage(reader.key);
@@ -149,9 +153,9 @@ for(const item of records){
     [id,key,id,key,item.work,def.key,def.label,def.detail,['human','final'].includes(def.key)]);
   const extraSource=doc.title==='아비달마장엄' && !!shared.editions[id]?.[key];
   const source=doc.title!=='마하붓다왐사';
-  assert.deepEqual(Object.keys(manifest.files).sort(),source&&!extraSource?['alignment.json','checks.json','edition.json','source.json']:['checks.json','edition.json']);
-  const rows=extraSource?sharedText.units[id]:source?file('source.json').rows:[];
-  const groups=extraSource?sharedLinks.units[id]:source?file('alignment.json').groups:[];
+  assert.deepEqual(Object.keys(manifest.files).sort(),source&&!extraSource&&!joined?['alignment.json','checks.json','edition.json','source.json']:['checks.json','edition.json']);
+  const rows=joined?.source.rows??(extraSource?sharedText.units[id]:source?file('source.json').rows:[]);
+  const groups=joined?.groups??(extraSource?sharedLinks.units[id]:source?file('alignment.json').groups:[]);
   const route=url+'editions/'+reader.key+'/';
   const html=fs.readFileSync(path.join(dist,route,'index.html'),'utf8');
   if(doc.title==='삼론현의') assert.doesNotMatch(html,/신역본|이전판 목록|71f95d9ec38d65|samnon-sl13/);
@@ -184,6 +188,18 @@ for(const item of records){
   assert.equal(html.includes('data-compare="source"'),source,route);
   const aligned=rows.map((r,i)=>({...r,target:groups[i].target}));
   const extra=checkReader(html,route,doc,aligned);
+  if(joined) {
+    const expectedLinks=[...joined.supplements.values()].flatMap(r=>r.notes.map(n=>'user-content-fn-'+encodeURIComponent(n.key)));
+    const actualLinks=[...html.matchAll(/<a href="#([^"]+)" data-source-note\b/g)].map(m=>m[1]);
+    assert.deepEqual(actualLinks,expectedLinks,route+' 원문 각주 연결');
+    const targets=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+    assert.ok(actualLinks.every(id=>targets.has(id)),route+' 실제 각주 대상');
+    assert.ok(joined.notices.every(n=>html.includes(n.url)),route+' 양판 출처');
+    assert.ok(!fs.existsSync(path.join(root,id,key.replace(/p002$/,'p001'))),route+' 기존 공개판 데이터 제거');
+    const retired=fs.readFileSync(path.join(dist,url,'editions',key.replace(/p002$/,'p001'),'index.html'),'utf8');
+    assert.ok(retired.includes('data-jungto-retired') && retired.includes('href="'+route+'"'),route+' 이전판 교체 안내');
+    assert.ok(!retired.includes('data-personal-edition') && !retired.includes('reading-source'),route+' 이전판 본문 없음');
+  }
   if(item.formerKey){
     const redirect=fs.readFileSync(path.join(dist,url,'editions',item.formerKey,'index.html'),'utf8');
     assert.ok(redirect.includes('id="destination" href="'+route+'"'),route);
@@ -248,7 +264,7 @@ for(const item of records){
     const counts=totals[item.jungto?'정토십요':doc.title]??=[0,0,0];
     if (baseline(item)) counts[0]++;
     if (!extraSource && baseline(item)) {
-      const notice=file('source.json').notice;
+      const notice=joined?.source.notice??file('source.json').notice;
       if (item.jungto) {
         assert.deepEqual(groups.map(g=>g.target),doc.anchors,route);
         assert.deepEqual(Object.keys(manifest.location.positions),doc.anchors);
@@ -264,7 +280,7 @@ for(const item of records){
     assert.ok(!html.includes('data-pagefind-body'));
     const calls=[...doc.body.matchAll(/\[\^[^\]\s]+\](?!:)/g)];
     assert.equal((html.match(/data-footnote-ref=/g)??[]).length,calls.length+extra,route);
-    if (key==='C01/D2/p001') {counts[1]++; counts[2]+=doc.anchors.length;}
+    if (key===(item.jungto?'C01/D2/p002':'C01/D2/p001')) {counts[1]++; counts[2]+=doc.anchors.length;}
     if (reader.key===latest.key) {
       assert.equal(original.path,item.path);
       const main=fs.readFileSync(path.join(dist,url,'index.html'),'utf8');

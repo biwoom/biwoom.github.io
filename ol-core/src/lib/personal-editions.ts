@@ -1,3 +1,4 @@
+import {jungtoEdition} from '../../scripts/lib/jungto-edition.mjs';
 import {personalStage,readerVersion,selectVersions} from '../../scripts/lib/reader-editions.mjs';
 import {readerDocument} from '../../scripts/lib/reader-document.mjs';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ const load=(name:string,sha?:string)=>{
   return JSON.parse(bytes.toString());
 };
 const roles=load('pali-roles.json');
-interface Version { jungto?:{section:number;order:number;work:number;basis:"A"|"B";main:boolean;supplement?:boolean}; id:string;key:string;url:string;path:string;label:string;work:string;manifest:string;archiveHash?:string;sourceKey?:string;formerKey?:string }
+interface Version { bodyHash?:string; jungto?:{section:number;order:number;work:number;basis:"A"|"B";main:boolean;supplement?:boolean}; id:string;key:string;url:string;path:string;label:string;work:string;manifest:string;archiveHash?:string;sourceKey?:string;formerKey?:string }
 interface ModelPair {draft:string;reviewed:string}
 interface WorkModels extends ModelPair {
   title:string; basis:string; editionsHash:string; parts?:Record<string, ModelPair>;
@@ -71,17 +72,19 @@ function readVersion(item:ReaderVersion){
   if (!work || work.title!==doc.title || !pair?.draft || !pair.reviewed) throw Error('번역 모델 누락 '+item.path);
   const model=checks.human ? checks.detail : checks.stage==='draft' ? pair.draft : pair.reviewed;
   if (!checks.human && work.parts && checks.summary.split(' · ')[1]!==model) throw Error('발행 모델 불일치 '+item.path);
+  const joined=jungtoEdition(item,manifest,doc,load);
+  if (joined) doc.body=joined.body;
   const embedded=!!manifest.files['source.json'];
   const sourceFolder=item.work===shared.work && shared.editions[item.id]?.[item.storedKey] ? sharedFolder : undefined;
   if (embedded!==!!manifest.files['alignment.json']) throw Error('대응 자료 확인');
   if(sourceFolder && (embedded || shared.editions[item.id]?.[item.storedKey]!==item.manifest ||
     shared.edition!==manifest.location.edition)) throw Error('공통 원문 대상 판 확인 '+item.path);
-  const original=embedded || !!sourceFolder;
-  const source=sourceFolder ? {rows:sharedText.units[item.id],notice:sharedText.notice} : embedded?file('source.json'):undefined;
+  const original=embedded || !!sourceFolder || !!joined;
+  const source=joined?.source ?? (sourceFolder ? {rows:sharedText.units[item.id],notice:sharedText.notice} : embedded?file('source.json'):undefined);
   // The archived review describes the original release. Use the current scope in both reader panels.
   if(sourceFolder) checks.summary=[checks.detail,model,'종전 번역에서 인계한 문안입니다. '+source.notice.rights].join(' · ');
   const rows=source?.rows??[];
-  const pairs=sourceFolder ? sharedLinks.units[item.id] : embedded?file('alignment.json').groups:[];
+  const pairs=joined?.groups ?? (sourceFolder ? sharedLinks.units[item.id] : embedded?file('alignment.json').groups:[]);
   if(sourceFolder && (pairs.length!==doc.anchors.length || pairs.some((g:{target:string},n:number)=>
     g.target!==doc.anchors[n] || rows[n]?.lang!=='bo' || !rows[n].text.trim()))) throw Error('티베트어 대역 확인 '+item.path);
   if (rows.length!==pairs.length || pairs.some((g:{source:string;target:string},n:number)=>
@@ -105,7 +108,11 @@ function readVersion(item:ReaderVersion){
   const alignment=doc.anchors.length ? createHash('sha256').update(JSON.stringify([doc.anchors,parallel])).digest('hex') : undefined;
   const exceptions=Object.fromEntries(pairs.filter((g:{target:string})=>roles[g.target])
     .map((g:{target:string})=>[g.target,roles[g.target]]));
-  return {item,alignment,checks,doc,original,markdown,kinds,sources,sourceFolder,location:manifest.location,exceptions,model,pair,basis:work.basis,notice:source?.notice,
+  return {item,alignment,checks,doc,original,markdown,kinds,sources,sourceFolder:joined?.folder??sourceFolder,
+    sharedFiles:joined?.files as string[]|undefined,
+    notices:joined?.notices as {edition:string;rights:string;url:string;license?:string}[]|undefined,
+    supplements:joined?.supplements as Map<string,{main:string;notes:{key:string;text:string}[]}>|undefined,
+    location:manifest.location,exceptions,model,pair,basis:work.basis,notice:source?.notice,
     files:Object.keys(manifest.files).concat('manifest.json')};
 }
 // Offer comparison only for editions with identical passage and source mappings.

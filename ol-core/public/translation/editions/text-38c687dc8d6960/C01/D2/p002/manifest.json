@@ -1,0 +1,28 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-38c687dc8d6960",
+  "key": "C01/D2/p002",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW20-001": "민국기 합본 제4책 · PDF 673면 · 이유실발 · 001",
+      "JSB-CW20-002": "민국기 합본 제4책 · PDF 674면 · 이유실발 · 002",
+      "JSB-CW20-003": "민국기 합본 제4책 · PDF 674면 · 이유실발 · 003"
+    }
+  },
+  "url": "/text/read/38c687dc8d6960/",
+  "files": {
+    "edition.json": "0ed2e40dc44796f006a4a5faa688f4f1171703bd22ba0c53ad83cbf6ad63b5a3",
+    "checks.json": "6d6c630d469e107f8151748502673abd343569000c3c01d513863f3c4754ef42"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-38c687dc8d6960",
+    "files": {
+      "source.json": "8f26139102ab5be7c45758777b249ff0605bce54418a73b97f70c6fdd6dec1a9",
+      "alignment.json": "40e9582575fc6e2662105bca8041ba02984581dbf17006049bcffd363821cd25",
+      "common.json": "9b5630e62cd270f6e686ba04e1dfb78ef7ac89020103a3520bfae13af04db5c6"
+    }
+  }
+}

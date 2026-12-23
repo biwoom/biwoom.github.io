@@ -1,0 +1,37 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-313c83c4a8bbf9",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-LH02-001": "민국기 합본 제5책 · PDF 801면 1열 · 오른쪽부터 · 001",
+      "JSB-LH02-002": "민국기 합본 제5책 · PDF 801면 2–3열 · 오른쪽부터 · 002",
+      "JSB-LH02-003": "민국기 합본 제5책 · PDF 801면 4–9열 · 오른쪽부터 · 003",
+      "JSB-LH02-004": "민국기 합본 제5책 · PDF 801면 10–802면 1열 · 오른쪽부터 · 004",
+      "JSB-LH02-005": "민국기 합본 제5책 · PDF 802면 2–5열 · 오른쪽부터 · 005",
+      "JSB-LH02-006": "민국기 합본 제5책 · PDF 802면 6–9열 · 오른쪽부터 · 006",
+      "JSB-LH02-007": "민국기 합본 제5책 · PDF 802면 10–803면 1열 · 오른쪽부터 · 007",
+      "JSB-LH02-008": "민국기 합본 제5책 · PDF 803면 2–5열 · 오른쪽부터 · 008",
+      "JSB-LH02-009": "민국기 합본 제5책 · PDF 803면 6–7열 · 오른쪽부터 · 009",
+      "JSB-LH02-010": "민국기 합본 제5책 · PDF 803면 8–9열 · 오른쪽부터 · 010",
+      "JSB-LH02-011": "민국기 합본 제5책 · PDF 803면 10–11열 · 오른쪽부터 · 011",
+      "JSB-LH02-012": "민국기 합본 제5책 · PDF 803면 12열 · 오른쪽부터 · 012"
+    }
+  },
+  "url": "/text/read/313c83c4a8bbf9/",
+  "files": {
+    "edition.json": "2f1a66c3336bbdd52d815b275a64d34d23777e5dfaf3e0719342083c4bc412db",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-313c83c4a8bbf9",
+    "files": {
+      "source.json": "11476670c4cbc43d31e8971f37d90f632e1959ea19d59591d63bb2d3c601aa14",
+      "alignment.json": "1d3791e10495af7aa4878b8dd666c70b0cfa51cfd7554058bd393c3c524aeccb",
+      "common.json": "a764557514e1e7be75ca7cf8a9825643a1169c2831ae4f4b0350ce504a539d53"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-158c98829592f8",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW07-001": "민국기 합본 제4책 · PDF 660면 · 권하 · 잡저와 반야정토양문대의 · 001",
+      "JSB-CW07-002": "민국기 합본 제4책 · PDF 660면 · 권하 · 잡저와 반야정토양문대의 · 002",
+      "JSB-CW07-003": "민국기 합본 제4책 · PDF 660면 · 권하 · 잡저와 반야정토양문대의 · 003",
+      "JSB-CW07-004": "민국기 합본 제4책 · PDF 660면 · 권하 · 잡저와 반야정토양문대의 · 004",
+      "JSB-CW07-005": "민국기 합본 제4책 · PDF 660면 · 권하 · 잡저와 반야정토양문대의 · 005",
+      "JSB-CW07-006": "민국기 합본 제4책 · PDF 660면 · 권하 · 잡저와 반야정토양문대의 · 006",
+      "JSB-CW07-007": "민국기 합본 제4책 · PDF 660–661면 · 권하 · 잡저와 반야정토양문대의 · 007",
+      "JSB-CW07-008": "민국기 합본 제4책 · PDF 661면 · 권하 · 잡저와 반야정토양문대의 · 008",
+      "JSB-CW07-009": "민국기 합본 제4책 · PDF 661면 · 권하 · 잡저와 반야정토양문대의 · 009"
+    }
+  },
+  "url": "/text/read/158c98829592f8/",
+  "files": {
+    "edition.json": "27d4e712a90a73afbd235d2bb44c1b26edefcf8275d744f26c50387cd8b8145a",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-158c98829592f8",
+    "files": {
+      "source.json": "63a9ccc882bebc14ff37defa0c9c6f6fa72bf22223eda0192514a04f886fd975",
+      "alignment.json": "2666e4d5215ba6fab18fff1e1a21453021676319adcc24162c57b61b4a982a47",
+      "common.json": "6bcbf29b99ad42973d22bb221f97c2e9de2f50e4bd7f7132e62fd2d0113be63d"
+    }
+  }
+}

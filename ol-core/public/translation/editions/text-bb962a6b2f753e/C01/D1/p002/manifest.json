@@ -1,0 +1,29 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-bb962a6b2f753e",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW05-001": "민국기 합본 제4책 · PDF 619면 · 염불가타서 · 001",
+      "JSB-CW05-002": "민국기 합본 제4책 · PDF 620면 · 염불가타서 · 002",
+      "JSB-CW05-003": "민국기 합본 제4책 · PDF 620면 · 염불가타서 · 003",
+      "JSB-CW05-004": "민국기 합본 제4책 · PDF 620면 · 염불가타서 · 004"
+    }
+  },
+  "url": "/text/read/bb962a6b2f753e/",
+  "files": {
+    "edition.json": "f6a6e56d276fcb02a60bac38869718ddeebdeab85896a7ee2c6d3dc1cba3916a",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-bb962a6b2f753e",
+    "files": {
+      "source.json": "2df7b3524c2ed16406f6b73c0d49014e55a9096036cc4dc39dc017fe4b14e70a",
+      "alignment.json": "e1fdbbe8844d4f50ee115517821b3c14c6c34d885bbd141478bc5f3a55116509",
+      "common.json": "d9390c9b80689d53d5f6bc4d38709f71530f691eef9078993a3b85bc08793baa"
+    }
+  }
+}

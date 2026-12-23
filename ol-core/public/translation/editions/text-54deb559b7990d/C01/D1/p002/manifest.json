@@ -1,0 +1,42 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-54deb559b7990d",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "FRONT-04-001": "12.10",
+      "FRONT-04-002": "12.11",
+      "FRONT-04-003": "12.11",
+      "FRONT-04-P01": "12.11",
+      "FRONT-04-004": "12.11–12.12",
+      "FRONT-04-005": "12.12",
+      "FRONT-04-006": "12.12–13.01",
+      "FRONT-04-007": "13.01–13.02",
+      "FRONT-04-008": "13.02–13.03",
+      "FRONT-04-009": "13.03",
+      "FRONT-04-010": "13.03–13.04",
+      "FRONT-04-011": "13.04–13.05",
+      "FRONT-04-012": "13.05–13.06",
+      "FRONT-04-013": "13.06–13.07",
+      "FRONT-04-014": "13.07",
+      "FRONT-04-015": "13.08",
+      "FRONT-04-016": "13.08–13.09"
+    }
+  },
+  "url": "/text/read/54deb559b7990d/",
+  "files": {
+    "edition.json": "4c22449f7df95e96b417087f5ecc7534d28e3544b043df89a0a133584f67dd22",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-54deb559b7990d",
+    "files": {
+      "source.json": "aa5a082f93f0e8dda94fa6156ffa070b29af39dee0fe166830ab4b5753b40a7d",
+      "alignment.json": "52b758310b4c22660cd3255c6950817295c191a6014a3eb81738153cec8caa78",
+      "common.json": "1d533edcb9590c772a82a78264f6736165d834db545960d25ebb7198d20e5d69"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-01b363d6a13ce3",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-AM07-001": "민국기 합본 제3책 · PDF 477면 1열 · 오른쪽부터 · 001",
+      "JSB-AM07-002": "민국기 합본 제3책 · PDF 477면 2열 · 오른쪽부터 · 002",
+      "JSB-AM07-003": "민국기 합본 제3책 · PDF 477면 2열–3열 · 오른쪽부터 · 003",
+      "JSB-AM07-004": "민국기 합본 제3책 · PDF 477면 3열 · 오른쪽부터 · 004",
+      "JSB-AM07-005": "민국기 합본 제3책 · PDF 477면 4열 · 오른쪽부터 · 005",
+      "JSB-AM07-006": "민국기 합본 제3책 · PDF 477면 4열–5열 · 오른쪽부터 · 006",
+      "JSB-AM07-007": "민국기 합본 제3책 · PDF 477면 5열 · 오른쪽부터 · 007",
+      "JSB-AM07-008": "민국기 합본 제3책 · PDF 477면 6열 · 오른쪽부터 · 008",
+      "JSB-AM07-009": "민국기 합본 제3책 · PDF 477면 6열–7열 · 오른쪽부터 · 009",
+      "JSB-AM07-010": "민국기 합본 제3책 · PDF 477면 7열 · 오른쪽부터 · 010",
+      "JSB-AM07-011": "민국기 합본 제3책 · PDF 477면 8열 · 오른쪽부터 · 011",
+      "JSB-AM07-012": "민국기 합본 제3책 · PDF 477면 8열–9열 · 오른쪽부터 · 012",
+      "JSB-AM07-013": "민국기 합본 제3책 · PDF 477면 9열 · 오른쪽부터 · 013",
+      "JSB-AM07-014": "민국기 합본 제3책 · PDF 477면 10열 · 오른쪽부터 · 014"
+    }
+  },
+  "url": "/text/read/01b363d6a13ce3/",
+  "files": {
+    "edition.json": "bf10ba6cbae9ec5c03ddbfb4c8fd395014dbd7c366cb65de38fbeeba89e7a0cf",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-01b363d6a13ce3",
+    "files": {
+      "source.json": "9776507b457464261bcf12fcfc67288438dceff17a843bf7662997239bff8dcf",
+      "alignment.json": "31623741089e259c7d676cbf35182dc8783039f36b78e092e19c3fda64632aa6",
+      "common.json": "874e23b9feee41041a69cd2aa4494c756d048e7db5ea59955ced7cfa5ff8044a"
+    }
+  }
+}

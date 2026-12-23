@@ -1,0 +1,35 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-020db1a73a4652",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-YUAN-01": "민국기 합본 제4책 · PDF 614면 · 판심 百三四 · 01열 01자–01열 05자",
+      "JSB-YUAN-02": "민국기 합본 제4책 · PDF 614면 · 판심 百三四 · 02열 01자–03열 07자",
+      "JSB-YUAN-03": "민국기 합본 제4책 · PDF 614면 · 판심 百三四 · 03열 08자–04열 05자",
+      "JSB-YUAN-04": "민국기 합본 제4책 · PDF 614면 · 판심 百三四 · 04열 06자–04열 31자",
+      "JSB-YUAN-05": "민국기 합본 제4책 · PDF 614면 · 판심 百三四 · 04열 32자–05열 22자",
+      "JSB-YUAN-06": "민국기 합본 제4책 · PDF 614면 · 판심 百三四 · 05열 23자–06열 17자",
+      "JSB-YUAN-07": "민국기 합본 제4책 · PDF 614면 · 판심 百三四 · 06열 18자–07열 07자",
+      "JSB-YUAN-08": "민국기 합본 제4책 · PDF 614면 · 판심 百三四 · 07열 08자–08열 01자",
+      "JSB-YUAN-09": "민국기 합본 제4책 · PDF 614면 · 판심 百三四 · 08열 02자–09열 04자",
+      "JSB-YUAN-10": "민국기 합본 제4책 · PDF 614면 · 판심 百三四 · 09열 05자–10열 03자"
+    }
+  },
+  "url": "/text/read/020db1a73a4652/",
+  "files": {
+    "edition.json": "f11df403ba1f8848a505dee2a0a0fb38d074689e3d405f0b8f07e41f00c287b7",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-020db1a73a4652",
+    "files": {
+      "source.json": "33bb55638e9ce39bd312085b7a4234603e4c9ddcbd31aee5a06186cce330b1ae",
+      "alignment.json": "41faf42a1ced81796283d14fb0e70a9093393d146b0eadd9b70a1efb3bf2a902",
+      "common.json": "0bf7815607346aee360ebdbe00b96a931b9630491a0ffee856b3cd4889320e0e"
+    }
+  }
+}

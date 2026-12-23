@@ -1,0 +1,31 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-92bc9c87e67465",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW18-001": "민국기 합본 제4책 · PDF 672면 · 발명초선인혈서연화경 · 001",
+      "JSB-CW18-002": "민국기 합본 제4책 · PDF 672면 · 발명초선인혈서연화경 · 002",
+      "JSB-CW18-003": "민국기 합본 제4책 · PDF 672면 · 발명초선인혈서연화경 · 003",
+      "JSB-CW18-004": "민국기 합본 제4책 · PDF 672면 · 발명초선인혈서연화경 · 004",
+      "JSB-CW18-005": "민국기 합본 제4책 · PDF 672–673면 · 발명초선인혈서연화경 · 005",
+      "JSB-CW18-006": "민국기 합본 제4책 · PDF 673면 · 발명초선인혈서연화경 · 006"
+    }
+  },
+  "url": "/text/read/92bc9c87e67465/",
+  "files": {
+    "edition.json": "990d6fa76f2db443667c4c9f963b48f16d87d67a03016979cb51b327693c03fc",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-92bc9c87e67465",
+    "files": {
+      "source.json": "debab0f187c35405b17e8e3064f3cb45b344653d8b6e6832609a13251fac9159",
+      "alignment.json": "a3f6ee0aba60b32df267168929c423dbe742f23190b7eaeb606f2df28a274907",
+      "common.json": "f04a6c9fd448cab351cb351217dd24d7a3a169bd81dcccdeb9f3614386029373"
+    }
+  }
+}

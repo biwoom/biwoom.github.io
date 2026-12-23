@@ -1,0 +1,41 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-3cedc3794c51dc",
+  "key": "C01/D2/p002",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "FRONT-01-001": "3.01",
+      "FRONT-01-002": "3.02–3.03",
+      "FRONT-01-003": "3.03–3.04",
+      "FRONT-01-004": "3.04–3.06",
+      "FRONT-01-005": "3.06–3.08",
+      "FRONT-01-006": "3.08–3.10",
+      "FRONT-01-007": "3.10–3.11",
+      "FRONT-01-008": "3.11–4.01",
+      "FRONT-01-009": "4.01–4.03",
+      "FRONT-01-010": "4.03–4.04",
+      "FRONT-01-011": "4.04–4.05",
+      "FRONT-01-012": "4.05–4.07",
+      "FRONT-01-013": "4.07–4.08",
+      "FRONT-01-014": "4.08–4.10",
+      "FRONT-01-015": "4.10–4.12",
+      "FRONT-01-016": "4.12"
+    }
+  },
+  "url": "/text/read/3cedc3794c51dc/",
+  "files": {
+    "edition.json": "0550b3757ecde6cc520ecf79af228ffa12c39ca78f608762613e8d1100f7adbb",
+    "checks.json": "6d6c630d469e107f8151748502673abd343569000c3c01d513863f3c4754ef42"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-3cedc3794c51dc",
+    "files": {
+      "source.json": "45551aa9d1ac0e538bfd87c98b93755c05267f748cda9552570cb98f4b9f02c4",
+      "alignment.json": "e75b92fc25be0574e6cd4f5fcd283fbb1bb7aac80a590059b320ddb07c5d0909",
+      "common.json": "dd07434c9cda7b0f7ad31d8c3453168bf1828ddd417c64e67ebfd64d59444700"
+    }
+  }
+}

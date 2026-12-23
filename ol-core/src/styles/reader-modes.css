@@ -278,3 +278,29 @@
   .ol-text-reader .reading-options[data-reading-open] {animation:reading-open 150ms ease-out}
 }
 @keyframes reading-open {from {opacity:0; transform:translateY(-6px)} to {opacity:1; transform:translateY(0)}}
+
+/* Collated source annotations belong to the same footnote in both views. */
+.reading-source a[data-source-note] {
+  display:block;margin-top:.6em;padding-inline-start:.75em;border-inline-start:2px solid var(--ol-border-strong);
+  white-space:pre-line;text-decoration:none;font-size:.92em;color:var(--ol-ink-2);
+}
+.reading-source a[data-source-note]:is(:hover,:focus-visible) {color:var(--ol-accent);text-decoration:underline}
+.ol-text-reader:not([data-mode=compare][data-pair=source]) .note-copy .note-original,
+.ol-text-reader .edition-notes > ol > li[hidden],.note-full[open] > summary span {display:none !important}
+.ol-text-reader .edition-notes .note-copy .note-original {margin:0 0 .8em;white-space:pre-line}
+.note-full > summary {cursor:pointer;line-height:1.7;color:var(--ol-accent)}
+.note-full[open] > summary {margin-bottom:.5em}
+.note-full > summary span {color:var(--ol-ink)}
+.note-filter,.note-actions {display:flex;gap:.7em;align-items:center;font:400 13px/1.55 var(--ol-font-ui)}
+.note-filter {margin:0 0 1rem}
+.note-filter input {border:1px solid var(--ol-border-strong);color:inherit;border-radius:5px;background:var(--ol-surface);padding:.5em .75em;flex:1;min-width:0;font:inherit}
+.note-actions {flex-wrap:wrap;margin-top:.65rem;color:var(--ol-accent)}
+.note-actions button {font:inherit;cursor:pointer;color:inherit;background:transparent;border:0;padding:0}
+.note-actions a,.note-actions button {text-decoration:underline;text-underline-offset:.22em}
+.note-prose .note-part {display:inline-block;font-weight:600;color:var(--ol-accent);scroll-margin-top:2rem}
+.note-prose .note-part:is([data-active-note],:target) {outline:2px solid currentColor;outline-offset:2px}
+@media print {
+  .note-actions,.note-filter,.note-full > summary {display:none}
+  .note-full::details-content {display:block;content-visibility:visible}
+  .edition-notes li:has(.note-full) {break-inside:auto}
+}

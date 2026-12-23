@@ -1228,6 +1228,7 @@ test('인계판 네 단계에서 최신판과 대조 대상, 감수 여부와 �
     'node:fs':{readFileSync:name=>sources.get(name)??fs.readFileSync(name)},
     'node:path':path, 'node:crypto':crypto,
     '../../scripts/lib/reader-editions.mjs':editions,
+    '../../scripts/lib/jungto-edition.mjs':await import('./lib/jungto-edition.mjs'),
     '../../scripts/lib/reader-document.mjs':await import('./lib/reader-document.mjs')
   });
   const book=api.personalEdition(url);

@@ -1,0 +1,34 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-6c2186cdad9797",
+  "key": "C01/D2/p002",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW08-001": "민국기 합본 제4책 · PDF 661면 · 서유해 · 001",
+      "JSB-CW08-002": "민국기 합본 제4책 · PDF 661면 · 서유해 · 002",
+      "JSB-CW08-003": "민국기 합본 제4책 · PDF 661면 · 서유해 · 003",
+      "JSB-CW08-004": "민국기 합본 제4책 · PDF 661면 · 서유해 · 004",
+      "JSB-CW08-005": "민국기 합본 제4책 · PDF 661–662면 · 서유해 · 005",
+      "JSB-CW08-006": "민국기 합본 제4책 · PDF 662면 · 서유해 · 006",
+      "JSB-CW08-007": "민국기 합본 제4책 · PDF 662면 · 서유해 · 007",
+      "JSB-CW08-008": "민국기 합본 제4책 · PDF 662면 · 서유해 · 008",
+      "JSB-CW08-009": "민국기 합본 제4책 · PDF 662면 · 서유해 · 009"
+    }
+  },
+  "url": "/text/read/6c2186cdad9797/",
+  "files": {
+    "edition.json": "5ae5ec71f3c1bc1bc577dbf2dde28669265bb62c5ace2a26b96fc29aee1e96db",
+    "checks.json": "6d6c630d469e107f8151748502673abd343569000c3c01d513863f3c4754ef42"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-6c2186cdad9797",
+    "files": {
+      "source.json": "a0512e39456a3f377df9759cfbdf821818b9137f0a5f25b2f7393cc35f696cbc",
+      "alignment.json": "9b6796ff637ffcee840c98c7faf09ff2eb088ac2e51760b13b8095fbb40da7b5",
+      "common.json": "8e0526cde82e979baadc9e3121e8bfade6b9c91911f8472cae3a949fbddcd182"
+    }
+  }
+}

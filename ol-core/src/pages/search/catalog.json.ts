@@ -1,3 +1,4 @@
+import {defaultVersion} from '../../lib/personal-editions';
 import type { APIRoute } from 'astro';
 import { isCompilation, memberships, titleAliases, seriesDirectory } from '../../lib/library-series';
 import { translationGuide, literatureIndex, textSeriesIndex } from "../../data/nav";
@@ -46,14 +47,16 @@ export const GET: APIRoute = async () => {
       });
       for (const entry of work.entries) {
         const key=primaryKey(entry);
+        const jungto=defaultVersion(entry.data.url)?.jungto;
+        const witnesses=jungto && (jungto.basis==='A'?'성시본 · 합본 대조':'합본 · 성시본 대조');
         records.push({
           id: entry.id, kind: 'document', section,
           title: entry.data.title, url: entry.data.url,
           workId, work: work.label, context: entry.collection === 'published'
             ? [entry.data.part,entry.latestEdition,researchSummary(entry.latestEdition,entry.latestEdition,undefined,entry.rule,entry.pilot,entry.editionMeta[entry.latestEdition].collectionPilot)].join(' · ')
-            : [materialLabel(entry),key,key && stageName(key.split('/')[1])].filter(Boolean).join(' · '),
+            : [materialLabel(entry),key,key && stageName(key.split('/')[1]),witnesses].filter(Boolean).join(' · '),
           originalLanguages: entry.collection === 'published' ? entry.searchBlocks : undefined,
-          searchText: entry.collection === 'published' ? [entry.data.description,work.label].join(' ') : undefined,
+          searchText: entry.collection === 'published' ? [entry.data.description,work.label].join(' ') : jungto ? '정토십요 淨土十要 성시본 CBETA X61n1164 합본 원본정토십요 NLC416-07jh007012-96333' : undefined,
         });
       }
   }

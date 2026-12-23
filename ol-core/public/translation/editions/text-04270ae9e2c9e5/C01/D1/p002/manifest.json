@@ -1,0 +1,39 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-04270ae9e2c9e5",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-X12-001": "민국기 합본 제3책 · PDF 446면 1열 · 오른쪽부터 · 001",
+      "JSB-X12-002": "민국기 합본 제3책 · PDF 446면 2열 · 오른쪽부터 · 002",
+      "JSB-X12-003": "민국기 합본 제3책 · PDF 446면 3열–4열 · 오른쪽부터 · 003",
+      "JSB-X12-004": "민국기 합본 제3책 · PDF 446면 4열–6열 · 오른쪽부터 · 004",
+      "JSB-X12-005": "민국기 합본 제3책 · PDF 446면 6열–7열 · 오른쪽부터 · 005",
+      "JSB-X12-006": "민국기 합본 제3책 · PDF 446면 7열–9열 · 오른쪽부터 · 006",
+      "JSB-X12-007": "민국기 합본 제3책 · PDF 446면 9열–11열 · 오른쪽부터 · 007",
+      "JSB-X12-008": "민국기 합본 제3책 · PDF 446면 11열–447면 1열 · 오른쪽부터 · 008",
+      "JSB-X12-009": "민국기 합본 제3책 · PDF 447면 1열–3열 · 오른쪽부터 · 009",
+      "JSB-X12-010": "민국기 합본 제3책 · PDF 447면 3열–4열 · 오른쪽부터 · 010",
+      "JSB-X12-011": "민국기 합본 제3책 · PDF 447면 4열–5열 · 오른쪽부터 · 011",
+      "JSB-X12-012": "민국기 합본 제3책 · PDF 447면 5열–7열 · 오른쪽부터 · 012",
+      "JSB-X12-013": "민국기 합본 제3책 · PDF 447면 7열–8열 · 오른쪽부터 · 013",
+      "JSB-X12-014": "민국기 합본 제3책 · PDF 447면 9열 · 오른쪽부터 · 014"
+    }
+  },
+  "url": "/text/read/04270ae9e2c9e5/",
+  "files": {
+    "edition.json": "86f987aa5d8a29dbb67c75c890b3f00062ceab063e980d65cdbdadb6e56bba5a",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-04270ae9e2c9e5",
+    "files": {
+      "source.json": "5968362d79aae1e32bf110f40dd7db81b0dac118510dbdaa1208cadd735a5d8d",
+      "alignment.json": "255a68a5b1cb6c25fab41d4b502396e9f164ce86f3d00366748c3566a3801b5a",
+      "common.json": "ee7341ded4b6b336bfe58a87ee07c635afdcc406095be51cc4ae4209bfacca6c"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-0a5d27e60339a5",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-AM04-001": "민국기 합본 제2책 · PDF 168면 1열 · 오른쪽부터 · 001",
+      "JSB-AM04-002": "민국기 합본 제2책 · PDF 168면 2열 · 오른쪽부터 · 002",
+      "JSB-AM04-003": "민국기 합본 제2책 · PDF 168면 2열–3열 · 오른쪽부터 · 003",
+      "JSB-AM04-004": "민국기 합본 제2책 · PDF 168면 3열 · 오른쪽부터 · 004",
+      "JSB-AM04-005": "민국기 합본 제2책 · PDF 168면 4열 · 오른쪽부터 · 005",
+      "JSB-AM04-006": "민국기 합본 제2책 · PDF 168면 4열–5열 · 오른쪽부터 · 006",
+      "JSB-AM04-007": "민국기 합본 제2책 · PDF 168면 5열 · 오른쪽부터 · 007",
+      "JSB-AM04-008": "민국기 합본 제2책 · PDF 168면 6열 · 오른쪽부터 · 008",
+      "JSB-AM04-009": "민국기 합본 제2책 · PDF 168면 6열–7열 · 오른쪽부터 · 009",
+      "JSB-AM04-010": "민국기 합본 제2책 · PDF 168면 7열 · 오른쪽부터 · 010",
+      "JSB-AM04-011": "민국기 합본 제2책 · PDF 168면 8열 · 오른쪽부터 · 011",
+      "JSB-AM04-012": "민국기 합본 제2책 · PDF 168면 8열–9열 · 오른쪽부터 · 012",
+      "JSB-AM04-013": "민국기 합본 제2책 · PDF 168면 9열 · 오른쪽부터 · 013",
+      "JSB-AM04-014": "민국기 합본 제2책 · PDF 168면 10열 · 오른쪽부터 · 014"
+    }
+  },
+  "url": "/text/read/0a5d27e60339a5/",
+  "files": {
+    "edition.json": "0ed783089309681a0973458ed5490a8e37ddfbdbb8fdafeb01e012f5e79815dc",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-0a5d27e60339a5",
+    "files": {
+      "source.json": "c6fe03d13bd1d98fd1a670ff5db395b87dd27a8a165387d9106528f137380334",
+      "alignment.json": "8afc8ee78f57d53b7454f236bc45028ea16230d74b3834f0fba3f5d7b071a07d",
+      "common.json": "9a1a304fa895a55d48cabf7ee1492446955deb02a4bcb693115eaa19346e58eb"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-994dc370f328c2",
+  "key": "C01/D2/p002",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW23-001": "민국기 합본 제4책 · PDF 677면 · 답강남팽이림거사서 · 001",
+      "JSB-CW23-002": "민국기 합본 제4책 · PDF 677면 · 답강남팽이림거사서 · 002",
+      "JSB-CW23-003": "민국기 합본 제4책 · PDF 677면 · 답강남팽이림거사서 · 003",
+      "JSB-CW23-004": "민국기 합본 제4책 · PDF 677면 · 답강남팽이림거사서 · 004"
+    }
+  },
+  "url": "/text/read/994dc370f328c2/",
+  "files": {
+    "edition.json": "c3dc75b4482a560c1dc52df984740531998dc7a92738507ce61b25e243995b99",
+    "checks.json": "6d6c630d469e107f8151748502673abd343569000c3c01d513863f3c4754ef42"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-994dc370f328c2",
+    "files": {
+      "source.json": "72065cca9708f014681061d5b98030d2aefe567a99a777a3494216d076dcf8f5",
+      "alignment.json": "d61601ba6019a4faed8531ca9efb90699388f5b42322a99dd55a482a55ca659a",
+      "common.json": "07133f2af15902e6403518b2224fd9096bf9fa4a0a3e9409d6140a45cfb7832c"
+    }
+  }
+}

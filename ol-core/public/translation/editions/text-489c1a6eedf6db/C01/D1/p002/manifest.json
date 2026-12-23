@@ -1,0 +1,30 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-489c1a6eedf6db",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-CW10-001": "민국기 합본 제4책 · PDF 665면 · 능엄이결정의 · 001",
+      "JSB-CW10-002": "민국기 합본 제4책 · PDF 666면 · 능엄이결정의 · 002",
+      "JSB-CW10-003": "민국기 합본 제4책 · PDF 666면 · 능엄이결정의 · 003",
+      "JSB-CW10-004": "민국기 합본 제4책 · PDF 666면 · 능엄이결정의 · 004",
+      "JSB-CW10-005": "민국기 합본 제4책 · PDF 666면 · 능엄이결정의 · 005"
+    }
+  },
+  "url": "/text/read/489c1a6eedf6db/",
+  "files": {
+    "edition.json": "3cb1b11efae6149620815187e0693311f9b12f9a34302554638a41335a6cb6ec",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-489c1a6eedf6db",
+    "files": {
+      "source.json": "7db850d5459193546530ba043cfe887e93189f75bc8ff41a65ffa1aa8ec1844b",
+      "alignment.json": "991ac696f523a4c8abadfd23baed26dd4491f1e25920ad2db625e32cde86c89a",
+      "common.json": "33feccb5ec94f0f35c517e16ca2779ebd6f927cf5fdffe53c27fd706856ce92d"
+    }
+  }
+}

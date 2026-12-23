@@ -1,0 +1,49 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-ebe68e68b2d33a",
+  "key": "C01/D2/p002",
+  "stage": "reviewed",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "W001-SUL-S001": "15.01",
+      "W001-SUL-S002": "15.02–15.03",
+      "W001-SUL-S003": "15.03–15.04",
+      "W001-SUL-S004": "15.04–15.05",
+      "W001-SUL-S005": "15.05",
+      "W001-SUL-S006": "15.05",
+      "W001-SUL-S007": "15.05–15.06",
+      "W001-SUL-S008": "15.06",
+      "W001-SUL-S009": "15.06–15.07",
+      "W001-SUL-S010": "15.07",
+      "W001-SUL-S011": "15.07–15.08",
+      "W001-SUL-S012": "15.08–15.09",
+      "W001-SUL-S013": "15.09",
+      "W001-SUL-S014": "15.09–15.10",
+      "W001-SUL-S015": "15.09",
+      "W001-SUL-S016": "15.09",
+      "W001-SUL-S017": "15.10",
+      "W001-SUL-S018": "15.10",
+      "W001-SUL-S019": "15.10",
+      "W001-SUL-S020": "15.10",
+      "W001-SUL-S021": "15.10–15.11",
+      "W001-SUL-S022": "15.10–15.11",
+      "W001-SUL-S023": "15.11",
+      "W001-SUL-S024": "15.11–15.12"
+    }
+  },
+  "url": "/text/read/ebe68e68b2d33a/",
+  "files": {
+    "edition.json": "4895865c73561ec98ccff78d5ce748a61d338ba3f7966d2a29f06f9d5bdfca70",
+    "checks.json": "6d6c630d469e107f8151748502673abd343569000c3c01d513863f3c4754ef42"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-ebe68e68b2d33a",
+    "files": {
+      "source.json": "e52fdc586e7f2307d31480bf128e3401437ce1142e26d5d4738162485e47be3d",
+      "alignment.json": "76286d16058bc809f42ee3987aba38d09965a500409bb42d3f5100da0b997e14",
+      "common.json": "95f15ea47b8724a47e603955846d69d4170efd58e4c0bb7aa5212f6be2421c0e"
+    }
+  }
+}

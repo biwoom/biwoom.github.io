@@ -4,7 +4,7 @@ import {stages} from '../../lib/translation-stages';
 import {url} from '../../lib/url';
 import ReaderIcon from './ReaderIcon.astro';
 interface Props {edition:Personal}
-const {item,list,checks,files,original,peer,pair,basis,model,sourceFolder}=Astro.props.edition;
+const {item,list,checks,files,original,peer,pair,basis,model,sourceFolder,sharedFiles,notices}=Astro.props.edition;
 const base='/translation/editions/'+item.path+'/';
 ---
 {['history','help'].map(panel=><dialog class="ol-reader-toc reader-guide" id={'ol-reader-'+panel} aria-labelledby={'guide-'+panel} data-pagefind-ignore>
@@ -15,8 +15,10 @@ const base='/translation/editions/'+item.path+'/';
     </header>
     <div class="reader-guide-body" tabindex="0" role="region" aria-label={item.label}>
       {panel === 'help' && <slot />}
-      {item.jungto && <p>{Astro.props.edition.location.edition} · <a href={Astro.props.edition.notice.url}>저본 보기 ↗</a></p>}
-      {item.jungto && <p>{Astro.props.edition.notice.rights}</p>}
+      {notices?.map((notice,i)=><>
+        <h3>{i ? '대조 저본' : '기준 저본'} · <a href={notice.url}>{notice.edition} ↗</a></h3>
+        <p>{notice.rights} {notice.license && <a href={notice.license}>이용 조건 ↗</a>}</p>
+      </>)}
       <h3>{item.label} · {checks.detail}</h3>
       <p>{item.key} · {checks.human?'인간 감수 완료':'인간 전편 감수 전'}</p>
       {panel==='history'?<>
@@ -33,16 +35,22 @@ const base='/translation/editions/'+item.path+'/';
         <h3>판 정보와 출처</h3>
         {item.storedKey!==item.key && <p>이 인계 문안은 초역본으로 분류했습니다. 내려받기 자료에는 인계 당시의 판 번호가 남아 있습니다.</p>}
         <p>저본과 번역의 출전은 본문과 각주에 있습니다. 자료별 이용 조건을 확인해 주세요.</p>
-        <div class="guide-files">{files.map(file=><a href={url(base+file)}>{file} ↗</a>)}</div>
-        {sourceFolder && <><h3>두 판의 공통 원문</h3>
-          <div class="guide-files">{['source.json','alignment.json','manifest.json'].map(file=>
-            <a href={url('/translation/editions/'+sourceFolder+'/'+file)}>{file} ↗</a>)}</div></>}
+        <div class="guide-files">{files.map(file=><span>
+          <a href={url(base+file)}>{file} ↗</a>
+          {sharedFiles && <> · <a href={url(base+file)} download={file} aria-label={file+' 내려받기'}>내려받기</a></>}
+        </span>)}</div>
+        {sourceFolder && <><h3>{sharedFiles ? '공통 원문과 번역 자료' : '두 판의 공통 원문'}</h3>
+          {sharedFiles && <p>두 단계가 원문과 구절 대응표를 함께 씁니다. edition.json의 공통 문안 표시는 common.json의 texts에서 0부터 센 순번을 가리킵니다.</p>}
+          <div class="guide-files">{(sharedFiles??['source.json','alignment.json','manifest.json']).map(file=>{
+            const filename=url('/translation/editions/'+sourceFolder+'/'+file);
+            return <span><a href={filename}>{file} ↗</a> · <a href={filename} download={file} aria-label={file+' 내려받기'}>내려받기</a></span>;
+          })}</div></>}
         <p><a href={url('/translation/editions/catalog.json')}>발행 당시 판 목록</a> · <a href={url('/pages/cc0/')}>이용 조건</a></p>
       </>:<>
         <dl>{stages.map(s=><><dt>{s.name} · {s.actor}</dt><dd>{s.detail}</dd></>)}</dl>
             <p><a href={url('/translation/editions/stages.md')}>판 이름과 감수 범위 내려받기</a> · <a href={url('/translation/editions/stages.json')}>단계표 JSON</a></p>
         <h3>판 번호와 읽기 도구</h3>
-        <p>C01은 첫 주기, D1은 초역본, D2는 검토본, D5는 감수본, R1은 첫 공개본, p001은 해당 판의 첫 발행입니다.</p>
+        <p>C01은 첫 주기, D1은 초역본, D2는 검토본, D5는 감수본, R1은 첫 공개본, p001은 첫 발행, p002는 두 번째 발행입니다.</p>
         {original && <p>대조에서 ‘원문과 번역’을 선택하면 같은 구절을 나란히 볼 수 있습니다.</p>}
         {peer && <p>두 번역판을 고르면 현재 판과 대조판이 같은 구절에서 열립니다.</p>}
         <p>각주 번호를 눌러 주석을 읽고 본문으로 돌아갈 수 있습니다.</p>

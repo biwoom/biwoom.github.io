@@ -1,4 +1,5 @@
 ---
+import {formatJungtoNote} from '../../lib/jungto-notes';
 import ReaderNotes from './ReaderNotes.astro';
 import {personalHref, type Personal} from '../../lib/personal-editions';
 import {url} from '../../lib/url';
@@ -15,6 +16,12 @@ if (parts.length!==anchors.length*2+1) throw Error('구절 경계 확인 '+book?
 // Some early drafts carry the page in the passage note, the review carries it above the text.
 const pages=new Map<string,string>(Array.from((String(book?.markdown??'')).matchAll(/^\[\^n-([\w-]+)\]: 대본 위치: (Wogihara pp?\.[^.]+)\./gm),
   m=>['unit-'+m[1],m[2]]));
+const idFor=(k:string)=>'user-content-fn-'+encodeURIComponent(k);
+const escapeSource=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const sourceHtml=(source:{text:string}, supplement?:{main:string;notes:{key:string;text:string}[]}) =>
+  supplement ? escapeSource(supplement.main)+supplement.notes.map(({key,text}) =>
+    '\n<a href="#'+idFor(key)+'" data-source-note title="이 원문의 번역 각주 열기">'+escapeSource(text)+'</a>').join('')
+  : escapeSource(source.text);
 const rows=anchors.map((id,i)=>{
   if (id!==parts[i*2+1]) throw Error('구절 순서 확인 '+id);
   const source=book!.sources.get(id);
@@ -22,7 +29,7 @@ const rows=anchors.map((id,i)=>{
   const content=parts[i*2+2];
   const locator=content.match(/<p><strong>저본 위치<\/strong> (.*?)<\/p>/);
   const address=source?.address??book!.location?.positions?.[id]??pages.get(id);
-  return {id,source,role,address,locator:source?.address ? undefined : locator?.[1],text:headings(locator ? content.replace(locator[0],'') : content)};
+  return {id,source,supplement:book!.supplements?.get(id),role,address,locator:source?.address ? undefined : locator?.[1],text:headings(locator ? content.replace(locator[0],'') : content)};
 });
 let footnotes=notes?.[0];
 if (book && footnotes) {
@@ -35,6 +42,7 @@ if (book && footnotes) {
     .replace(/(<li id="user-content-fn-([^"]+)"[^>]*><div class="ol-footnote-text">)([\s\S]*?)<\/div><\/li>/g,
       (_,open,key,text)=>{
         const kind=kinds.get(decodeURIComponent(key));
+        if (book?.notices) text=formatJungtoNote(text,'user-content-fn-'+key,url(personalHref(book.item)));
         const meta=kind ? '<div class="note-meta" data-note-kind="'+kind+'"><small>'+label+' · '+kind+'</small></div>' : '';
         return open.replace('ol-footnote-text','ol-footnote-text note-copy')+text+meta+'</div></li>';
       });
@@ -49,7 +57,7 @@ if (book && footnotes) {
         </div>
       </div>
     : <div class="reading-target" lang="ko" set:html={headings(parts[0])} />)}
-  {rows.map(({id,source,role,address,locator,text})=>
+  {rows.map(({id,source,supplement,role,address,locator,text})=>
     <section class="aligned-passage" id={id} data-segment={id} data-alignment={role}>
       <div class="reading-address" data-pagefind-ignore>
         <a href={'#'+id}>{id}</a>
@@ -58,7 +66,7 @@ if (book && footnotes) {
       <div class="reading-columns">
         {source && <div class="reading-source">
           {role && <small data-pagefind-ignore>{role==='metadata'?'표제·문서 정보':'원문 연결구'}</small>}
-          <p id={'source-'+id} lang={source.lang} dir="auto">{source.text}</p>
+          <p id={'source-'+id} lang={source.lang} dir="auto" set:html={sourceHtml(source,supplement)} />
         </div>}
         <div class="reading-target" lang="ko" data-version={book.item.key} data-cite={url(personalHref(book.item))}>
           <small data-pagefind-ignore>{role==='source'?'별도 역문 없음':role==='metadata'?'문서 정보':book.item.label+' · '+book.item.key}</small>
@@ -67,4 +75,4 @@ if (book && footnotes) {
       </div>
     </section>)}
 </div> : <div class="ol-prose ol-kr" data-search-originals-body={searchOriginals || undefined} set:html={body} />}
-{(footnotes || book?.peer) && <ReaderNotes>{footnotes ? <Fragment set:html={footnotes}/> : <section class="footnotes edition-notes" data-footnotes data-empty-notes><strong>{book?.item.label} · {book?.item.key}</strong><p>이 판에는 각주가 없습니다.</p></section>}</ReaderNotes>}
+{(footnotes || book?.peer) && <ReaderNotes searchable={!!book?.notices}>{footnotes ? <Fragment set:html={footnotes}/> : <section class="footnotes edition-notes" data-footnotes data-empty-notes><strong>{book?.item.label} · {book?.item.key}</strong><p>이 판에는 각주가 없습니다.</p></section>}</ReaderNotes>}

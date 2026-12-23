@@ -1,3 +1,7 @@
+---
+interface Props {searchable?:boolean}
+const {searchable=false}=Astro.props;
+---
 <noscript>
   <style is:inline>
     .ol-text-reader #ol-reader-footnotes:not([open]) {position: static; display: block; width: 100%; height: auto; max-height: none; overflow: visible; grid-column:1/-1}
@@ -5,14 +9,20 @@
     .ol-text-reader #ol-reader-footnotes button,.reading-options .reading-switch { display:none }
   </style>
 </noscript>
-<dialog id="ol-reader-footnotes" class="ol-reader-toc ol-reader-footnotes" aria-labelledby="ol-reader-footnotes-title" data-pagefind-ignore>
+<dialog id="ol-reader-footnotes" class="ol-reader-toc ol-reader-footnotes" aria-labelledby="ol-reader-footnotes-title" data-pagefind-ignore={!searchable || undefined}>
     <section class="ol-reader-toc-panel">
-      <header class="ol-reader-toc-head">
+      <header class="ol-reader-toc-head" data-pagefind-ignore>
         <h2 id="ol-reader-footnotes-title" tabindex="-1">문서 각주</h2>
         <button type="button" class="ol-text-tool-btn" aria-label="각주 닫기" data-reader-footnotes-close autofocus>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
         </button>
       </header>
-      <div class="ol-reader-footnotes-content ol-prose"><slot /></div>
+      <div class="ol-reader-footnotes-content ol-prose">
+        {searchable && <div class="note-filter" data-pagefind-ignore>
+          <input type="search" data-note-search aria-label="이 편의 각주 검색" placeholder="각주에서 찾기" />
+          <span role="status" data-note-count></span>
+        </div>}
+        <slot />
+      </div>
     </section>
   </dialog>

@@ -1,0 +1,30 @@
+{
+  "schema": "biwoom.edition/2",
+  "id": "text-d795ad7a9b9dd0",
+  "key": "C01/D1/p002",
+  "stage": "draft",
+  "newTranslation": false,
+  "location": {
+    "edition": "민국기 『원본정토십요』 합본",
+    "positions": {
+      "JSB-A02-001": "민국기 합본 제1책 · PDF 134면 1열 · 오른쪽부터 · 001",
+      "JSB-A02-002": "민국기 합본 제1책 · PDF 134면 2열–3열 · 오른쪽부터 · 002",
+      "JSB-A02-003": "민국기 합본 제1책 · PDF 134면 3열–5열 · 오른쪽부터 · 003",
+      "JSB-A02-004": "민국기 합본 제1책 · PDF 134면 5열–6열 · 오른쪽부터 · 004",
+      "JSB-A02-005": "민국기 합본 제1책 · PDF 134면 6열–7열 · 오른쪽부터 · 005"
+    }
+  },
+  "url": "/text/read/d795ad7a9b9dd0/",
+  "files": {
+    "edition.json": "561d3318deeb5eecb1e8c39dd189cf1dd39c3a8e6d93fa461683b3b5b156d2f6",
+    "checks.json": "f1006fa9a6bb89e099c5357c6a23f8db161cebbf9266c142ce18e7c3bf538a61"
+  },
+  "shared": {
+    "folder": "sources/JUNGTO/text-d795ad7a9b9dd0",
+    "files": {
+      "source.json": "a411e9bb359e84be419012fe54a22e09c0b776dbbeffab5c29112a7bafcb14a8",
+      "alignment.json": "e0c7561fe6044db06919e36562d336015c9e5d0405d263a59fa38fafb2139ace",
+      "common.json": "3b5e9b51939b2aab89b92c7f897f7be833dbf87a9a6a5aa3e8fc9990724c0226"
+    }
+  }
+}

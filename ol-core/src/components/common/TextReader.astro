@@ -190,13 +190,18 @@ const materialUrl = url(series.url) + '#text-material-' + entry.id;
           </div>}
           {book && <div class="reading-notice" data-pagefind-ignore>
             <strong>{book.item.key} · {book.item.label}</strong>
-            <div>{bibliography}</div>
+            {book.notices ? book.notices.map((notice,i)=><div data-basis={i?'other':'primary'}>
+              {i?'대조 저본':'기준 저본'} · <a href={notice.url}>{notice.edition} ↗</a>
+            </div>) : <div>{bibliography}</div>}
             <p>{book.model} · {book.checks.human?'인간 감수 완료':'인간 전편 감수 전'}</p>
           </div>}
           {peer && <p hidden data-personal-message role="status"></p>}<div class="ol-story-chapter active">{reading ? <TranslationBody {reading} href={entry.data.url} /> : entry.collection !== 'published' && <ReaderBody searchOriginals {book}><MaterialBody entry={entry}>{alternate ? <Fragment set:html={alternate.code}/> : Content && <Content />}</MaterialBody></ReaderBody>}</div>
           <div data-text-print-notes></div>
-          <ContentRights data={book?.notice ? {...entry.data, copyrightNotice:book.notice.rights,
-            ...(book.notice.license ? {license:"CC BY-NC-SA 4.0", licenseUrl:book.notice.license} : {})} : entry.data} />
+          {book?.notices ? book.notices.map(notice=><div class="ol-text-rights ol-kr" data-content-rights>
+            <span><a href={notice.url}>{notice.edition} ↗</a> {notice.license && <> · <a href={notice.license}>CC BY-NC-SA 4.0</a></>}</span>
+            <span>{notice.rights}</span>
+          </div>) : <ContentRights data={book?.notice ? {...entry.data, copyrightNotice:book.notice.rights,
+            ...(book.notice.license ? {license:"CC BY-NC-SA 4.0", licenseUrl:book.notice.license} : {})} : entry.data} />}
           {(prev || next || !series.literature) && <nav class="ol-text-document-next" aria-label="자료 탐색">
             {!series.literature && series.url!==jungtoSeries.url && <a href={url(series.url)}>← 문헌 목차</a>}
             {neighbors && <a href={compilationUrl}>정토십요 전체 목차</a>}
